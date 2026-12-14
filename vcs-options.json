@@ -142,7 +142,7 @@
     "StripPublishOption": true,
     "PreserveRubberDuckID": false,
     "SaveAllDocumentProperties": false,
-    "SaveLinkedTableDef": false,
+    "SaveLinkedTableDef": true,
     "HashAlgorithm": "SHA256",
     "UseShortHash": true,
     "UseGitIntegration": false,
