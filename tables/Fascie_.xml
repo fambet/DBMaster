@@ -1,0 +1,18 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Fascie_>
+    <IdFascia>0</IdFascia>
+    <NumeroAtleti>0</NumeroAtleti>
+    <DescFascia>-</DescFascia>
+  </Fascie_>
+  <Fascie_>
+    <IdFascia>1</IdFascia>
+    <NumeroAtleti>30</NumeroAtleti>
+    <DescFascia>SOCIETÀ FINO A 30 ATLETI</DescFascia>
+  </Fascie_>
+  <Fascie_>
+    <IdFascia>2</IdFascia>
+    <NumeroAtleti>1000</NumeroAtleti>
+    <DescFascia>SOCIETÀ CON PIÙ DI 30 ATLETI</DescFascia>
+  </Fascie_>
+</dataroot>

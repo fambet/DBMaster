@@ -56,6 +56,69 @@
     "RunAfterMerge": "",
     "ValidateAfterBuild": "",
     "TablesToExportData": {
+      "DescrizioneValidità": {
+        "Format": "XML Format"
+      },
+      "DistanzeAggCodiciFin": {
+        "Format": "XML Format"
+      },
+      "Fasce": {
+        "Format": "XML Format"
+      },
+      "FasceFin": {
+        "Format": "XML Format"
+      },
+      "FasceUisp": {
+        "Format": "XML Format"
+      },
+      "FasciaSocietà": {
+        "Format": "XML Format"
+      },
+      "Fascie_": {
+        "Format": "XML Format"
+      },
+      "ImportIscrizioniNomiCampo": {
+        "Format": "XML Format"
+      },
+      "ImportIscrizioniNomiCampoFissi": {
+        "Format": "XML Format"
+      },
+      "IndiceGare": {
+        "Format": "XML Format"
+      },
+      "LivelloGara": {
+        "Format": "XML Format"
+      },
+      "MenuLegacyConfig_Barra_menu_DBNuoto_20261024_164053_ErroriImport": {
+        "Format": "XML Format"
+      },
+      "PuntiFina": {
+        "Format": "XML Format"
+      },
+      "Scadenza": {
+        "Format": "XML Format"
+      },
+      "SessoGaraPfin": {
+        "Format": "XML Format"
+      },
+      "TabelleCollegateDati": {
+        "Format": "XML Format"
+      },
+      "TabelleEsportaMeeting": {
+        "Format": "XML Format"
+      },
+      "TabelleImportaMeeting": {
+        "Format": "XML Format"
+      },
+      "TabMenuLegacyConfig": {
+        "Format": "XML Format"
+      },
+      "TipoPrimati": {
+        "Format": "XML Format"
+      },
+      "TipoPunteggio": {
+        "Format": "XML Format"
+      },
       "USysRegInfo": {
         "Format": "Tab Delimited"
       },

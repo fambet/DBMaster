@@ -1,0 +1,27 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LivelloGara>
+    <Livello>B</Livello>
+    <DescLivello>Eliminatorie</DescLivello>
+    <DescEng>Prelims</DescEng>
+    <Ordine>2</Ordine>
+  </LivelloGara>
+  <LivelloGara>
+    <Livello>D</Livello>
+    <DescLivello>Serie</DescLivello>
+    <DescEng>Heats</DescEng>
+    <Ordine>1</Ordine>
+  </LivelloGara>
+  <LivelloGara>
+    <Livello>F</Livello>
+    <DescLivello>Finali</DescLivello>
+    <DescEng>Final</DescEng>
+    <Ordine>4</Ordine>
+  </LivelloGara>
+  <LivelloGara>
+    <Livello>S</Livello>
+    <DescLivello>Semifinali</DescLivello>
+    <DescEng>Semifinal</DescEng>
+    <Ordine>3</Ordine>
+  </LivelloGara>
+</dataroot>

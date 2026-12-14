@@ -1,0 +1,23 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FasceFin>
+    <IdFascia>1</IdFascia>
+    <NumeroAtleti>0</NumeroAtleti>
+    <DescFascia>-</DescFascia>
+  </FasceFin>
+  <FasceFin>
+    <IdFascia>3</IdFascia>
+    <NumeroAtleti>20</NumeroAtleti>
+    <DescFascia>Fascia C - Fino a 20 Atleti</DescFascia>
+  </FasceFin>
+  <FasceFin>
+    <IdFascia>4</IdFascia>
+    <NumeroAtleti>60</NumeroAtleti>
+    <DescFascia>FASCIA B - FINO A 60 ATLETI</DescFascia>
+  </FasceFin>
+  <FasceFin>
+    <IdFascia>5</IdFascia>
+    <NumeroAtleti>1000</NumeroAtleti>
+    <DescFascia>FASCIA A - OLTRE 60 ATLETI</DescFascia>
+  </FasceFin>
+</dataroot>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DescrizioneValidit_x00E0_>
+    <Opzione>1</Opzione>
+    <Descrizione>Valida</Descrizione>
+    <Sigla>V</Sigla>
+    <SiglaFin>_</SiglaFin>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>2</Opzione>
+    <Descrizione>Assente</Descrizione>
+    <Sigla>A</Sigla>
+    <SiglaFin>A</SiglaFin>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>3</Opzione>
+    <Descrizione>Squalificato</Descrizione>
+    <Sigla>Squal.</Sigla>
+    <SiglaFin>S</SiglaFin>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>4</Opzione>
+    <Descrizione>Ritirato</Descrizione>
+    <Sigla>Rit.</Sigla>
+    <SiglaFin>R</SiglaFin>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>5</Opzione>
+    <Descrizione>Partenza Anticipata</Descrizione>
+    <Sigla>P.Ant.</Sigla>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>6</Opzione>
+    <Descrizione>Virata Irregolare</Descrizione>
+    <Sigla>V.Irr.</Sigla>
+  </DescrizioneValidit_x00E0_>
+  <DescrizioneValidit_x00E0_>
+    <Opzione>7</Opzione>
+    <Descrizione>Nuotata irregolare</Descrizione>
+    <Sigla>N.Irr.</Sigla>
+  </DescrizioneValidit_x00E0_>
+</dataroot>

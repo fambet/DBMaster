@@ -1,0 +1,15 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TipoPunteggio>
+    <TipoPunteggio>1</TipoPunteggio>
+    <DescTipoPunteggio>Fisso</DescTipoPunteggio>
+  </TipoPunteggio>
+  <TipoPunteggio>
+    <TipoPunteggio>2</TipoPunteggio>
+    <DescTipoPunteggio>Tabellare</DescTipoPunteggio>
+  </TipoPunteggio>
+  <TipoPunteggio>
+    <TipoPunteggio>3</TipoPunteggio>
+    <DescTipoPunteggio>Nullo</DescTipoPunteggio>
+  </TipoPunteggio>
+</dataroot>

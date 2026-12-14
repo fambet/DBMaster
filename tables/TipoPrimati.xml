@@ -1,0 +1,36 @@
+﻿<?xml version="1.0"?>
+<dataroot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TipoPrimati>
+    <IdPrimato>0</IdPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>1</IdPrimato>
+    <SiglaPrimato>IT</SiglaPrimato>
+    <DescPrimato>Italiano</DescPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>2</IdPrimato>
+    <SiglaPrimato>ER</SiglaPrimato>
+    <DescPrimato>Europeo</DescPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>3</IdPrimato>
+    <SiglaPrimato>MO</SiglaPrimato>
+    <DescPrimato>Mondiale</DescPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>4</IdPrimato>
+    <SiglaPrimato>RManif</SiglaPrimato>
+    <DescPrimato>Rec Manif.</DescPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>10</IdPrimato>
+    <SiglaPrimato>BA</SiglaPrimato>
+    <DescPrimato>Base</DescPrimato>
+  </TipoPrimati>
+  <TipoPrimati>
+    <IdPrimato>20</IdPrimato>
+    <SiglaPrimato>TL</SiglaPrimato>
+    <DescPrimato>Limite</DescPrimato>
+  </TipoPrimati>
+</dataroot>
