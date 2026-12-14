@@ -1,0 +1,83 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "NuotoInizio",
+    "Position": 1,
+    "Protection": 0,
+    "Type": 1,
+    "Controls": [
+      {
+        "BeginGroup": false,
+        "BuiltIn": false,
+        "Caption": "&File",
+        "DescriptionText": "",
+        "Enabled": true,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "OLEMenuGroup": -1,
+        "OLEUsage": 0,
+        "Parameter": "",
+        "Tag": "",
+        "TooltipText": "",
+        "Type": 10,
+        "Visible": true,
+        "Controls": [
+          {
+            "ControlIdName": "Exit",
+            "BeginGroup": false,
+            "BuiltIn": true,
+            "Type": 1,
+            "Visible": true,
+            "Id": 752
+          }
+        ]
+      },
+      {
+        "BeginGroup": false,
+        "BuiltIn": false,
+        "Caption": "Gestione Meeting",
+        "DescriptionText": "",
+        "Enabled": true,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "HyperlinkType": 0,
+        "OLEUsage": 1,
+        "OnAction": "=GestioneMeeting()",
+        "Parameter": "",
+        "ShortcutText": "",
+        "Style": 2,
+        "Tag": "",
+        "TooltipText": "Gestione Meeting",
+        "Type": 1,
+        "Visible": true,
+        "ImagePath": "rel:NuotoInizio_Images\\Gestione Meeting"
+      },
+      {
+        "BeginGroup": false,
+        "BuiltIn": false,
+        "Caption": "Gestione Classifiche",
+        "DescriptionText": "",
+        "Enabled": true,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "HyperlinkType": 0,
+        "OLEUsage": 1,
+        "OnAction": "=GestioneClassifiche()",
+        "Parameter": "",
+        "ShortcutText": "",
+        "Style": 2,
+        "Tag": "",
+        "TooltipText": "Gestione Classifiche",
+        "Type": 1,
+        "Visible": true,
+        "ImagePath": "rel:NuotoInizio_Images\\Gestione Classifiche"
+      }
+    ]
+  }
+}

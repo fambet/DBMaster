@@ -1,0 +1,134 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3685
+    DatasheetFontHeight =10
+    ItemSuffix =8
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x8e9257f7ffb1e340
+    End
+    RecordSource ="QryCategorie"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin Section
+            Height =3458
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1814
+                    Top =566
+                    ColumnWidth =720
+                    ColumnOrder =2
+                    Name ="Età"
+                    ControlSource ="Età"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =907
+                            Top =566
+                            Width =360
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Età"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1644
+                    Top =2664
+                    ColumnWidth =645
+                    ColumnOrder =1
+                    TabIndex =2
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =566
+                            Top =2664
+                            Width =1035
+                            Height =240
+                            Name ="Etichetta7"
+                            Caption ="Anno"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    OldBorderStyle =0
+                    OverlapFlags =87
+                    TextAlign =2
+                    ColumnCount =2
+                    Left =1814
+                    Top =906
+                    ColumnWidth =1080
+                    ColumnOrder =3
+                    TabIndex =1
+                    Name ="Categoria"
+                    ControlSource ="Categoria"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [DescCategorie].[Categoria], [DescCategorie].[DescCategoria] FROM DescCat"
+                        "egorie ORDER BY [DescCategorie].[Ordinamento]; "
+                    ColumnWidths ="0;1418"
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            TextAlign =2
+                            Left =907
+                            Top =906
+                            Width =900
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Categoria"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "Categorie.cls"

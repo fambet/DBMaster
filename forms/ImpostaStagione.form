@@ -1,0 +1,203 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    PopUp = NotDefault
+    Modal = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =3
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6406
+    DatasheetFontHeight =10
+    ItemSuffix =4
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x8109dc62d64be240
+    End
+    Caption ="Imposta Stagione"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =737
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =255
+                    Top =150
+                    Width =3390
+                    Height =465
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Imposta nuova stagione"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =225
+                    Top =120
+                    Width =3390
+                    Height =465
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Imposta nuova stagione"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =5612
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando1"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+            End
+        End
+        Begin Section
+            Height =3855
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =907
+                    Width =6014
+                    Height =2052
+                    FontSize =14
+                    BackColor =255
+                    Name ="Titolo"
+                    Caption ="ATTENZIONE!!!!\015\012Procedendo con l'operazione saranno azzerati tutti i dati "
+                        "della stagione attualmente impostata.\015\012CONFERMI LA SCELTA"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1975
+                    Top =283
+                    Width =2110
+                    Height =360
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =16777164
+                    Name ="Stagione"
+                    Format ="Fixed"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =1360
+                    Top =3174
+                    Width =1134
+                    Height =454
+                    FontSize =16
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="NuovaStagione"
+                    Caption ="Sì"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =3231
+                    Top =3174
+                    Width =1134
+                    Height =454
+                    FontSize =16
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Annulla"
+                    Caption ="No"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =8421376
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "ImpostaStagione.cls"

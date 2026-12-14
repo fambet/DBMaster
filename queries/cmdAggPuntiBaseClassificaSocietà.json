@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPuntiBaseClassificaSocietà"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 29,
+        "right": 1002,
+        "bottom": 496
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 212
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "PuntiBaseSocietà",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 230,
+          "Bottom": 195,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 301,
+          "Top": 9,
+          "Right": 497,
+          "Bottom": 208,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

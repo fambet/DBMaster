@@ -1,0 +1,407 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5929
+    DatasheetFontHeight =10
+    ItemSuffix =24
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x5ef35b3a9c45e240
+    End
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =1190
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =256
+                    Top =143
+                    Width =2955
+                    Height =465
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Report Elenco Atleti"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =226
+                    Top =113
+                    Width =2955
+                    Height =465
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Report Elenco Atleti"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5045
+                    Top =56
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando2"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =3571
+                    Top =56
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Stampa"
+                    Caption ="Comando3"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Stampa report"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =737
+                    Width =3805
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =4195
+                    Top =737
+                    Width =1395
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta15"
+                    Caption ="Genera Html"
+                    FontName ="Comic Sans MS"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =5669
+                    Top =778
+                    TabIndex =3
+                    Name ="FileHtml"
+                    DefaultValue ="False"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =4365
+                    Top =56
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    ForeColor =0
+                    Name ="ElencoAtletiExcel"
+                    Caption ="Esporta elenco Atleti in Excel"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff002727272727272727727272727272727227ffffffffffff27 ,
+                        0x72fffffff727277227f2727272f2722772f727272f272f7227f27272f2727f27 ,
+                        0x72ff272f27272f7227fff2f2727fff2772ff2f272727ff7227f2f27272727f27 ,
+                        0x72f72727f7272f7227f2727fff727f2772ffffffffffff722727272727272727 ,
+                        0x7272727272727272
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Esporta Elenco Atleti (filtrato) in formato Excel"
+                End
+            End
+        End
+        Begin Section
+            Height =2607
+            BackColor =8421440
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =720
+                    Top =283
+                    Width =4620
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta110"
+                    Caption ="Tipo di Ordinamento"
+                    FontName ="Comic Sans MS"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =623
+                    Top =820
+                    OptionValue =1
+                    Name ="OrdineSesso"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextFontFamily =66
+                            Left =860
+                            Top =795
+                            Width =960
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =12632256
+                            Name ="Etichetta19"
+                            Caption ="Sesso"
+                            FontName ="Comic Sans MS"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1984
+                    Top =811
+                    TabIndex =1
+                    OptionValue =3
+                    Name ="OrdineAnno"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextFontFamily =66
+                            Left =2226
+                            Top =793
+                            Width =1530
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =12632256
+                            Name ="Etichetta21"
+                            Caption ="Anno Nascita"
+                            FontName ="Comic Sans MS"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =3911
+                    Top =815
+                    TabIndex =2
+                    OptionValue =4
+                    Name ="OrdineAtleta"
+                    DefaultValue ="True"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =119
+                            TextFontFamily =66
+                            Left =4153
+                            Top =793
+                            Width =1170
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =12632256
+                            Name ="Etichetta23"
+                            Caption ="Atleta"
+                            FontName ="Comic Sans MS"
+                        End
+                    End
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =180
+                    Top =1417
+                    Width =5580
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta12"
+                    Caption ="TITOLO REPORT"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =170
+                    Top =1821
+                    Width =5565
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="TitoloReport"
+                    DefaultValue ="=\"ELENCO ATLETI\""
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "ElencoAtleti.cls"

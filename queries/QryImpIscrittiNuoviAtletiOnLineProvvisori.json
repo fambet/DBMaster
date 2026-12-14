@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryImpIscrittiNuoviAtletiOnLineProvvisori"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "IscrittiAtletiTemp.Anno": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.Atleta": {
+        "ColumnWidth": 2490,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.CodSocietà": {
+        "ColumnWidth": 1245,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 127,
+        "top": 260,
+        "right": 939,
+        "bottom": 677
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 793,
+        "bottom": 237
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 215,
+          "Top": 9,
+          "Right": 340,
+          "Bottom": 142,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 421,
+          "Top": 2,
+          "Right": 517,
+          "Bottom": 165,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

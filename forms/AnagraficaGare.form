@@ -1,0 +1,244 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    OrderByOn = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =9637
+    DatasheetFontHeight =10
+    ItemSuffix =11
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    OrderBy ="Distanze.Ordinamento"
+    RecSrcDt = Begin
+        0xa6516e701377e240
+    End
+    RecordSource ="Distanze"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            LabelX =230
+            LabelY =-30
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin Section
+            Height =4875
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2097
+                    Top =396
+                    ColumnWidth =795
+                    ColumnOrder =0
+                    Name ="Ordinamento"
+                    ControlSource ="Ordinamento"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =396
+                            Top =396
+                            Width =1020
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Ordine"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2097
+                    Top =737
+                    ColumnWidth =1035
+                    ColumnOrder =1
+                    TabIndex =1
+                    Name ="IdGara"
+                    ControlSource ="IdGara"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =396
+                            Top =737
+                            Width =600
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Gara"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2097
+                    Top =1077
+                    ColumnWidth =2520
+                    ColumnOrder =3
+                    TabIndex =2
+                    Name ="Descrizione"
+                    ControlSource ="Descrizione"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =396
+                            Top =1077
+                            Width =945
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Descrizione"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =907
+                    Top =1900
+                    ColumnWidth =945
+                    ColumnOrder =5
+                    TabIndex =3
+                    Name ="Staffetta"
+                    ControlSource ="Staffetta"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =1137
+                            Top =1870
+                            Width =675
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Staffetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2154
+                    Top =3004
+                    ColumnWidth =585
+                    ColumnOrder =2
+                    TabIndex =4
+                    Name ="Stile"
+                    ControlSource ="Stile"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =3004
+                            Width =420
+                            Height =240
+                            Name ="Etichetta6"
+                            Caption ="Stile"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1360
+                    Top =3798
+                    ColumnWidth =1320
+                    ColumnOrder =7
+                    TabIndex =5
+                    Name ="Decrescente"
+                    ControlSource ="Decrescente"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =1590
+                            Top =3768
+                            Width =990
+                            Height =240
+                            Name ="Etichetta7"
+                            Caption ="Decrescente"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =93
+                    Left =2438
+                    Top =4251
+                    ColumnWidth =1605
+                    ColumnOrder =4
+                    TabIndex =6
+                    Name ="DescEng"
+                    ControlSource ="DescEng"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =735
+                            Top =4245
+                            Width =1005
+                            Height =240
+                            Name ="Etichetta8"
+                            Caption ="Desc Inglese"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =5215
+                    Top =4251
+                    ColumnWidth =675
+                    TabIndex =7
+                    Name ="Metri"
+                    ControlSource ="Metri"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =4081
+                            Top =4195
+                            Width =465
+                            Height =240
+                            Name ="Etichetta9"
+                            Caption ="Metri"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =7540
+                    Top =4592
+                    ColumnWidth =1110
+                    TabIndex =8
+                    Name ="CodiceFin"
+                    ControlSource ="CodiceFin"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =5839
+                            Top =4592
+                            Width =825
+                            Height =240
+                            Name ="Etichetta10"
+                            Caption ="CodiceFin"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "AnagraficaGare.cls"

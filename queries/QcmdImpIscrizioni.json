@@ -1,0 +1,71 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrizioni"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 30,
+        "top": 33,
+        "right": 970,
+        "bottom": 475
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 908,
+        "bottom": 247
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 576,
+          "Top": 97,
+          "Right": 672,
+          "Bottom": 198,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni2",
+          "Alias": "",
+          "Left": 70,
+          "Top": 11,
+          "Right": 208,
+          "Bottom": 187,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 578,
+          "Top": 3,
+          "Right": 674,
+          "Bottom": 89,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 288,
+          "Top": 7,
+          "Right": 397,
+          "Bottom": 198,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

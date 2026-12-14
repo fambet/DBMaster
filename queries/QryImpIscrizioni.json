@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryImpIscrizioni"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 60,
+        "top": 56,
+        "right": 1000,
+        "bottom": 526
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 908,
+        "bottom": 263
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni2",
+          "Alias": "",
+          "Left": 62,
+          "Top": 11,
+          "Right": 223,
+          "Bottom": 216,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 503,
+          "Top": 6,
+          "Right": 677,
+          "Bottom": 222,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 288,
+          "Top": 7,
+          "Right": 430,
+          "Bottom": 220,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

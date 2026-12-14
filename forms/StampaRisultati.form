@@ -1,0 +1,747 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowEditing = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DataEntry = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    BorderStyle =1
+    GridX =5
+    GridY =5
+    Width =6689
+    ItemSuffix =118
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xad06d8b016a9e140
+    End
+    Caption ="Stampa Risultati Gare"
+    OnClose ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ListBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =680
+            BackColor =8421504
+            Name ="IntestazioneScheda0"
+            Begin
+                Begin CommandButton
+                    Cancel = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =5896
+                    Top =113
+                    Width =576
+                    Height =456
+                    Name ="Esci"
+                    Caption ="Pulsante38"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    Default = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4875
+                    Top =113
+                    Width =576
+                    Height =456
+                    TabIndex =1
+                    Name ="Cerca"
+                    Caption ="Pulsante37"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =143
+                    Top =143
+                    Width =2490
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Stampa Risultati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =113
+                    Top =113
+                    Width =2475
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Stampa Risultati"
+                    FontName ="MS Sans Serif"
+                End
+            End
+        End
+        Begin Section
+            Height =6030
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =121
+                    Top =113
+                    Width =4420
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Testo103"
+                    Caption ="Gara"
+                    FontName ="Times New Roman"
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    MultiSelect =2
+                    ColumnCount =10
+                    Left =113
+                    Top =564
+                    Width =4422
+                    Height =3971
+                    FontSize =9
+                    FontWeight =700
+                    BoundColumn =2
+                    Name ="SelezioneGara"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT GareLocalità.Turno, GareLocalità.GaraNum, GareLocalità.IdGaraLoc"
+                        "alità, \"Turno \" & [GareLocalità]![Turno] & \" Gara \" & [GareLocalità]![GaraNu"
+                        "m] AS [Turno NumGara], GareLocalità.IdGara AS Gara, GareLocalità.Sesso, GareLoca"
+                        "lità.Stampato AS St, GareLocalità.PunteggioTab, GareLocalità.IdGaraLocalità, Dis"
+                        "tanze.Staffetta FROM Distanze INNER JOIN (GareLocalità INNER JOIN Sesso ON GareL"
+                        "ocalità.Sesso = Sesso.Sesso) ON Distanze.IdGara = GareLocalità.IdGara WHERE (((G"
+                        "areLocalità.IdLocalità)=[forms]![ImpostaLocalitàMeeting]![CercaLocalità])) GROUP"
+                        " BY GareLocalità.Turno, GareLocalità.GaraNum, GareLocalità.IdGaraLocalità, \"Tur"
+                        "no \" & [GareLocalità]![Turno] & \" Gara \" & [GareLocalità]![GaraNum], GareLoca"
+                        "lità.IdGara, GareLocalità.Sesso, GareLocalità.Stampato, GareLocalità.PunteggioTa"
+                        "b, GareLocalità.IdGaraLocalità, Distanze.Staffetta ORDER BY GareLocalità.Turno, "
+                        "GareLocalità.GaraNum;"
+                    ColumnWidths ="0;0;0;1431;1134;567;0;0;0;0"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =4760
+                    Top =1019
+                    Width =1710
+                    Height =420
+                    FontSize =8
+                    TabIndex =1
+                    Name ="Seleziona"
+                    Caption ="Nessuna"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Arial"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =4760
+                    Top =566
+                    Width =1710
+                    Height =420
+                    FontSize =8
+                    TabIndex =2
+                    Name ="Deselezione"
+                    Caption ="Tutte"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4760
+                    Top =113
+                    Width =1710
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta78"
+                    Caption ="Seleziona"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6238
+                    Top =1587
+                    TabIndex =3
+                    Name ="Ricalcolo"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =4762
+                    Top =1587
+                    Width =1365
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta86"
+                    Caption ="Ricalcolo"
+                    FontName ="Times New Roman"
+                End
+                Begin OptionGroup
+                    OverlapFlags =93
+                    Left =2805
+                    Top =4710
+                    Width =3812
+                    Height =1251
+                    TabIndex =7
+                    Name ="TipoRisultato"
+                    DefaultValue ="1"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =215
+                            Left =2925
+                            Top =4590
+                            Width =1050
+                            Height =240
+                            BackColor =8421440
+                            Name ="Etichetta85"
+                            Caption ="Tipo Risultato"
+                            FontName ="MS Sans Serif"
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =2991
+                            Top =4948
+                            OptionValue =1
+                            Name ="TipoClassificaCategoria"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3221
+                                    Top =4920
+                                    Width =1035
+                                    Height =240
+                                    Name ="Etichetta87"
+                                    Caption ="Per Categoria"
+                                    FontName ="MS Sans Serif"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =2991
+                            Top =5278
+                            OptionValue =2
+                            Name ="TipoClassificaAssoluta"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3221
+                                    Top =5250
+                                    Width =675
+                                    Height =240
+                                    Name ="Etichetta89"
+                                    Caption ="Assoluta"
+                                    FontName ="MS Sans Serif"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =2991
+                            Top =5610
+                            OptionValue =3
+                            Name ="GruppiCat"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3221
+                                    Top =5610
+                                    Width =675
+                                    Height =240
+                                    Name ="Etichetta117"
+                                    Caption ="Gr. Cat."
+                                    FontName ="MS Sans Serif"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =4762
+                    Top =2643
+                    Width =1365
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta91"
+                    Caption ="Premiazioni"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6236
+                    Top =2643
+                    TabIndex =5
+                    Name ="StampaPremiazioni"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =4762
+                    Top =3171
+                    Width =1365
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta96"
+                    Caption ="Salto Pag.Sex"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6236
+                    Top =3171
+                    TabIndex =6
+                    Name ="SaltoPaginaSesso"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =4052
+                    Top =5271
+                    Width =990
+                    Height =240
+                    Name ="Etichetta98"
+                    Caption ="Atleti in class."
+                    FontName ="MS Sans Serif"
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =5166
+                    Top =5271
+                    Width =377
+                    Height =226
+                    TabIndex =9
+                    Name ="NumAtleti"
+                    DefaultValue ="99"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =4762
+                    Top =2115
+                    Width =1380
+                    Height =315
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Etichetta103"
+                    Caption ="Intestazione"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6258
+                    Top =2115
+                    TabIndex =4
+                    Name ="Intestazione"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =4392
+                    Top =4930
+                    Width =990
+                    Height =240
+                    Name ="Etichetta105"
+                    Caption ="Atleti premiati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =5506
+                    Top =4930
+                    Width =377
+                    Height =226
+                    TabIndex =8
+                    Name ="NumPremiazioni"
+                    DefaultValue ="3"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6236
+                    Top =3742
+                    TabIndex =10
+                    Name ="Passaggi"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            FontItalic = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OldBorderStyle =1
+                            BorderWidth =3
+                            OverlapFlags =85
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =4762
+                            Top =3742
+                            Width =1365
+                            Height =315
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421504
+                            ForeColor =16777215
+                            Name ="Etichetta107"
+                            Caption ="St. Passaggi"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =215
+                    Left =5753
+                    Top =5299
+                    TabIndex =11
+                    Name ="AssolutaPunti"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =5983
+                            Top =5271
+                            Width =495
+                            Height =240
+                            Name ="Etichetta109"
+                            Caption ="Punti"
+                            FontName ="MS Sans Serif"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =6236
+                    Top =4308
+                    TabIndex =12
+                    Name ="StampaFin"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            FontItalic = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OldBorderStyle =1
+                            BorderWidth =3
+                            OverlapFlags =85
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =4762
+                            Top =4308
+                            Width =1365
+                            Height =330
+                            FontSize =9
+                            FontWeight =700
+                            BackColor =8421504
+                            ForeColor =16777215
+                            Name ="lblStampaFin"
+                            Caption ="Stampa x FIN"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin OptionGroup
+                    OverlapFlags =85
+                    Left =150
+                    Top =4689
+                    Width =2282
+                    Height =1251
+                    TabIndex =13
+                    Name ="risultatiWeb"
+                    DefaultValue ="3"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =215
+                            Left =254
+                            Top =4575
+                            Width =1110
+                            Height =240
+                            BackColor =8421440
+                            Name ="Etichetta93"
+                            Caption ="risultati Web"
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =263
+                            Top =4943
+                            OptionValue =1
+                            Name ="OpzioneRisultatiWebStampa"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =490
+                                    Top =4916
+                                    Width =1125
+                                    Height =240
+                                    Name ="Etichetta95"
+                                    Caption ="Stampa e Web"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =270
+                            Top =5284
+                            OptionValue =2
+                            Name ="OpzioneRisultatiWeb"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =497
+                                    Top =5284
+                                    Width =840
+                                    Height =240
+                                    Name ="Etichetta99"
+                                    Caption ="Solo Web"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =255
+                            Top =5629
+                            OptionValue =3
+                            Name ="Opzione100"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =487
+                                    Top =5625
+                                    Width =960
+                                    Height =240
+                                    Name ="Etichetta101"
+                                    Caption ="Solo Stampa"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =215
+                    Left =4061
+                    Top =5616
+                    Width =990
+                    Height =240
+                    Name ="Etichetta112"
+                    Caption ="Atleti in class."
+                    FontName ="MS Sans Serif"
+                End
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =5175
+                    Top =5616
+                    Width =377
+                    Height =226
+                    TabIndex =14
+                    Name ="NumAtletiGruppiCat"
+                    DefaultValue ="99"
+                End
+                Begin CheckBox
+                    OverlapFlags =215
+                    Left =5762
+                    Top =5644
+                    TabIndex =15
+                    Name ="GruppiCatPunti"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =5992
+                            Top =5616
+                            Width =495
+                            Height =240
+                            Name ="Etichetta115"
+                            Caption ="Punti"
+                            FontName ="MS Sans Serif"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =10130742
+            Name ="PièPaginaScheda1"
+        End
+    End
+End
+CodeBehindForm
+' See "StampaRisultati.cls"

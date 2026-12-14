@@ -1,0 +1,196 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaPrimatiPerLocalità"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "CentG1": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 4500,
+        "AggregateType": -1
+      },
+      "DescPrimatoTxt": {
+        "ColumnWidth": 1665,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdVasca": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnWidth": 1230,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "MinPrec": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OreG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OrePrec": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "SecPrec": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 3840,
+        "AggregateType": -1
+      },
+      "TempoGaraTxt": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 41,
+        "top": 81,
+        "right": 936,
+        "bottom": 599
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 880,
+        "bottom": 338
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 9,
+          "Top": 141,
+          "Right": 105,
+          "Bottom": 229,
+          "ScrollTop": 12
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 157,
+          "Top": 9,
+          "Right": 253,
+          "Bottom": 97,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 7,
+          "Top": 15,
+          "Right": 103,
+          "Bottom": 118,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 161,
+          "Top": 130,
+          "Right": 283,
+          "Bottom": 293,
+          "ScrollTop": 10
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 325,
+          "Top": 221,
+          "Right": 421,
+          "Bottom": 309,
+          "ScrollTop": 10
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 474,
+          "Top": 198,
+          "Right": 570,
+          "Bottom": 286,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 759,
+          "Top": 57,
+          "Right": 855,
+          "Bottom": 145,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 322,
+          "Top": 21,
+          "Right": 418,
+          "Bottom": 109,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 621,
+          "Top": 9,
+          "Right": 717,
+          "Bottom": 112,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 459,
+          "Top": 53,
+          "Right": 576,
+          "Bottom": 141,
+          "ScrollTop": 45
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 325,
+          "Top": 115,
+          "Right": 421,
+          "Bottom": 203,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

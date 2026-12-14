@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffettaVirtualeNonValida"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 7,
+        "top": 6,
+        "right": 979,
+        "bottom": 492
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 940,
+        "bottom": 203
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "qryStaffettaVirtualeConteggio",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 329,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

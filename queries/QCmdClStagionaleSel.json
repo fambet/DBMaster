@@ -1,0 +1,72 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdClStagionaleSel"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "QryClassificaStagionale.Società": {
+        "ColumnWidth": 2790,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 50,
+        "top": 53,
+        "right": 1012,
+        "bottom": 409
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 142
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "ClassificaStagionaleFiltro",
+          "Alias": "",
+          "Left": 198,
+          "Top": 18,
+          "Right": 403,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 532,
+          "Top": 11,
+          "Right": 628,
+          "Bottom": 114,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

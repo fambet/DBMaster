@@ -1,0 +1,224 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaRisultatiGlobali"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "AnnoN": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "Atleta2": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 4620,
+        "AggregateType": -1
+      },
+      "GaraTurno": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultati": {
+        "ColumnWidth": 3075,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultatiSingolaSocieta": {
+        "ColumnWidth": 2880,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnWidth": 1230,
+        "AggregateType": -1
+      },
+      "LocalitàTurni.Titolo": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "TempoGaraTxt": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 126,
+        "top": 9,
+        "right": 1034,
+        "bottom": 608
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 876,
+        "bottom": 385
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 769,
+          "Top": 177,
+          "Right": 866,
+          "Bottom": 265,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 8,
+          "Top": 92,
+          "Right": 104,
+          "Bottom": 180,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 776,
+          "Top": 276,
+          "Right": 872,
+          "Bottom": 364,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 515,
+          "Top": 236,
+          "Right": 611,
+          "Bottom": 324,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 361,
+          "Top": 231,
+          "Right": 457,
+          "Bottom": 319,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 158,
+          "Top": 8,
+          "Right": 254,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 361,
+          "Top": 138,
+          "Right": 457,
+          "Bottom": 226,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 491,
+          "Top": 123,
+          "Right": 587,
+          "Bottom": 211,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 762,
+          "Top": 97,
+          "Right": 858,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 322,
+          "Top": 21,
+          "Right": 418,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 152,
+          "Top": 125,
+          "Right": 248,
+          "Bottom": 213,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 628,
+          "Top": 111,
+          "Right": 724,
+          "Bottom": 214,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 463,
+          "Top": 8,
+          "Right": 568,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 220,
+          "Top": 251,
+          "Right": 316,
+          "Bottom": 339,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 114,
+          "Top": 244,
+          "Right": 210,
+          "Bottom": 332,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso_1",
+          "Alias": "",
+          "Left": 2,
+          "Top": 238,
+          "Right": 98,
+          "Bottom": 326,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 649,
+          "Top": 216,
+          "Right": 745,
+          "Bottom": 319,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

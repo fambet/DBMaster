@@ -1,0 +1,1063 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    Cycle =1
+    GridX =5
+    GridY =5
+    Width =9480
+    ItemSuffix =202
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x8ae18719f02de240
+    End
+    RecordSource ="Località"
+    OnCurrent ="[Event Procedure]"
+    BeforeUpdate ="[Event Procedure]"
+    MenuBar ="Chiudi"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =805
+            Height =300
+            LabelX =-1701
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin Tab
+            Width =5100
+            Height =3420
+        End
+        Begin Page
+            Width =1701
+            Height =1701
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =6009
+            BackColor =8421376
+            Name ="Detail0"
+            Begin
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =234
+                    Top =635
+                    Width =5097
+                    Height =1065
+                    ColumnWidth =4980
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="Descrizione"
+                    ControlSource ="Descrizione"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =226
+                    Width =5100
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo16"
+                    Caption ="Descrizione"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1696
+                    Top =1920
+                    Width =1620
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo42"
+                    Caption ="Punti Colonna 1"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =5441
+                    Width =2155
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo46"
+                    Caption ="Soc. Organizzatrice"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =3
+                    ListRows =4
+                    ListWidth =567
+                    Left =1704
+                    Top =2336
+                    Width =1620
+                    FontSize =9
+                    TabIndex =4
+                    Name ="TipoPunteggio"
+                    ControlSource ="TipoPunteggio"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT SceltaTipoPunteggio.IdPunteggio, SceltaTipoPunteggio.DescTipoPunteggio, S"
+                        "celtaTipoPunteggio.DescColonnaReport FROM SceltaTipoPunteggio;"
+                    ColumnWidths ="0;852;0"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListWidth =6237
+                    Left =2494
+                    Top =5441
+                    Width =4540
+                    FontSize =9
+                    TabIndex =20
+                    Name ="Società"
+                    ControlSource ="Organizzazione"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Società].[CodSocietà] AS Codice, [Società].[Società] AS Denominazione FR"
+                        "OM Società ORDER BY [Società].[Società];"
+                    ColumnWidths ="0;3969"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =95
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =680
+                    Top =1700
+                    Width =450
+                    Height =285
+                    FontWeight =700
+                    TabIndex =21
+                    BackColor =16776960
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListWidth =1575
+                    Left =5745
+                    Top =679
+                    Width =2800
+                    FontSize =9
+                    TabIndex =1
+                    Name ="TipoCampionato"
+                    ControlSource ="TipoCampionato"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCTROW [TipoCampionato].[TipoCampionato], [TipoCampionato].[DescCamp"
+                        "ionato] FROM TipoCampionato;"
+                    ColumnWidths ="0;1576"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5745
+                    Top =225
+                    Width =2835
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta132"
+                    Caption ="Tipo Campionato"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =241
+                    Top =2336
+                    Width =1245
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="DataManifestazione"
+                    ControlSource ="DataManifestazione"
+                    Format ="Short Date"
+                    FontName ="Times New Roman"
+                    InputMask ="99/99/00;0;_"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =241
+                    Top =1920
+                    Width =1245
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta134"
+                    Caption ="Data Inizio"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7333
+                    Top =1246
+                    Width =1245
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="NCorsie"
+                    ControlSource ="NCorsie"
+                    DefaultValue ="0"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5745
+                    Top =1246
+                    Width =1500
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta136"
+                    Caption ="Numero Corsie"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5782
+                    Top =2834
+                    Width =1350
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="LabelUnioneTurni"
+                    Caption ="UnioneTurni"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =7256
+                    Top =2834
+                    TabIndex =17
+                    Name ="UnioneTurni"
+                    ControlSource ="UnioneTurni"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7218
+                    Top =2364
+                    Width =1365
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    BackColor =16776960
+                    Name ="AnnoFuoriGara"
+                    ControlSource ="AnnoFuoriGara"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7216
+                    Top =1926
+                    Width =1365
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta141"
+                    Caption ="Anno Fuori Gara"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =255
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6312
+                    Top =1473
+                    Width =1245
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =22
+                    BackColor =16776960
+                    Name ="AnnoFuoriGaraOld"
+                    ControlSource ="AnnoFuoriGaraOld"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =345
+                    Top =3174
+                    Width =1770
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta143"
+                    Caption =" Limite Gare Maschi"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =2953
+                    Top =3188
+                    Width =1920
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta144"
+                    Caption =" Limite Gare Femmine"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2267
+                    Top =3187
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =9
+                    BackColor =16776960
+                    Name ="LimiteGareClMSocieta"
+                    ControlSource ="LimiteGareClMSocieta"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4988
+                    Top =3187
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =10
+                    BackColor =16776960
+                    Name ="LimiteGareClFSocieta"
+                    ControlSource ="LimiteGareClFSocieta"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =7524
+                    Top =4998
+                    TabIndex =19
+                    Name ="EscludiOrgSocieta"
+                    ControlSource ="EscludiOrgSocieta"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =3968
+                            Top =4988
+                            Width =3405
+                            Height =300
+                            FontSize =9
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta147"
+                            Caption ="Escludi Soc. Organizz. da Class. Società"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =4988
+                    Width =2745
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta149"
+                    Caption ="Class. Soc. Limite Gare Perfor."
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3061
+                    Top =4988
+                    Width =690
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =18
+                    BackColor =16776960
+                    Name ="LimitePerformance"
+                    ControlSource ="LimitePerformance"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6009
+                    Top =1587
+                    Width =1980
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta151"
+                    Caption ="Aggiungi Class. regione"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =8074
+                    Top =1587
+                    TabIndex =8
+                    Name ="FlagClassificaRegione"
+                    ControlSource ="FlagClassificaRegione"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3526
+                    Top =1920
+                    Width =1620
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta153"
+                    Caption ="Punti Colonna 2"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =3
+                    ListRows =4
+                    ListWidth =567
+                    Left =3542
+                    Top =2357
+                    Width =1620
+                    FontSize =9
+                    TabIndex =5
+                    Name ="TipoPunteggio2"
+                    ControlSource ="TipoPunteggio2"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT SceltaTipoPunteggio.IdPunteggio, SceltaTipoPunteggio.DescTipoPunteggio, S"
+                        "celtaTipoPunteggio.DescColonnaReport FROM SceltaTipoPunteggio;"
+                    ColumnWidths ="0;853;0"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5356
+                    Top =1920
+                    Width =1650
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta159"
+                    Caption ="Colonna C.Atleta"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =3
+                    ListWidth =567
+                    Left =5380
+                    Top =2364
+                    Width =1620
+                    FontSize =9
+                    TabIndex =6
+                    Name ="ColonnaCodiceAtleta"
+                    ControlSource ="ColonnaCodiceAtleta"
+                    RowSourceType ="Value List"
+                    RowSource ="1;Cod.Atleta;2;Regione;3;Vuota"
+                    ColumnWidths ="0;854;0"
+                End
+                Begin CheckBox
+                    OverlapFlags =93
+                    Left =4863
+                    Top =3640
+                    TabIndex =13
+                    Name ="LimiteSingolaGara"
+                    ControlSource ="LimiteSingolaGara"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =93
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =3628
+                            Top =3640
+                            Width =1140
+                            Height =300
+                            FontSize =9
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta161"
+                            Caption ="Singola Gara"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin Rectangle
+                    OverlapFlags =255
+                    Left =222
+                    Top =2841
+                    Width =5447
+                    Height =1807
+                    Name ="Casella163"
+                End
+                Begin CheckBox
+                    OverlapFlags =247
+                    Left =5329
+                    Top =4081
+                    TabIndex =14
+                    Name ="LimiteGaraCat"
+                    ControlSource ="LimiteGaraCat"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =4195
+                            Top =3968
+                            Width =1020
+                            Height =570
+                            FontSize =9
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta164"
+                            Caption ="Limite gara e categoria"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OverlapFlags =247
+                    TextFontFamily =18
+                    Left =340
+                    Top =2721
+                    Width =2055
+                    Height =240
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta85"
+                    Caption ="Classifica Società"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1247
+                    Top =3640
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =11
+                    BackColor =16776960
+                    Name ="LimiteStaffetteClMSocieta"
+                    ControlSource ="LimiteStaffetteClMSocieta"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =340
+                            Top =3640
+                            Width =825
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta166"
+                            Caption =" Staff. M."
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2834
+                    Top =3640
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =12
+                    BackColor =16776960
+                    Name ="LimiteStaffetteClFSocieta"
+                    ControlSource ="LimiteStaffetteClFSocieta"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =1927
+                            Top =3640
+                            Width =825
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta170"
+                            Caption =" Staff. F."
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1587
+                    Top =4093
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =15
+                    BackColor =16776960
+                    Name ="Percentualepunteggi"
+                    ControlSource ="Percentualepunteggi"
+                    ValidationRule ="Between 1 And 100"
+                    ValidationText ="Il valore percentuale degli atleti a punti deve essere compreso tra 1 e 100"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =340
+                            Top =4093
+                            Width =1155
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta172"
+                            Caption ="Perc.le Gare"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3515
+                    Top =4081
+                    Width =570
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =16
+                    BackColor =16776960
+                    Name ="PercentualepunteggiStaff"
+                    ControlSource ="PercentualepunteggiStaff"
+                    ValidationRule ="Between 1 And 100"
+                    ValidationText ="Il valore percentuale degli atleti a punti deve essere compreso tra 1 e 100"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =247
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =2267
+                            Top =4081
+                            Width =1140
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta174"
+                            Caption ="Perc.le Staff."
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7392
+                    Top =3288
+                    Width =690
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =23
+                    BackColor =16776960
+                    Name ="MaxGareAtleta"
+                    ControlSource ="MaxGareAtleta"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =5782
+                            Top =3288
+                            Width =1500
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="labelMaxGare"
+                            Caption ="Num Gare Valide"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7392
+                    Top =4535
+                    Width =690
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =24
+                    BackColor =16776960
+                    Name ="CoefficienteJolly"
+                    ControlSource ="CoefficienteJolly"
+                    FontName ="Times New Roman"
+                    ControlTipText ="Coefficiente di moltiplicazione punteggio per gara individuale o staffetta JOLLY"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =5782
+                            Top =4535
+                            Width =1500
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="LblCoefficienteJolly"
+                            Caption ="Coefficiente Jolly"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7385
+                    Top =3915
+                    Width =690
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =25
+                    BackColor =16776960
+                    Name ="NumStaffetteDuplicateValide"
+                    ControlSource ="NumStaffetteDuplicateValide"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =93
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =5775
+                            Top =3915
+                            Width =1500
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421376
+                            ForeColor =16777215
+                            Name ="Etichetta180"
+                            Caption ="N.Staffett.Uguali"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin Rectangle
+                    OverlapFlags =255
+                    Left =5782
+                    Top =3703
+                    Width =3629
+                    Height =734
+                    Name ="Casella183"
+                End
+                Begin OptionGroup
+                    OldBorderStyle =4
+                    OverlapFlags =247
+                    BorderLineStyle =3
+                    Left =8175
+                    Top =3720
+                    Width =950
+                    Height =688
+                    TabIndex =26
+                    BorderColor =8421440
+                    Name ="TipoNumStaffetteDuplicateValide"
+                    ControlSource ="TipoNumStaffetteDuplicateValide"
+                    DefaultValue ="1"
+                    Begin
+                        Begin CheckBox
+                            OverlapFlags =247
+                            Left =8175
+                            Top =3838
+                            OptionValue =1
+                            Name ="CasellaControllo198"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =8400
+                                    Top =3810
+                                    Width =705
+                                    Height =240
+                                    Name ="Etichetta199"
+                                    Caption ="Gara-Cat"
+                                End
+                            End
+                        End
+                        Begin CheckBox
+                            OverlapFlags =247
+                            Left =8175
+                            Top =4168
+                            OptionValue =2
+                            Name ="CasellaControllo200"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =8405
+                                    Top =4140
+                                    Width =420
+                                    Height =240
+                                    Name ="Etichetta201"
+                                    Caption ="Gara"
+                                End
+                            End
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "LocalitàDatiG.cls"

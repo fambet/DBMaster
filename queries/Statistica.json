@@ -1,0 +1,135 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "Statistica"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "IscrittidTxt": {
+        "ColumnWidth": 1410,
+        "AggregateType": -1
+      },
+      "IscrittiUTxt": {
+        "ColumnWidth": 1425,
+        "AggregateType": -1
+      },
+      "PresentiDtxt": {
+        "ColumnWidth": 1260,
+        "AggregateType": -1
+      },
+      "PresentiUTxt": {
+        "ColumnWidth": 1620,
+        "AggregateType": -1
+      },
+      "QryRisultati.DescLocalità": {
+        "ColumnWidth": 2505,
+        "AggregateType": -1
+      },
+      "QryRisultati.Gruppo": {
+        "ColumnWidth": 810,
+        "AggregateType": -1
+      },
+      "QryRisultati.IdLocalità": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "QryRisultati.Società": {
+        "ColumnWidth": 3390,
+        "AggregateType": -1
+      },
+      "QryRisultati.Vasca": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      },
+      "StaffettePresenti": {
+        "ColumnWidth": 1620,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 3,
+        "top": 28,
+        "right": 775,
+        "bottom": 526
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 748,
+        "bottom": 267
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 236,
+          "Top": 13,
+          "Right": 332,
+          "Bottom": 236,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PresentiDonnePerSocietà",
+          "Alias": "",
+          "Left": 424,
+          "Top": 1,
+          "Right": 559,
+          "Bottom": 89,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PresentiUominiPerSocietà",
+          "Alias": "",
+          "Left": 423,
+          "Top": 65,
+          "Right": 560,
+          "Bottom": 153,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiFemmineTot",
+          "Alias": "",
+          "Left": 425,
+          "Top": 129,
+          "Right": 558,
+          "Bottom": 217,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiMaschiTot",
+          "Alias": "",
+          "Left": 425,
+          "Top": 210,
+          "Right": 557,
+          "Bottom": 298,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffettePresenti",
+          "Alias": "",
+          "Left": 21,
+          "Top": 6,
+          "Right": 131,
+          "Bottom": 115,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffetteIscritte",
+          "Alias": "",
+          "Left": 14,
+          "Top": 130,
+          "Right": 138,
+          "Bottom": 232,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggPuntiPariMeritoCombinata"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1002,
+        "bottom": 565
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 327
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 22,
+          "Top": 131,
+          "Right": 140,
+          "Bottom": 264,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 206,
+          "Top": 33,
+          "Right": 302,
+          "Bottom": 226,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 24,
+          "Top": 1,
+          "Right": 141,
+          "Bottom": 104,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 352,
+          "Top": 70,
+          "Right": 496,
+          "Bottom": 203,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

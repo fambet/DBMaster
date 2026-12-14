@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCancStaffettePerSocietà"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 84,
+        "top": 66,
+        "right": 1002,
+        "bottom": 371
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 911,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 531,
+          "Top": 6,
+          "Right": 627,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 363,
+          "Top": 6,
+          "Right": 493,
+          "Bottom": 120,
+          "ScrollTop": 27
+        }
+      ]
+    }
+  }
+}

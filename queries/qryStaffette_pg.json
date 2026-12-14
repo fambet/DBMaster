@@ -1,0 +1,92 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStaffette_pg"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "AtletiStaffetta": {
+        "ColumnWidth": 7080,
+        "AggregateType": -1
+      },
+      "Staffette.EsitoGara": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "Staffette.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "TempoIscrizioneTxt": {
+        "ColumnWidth": 1860,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -51,
+        "top": 4,
+        "right": 1146,
+        "bottom": 417
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1165,
+        "bottom": 197
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 271,
+          "Top": 6,
+          "Right": 367,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 221,
+          "Bottom": 199,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 433,
+          "Top": 6,
+          "Right": 552,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 591,
+          "Top": 10,
+          "Right": 687,
+          "Bottom": 128,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 801,
+          "Top": 9,
+          "Right": 897,
+          "Bottom": 127,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

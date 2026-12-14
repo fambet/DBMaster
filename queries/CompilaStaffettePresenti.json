@@ -1,0 +1,50 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CompilaStaffettePresenti"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Descrizione": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 51,
+        "top": 39,
+        "right": 969,
+        "bottom": 419
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 903,
+        "bottom": 199
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 125,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

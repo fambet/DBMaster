@@ -1,0 +1,61 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdCorreggiTempiGara2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 277,
+        "top": 21,
+        "right": 959,
+        "bottom": 608
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 675,
+        "bottom": 421
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 284,
+          "Top": 34,
+          "Right": 380,
+          "Bottom": 126,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 482,
+          "Top": -1,
+          "Right": 578,
+          "Bottom": 376,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

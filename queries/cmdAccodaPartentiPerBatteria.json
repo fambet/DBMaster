@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaPartentiPerBatteria"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 109,
+        "top": 38,
+        "right": 837,
+        "bottom": 479
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 704,
+        "bottom": 186
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 255,
+          "Top": 11,
+          "Right": 399,
+          "Bottom": 155,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

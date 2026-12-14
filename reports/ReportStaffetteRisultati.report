@@ -1,0 +1,626 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    FilterOn = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10713
+    ItemSuffix =174
+    Left =150
+    Top =120
+    Filter ="esitogara <> 2"
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xf19553f50037e440
+    End
+    RecordSource ="qryStampaRisultatiStaffette"
+    OnOpen ="[Event Procedure]"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="IdGaraLocalità"
+        End
+        Begin BreakLevel
+            ControlSource ="Ordinamento"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="CategoriaStaffetta"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            KeepTogether =2
+            ControlSource ="Sesso"
+        End
+        Begin BreakLevel
+            ControlSource ="EsitoGara"
+        End
+        Begin BreakLevel
+            ControlSource ="TempoStaffetta"
+        End
+        Begin BreakLevel
+            SortOrder = NotDefault
+            ControlSource ="Punteggio"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="IntestazioneReport3"
+        End
+        Begin PageHeader
+            Height =453
+            Name ="IntestazionePagina0"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo137"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Campo93"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =1835
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo1"
+            Begin
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine156"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =170
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine157"
+                    Picture ="LogoStampasn.jpg"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    Left =1304
+                    Top =1077
+                    Width =8056
+                    Height =285
+                    FontWeight =700
+                    Name ="LunghezzaVasca"
+                    ControlSource ="=\"Lunghezza Vasca \" & [Vasca]"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1304
+                    Top =510
+                    Width =8056
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo160"
+                    ControlSource ="DescLocaità"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    Left =1302
+                    Top =107
+                    Width =8055
+                    Height =375
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="TitoloIntestazione"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =1077
+                    Top =1133
+                    Width =861
+                    Height =291
+                    TabIndex =3
+                    Name ="DescSesso"
+                    ControlSource ="DescSesso"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =2097
+                    Top =1133
+                    Width =861
+                    Height =291
+                    TabIndex =4
+                    Name ="DescSessoEng"
+                    ControlSource ="DescSessoEng"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =3004
+                    Top =1133
+                    Width =861
+                    Height =291
+                    TabIndex =5
+                    Name ="Vasca"
+                    ControlSource ="Vasca"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =56
+            BreakLevel =2
+            Name ="IntestazioneGruppo0"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =1133
+            BreakLevel =3
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo2"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    Left =2437
+                    Top =680
+                    Width =681
+                    Height =284
+                    FontSize =9
+                    Name ="Etichetta142"
+                    Caption ="Anno"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Width =10713
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="Testo147"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[GaraTxtRisultatiEng] & IIf([Piazza"
+                        "mento]>1,\" ____continua\",\"\"),[GaraTxtRisultati] & IIf([Piazzamento]>1,\" ___"
+                        "_continua\",\"\"))"
+                    Format =">"
+                End
+                Begin Line
+                    Top =1020
+                    Width =10710
+                    Name ="Linea140"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FontUnderline = NotDefault
+                    Left =56
+                    Top =396
+                    Width =10485
+                    Height =255
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="RecordManifestazione"
+                    ControlSource ="=\"RECORD MANIFESTAZIONE: \" & [RecManif]"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =56
+                    Top =680
+                    Width =681
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="LabelPiazzamento"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =737
+                    Top =680
+                    Width =3515
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="LabelSocieta"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =4252
+                    Top =680
+                    Width =1077
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="LabelTempo"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =5329
+                    Top =681
+                    Width =1077
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =5
+                    Name ="labelPunteggio1"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =7823
+                    Top =680
+                    Width =747
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    Name ="LabelRegione"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =6462
+                    Top =680
+                    Width =1077
+                    Height =284
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="labelPunteggio2"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =963
+            OnFormat ="[Event Procedure]"
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    CanGrow = NotDefault
+                    CanShrink = NotDefault
+                    TextFontFamily =34
+                    Left =56
+                    Top =340
+                    Width =10596
+                    Height =390
+                    FontSize =8
+                    TabIndex =17
+                    Name ="DescStaffettone"
+                    ControlSource ="DescStaffettone"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =737
+                    Width =3515
+                    Height =283
+                    ColumnWidth =2580
+                    FontSize =9
+                    FontWeight =700
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =566
+                    Top =397
+                    Width =2098
+                    Height =283
+                    FontSize =8
+                    TabIndex =1
+                    Name ="Atleta1Txt"
+                    ControlSource ="Atleta1Txt"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4252
+                    Width =1077
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="TempoGaraTxt"
+                    ControlSource ="TempoGaraTxt"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =56
+                    Width =681
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="PiazzamentoTxt"
+                    ControlSource ="PiazzamentoTxt"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =56
+                    Top =397
+                    Width =510
+                    Height =283
+                    FontSize =8
+                    TabIndex =4
+                    Name ="AnnoNascita1"
+                    ControlSource ="AnnoNascita1"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =3231
+                    Top =397
+                    Width =2097
+                    Height =283
+                    FontSize =8
+                    TabIndex =5
+                    Name ="Atleta2Txt"
+                    ControlSource ="Atleta2Txt"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =2721
+                    Top =397
+                    Width =511
+                    Height =283
+                    FontSize =8
+                    TabIndex =6
+                    Name ="AnnoNascita2"
+                    ControlSource ="AnnoNascita2"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =5896
+                    Top =397
+                    Width =2098
+                    Height =283
+                    FontSize =8
+                    TabIndex =7
+                    Name ="Atleta3Txt"
+                    ControlSource ="Atleta3Txt"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =5385
+                    Top =397
+                    Width =510
+                    Height =283
+                    FontSize =8
+                    TabIndex =8
+                    Name ="AnnoNascita3"
+                    ControlSource ="AnnoNascita3"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =8560
+                    Top =397
+                    Width =2098
+                    Height =283
+                    FontSize =8
+                    TabIndex =9
+                    Name ="Atleta4Txt"
+                    ControlSource ="Atleta4Txt"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =8050
+                    Top =397
+                    Width =510
+                    Height =283
+                    FontSize =8
+                    TabIndex =10
+                    Name ="AnnoNascita4"
+                    ControlSource ="AnnoNascita4"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =566
+                    Top =680
+                    Width =794
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =11
+                    Name ="TempoGaraTxt1"
+                    ControlSource ="TempoGaraTxt1"
+                End
+                Begin Line
+                    Top =907
+                    Width =10710
+                    Name ="Linea128"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =5329
+                    Width =1077
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =12
+                    Name ="Punteggio"
+                    ControlSource ="Punteggio"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =3231
+                    Top =680
+                    Width =794
+                    Height =240
+                    FontSize =8
+                    TabIndex =13
+                    Name ="TempoGaraTxt2"
+                    ControlSource ="TempoGaraTxt2"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =5895
+                    Top =680
+                    Width =794
+                    Height =240
+                    FontSize =8
+                    TabIndex =14
+                    Name ="TempoGaraTxt3"
+                    ControlSource ="TempoGaraTxt3"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =8560
+                    Top =680
+                    Width =794
+                    Height =240
+                    FontSize =8
+                    TabIndex =15
+                    Name ="TempoGaraTxt4"
+                    ControlSource ="TempoGaraTxt4"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =7823
+                    Width =747
+                    Height =283
+                    FontSize =9
+                    TabIndex =16
+                    Name ="Regione"
+                    ControlSource ="Regione"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8844
+                    Width =1707
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =18
+                    Name ="SiglaPrimato"
+                    ControlSource ="SiglaPrimato"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =6462
+                    Width =1077
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =19
+                    Name ="Punteggio2"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =2721
+                    Top =56
+                    Width =1131
+                    Height =231
+                    TabIndex =20
+                    Name ="Piazzamento"
+                    ControlSource ="Piazzamento"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièPaginaPagina2"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="PièPaginaReport4"
+        End
+    End
+End
+CodeBehindForm
+' See "ReportStaffetteRisultati.cls"

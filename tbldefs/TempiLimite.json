@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempiLimite",
+    "Connect": ";DATABASE=rel:TabelleTempiFin.mdb",
+    "SourceTableName": "TempiLimite",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdGara], [IdCategoria], [Sesso]"
+  }
+}

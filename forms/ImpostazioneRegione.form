@@ -1,0 +1,94 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =1
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x083066e0fc5be440
+    End
+    RecordSource ="SELECT ParametriLoc.Regione FROM ParametriLoc WITH OWNERACCESS OPTION;"
+    Caption ="IMPOSTAZIONE REGIONE"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1360
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =1530
+                    Top =396
+                    Width =3516
+                    Height =345
+                    ColumnWidth =885
+                    FontSize =10
+                    Name ="Regione"
+                    ControlSource ="Regione"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Regioni.Codice, Regioni.Regione FROM Regioni WHERE (((Regioni.Nazione)=\""
+                        "ITA\")) ORDER BY Regioni.Regione WITH OWNERACCESS OPTION;"
+                    ColumnWidths ="0;1701"
+                    Begin
+                        Begin Label
+                            SpecialEffect =1
+                            OverlapFlags =85
+                            Left =566
+                            Top =396
+                            Width =765
+                            Height =330
+                            FontSize =10
+                            Name ="Etichetta0"
+                            Caption ="Regione"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "ImpostazioneRegione.cls"

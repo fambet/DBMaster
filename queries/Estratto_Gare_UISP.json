@@ -1,0 +1,35 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "Estratto_Gare_UISP"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1071,
+        "bottom": 628
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1047,
+        "bottom": 271
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2587,
+      "Tables": [
+      ]
+    }
+  }
+}

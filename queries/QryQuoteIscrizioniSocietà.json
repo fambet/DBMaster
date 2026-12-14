@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryQuoteIscrizioniSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Importo": {
+        "ColumnWidth": 885,
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "Ricevute.Numero": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "Ricevute.Società": {
+        "ColumnWidth": 2130,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 117,
+        "top": 57,
+        "right": 991,
+        "bottom": 399
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 859,
+        "bottom": 164
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 137,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 122,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 320,
+          "Top": 6,
+          "Right": 416,
+          "Bottom": 122,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

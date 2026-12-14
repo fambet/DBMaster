@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryUSocietaTurno"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "Columns": {
+      "Denominazione": {
+        "ColumnWidth": 3225,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdLocalità": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "MeetingIscritti.Gruppo": {
+        "ColumnWidth": 810,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -240,
+        "top": 115,
+        "right": 853,
+        "bottom": 620
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1061,
+        "bottom": 308
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2062,
+      "Tables": [
+      ]
+    }
+  }
+}

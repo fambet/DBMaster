@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaNumRicevutaDisponibile"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 150,
+        "top": 130,
+        "right": 1344,
+        "bottom": 455
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1179,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Numeri",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryRicevuteLocalita",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 80,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

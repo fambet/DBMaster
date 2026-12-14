@@ -1,0 +1,175 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingStaffetteStampaRisultatiGlobali"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "[DescCategorie].[DescCategoria2]": {
+        "ColumnWidth": 1635,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultati": {
+        "ColumnWidth": 4065,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 209,
+        "top": 69,
+        "right": 1226,
+        "bottom": 602
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1002,
+        "bottom": 353
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 270,
+          "Top": 239,
+          "Right": 366,
+          "Bottom": 327,
+          "ScrollTop": 12
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 134,
+          "Top": 7,
+          "Right": 246,
+          "Bottom": 95,
+          "ScrollTop": 33
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 167,
+          "Top": 122,
+          "Right": 263,
+          "Bottom": 210,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 17,
+          "Top": 92,
+          "Right": 113,
+          "Bottom": 180,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 559,
+          "Top": 115,
+          "Right": 655,
+          "Bottom": 203,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 289,
+          "Top": 20,
+          "Right": 385,
+          "Bottom": 108,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 561,
+          "Top": 4,
+          "Right": 666,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 688,
+          "Top": 219,
+          "Right": 812,
+          "Bottom": 307,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 682,
+          "Top": 118,
+          "Right": 792,
+          "Bottom": 206,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 550,
+          "Top": 223,
+          "Right": 660,
+          "Bottom": 311,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 675,
+          "Top": 4,
+          "Right": 771,
+          "Bottom": 92,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 402,
+          "Top": 4,
+          "Right": 527,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 144,
+          "Top": 224,
+          "Right": 240,
+          "Bottom": 327,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 817,
+          "Top": 115,
+          "Right": 913,
+          "Bottom": 203,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 19,
+          "Top": 194,
+          "Right": 115,
+          "Bottom": 297,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

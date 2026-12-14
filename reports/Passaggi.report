@@ -1,0 +1,55 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    TabularFamily =0
+    DateGrouping =1
+    GrpKeepTogether =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =2091
+    DatasheetFontHeight =10
+    ItemSuffix =2
+    Left =600
+    Top =330
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x317aa9626e9de240
+    End
+    RecordSource ="QryStampaPassaggi"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =2
+            FontName ="Arial"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Arial"
+        End
+        Begin BreakLevel
+            ControlSource ="Distanza"
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            Height =283
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    TextFontFamily =34
+                    Width =2031
+                    Name ="Passaggio"
+                    ControlSource ="Passaggio"
+                End
+            End
+        End
+    End
+End

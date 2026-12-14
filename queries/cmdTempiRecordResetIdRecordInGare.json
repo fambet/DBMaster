@@ -1,0 +1,67 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordResetIdRecordInGare"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 72,
+        "top": 53,
+        "right": 1232,
+        "bottom": 429
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1145,
+        "bottom": 196
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 163,
+          "Top": 18,
+          "Right": 259,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 369,
+          "Top": 6,
+          "Right": 511,
+          "Bottom": 139,
+          "ScrollTop": 30
+        }
+      ]
+    }
+  }
+}

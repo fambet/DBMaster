@@ -1,0 +1,61 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggDataNascita1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 57,
+        "top": 157,
+        "right": 997,
+        "bottom": 457
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 148
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 84,
+          "Top": 9,
+          "Right": 221,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 259,
+          "Top": 6,
+          "Right": 355,
+          "Bottom": 105,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

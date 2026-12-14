@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggPuntiPariMerito"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1002,
+        "bottom": 390
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 152
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 448,
+          "Top": 5,
+          "Right": 544,
+          "Bottom": 93,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 15,
+          "Top": 6,
+          "Right": 111,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 296,
+          "Top": 4,
+          "Right": 408,
+          "Bottom": 92,
+          "ScrollTop": 51
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 153,
+          "Top": 4,
+          "Right": 249,
+          "Bottom": 107,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 582,
+          "Top": 6,
+          "Right": 741,
+          "Bottom": 109,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

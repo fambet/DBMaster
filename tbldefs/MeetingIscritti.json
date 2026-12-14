@@ -1,0 +1,19 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "MeetingIscritti",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "MeetingIscritti",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[CodiceAtleta], [IdLocalità]",
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "AssegnazioneCorsieDueAtleti",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "AssegnazioneCorsieDueAtleti",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[NumPartenti], [NumCorsie], [Ordine]"
+  }
+}

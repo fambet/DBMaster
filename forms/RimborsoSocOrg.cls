@@ -1,0 +1,39 @@
+﻿Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+
+Private Sub Esci_Click()
+On Error GoTo Err_Esci_Click
+    DoCmd.Close
+Exit_Esci_Click:
+    Exit Sub
+Err_Esci_Click:
+    MsgBox Err.Description
+    Resume Exit_Esci_Click
+
+End Sub
+
+Private Sub SocietàOspitante_NotInList(NewData As String, Response As Integer)
+    DoCmd.CancelEvent
+    Response = acDataErrContinue
+    DoCmd.OpenForm "SceltaSocietà", , , "Società Like '*" & NewData & "*'", , , Me.Name & ";" & "SocietàOspitante"
+End Sub
+
+Private Sub Stampa_Click()
+On Error GoTo Err_Stampa_Click
+
+    Dim stDocName As String
+
+    stDocName = "VisiteMediche"
+    DoCmd.OpenReport stDocName, acPreview
+
+Exit_Stampa_Click:
+    Exit Sub
+
+Err_Stampa_Click:
+    MsgBox Err.Description
+    Resume Exit_Stampa_Click
+
+End Sub

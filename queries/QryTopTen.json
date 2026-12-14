@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryTopTen"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 942,
+        "bottom": 515
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 870,
+        "bottom": 199
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "TopTen",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 105,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

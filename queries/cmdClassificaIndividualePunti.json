@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdClassificaIndividualePunti"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -272,
+        "top": 137,
+        "right": 888,
+        "bottom": 461
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1128,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "QryMiglioriPunteggiOri",
+          "Alias": "",
+          "Left": 816,
+          "Top": 10,
+          "Right": 995,
+          "Bottom": 98,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 198,
+          "Top": 3,
+          "Right": 294,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 41,
+          "Top": 2,
+          "Right": 137,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaIndividuale_MiglioriPunteggi_Finale",
+          "Alias": "",
+          "Left": 435,
+          "Top": 2,
+          "Right": 715,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryClassificaIndividuale_TotaleGare",
+          "Alias": "",
+          "Left": 296,
+          "Top": 6,
+          "Right": 420,
+          "Bottom": 104,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

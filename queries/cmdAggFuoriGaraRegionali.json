@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggFuoriGaraRegionali"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 427
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 180
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 710,
+          "Top": 7,
+          "Right": 806,
+          "Bottom": 110,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 499,
+          "Top": 9,
+          "Right": 595,
+          "Bottom": 127,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 309,
+          "Top": 15,
+          "Right": 433,
+          "Bottom": 118,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 176,
+          "Top": 18,
+          "Right": 272,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 24,
+          "Top": 24,
+          "Right": 120,
+          "Bottom": 127,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingRiepilogoStatistico"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "Nrf": {
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "Nrm": {
+        "ColumnWidth": 450,
+        "AggregateType": -1
+      },
+      "PrGrF": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "PrGrM": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "qryUSocietaTurno.DescLocalità": {
+        "ColumnWidth": 4725,
+        "AggregateType": -1
+      },
+      "qryUSocietaTurno.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Staff": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "StaffF": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "StaffM": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "StaffZ": {
+        "ColumnWidth": 690,
+        "AggregateType": -1
+      },
+      "Tot": {
+        "ColumnWidth": 390,
+        "AggregateType": -1
+      },
+      "TotPG": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 89,
+        "top": 92,
+        "right": 1158,
+        "bottom": 528
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1054,
+        "bottom": 256
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "AtletiFemmine",
+          "Alias": "",
+          "Left": 72,
+          "Top": 144,
+          "Right": 168,
+          "Bottom": 232,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareDonne",
+          "Alias": "",
+          "Left": 609,
+          "Top": 144,
+          "Right": 705,
+          "Bottom": 232,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "AtletiMaschi",
+          "Alias": "",
+          "Left": 84,
+          "Top": 11,
+          "Right": 180,
+          "Bottom": 99,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "GareUomini",
+          "Alias": "",
+          "Left": 213,
+          "Top": 145,
+          "Right": 309,
+          "Bottom": 233,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "StaffetteF",
+          "Alias": "",
+          "Left": 601,
+          "Top": 5,
+          "Right": 697,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffetteM",
+          "Alias": "",
+          "Left": 727,
+          "Top": 7,
+          "Right": 823,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffetteZ",
+          "Alias": "",
+          "Left": 746,
+          "Top": 141,
+          "Right": 842,
+          "Bottom": 229,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryUSocietaTurno",
+          "Alias": "",
+          "Left": 395,
+          "Top": 23,
+          "Right": 520,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

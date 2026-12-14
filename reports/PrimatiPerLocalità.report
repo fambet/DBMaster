@@ -1,0 +1,415 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    PageHeader =1
+    DateGrouping =1
+    GridY =10
+    Width =15533
+    ItemSuffix =204
+    Left =390
+    Top =30
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xc11b839c1735e240
+    End
+    RecordSource ="QryPrimatiPerLocalità"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="IdLocalità"
+        End
+        Begin BreakLevel
+            ControlSource ="GaraNum"
+        End
+        Begin BreakLevel
+            ControlSource ="Sesso"
+        End
+        Begin BreakLevel
+            ControlSource ="Categoria"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =2267
+            Name ="IntestazioneReport3"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =11235
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo187"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo188"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =14003
+                    Top =340
+                    Width =1095
+                    Height =855
+                    Name ="Immagine189"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =340
+                    Width =1095
+                    Height =855
+                    Name ="Immagine190"
+                End
+                Begin Line
+                    Top =283
+                    Width =15270
+                    Name ="Linea191"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1417
+                    Top =1020
+                    Width =12466
+                    Height =396
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo192"
+                    ControlSource ="DescLocalità"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    Left =1417
+                    Top =566
+                    Width =12466
+                    Height =375
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="Etichetta193"
+                    Caption ="PRIMATI CONSEGUITI NELLA MANIFESTAZIONE"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =1417
+                    Top =1473
+                    Width =12466
+                    Height =285
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Testo194"
+                    ControlSource ="=\"Lunghezza Vasca \" & [IdVasca]"
+                End
+            End
+        End
+        Begin PageHeader
+            Height =0
+            Name ="IntestazionePagina0"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =510
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin Label
+                    TextAlign =1
+                    Left =1417
+                    Width =3452
+                    Height =283
+                    Name ="Etichetta172"
+                    Caption ="Atleta"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =4875
+                    Width =623
+                    Height =283
+                    Name ="Etichetta173"
+                    Caption ="Anno"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =11279
+                    Width =1132
+                    Height =283
+                    Name ="Etichetta175"
+                    Caption ="Tempo"
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =8560
+                    Width =966
+                    Height =283
+                    Name ="Etichetta180"
+                    Caption ="Gara"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =10204
+                    Width =964
+                    Height =283
+                    Name ="Etichetta182"
+                    Caption ="Cat."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =13559
+                    Width =1907
+                    Height =283
+                    Name ="Etichetta184"
+                    Caption ="Primato"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =12533
+                    Width =1013
+                    Height =283
+                    Name ="Etichetta185"
+                    Caption ="Prec."
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =9522
+                    Width =625
+                    Height =283
+                    Name ="LabelSessso"
+                    Caption ="Sex"
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =5500
+                    Width =3013
+                    Height =283
+                    Name ="Etichetta198"
+                    Caption ="Società"
+                End
+                Begin Line
+                    Top =340
+                    Width =15460
+                    Name ="Linea200"
+                End
+                Begin Line
+                    Top =397
+                    Width =15460
+                    Name ="Linea201"
+                End
+                Begin Label
+                    TextAlign =1
+                    Width =1358
+                    Height =283
+                    Name ="Etichetta203"
+                    Caption ="Codice"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =396
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =1417
+                    Width =3452
+                    Height =283
+                    FontWeight =700
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =11279
+                    Width =1132
+                    Height =283
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="TempoGaraTxt"
+                    ControlSource ="TempoGaraTxt"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4875
+                    Width =623
+                    Height =283
+                    TabIndex =2
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =13559
+                    Width =1907
+                    Height =283
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="DescPrimatoTxt"
+                    ControlSource ="DescPrimatoTxt"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =8560
+                    Width =966
+                    Height =283
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="IdGara"
+                    ControlSource ="IdGara"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =10204
+                    Width =964
+                    Height =283
+                    TabIndex =5
+                    Name ="Categoria"
+                    ControlSource ="Categoria"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =12533
+                    Width =1013
+                    Height =283
+                    TabIndex =6
+                    Name ="TempoPrec"
+                    ControlSource ="TempoPrec"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =9522
+                    Width =625
+                    Height =283
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =5499
+                    Width =3013
+                    Height =283
+                    TabIndex =8
+                    Name ="Testo199"
+                    ControlSource ="Società"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =1358
+                    Height =283
+                    TabIndex =9
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                    Format =">"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =506
+            Name ="PièPaginaPagina2"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =107
+                    Top =170
+                    Width =15021
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo66"
+                    ControlSource ="=\"Pagina \" & [Page] & \" di \" & [Pages]"
+                End
+                Begin Line
+                    Left =9354
+                    Top =283
+                    Width =3813
+                    Name ="Linea67"
+                End
+                Begin Line
+                    Left =1984
+                    Top =340
+                    Width =3903
+                    Name ="Linea68"
+                End
+            End
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="PièPaginaReport4"
+        End
+    End
+End
+CodeBehindForm
+' See "PrimatiPerLocalità.cls"

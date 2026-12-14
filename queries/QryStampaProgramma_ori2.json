@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaProgramma_ori2"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 2850,
+        "AggregateType": -1
+      },
+      "CodiceAtletaProgramma": {
+        "ColumnWidth": 2295,
+        "AggregateType": -1
+      },
+      "DescGara": {
+        "ColumnWidth": 2595,
+        "AggregateType": -1
+      },
+      "GaraTxtProgramma": {
+        "ColumnWidth": 2400,
+        "AggregateType": -1
+      },
+      "GaraTxtProgrammaEng": {
+        "ColumnWidth": 2760,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 2460,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 43,
+        "top": 23,
+        "right": 1307,
+        "bottom": 558
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1232,
+        "bottom": -1
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Passaggi",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Passaggi",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Id]",
+    "FieldProperties": {
+      "Id": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 705
+        }
+      },
+      "Registrazione": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

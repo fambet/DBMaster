@@ -1,0 +1,33 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Barra menu DBNuoto_File",
+    "Position": 5,
+    "Protection": 22,
+    "Type": 2,
+    "Controls": [
+      {
+        "ControlIdName": "Open",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 2937
+      },
+      {
+        "ControlIdName": "Exit",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 752
+      }
+    ]
+  }
+}

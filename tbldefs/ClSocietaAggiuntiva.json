@@ -1,0 +1,21 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "ClSocietaAggiuntiva",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "ClSocietaAggiuntiva",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità], [TipoClassifica], [CodSocietà]",
+    "FieldProperties": {
+      "IDClSocietaAggiuntiva": {
+        "ColumnOrder": {
+          "Type": 3,
+          "Value": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryGareStaffette"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 978,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 902,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

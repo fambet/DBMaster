@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggFlagPuntiValidiClSocietàRipristino"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 147,
+        "top": 127,
+        "right": 1344,
+        "bottom": 451
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 49
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

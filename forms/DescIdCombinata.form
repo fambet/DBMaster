@@ -1,0 +1,172 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    ShortcutMenu = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3458
+    DatasheetFontHeight =10
+    ItemSuffix =7
+    Left =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x7d3bff2af13fe340
+    End
+    RecordSource ="DescIdCombinata"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1884
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1757
+                    Top =113
+                    ColumnWidth =0
+                    ColumnOrder =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =113
+                            Width =810
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="IdLocalità:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1757
+                    Top =453
+                    ColumnWidth =4905
+                    ColumnOrder =2
+                    TabIndex =1
+                    Name ="DescIdCombinata"
+                    ControlSource ="DescIdCombinata"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =453
+                            Width =945
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Descrizione"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1757
+                    Top =813
+                    ColumnWidth =810
+                    ColumnOrder =1
+                    TabIndex =2
+                    Name ="IdCombinata"
+                    ControlSource ="IdCombinata"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =813
+                            Width =945
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Gruppo"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =1
+                    IMESentenceMode =3
+                    Left =1757
+                    Top =1190
+                    ColumnWidth =945
+                    TabIndex =3
+                    Name ="IdGaraPunteggio"
+                    ControlSource ="IdGaraPunteggio"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Distanze.IdGara FROM Distanze ORDER BY Distanze.Ordinamento;"
+                    FontName ="MS Sans Serif"
+                    ControlTipText ="Gara di riferimento per assegnazione punteggio tabellare"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =1190
+                            Width =1320
+                            Height =240
+                            Name ="Etichetta5"
+                            Caption ="Gara Rif."
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    RowSourceTypeInt =1
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =1757
+                    Top =1474
+                    ColumnWidth =1080
+                    TabIndex =4
+                    Name ="IdVascaPunteggio"
+                    ControlSource ="IdVascaPunteggio"
+                    RowSourceType ="Value List"
+                    RowSource ="25;50"
+                    DefaultValue ="25"
+                    FontName ="MS Sans Serif"
+                    ControlTipText ="Vasca di riferimento per assegnazione punteggi tabellari"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =1474
+                            Width =1425
+                            Height =240
+                            Name ="Etichetta6"
+                            Caption ="Vasca Rif."
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "DescIdCombinata.cls"

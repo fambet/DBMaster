@@ -1,0 +1,117 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Stampa&Filtra",
+    "Position": 1,
+    "Protection": 0,
+    "Type": 0,
+    "Controls": [
+      {
+        "ControlIdName": "Sort Ascending",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 210
+      },
+      {
+        "ControlIdName": "Sort Descending",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 211
+      },
+      {
+        "ControlIdName": "Filter By Selection",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 640
+      },
+      {
+        "ControlIdName": "Toggle Filter",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 601
+      },
+      {
+        "ControlIdName": "Print Preview",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 109
+      },
+      {
+        "ControlIdName": "Print",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 4
+      },
+      {
+        "ControlIdName": "Page Setup",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 247
+      },
+      {
+        "ControlIdName": "Zoom",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Caption": "&Zoom:",
+        "DescriptionText": "",
+        "Enabled": false,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "OLEUsage": 3,
+        "Parameter": "",
+        "Style": 0,
+        "Tag": "",
+        "TooltipText": "&Zoom:",
+        "Type": 4,
+        "Visible": true,
+        "Id": 1733
+      },
+      {
+        "ControlIdName": "Office Links",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Caption": "&Collegamenti di Office",
+        "DescriptionText": "",
+        "Enabled": true,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "OLEMenuGroup": -1,
+        "OLEUsage": 1,
+        "Parameter": "",
+        "Tag": "",
+        "TooltipText": "&Collegamenti di Office",
+        "Type": 14,
+        "Visible": true,
+        "Id": 2598
+      },
+      {
+        "ControlIdName": "Close Master View",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 1567
+      }
+    ]
+  }
+}

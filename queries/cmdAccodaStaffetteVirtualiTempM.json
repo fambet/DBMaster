@@ -1,0 +1,104 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffetteVirtualiTempM"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "DescRiga": {
+        "ColumnWidth": 2865,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -4,
+        "top": 5,
+        "right": 1047,
+        "bottom": 549
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1019,
+        "bottom": 228
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 227,
+          "Top": 165,
+          "Right": 377,
+          "Bottom": 318,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 434,
+          "Top": 9,
+          "Right": 578,
+          "Bottom": 210,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 646,
+          "Top": 7,
+          "Right": 821,
+          "Bottom": 174,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 227,
+          "Top": 7,
+          "Right": 381,
+          "Bottom": 151,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 28,
+          "Top": 12,
+          "Right": 172,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffettaVirtualePuntiTab",
+          "Alias": "",
+          "Left": 645,
+          "Top": 184,
+          "Right": 821,
+          "Bottom": 328,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 852,
+          "Top": 11,
+          "Right": 996,
+          "Bottom": 155,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

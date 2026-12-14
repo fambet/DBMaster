@@ -1,0 +1,110 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPariMerito"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "PariMerito": {
+        "ColumnWidth": 1140,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 29,
+        "right": 1002,
+        "bottom": 470
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 244
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 522,
+          "Top": 5,
+          "Right": 618,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 150,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 336,
+          "Top": 5,
+          "Right": 456,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 194,
+          "Top": 4,
+          "Right": 290,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 666,
+          "Top": 3,
+          "Right": 762,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 345,
+          "Top": 108,
+          "Right": 441,
+          "Bottom": 211,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 665,
+          "Top": 119,
+          "Right": 761,
+          "Bottom": 222,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

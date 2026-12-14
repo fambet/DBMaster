@@ -1,0 +1,45 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "MeetingAtleti",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "MeetingAtleti",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[CodiceAtleta]",
+    "FieldProperties": {
+      "Cognome": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2670
+        }
+      },
+      "Nome": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1635
+        }
+      },
+      "CodiceAtletaOld": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1590
+        }
+      },
+      "CodFiscale": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2235
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

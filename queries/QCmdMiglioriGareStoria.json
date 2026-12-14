@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdMiglioriGareStoria"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 166,
+        "top": 6,
+        "right": 953,
+        "bottom": 547
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 780,
+        "bottom": 361
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "StoricoGare",
+          "Alias": "",
+          "Left": 138,
+          "Top": 2,
+          "Right": 249,
+          "Bottom": 326,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

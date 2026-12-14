@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioJolly"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 7,
+        "top": 48,
+        "right": 917,
+        "bottom": 496
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 878,
+        "bottom": 251
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 279,
+          "Top": 14,
+          "Right": 419,
+          "Bottom": 249,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 41,
+          "Top": 6,
+          "Right": 237,
+          "Bottom": 239,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 472,
+          "Top": 16,
+          "Right": 616,
+          "Bottom": 249,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioCoefficienti_combinataAgonisti"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 140,
+        "top": 52,
+        "right": 1106,
+        "bottom": 555
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 951,
+        "bottom": 323
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 720,
+          "Top": 35,
+          "Right": 835,
+          "Bottom": 258,
+          "ScrollTop": 8
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 546,
+          "Top": 159,
+          "Right": 642,
+          "Bottom": 292,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Coefficienti",
+          "Alias": "",
+          "Left": 340,
+          "Top": 96,
+          "Right": 456,
+          "Bottom": 244,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 163,
+          "Top": 5,
+          "Right": 291,
+          "Bottom": 168,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 18,
+          "Top": 35,
+          "Right": 123,
+          "Bottom": 213,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

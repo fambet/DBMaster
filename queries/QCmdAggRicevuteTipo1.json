@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggRicevuteTipo1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 29,
+        "right": 1002,
+        "bottom": 353
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "RicevuteT1",
+          "Alias": "",
+          "Left": 81,
+          "Top": 2,
+          "Right": 177,
+          "Bottom": 105,
+          "ScrollTop": 7
+        },
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 221,
+          "Top": 2,
+          "Right": 317,
+          "Bottom": 105,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

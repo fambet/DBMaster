@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggiLimitePiazzamento"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 122,
+        "right": 871,
+        "bottom": 493
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 718,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "qryVerificaPiazzamento",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 177,
+          "Bottom": 152,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LimiteClassificaPunteggiValidi",
+          "Alias": "",
+          "Left": 272,
+          "Top": 6,
+          "Right": 455,
+          "Bottom": 137,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

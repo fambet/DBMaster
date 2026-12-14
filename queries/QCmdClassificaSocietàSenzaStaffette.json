@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdClassificaSocietàSenzaStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 1002,
+        "bottom": 346
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "QryRisultatiSocietàSenzaStaffette",
+          "Alias": "",
+          "Left": 95,
+          "Top": 3,
+          "Right": 283,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 321,
+          "Top": 6,
+          "Right": 417,
+          "Bottom": 94,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

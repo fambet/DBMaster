@@ -1,0 +1,61 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggIdGareComuni"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 21,
+        "top": 114,
+        "right": 983,
+        "bottom": 419
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "IdGaraLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 113,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 209,
+          "Top": 6,
+          "Right": 305,
+          "Bottom": 113,
+          "ScrollTop": 8
+        }
+      ]
+    }
+  }
+}

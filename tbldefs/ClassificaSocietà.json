@@ -1,0 +1,51 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "ClassificaSocietà",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "ClassificaSocietà",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[CodSocietà], [IdLocalità]",
+    "FieldProperties": {
+      "CodSocietà": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1245
+        }
+      },
+      "IdLocalità": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1005
+        }
+      },
+      "Oro": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 495
+        }
+      },
+      "Argento": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 855
+        }
+      },
+      "Bronzo": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 795
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+﻿SELECT
+  MeetingIscrizioni.IdLocalità,
+  MeetingIscrizioni.Registrazione,
+  MeetingIscrizioni.IdGaraStoria,
+  MeetingIscrizioni.IdGaraLocalità,
+  MeetingIscrizioni.CodiceAtleta,
+  MeetingIscrizioni.Min,
+  MeetingIscrizioni.Sec,
+  MeetingIscrizioni.Cent,
+  MeetingIscrizioni.TempoIscrizione,
+  MeetingIscrizioni.IdGara,
+  MeetingIscrizioni.OreG,
+  MeetingIscrizioni.MinG,
+  MeetingIscrizioni.SecG,
+  MeetingIscrizioni.CentG,
+  MeetingIscrizioni.TempoGara,
+  MeetingIscrizioni.Piazzamento,
+  MeetingIscrizioni.PiazzManuale,
+  MeetingIscrizioni.Punteggio,
+  MeetingIscrizioni.EsitoGara,
+  MeetingIscrizioni.Primato,
+  MeetingIscrizioni.Record,
+  MeetingIscrizioni.GaraAustraliana,
+  MeetingIscrizioni.Trasferito,
+  MeetingIscrizioni.OrdinePartenza,
+  MeetingIscrizioni.SerieCrono,
+  MeetingIscrizioni.ProgressivoCronologico,
+  MeetingIscrizioni.GaraValida,
+  MeetingIscrizioni.Corsia,
+  MeetingIscrizioni.NumPartenti,
+  MeetingIscrizioni.OrdineTempoIscrizione,
+  MeetingIscrizioni.PuntiTab,
+  MeetingIscrizioni.PrimatoCat,
+  MeetingIscrizioni.PrimatoPrec,
+  MeetingIscrizioni.PiazzamentoVeterani,
+  MeetingIscrizioni.PiazzAss,
+  MeetingIscrizioni.BattMareRitardo,
+  MeetingIscrizioni.OrdineArrivo,
+  MeetingIscrizioni.PiazzamentoFinaliste,
+  MeetingIscrizioni.IdGaraLocalitàIscrizione,
+  MeetingIscrizioni.FlagPunti,
+  MeetingIscrizioni.OnLine,
+  MeetingIscrizioni.IdCombinata,
+  MeetingIscrizioni.TempoCombinata,
+  MeetingIscrizioni.Penalita,
+  MeetingIscrizioni.IdRecord,
+  MeetingIscrizioni.GaraAssente,
+  MeetingIscrizioni.AssegnaCorsia,
+  MeetingIscrizioni.RecordMO,
+  MeetingIscrizioni.RecordEU,
+  MeetingIscrizioni.RecordIT,
+  MeetingIscrizioni.NumPassaggi,
+  MeetingIscrizioni.PiazzamentoRegione,
+  MeetingIscrizioni.Punteggio2,
+  MeetingIscrizioni.IdGaraDest,
+  MeetingIscrizioni.PuntiValidiClSocietà,
+  MeetingIscrizioni.PuntiValidiClSocietàPerformance,
+  MeetingIscrizioni.Riserva,
+  MeetingIscrizioni.SqualificaDalNumPassaggio,
+  MeetingIscrizioni.CodiceSqualifica,
+  MeetingIscrizioni.OraGara,
+  MeetingIscrizioni.GaraModificata,
+  MeetingIscrizioni.TipoCrono,
+  MeetingIscrizioni.SessoGaraPFin
+FROM
+  MeetingIscrizioni
+WHERE
+  (
+    (
+      (MeetingIscrizioni.IdLocalità) In (
+        SELECT
+          [IdLocalità]
+        FROM
+          [MeetingIscrizioni] As Tmp
+        GROUP BY
+          [IdLocalità],
+          [Registrazione]
+        HAVING
+          Count(*) > 1
+          And [Registrazione] = [MeetingIscrizioni].[Registrazione]
+      )
+    )
+  )
+ORDER BY
+  MeetingIscrizioni.IdLocalità,
+  MeetingIscrizioni.Registrazione;

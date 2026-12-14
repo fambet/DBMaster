@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggFlagPuntiValidiClSocietà"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 990,
+        "bottom": 436
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 914,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 227,
+          "Top": 5,
+          "Right": 350,
+          "Bottom": 123,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Y_TempSelGaraLocalitàAtleta",
+          "Alias": "",
+          "Left": 415,
+          "Top": 7,
+          "Right": 611,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 53,
+          "Top": 6,
+          "Right": 149,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

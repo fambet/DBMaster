@@ -1,0 +1,30 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryUPerSerieCrono"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 84,
+        "top": 43,
+        "right": 1164,
+        "bottom": 457
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1048,
+        "bottom": 185
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

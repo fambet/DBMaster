@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryClassificheIndividuale_FiltroIntegraGare"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 99,
+        "right": 1258,
+        "bottom": 442
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1139,
+        "bottom": 163
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "ClassificaIndividuale_MiglioriPunteggi_Finale",
+          "Alias": "",
+          "Left": 391,
+          "Top": 6,
+          "Right": 741,
+          "Bottom": 124,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

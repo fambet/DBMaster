@@ -1,0 +1,59 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryCalcoloTempiPerGaraTMedio"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "TMedio": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 35,
+        "right": 1089,
+        "bottom": 489
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 998,
+        "bottom": 274
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 376,
+          "Top": 7,
+          "Right": 472,
+          "Bottom": 245,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "qryGareStaffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "LocalitàTurni",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "LocalitàTurni",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità], [Turno]"
+  }
+}

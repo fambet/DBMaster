@@ -1,0 +1,50 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryTrasferimentoLocalità"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Località.Località": {
+        "ColumnWidth": 1350,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 24,
+        "top": 25,
+        "right": 968,
+        "bottom": 372
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 937,
+        "bottom": 192
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 88,
+          "Top": 1,
+          "Right": 184,
+          "Bottom": 153,
+          "ScrollTop": 8
+        }
+      ]
+    }
+  }
+}

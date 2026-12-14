@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRegistrazioniStaffetteTemp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 74,
+        "top": 52,
+        "right": 784,
+        "bottom": 456
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 703,
+        "bottom": 231
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 176,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 264,
+          "Top": 4,
+          "Right": 360,
+          "Bottom": 193,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 405,
+          "Top": 5,
+          "Right": 533,
+          "Bottom": 119,
+          "ScrollTop": 27
+        }
+      ]
+    }
+  }
+}

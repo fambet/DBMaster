@@ -1,0 +1,99 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ScrollBars =0
+    ViewsAllowed =2
+    TabularFamily =102
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6859
+    RowHeight =405
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xe30e9ac8371ee640
+    End
+    RecordSource ="SELECT TipoCampionato.DescCampionato, TipoCampionato.DescCampionatoAgonisti FROM"
+        " TipoCampionato WHERE (((TipoCampionato.TipoCampionato)=2)) WITH OWNERACCESS OPT"
+        "ION;"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1133
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3851
+                    Top =226
+                    Width =2781
+                    ColumnWidth =4800
+                    Name ="DescCampionato"
+                    ControlSource ="DescCampionato"
+                    AfterUpdate ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =56
+                            Top =228
+                            Width =3690
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Descrizione Campionato di Lega Regionale Master"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =3851
+                    Top =680
+                    Width =2781
+                    ColumnWidth =4905
+                    TabIndex =1
+                    Name ="Testo1"
+                    ControlSource ="DescCampionatoAgonisti"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =56
+                            Top =680
+                            Width =3705
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Descrizione Campionato di Lega Regionale Agonisti"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "DescCampionatoLegaRegionale.cls"

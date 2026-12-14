@@ -1,0 +1,90 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdClassificaStagionaleNumManifestazioni"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "QryClassificaStagionale.Società": {
+        "ColumnWidth": 2790,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 117,
+        "top": 184,
+        "right": 1035,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 886,
+        "bottom": 195
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "ClStagionaleSocietàSel",
+          "Alias": "",
+          "Left": 523,
+          "Top": 11,
+          "Right": 676,
+          "Bottom": 127,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoCampionato",
+          "Alias": "",
+          "Left": 732,
+          "Top": 11,
+          "Right": 864,
+          "Bottom": 97,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 317,
+          "Top": 7,
+          "Right": 436,
+          "Bottom": 179,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiSocietàCoppaToscana",
+          "Alias": "",
+          "Left": 37,
+          "Top": 7,
+          "Right": 213,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Fasce",
+          "Alias": "",
+          "Left": 45,
+          "Top": 101,
+          "Right": 171,
+          "Bottom": 208,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

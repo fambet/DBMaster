@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStaffettaVirtualeClassifica"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "StaffettaVirtualeClassifica.DescStaffetta": {
+        "ColumnWidth": 10275,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 951,
+        "bottom": 482
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 919,
+        "bottom": 219
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "StaffettaVirtualeClassifica",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 251,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 312,
+          "Top": 15,
+          "Right": 456,
+          "Bottom": 159,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

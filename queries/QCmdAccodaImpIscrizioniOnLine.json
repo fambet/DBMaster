@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAccodaImpIscrizioniOnLine"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 44,
+        "top": 66,
+        "right": 909,
+        "bottom": 545
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 850,
+        "bottom": 301
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 545,
+          "Top": 55,
+          "Right": 641,
+          "Bottom": 171,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 195,
+          "Top": 17,
+          "Right": 312,
+          "Bottom": 178,
+          "ScrollTop": 53
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 375,
+          "Top": 10,
+          "Right": 471,
+          "Bottom": 186,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

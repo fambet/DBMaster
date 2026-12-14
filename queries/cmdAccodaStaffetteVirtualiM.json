@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffetteVirtualiM"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 31,
+        "top": 41,
+        "right": 1003,
+        "bottom": 527
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 940,
+        "bottom": 220
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "StaffettaVirtualePuntiTabTempM",
+          "Alias": "",
+          "Left": 42,
+          "Top": 17,
+          "Right": 390,
+          "Bottom": 161,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

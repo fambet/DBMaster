@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySelClSocietaMP"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 29,
+        "top": 127,
+        "right": 1064,
+        "bottom": 542
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1020,
+        "bottom": 238
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 318,
+          "Top": 11,
+          "Right": 473,
+          "Bottom": 187,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaSocietaTemp",
+          "Alias": "",
+          "Left": 666,
+          "Top": 11,
+          "Right": 855,
+          "Bottom": 130,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 42,
+          "Top": 48,
+          "Right": 138,
+          "Bottom": 149,
+          "ScrollTop": 13
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdResetPrimatiAnomaliGare"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 95,
+        "top": 25,
+        "right": 1153,
+        "bottom": 415
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1043,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 178,
+          "Top": 6,
+          "Right": 312,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 350,
+          "Top": 6,
+          "Right": 446,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 484,
+          "Top": 6,
+          "Right": 580,
+          "Bottom": 122,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaCoefficienti_combinataComePunti"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "Coefficiente": {
+        "ColumnWidth": 1185,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdGara": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "Numero": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 41,
+        "right": 1258,
+        "bottom": 456
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 235
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 597,
+          "Top": 21,
+          "Right": 693,
+          "Bottom": 154,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 385,
+          "Top": 17,
+          "Right": 503,
+          "Bottom": 180,
+          "ScrollTop": 12
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 197,
+          "Top": 13,
+          "Right": 339,
+          "Bottom": 176,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

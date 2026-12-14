@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCancIscrittiCategoriaIncongruente"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 93,
+        "top": 99,
+        "right": 1236,
+        "bottom": 575
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1128,
+        "bottom": 296
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 373,
+          "Top": 73,
+          "Right": 469,
+          "Bottom": 206,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 195,
+          "Top": 3,
+          "Right": 291,
+          "Bottom": 256,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 153,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

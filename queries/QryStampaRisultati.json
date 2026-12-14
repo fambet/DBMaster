@@ -1,0 +1,129 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaRisultati"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "QryStampaRisultatiPP.[GareLocalità].[Id]": {
+        "ColumnWidth": 330,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[GareLocalità].[IdGara]": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[Località].[IdLocalità]": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[MeetingAtleti].[Atleta]": {
+        "ColumnWidth": 1920,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[MeetingIscrizioni].[EsitoGara]": {
+        "ColumnWidth": 1065,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[MeetingIscrizioni].[Punteggio]": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[MeetingIscrizioni].[PuntiTab]": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[MeetingIscrizioni].[TempoGara]": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.[Società].[Società]": {
+        "ColumnWidth": 2490,
+        "AggregateType": -1
+      },
+      "QryStampaRisultatiPP.DescSesso": {
+        "ColumnWidth": 1155,
+        "AggregateType": -1
+      },
+      "RecManif": {
+        "ColumnWidth": 3705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 51,
+        "top": 7,
+        "right": 970,
+        "bottom": 587
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 887,
+        "bottom": 366
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryStampaRisultatiPP",
+          "Alias": "",
+          "Left": 213,
+          "Top": 5,
+          "Right": 355,
+          "Bottom": 333,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordMondiali",
+          "Alias": "",
+          "Left": 41,
+          "Top": 7,
+          "Right": 153,
+          "Bottom": 110,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordEu",
+          "Alias": "",
+          "Left": 40,
+          "Top": 182,
+          "Right": 136,
+          "Bottom": 330,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordIt",
+          "Alias": "",
+          "Left": 401,
+          "Top": 11,
+          "Right": 503,
+          "Bottom": 114,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempoBase",
+          "Alias": "",
+          "Left": 398,
+          "Top": 207,
+          "Right": 502,
+          "Bottom": 340,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 544,
+          "Top": 89,
+          "Right": 715,
+          "Bottom": 288,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

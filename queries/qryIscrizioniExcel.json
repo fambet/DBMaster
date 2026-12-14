@@ -1,0 +1,100 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryIscrizioniExcel"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "100DO": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "100FA": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "Anno": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "DescCategorie.Ordinamento": {
+        "ColumnWidth": 1290,
+        "AggregateType": -1
+      },
+      "NumGare": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 42,
+        "right": 1258,
+        "bottom": 404
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 184
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 383,
+          "Top": 11,
+          "Right": 499,
+          "Bottom": 127,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 537,
+          "Top": 11,
+          "Right": 661,
+          "Bottom": 127,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 935,
+          "Top": 5,
+          "Right": 1031,
+          "Bottom": 121,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 183,
+          "Top": 10,
+          "Right": 329,
+          "Bottom": 141,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 31,
+          "Top": 15,
+          "Right": 149,
+          "Bottom": 131,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

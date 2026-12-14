@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggio2Combinata"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 154,
+        "top": 85,
+        "right": 912,
+        "bottom": 513
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 743,
+        "bottom": 248
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 346,
+          "Top": 25,
+          "Right": 442,
+          "Bottom": 128,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 219,
+          "Top": 24,
+          "Right": 315,
+          "Bottom": 172,
+          "ScrollTop": 13
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 72,
+          "Top": 21,
+          "Right": 168,
+          "Bottom": 184,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

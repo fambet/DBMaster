@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCreaStaffettaVirtuale_PunteggioSocieta"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 951,
+        "bottom": 574
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 919,
+        "bottom": 254
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "StaffettaVirtualeClassifica",
+          "Alias": "",
+          "Left": 240,
+          "Top": 12,
+          "Right": 503,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

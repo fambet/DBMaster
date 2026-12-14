@@ -1,0 +1,129 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdImportStaffetteUispAggCodSocieta"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1031,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 999,
+        "bottom": 398
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "StaffetteNomi",
+          "Alias": "",
+          "Left": 339,
+          "Top": 74,
+          "Right": 483,
+          "Bottom": 337,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 35,
+          "Top": 8,
+          "Right": 179,
+          "Bottom": 152,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 35,
+          "Top": 172,
+          "Right": 179,
+          "Bottom": 316,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 542,
+          "Top": 11,
+          "Right": 686,
+          "Bottom": 155,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 543,
+          "Top": 175,
+          "Right": 687,
+          "Bottom": 387,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 702,
+          "Top": 14,
+          "Right": 852,
+          "Bottom": 167,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 230,
+          "Top": -1,
+          "Right": 374,
+          "Bottom": 143,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_1",
+          "Alias": "",
+          "Left": 284,
+          "Top": 289,
+          "Right": 428,
+          "Bottom": 433,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_2",
+          "Alias": "",
+          "Left": 854,
+          "Top": 41,
+          "Right": 998,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_3",
+          "Alias": "",
+          "Left": 744,
+          "Top": 196,
+          "Right": 888,
+          "Bottom": 340,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

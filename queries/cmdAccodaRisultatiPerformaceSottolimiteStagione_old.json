@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRisultatiPerformaceSottolimiteStagione_old"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 40,
+        "right": 1258,
+        "bottom": 404
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 154
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "RisultatiSocietaAppoggio",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 207,
+          "Bottom": 124,
+          "ScrollTop": 6
+        }
+      ]
+    }
+  }
+}

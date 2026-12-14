@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdAggiornaRecordItdaXls"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 935,
+        "bottom": 477
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 866,
+        "bottom": 260
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempiRecordIt",
+          "Alias": "",
+          "Left": 478,
+          "Top": 5,
+          "Right": 600,
+          "Bottom": 211,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Rec_ItalianiXls",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 166,
+          "Bottom": 153,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

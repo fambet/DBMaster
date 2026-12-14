@@ -1,0 +1,596 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    PageHeader =1
+    DateGrouping =1
+    GridY =10
+    Width =10716
+    ItemSuffix =129
+    Left =135
+    Top =120
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xd2aa0cd79892e440
+    End
+    RecordSource ="QryClassificaStagionaleStampa"
+    OnOpen ="[Event Procedure]"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="IdFascia"
+        End
+        Begin BreakLevel
+            SortOrder = NotDefault
+            ControlSource ="Punteggio"
+        End
+        Begin BreakLevel
+            ControlSource ="Piazzamento"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =2267
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneReport3"
+            Begin
+                Begin Label
+                    Visible = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6179
+                    Top =1927
+                    Width =1024
+                    Height =284
+                    Name ="LabelNumGare1"
+                    Caption ="Num Gare"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7596
+                    Top =1927
+                    Width =681
+                    Height =284
+                    Name ="LabelMedia1"
+                    Caption ="Media"
+                    FontName ="Arial"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoIntDS"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoIntSn"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =34
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo136"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    FontItalic = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1358
+                    Top =390
+                    Width =8055
+                    Height =570
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Titolo"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextFontFamily =34
+                    Left =6916
+                    Top =1417
+                    TabIndex =2
+                    Name ="DescCampionato"
+                    ControlSource ="DescCampionato"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =1
+                    TextFontFamily =34
+                    Top =1927
+                    Width =505
+                    Height =285
+                    Name ="Etichetta129"
+                    Caption ="Ord"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =510
+                    Top =1927
+                    Width =4263
+                    Height =285
+                    Name ="Etichetta130"
+                    Caption ="Società"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4762
+                    Top =1927
+                    Width =1417
+                    Height =284
+                    Name ="Etichetta132"
+                    Caption ="Punti"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =8617
+                    Top =1927
+                    Width =450
+                    Height =285
+                    Name ="Etichetta133"
+                    Caption ="Oro"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =9184
+                    Top =1927
+                    Width =450
+                    Height =285
+                    Name ="Etichetta134"
+                    Caption ="Arg"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =9751
+                    Top =1927
+                    Width =450
+                    Height =285
+                    Name ="Etichetta135"
+                    Caption ="Bro"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1417
+                    Top =1133
+                    Width =8010
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Titolo2"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6179
+                    Top =1927
+                    Width =1024
+                    Height =284
+                    Name ="LabelSoloGare1"
+                    Caption ="Solo Gare"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7596
+                    Top =1927
+                    Width =681
+                    Height =284
+                    Name ="LabelAtleti1"
+                    Caption ="Atleti"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin PageHeader
+            Height =963
+            Name ="IntestazionePagina"
+            Begin
+                Begin Label
+                    Visible = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6179
+                    Top =566
+                    Width =1024
+                    Height =284
+                    Name ="LabelNumGare2"
+                    Caption ="Num Gare"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7596
+                    Top =566
+                    Width =681
+                    Height =284
+                    Name ="LabelMedia2"
+                    Caption ="Media"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7596
+                    Top =566
+                    Width =681
+                    Height =284
+                    Name ="LabelAtleti2"
+                    Caption ="Atleti"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo104"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =34
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo105"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =1
+                    TextFontFamily =34
+                    Top =566
+                    Width =505
+                    Height =285
+                    Name ="Etichetta111"
+                    Caption ="Ord"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =510
+                    Top =566
+                    Width =4263
+                    Height =285
+                    Name ="Etichetta112"
+                    Caption ="Società"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4762
+                    Top =566
+                    Width =1417
+                    Height =284
+                    Name ="Etichetta113"
+                    Caption ="Punti"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =8617
+                    Top =566
+                    Width =450
+                    Height =285
+                    Name ="Etichetta114"
+                    Caption ="Oro"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =9184
+                    Top =566
+                    Width =450
+                    Height =285
+                    Name ="Etichetta115"
+                    Caption ="Arg"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =9751
+                    Top =566
+                    Width =450
+                    Height =285
+                    Name ="Etichetta116"
+                    Caption ="Bro"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6182
+                    Top =566
+                    Width =1024
+                    Height =284
+                    Name ="LabelSoloGare2"
+                    Caption ="Solo Gare"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =680
+            Name ="IdFascia"
+            Begin
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextFontFamily =34
+                    Left =113
+                    Top =170
+                    Width =4356
+                    Name ="DescFascia"
+                    ControlSource ="DescFascia"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =468
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    DecimalPlaces =0
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =6179
+                    Top =56
+                    Width =1027
+                    Height =340
+                    TabIndex =10
+                    Name ="NumGare"
+                    ControlSource ="NumGare"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =0
+                    TextFontFamily =34
+                    Left =7596
+                    Top =56
+                    Width =681
+                    Height =340
+                    TabIndex =9
+                    Name ="Media"
+                    ControlSource ="Media"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =510
+                    Top =56
+                    Width =4263
+                    Height =340
+                    ColumnWidth =2580
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Format =">"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextFontFamily =34
+                    Left =2267
+                    Top =56
+                    Width =284
+                    Height =284
+                    TabIndex =1
+                    Name ="Piazzamento"
+                    ControlSource ="Piazzamento"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =4762
+                    Top =56
+                    Width =1417
+                    Height =340
+                    TabIndex =2
+                    Name ="Punteggio"
+                    ControlSource ="Punteggio"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =34
+                    Top =56
+                    Width =505
+                    Height =340
+                    TabIndex =3
+                    Name ="PiazzamentoTxt"
+                    ControlSource ="=[Piazzamento] & \")\""
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Top =453
+                    Width =10710
+                    Name ="Linea93"
+                End
+                Begin TextBox
+                    TextFontFamily =34
+                    Left =8617
+                    Top =56
+                    Width =450
+                    Height =340
+                    TabIndex =4
+                    Name ="Oro"
+                    ControlSource ="Oro"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextFontFamily =34
+                    Left =9184
+                    Top =56
+                    Width =450
+                    Height =340
+                    TabIndex =5
+                    Name ="Argento"
+                    ControlSource ="Argento"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TextFontFamily =34
+                    Left =9751
+                    Top =56
+                    Width =450
+                    Height =340
+                    TabIndex =6
+                    Name ="Bronzo"
+                    ControlSource ="Bronzo"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =6179
+                    Top =56
+                    Width =1027
+                    Height =340
+                    TabIndex =7
+                    Name ="PunteggioGare"
+                    ControlSource ="PunteggioGare"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    TextFontFamily =34
+                    Left =7596
+                    Top =56
+                    Width =681
+                    Height =340
+                    TabIndex =8
+                    Name ="NumAtleti"
+                    ControlSource ="NumAtleti"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièDiPaginaPagina"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =15
+            Name ="PièPaginaReport4"
+            Begin
+                Begin Line
+                    Width =10710
+                    Name ="Linea92"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificaStagionale.cls"

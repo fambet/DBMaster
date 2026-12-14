@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempoBaseStaffette",
+    "Connect": ";DATABASE=rel:TabelleTempiFin.mdb",
+    "SourceTableName": "TempoBaseStaffette",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Gara], [IdVasca], [IdCategoria], [Sesso]"
+  }
+}

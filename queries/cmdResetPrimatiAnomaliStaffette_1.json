@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdResetPrimatiAnomaliStaffette_1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -5,
+        "top": 186,
+        "right": 1278,
+        "bottom": 537
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1276,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "StaffetteResetRecordAnomali",
+          "Alias": "",
+          "Left": 216,
+          "Top": 6,
+          "Right": 338,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 376,
+          "Top": 6,
+          "Right": 472,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

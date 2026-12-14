@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportOnlineCancIscrizioniEsistenti"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 413
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 168
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 164,
+          "Bottom": 122,
+          "ScrollTop": 55
+        },
+        {
+          "Name": "CodiciAtletiTemp",
+          "Alias": "",
+          "Left": 218,
+          "Top": 11,
+          "Right": 359,
+          "Bottom": 82,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,530 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    PageHeader =1
+    DateGrouping =1
+    GridY =10
+    Width =10681
+    ItemSuffix =181
+    Left =345
+    Top =90
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x30eccd465a27e340
+    End
+    RecordSource ="qryStampaIscrittiPerSocietà"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Rectangle
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="IdLocalità"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Straniera"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="DescNazione"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            ControlSource ="Società"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Turno"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="GaraNum"
+        End
+        Begin BreakLevel
+            ControlSource ="OrdineTempoIscrizione"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            Height =396
+            Name ="IntestazioneReport"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo176"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo177"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+            End
+        End
+        Begin PageHeader
+            Height =340
+            Name ="IntestazionePagina0"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Campo92"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Campo93"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =7766
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo5"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1367
+                    Top =56
+                    Width =7936
+                    Height =1086
+                    FontSize =14
+                    FontWeight =700
+                    Name ="Testo62"
+                    ControlSource ="DescLocalità"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    BorderWidth =1
+                    Left =170
+                    Top =5896
+                    Width =10428
+                    Name ="Linea91"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =2551
+                    Top =1644
+                    Width =5715
+                    Height =3405
+                    Name ="Immagine96"
+                    Picture ="LogoProgramma.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =56
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaDs"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =113
+                    Top =56
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaSn"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =113
+                    Top =5272
+                    Width =10470
+                    Height =480
+                    FontSize =18
+                    Name ="Etichetta57"
+                    Caption ="ISCRIZIONI PER SOCIETA'"
+                    FontName ="Arial"
+                End
+                Begin Subform
+                    Left =167
+                    Top =6066
+                    Width =10317
+                    Height =1675
+                    TabIndex =1
+                    Name ="IscrizionePerSocietaRiepilogo"
+                    SourceObject ="Report.IscrizionePerSocietaRiepilogo"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =0
+            BreakLevel =1
+            Name ="IntestazioneGruppo0"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =0
+            BreakLevel =2
+            Name ="IntestazioneGruppo2"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            ForceNewPage =1
+            Height =793
+            BreakLevel =3
+            Name ="IntestazioneGruppo3"
+            Begin
+                Begin TextBox
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextFontFamily =34
+                    Left =56
+                    Top =340
+                    Width =4705
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    Name ="Testo175"
+                    ControlSource ="Società"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =2
+                    Width =10614
+                    Height =233
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="Testo133"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],\"Page \" & [Page],\"Pagina \" & [P"
+                        "age]) & IIf([società] Is Not Null,\" --- \" & [Società],\"\")"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            BreakLevel =4
+            Name ="IntestazioneGruppo1"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =623
+            BreakLevel =5
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo4"
+            Begin
+                Begin Line
+                    Left =56
+                    Top =113
+                    Width =10572
+                    Name ="Linea58"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    Left =56
+                    Top =170
+                    Width =6753
+                    Height =375
+                    FontSize =14
+                    FontWeight =700
+                    Name ="TitoloGaraTxt"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[TitoloGaraEng] & IIf([OrdineGara]>"
+                        "1,\" ____continue\",\"\"),[TitoloGara] & IIf([OrdineGara]>1,\" ____continua\",\""
+                        "\"))"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =8791
+                    Top =260
+                    Width =1878
+                    Height =285
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="GaraTurno"
+                    ControlSource ="GaraTurno"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    Left =9581
+                    Top =170
+                    Width =645
+                    Height =180
+                    Name ="Etichetta153"
+                    Caption ="Vasca"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    Left =6973
+                    Top =260
+                    Width =1758
+                    Height =285
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo154"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[Vasca],\"Vasca \" & [Vasca])"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =7823
+                    Width =801
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Titologara"
+                    ControlSource ="GaraTxtProgramma"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =6803
+                    Width =801
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="TitologaraEng"
+                    ControlSource ="GaraTxtProgrammaEng"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =341
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    RunningSum =1
+                    TextAlign =1
+                    Left =56
+                    Width =351
+                    Height =231
+                    FontSize =9
+                    Name ="OrdineGara"
+                    ControlSource ="=1"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    Left =1360
+                    Width =3461
+                    Height =231
+                    FontSize =9
+                    TabIndex =1
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8117
+                    Width =970
+                    Height =231
+                    FontSize =9
+                    TabIndex =2
+                    Name ="TempoIscrizioneTxt"
+                    ControlSource ="TempoIscrizioneTxt"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =6189
+                    Width =515
+                    Height =231
+                    FontSize =9
+                    TabIndex =3
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4997
+                    Width =395
+                    Height =231
+                    FontSize =9
+                    TabIndex =4
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =5509
+                    Width =560
+                    Height =231
+                    FontSize =9
+                    TabIndex =5
+                    Name ="DescCategoria2"
+                    ControlSource ="DescCategoria"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    Left =7153
+                    Width =621
+                    Height =231
+                    FontSize =9
+                    TabIndex =6
+                    Name ="Nazione"
+                    ControlSource ="Nazione"
+                End
+                Begin TextBox
+                    OverlapFlags =4
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =453
+                    Width =621
+                    Height =231
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="Registrazione"
+                    ControlSource ="Registrazione"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            ForceNewPage =2
+            Height =495
+            BreakLevel =3
+            OnFormat ="[Event Procedure]"
+            Name ="PièDiPaginaGruppo0"
+            Begin
+                Begin TextBox
+                    FontUnderline = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =60
+                    Top =180
+                    Width =10590
+                    Height =315
+                    FontSize =11
+                    FontWeight =700
+                    Name ="Testo178"
+                    ControlSource ="=\"Totale Iscritti \" & [Tot] & \" ---- per un totale di  \" & [TotPG] & \" Gare"
+                        "\""
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =6570
+                    Top =30
+                    Width =411
+                    ColumnWidth =450
+                    TabIndex =1
+                    Name ="Tot"
+                    ControlSource ="Tot"
+                    Format ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =7125
+                    Top =60
+                    Width =591
+                    ColumnWidth =735
+                    TabIndex =2
+                    Name ="TotPG"
+                    ControlSource ="TotPG"
+                End
+                Begin Line
+                    OldBorderStyle =3
+                    BorderWidth =1
+                    BorderLineStyle =2
+                    Top =105
+                    Width =10428
+                    Name ="Linea179"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièPaginaPagina2"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            Height =0
+            Name ="PièDiPaginaReport"
+        End
+    End
+End
+CodeBehindForm
+' See "IscrizioniPerSocietà.cls"

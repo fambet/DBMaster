@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCancStaffetteOnLine"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1042,
+        "bottom": 429
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 966,
+        "bottom": 180
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 109,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAccodaEsp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "AnnoRif": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 2505,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -257,
+        "top": 121,
+        "right": 966,
+        "bottom": 593
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1191,
+        "bottom": 275
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 43,
+          "Top": 82,
+          "Right": 139,
+          "Bottom": 170,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 366,
+          "Top": 10,
+          "Right": 481,
+          "Bottom": 128,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 221,
+          "Top": 130,
+          "Right": 317,
+          "Bottom": 248,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 591,
+          "Top": 122,
+          "Right": 716,
+          "Bottom": 240,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 785,
+          "Top": 88,
+          "Right": 881,
+          "Bottom": 206,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 925,
+          "Top": 85,
+          "Right": 1021,
+          "Bottom": 203,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 368,
+          "Top": 136,
+          "Right": 464,
+          "Bottom": 254,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

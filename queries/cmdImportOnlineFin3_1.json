@@ -1,0 +1,71 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportOnlineFin3_1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "ImportOnlineNew.Societa": {
+        "ColumnWidth": 3060,
+        "AggregateType": -1
+      },
+      "Società.IntestazioneRicevute": {
+        "ColumnWidth": 3060,
+        "AggregateType": -1
+      },
+      "Società.Societa": {
+        "ColumnWidth": 3060,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 21,
+        "top": 2,
+        "right": 1261,
+        "bottom": 324
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportOnlineNew",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 441,
+          "Bottom": 122,
+          "ScrollTop": 9
+        }
+      ]
+    }
+  }
+}

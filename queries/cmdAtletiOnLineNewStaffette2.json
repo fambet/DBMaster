@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAtletiOnLineNewStaffette2"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 58,
+        "right": 1230,
+        "bottom": 382
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1139,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 340,
+          "Top": 6,
+          "Right": 436,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryAtletiOnLineNewStaffette2",
+          "Alias": "",
+          "Left": 474,
+          "Top": 6,
+          "Right": 679,
+          "Bottom": 109,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

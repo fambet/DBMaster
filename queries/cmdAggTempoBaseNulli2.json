@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggTempoBaseNulli2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 20,
+        "top": 40,
+        "right": 1260,
+        "bottom": 516
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 284
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempoBase",
+          "Alias": "",
+          "Left": 88,
+          "Top": 3,
+          "Right": 209,
+          "Bottom": 209,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempoBaseXls",
+          "Alias": "",
+          "Left": 387,
+          "Top": 5,
+          "Right": 510,
+          "Bottom": 199,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

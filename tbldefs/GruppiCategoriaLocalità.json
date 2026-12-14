@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "GruppiCategoriaLocalità",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "GruppiCategoriaLocalità",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità], [GruppoCategoria]"
+  }
+}

@@ -1,0 +1,94 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggioTabellare"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Espr1": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 33,
+        "top": 16,
+        "right": 1221,
+        "bottom": 546
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1173,
+        "bottom": 352
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempoBase",
+          "Alias": "",
+          "Left": 487,
+          "Top": 12,
+          "Right": 583,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 32,
+          "Top": 65,
+          "Right": 128,
+          "Bottom": 211,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 171,
+          "Top": 149,
+          "Right": 267,
+          "Bottom": 265,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 166,
+          "Top": 6,
+          "Right": 262,
+          "Bottom": 122,
+          "ScrollTop": 14
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 307,
+          "Top": 155,
+          "Right": 403,
+          "Bottom": 271,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

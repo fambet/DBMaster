@@ -1,0 +1,52 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiSocietàUP2"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 1,
+    "Columns": {
+      "QryRisultati.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "QryRisultati.CodSocietà": {
+        "ColumnWidth": 1245,
+        "AggregateType": -1
+      },
+      "QryRisultati.IdLocalità": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "QryRisultati.Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "QryRisultati.Società": {
+        "ColumnWidth": 2250,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -124,
+        "top": 39,
+        "right": 1019,
+        "bottom": 363
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1111,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

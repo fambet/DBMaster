@@ -1,0 +1,64 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCategorie"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Categorie.AnnoNascita": {
+        "ColumnWidth": 1590,
+        "AggregateType": -1
+      },
+      "Categorie.ClassificaPerAnno": {
+        "ColumnWidth": 2085,
+        "AggregateType": -1
+      },
+      "Categorie.DescClassificaPerAnno": {
+        "ColumnWidth": 2445,
+        "AggregateType": -1
+      },
+      "Categorie.Età": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Categorie.Sesso": {
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      },
+      "Categorie.TipoAtleta": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 55,
+        "top": 18,
+        "right": 805,
+        "bottom": 620
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 864,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 186,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

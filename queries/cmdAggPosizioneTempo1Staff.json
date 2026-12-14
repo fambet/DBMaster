@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPosizioneTempo1Staff"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 199,
+        "top": 13,
+        "right": 918,
+        "bottom": 384
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 704,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "qryMeetingIscrizioniAggBattStaff",
+          "Alias": "",
+          "Left": 259,
+          "Top": 6,
+          "Right": 511,
+          "Bottom": 122,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 178,
+          "Bottom": 77,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

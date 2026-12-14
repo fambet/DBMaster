@@ -1,0 +1,9 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryPTInizioGara"
+  },
+  "Items": {
+    "QueryType": 0
+  }
+}

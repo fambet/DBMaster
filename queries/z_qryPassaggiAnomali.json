@@ -1,0 +1,59 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "z_qryPassaggiAnomali"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Passaggi.Registrazione": {
+        "ColumnWidth": 1680,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1071,
+        "bottom": 628
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1047,
+        "bottom": 257
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 702,
+          "Top": 12,
+          "Right": 846,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 404,
+          "Top": 44,
+          "Right": 548,
+          "Bottom": 188,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

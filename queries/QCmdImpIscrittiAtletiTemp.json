@@ -1,0 +1,63 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdImpIscrittiAtletiTemp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "ImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2985,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 202,
+        "top": 27,
+        "right": 1122,
+        "bottom": 397
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 905,
+        "bottom": 192
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 243,
+          "Top": 4,
+          "Right": 365,
+          "Bottom": 135,
+          "ScrollTop": 40
+        },
+        {
+          "Name": "QryAtletiDoppi",
+          "Alias": "",
+          "Left": 468,
+          "Top": 6,
+          "Right": 608,
+          "Bottom": 137,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

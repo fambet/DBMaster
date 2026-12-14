@@ -1,0 +1,93 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggiornaStaffettistiPerFedernuoto"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 14,
+        "right": 1258,
+        "bottom": 507
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 315
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 285,
+          "Top": 17,
+          "Right": 422,
+          "Bottom": 193,
+          "ScrollTop": 115
+        },
+        {
+          "Name": "EsportazioneCsv",
+          "Alias": "",
+          "Left": 708,
+          "Top": 5,
+          "Right": 865,
+          "Bottom": 286,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 161,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 37,
+          "Top": 141,
+          "Right": 167,
+          "Bottom": 257,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 551,
+          "Top": 10,
+          "Right": 668,
+          "Bottom": 126,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 552,
+          "Top": 141,
+          "Right": 675,
+          "Bottom": 257,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

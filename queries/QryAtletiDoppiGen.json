@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAtletiDoppiGen"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 1002,
+        "bottom": 327
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 113,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 113,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

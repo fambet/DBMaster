@@ -1,0 +1,67 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggioTabellareGareSenzaPunti"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Espr1": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 167,
+        "top": 38,
+        "right": 1282,
+        "bottom": 570
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1100,
+        "bottom": 352
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 32,
+          "Top": 65,
+          "Right": 128,
+          "Bottom": 228,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 166,
+          "Top": 6,
+          "Right": 262,
+          "Bottom": 139,
+          "ScrollTop": 8
+        }
+      ]
+    }
+  }
+}

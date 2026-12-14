@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggNumRicevutaTemp"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -49,
+        "top": 74,
+        "right": 1233,
+        "bottom": 396
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1267,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "NumRicevutaTemp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 183,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 256,
+          "Top": 7,
+          "Right": 412,
+          "Bottom": 123,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

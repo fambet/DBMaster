@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdClassificaIndividuale_MiglioriPunteggi_GareAggiuntive"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 1258,
+        "bottom": 445
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ClassificaIndividualeFiltro",
+          "Alias": "",
+          "Left": 385,
+          "Top": 6,
+          "Right": 576,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

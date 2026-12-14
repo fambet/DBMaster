@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryAtletiDoppiSelezione"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "meetingatleti.AnnoNascita": {
+        "ColumnWidth": 1290,
+        "AggregateType": -1
+      },
+      "meetingatleti.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1258,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "meetingatleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

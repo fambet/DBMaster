@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPunteggioFinaStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "GareLocalità.IdGara": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdVasca": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 48,
+        "top": 28,
+        "right": 1153,
+        "bottom": 533
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1090,
+        "bottom": 325
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 488,
+          "Top": 7,
+          "Right": 584,
+          "Bottom": 245,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PuntiFina",
+          "Alias": "",
+          "Left": 326,
+          "Top": 81,
+          "Right": 422,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 148,
+          "Bottom": 229,
+          "ScrollTop": 33
+        }
+      ]
+    }
+  }
+}

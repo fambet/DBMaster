@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryIscrizioniOnLineAtleta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 134,
+        "top": 116,
+        "right": 1258,
+        "bottom": 464
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 170
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 310,
+          "Top": 12,
+          "Right": 406,
+          "Bottom": 113,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 503,
+          "Top": 10,
+          "Right": 599,
+          "Bottom": 111,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 176,
+          "Top": 8,
+          "Right": 272,
+          "Bottom": 124,
+          "ScrollTop": 4
+        }
+      ]
+    }
+  }
+}

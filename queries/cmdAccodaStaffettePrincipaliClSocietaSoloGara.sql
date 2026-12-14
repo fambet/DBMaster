@@ -1,0 +1,5 @@
+﻿INSERT INTO Staffette_Duplicate_AzzeraPunteggi
+SELECT
+  Staffette_ClassificaSocieta_Appoggio_SoloGara.*
+FROM
+  Staffette_ClassificaSocieta_Appoggio_SoloGara;

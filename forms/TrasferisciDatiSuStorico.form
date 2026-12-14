@@ -1,0 +1,405 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5045
+    DatasheetFontHeight =10
+    ItemSuffix =16
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x0945b9f71d3ee240
+    End
+    Caption ="Trasferimento risultati"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            FontItalic = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            BackColor =8421440
+            ForeColor =16777215
+            FontName ="Times New Roman"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            SpecialEffect =1
+            OldBorderStyle =0
+            LabelAlign =2
+            TextAlign =2
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1469
+            Height =300
+            LabelX =734
+            LabelY =-397
+            FontSize =10
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin FormHeader
+            Height =963
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =225
+                    Top =120
+                    Width =2100
+                    Height =735
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Testo12"
+                    Caption ="Trasferimento\015\012risultati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =165
+                    Top =120
+                    Width =2100
+                    Height =735
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo13"
+                    Caption ="Trasferimento\015\012risultati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =3514
+                    Top =170
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    Name ="Trasferisci"
+                    Caption ="Trasferisci"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad000000000000add0330880000330da ,
+                        0xa0330880000330add0330880000330daa0330000000330add0333333333330da ,
+                        0xa0330000000330add030fffffff030daa030fffcfff030add030ffcccff030da ,
+                        0xa030fffcccfdadadd030ffffcccacadaa000000daccccdaddadadadadacccada ,
+                        0xadadadadaccccdad
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Avvio Trasferimento Dati"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =4308
+                    Top =170
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    ForeColor =0
+                    Name ="Esci"
+                    Caption ="Pulsante32"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Esci"
+                End
+            End
+        End
+        Begin Section
+            Height =4705
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =2
+                    Left =963
+                    Top =510
+                    Width =3239
+                    Name ="Località"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Località].[IdLocalità], Format([Località],\">\") & \"_\" & Format([DataM"
+                        "anifestazione],\"dd_mm_yy\") AS LocalitàTxt FROM Località ORDER BY [Località].[D"
+                        "ataManifestazione]; "
+                    ColumnWidths ="0;1472"
+                    Begin
+                        Begin Label
+                            FontItalic = NotDefault
+                            OverlapFlags =85
+                            TextFontFamily =66
+                            Left =963
+                            Top =113
+                            Width =3239
+                            Height =315
+                            FontSize =9
+                            Name ="Etichetta5"
+                            Caption ="Trasferisci dati relativi a:"
+                            FontName ="Comic Sans MS"
+                        End
+                    End
+                End
+                Begin OptionGroup
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    Left =963
+                    Top =964
+                    Width =3242
+                    Height =1243
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="ResetLocalità"
+                    DefaultValue ="1"
+                    Begin
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =1077
+                            Top =1151
+                            OptionValue =1
+                            Name ="Opzione4"
+                            Begin
+                                Begin Label
+                                    FontItalic = NotDefault
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =66
+                                    Left =1307
+                                    Top =1123
+                                    Width =2655
+                                    Height =360
+                                    FontSize =9
+                                    ForeColor =0
+                                    Name ="Etichetta6"
+                                    Caption ="Mantieni anche dati correnti"
+                                    FontName ="Comic Sans MS"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =1077
+                            Top =1672
+                            OptionValue =2
+                            Name ="Opzione7"
+                            Begin
+                                Begin Label
+                                    FontItalic = NotDefault
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =66
+                                    Left =1307
+                                    Top =1644
+                                    Width =2655
+                                    Height =360
+                                    FontSize =9
+                                    ForeColor =0
+                                    Name ="Etichetta8"
+                                    Caption ="Reset Località dopo trasf."
+                                    FontName ="Comic Sans MS"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin OptionGroup
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    Left =963
+                    Top =2380
+                    Width =3242
+                    Height =1243
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="TrasferimentoDove"
+                    DefaultValue ="1"
+                    Begin
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =1149
+                            Top =2567
+                            OptionValue =1
+                            Name ="Opzione12"
+                            Begin
+                                Begin Label
+                                    FontItalic = NotDefault
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =66
+                                    Left =1379
+                                    Top =2539
+                                    Width =2655
+                                    Height =360
+                                    FontSize =9
+                                    ForeColor =0
+                                    Name ="Etichetta13"
+                                    Caption ="Trasf. su database storico"
+                                    FontName ="Comic Sans MS"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =1149
+                            Top =3088
+                            OptionValue =2
+                            Name ="Opzione14"
+                            Begin
+                                Begin Label
+                                    FontItalic = NotDefault
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =66
+                                    Left =1379
+                                    Top =3105
+                                    Width =2655
+                                    Height =360
+                                    FontSize =9
+                                    ForeColor =0
+                                    Name ="Etichetta15"
+                                    Caption ="Trasferisci su file"
+                                    FontName ="Comic Sans MS"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =170
+                    Top =4198
+                    Width =4757
+                    Height =300
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="NomeFileTxt"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    FontItalic = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =66
+                    Left =170
+                    Top =3855
+                    Width =4757
+                    Height =315
+                    FontSize =9
+                    Name ="LabelNomeFileTxt"
+                    Caption ="File utilizzato per il trasferimento dati"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "TrasferisciDatiSuStorico.cls"

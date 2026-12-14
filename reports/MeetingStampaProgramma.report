@@ -1,0 +1,1747 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10732
+    ItemSuffix =208
+    Left =690
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x6e339f2778a1e640
+    End
+    RecordSource ="qryStampaProgrammaTiming"
+    OnOpen ="[Event Procedure]"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Rectangle
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            OldBorderStyle =1
+            Width =4536
+            Height =2835
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            ControlSource ="Turno"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            KeepTogether =2
+            ControlSource ="GaraNum"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            KeepTogether =1
+            ControlSource ="SerieCronoStampa"
+        End
+        Begin BreakLevel
+            ControlSource ="Ordine"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="IntestazioneReport3"
+        End
+        Begin PageHeader
+            Height =240
+            Name ="IntestazionePagina0"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =8159
+                    Width =2556
+                    Height =240
+                    FontSize =8
+                    Name ="Testo202"
+                    ControlSource ="=IIf(([Page]>1),\"Pagina \" & [Page],\"\")"
+                    FontName ="Tahoma"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =14626
+            Name ="IntestazioneGruppo1"
+            Begin
+                Begin Rectangle
+                    SpecialEffect =4
+                    BorderWidth =3
+                    Left =793
+                    Top =10941
+                    Width =9013
+                    Height =2421
+                    Name ="Casella92"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =9297
+                    Top =3232
+                    Width =696
+                    Height =171
+                    Name ="Periodo"
+                    ControlSource ="Periodo"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =56
+                    Top =8503
+                    Width =10470
+                    Height =630
+                    FontSize =16
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="IntestazionePeriodo"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[DataI] & \" - Events Turn #\" & [T"
+                        "urno] & \" \" & IIf([Periodo]=\"M\",\"Morning\",IIf([Periodo]=\"P\",\"Afternoon\""
+                        ",\"Evening\")),[DataI] & \" - Gare del Turno N.\" & [Turno] & \" \" & IIf([Perio"
+                        "do]=\"M\",\"Periodo di svolgimento  Mattino\",IIf([Periodo]=\"P\",\"Periodo di s"
+                        "volgimento  Pomeriggio\",\"Sera\")))"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =1
+                    Left =9297
+                    Top =2551
+                    Width =685
+                    Height =171
+                    TabIndex =2
+                    Name ="DataI"
+                    ControlSource ="DataI"
+                    Format ="Long Date"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1265
+                    Top =170
+                    Width =8041
+                    Height =1065
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Testo62"
+                    ControlSource ="DescLocalità"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =56
+                    Top =9694
+                    Width =10470
+                    Height =570
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Testo88"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],\"Swimming-Pool Open Time  \" & For"
+                        "mat([aperturaVasca],\"hh\\:nn\") & \"  ---   Start Events  \" & Format([InizioGa"
+                        "re],\"hh\\:nn\"),\"Apertura Vasca ore  \" & Format([aperturaVasca],\"hh\\:nn\") "
+                        "& \"  ---   Inizio gare ore  \" & Format([InizioGare],\"hh\\:nn\"))"
+                    FontName ="Arial"
+                End
+                Begin Subform
+                    CanGrow = NotDefault
+                    OldBorderStyle =0
+                    Left =850
+                    Top =10998
+                    Width =8768
+                    Height =2207
+                    TabIndex =5
+                    Name ="GareLocalità"
+                    SourceObject ="Report.GareLocalità"
+                    LinkChildFields ="Turno"
+                    LinkMasterFields ="Turno"
+                End
+                Begin Line
+                    BorderWidth =1
+                    Left =106
+                    Top =7426
+                    Width =10428
+                    Name ="Linea91"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =9240
+                    Top =3572
+                    Width =696
+                    Height =171
+                    TabIndex =6
+                    Name ="Turno"
+                    ControlSource ="Turno"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =2551
+                    Top =3401
+                    Width =5715
+                    Height =3405
+                    Name ="Immagine96"
+                    Picture ="C:\\Master\\LogoProgramma.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9524
+                    Top =170
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaDs"
+                    Picture ="C:\\Master\\LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =56
+                    Top =170
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaSn"
+                    Picture ="C:\\Master\\LogoStampaSn.jpg"
+                End
+                Begin Subform
+                    OldBorderStyle =0
+                    Left =56
+                    Top =14286
+                    Width =10651
+                    Height =213
+                    TabIndex =7
+                    Name ="SocietàIscritte"
+                    SourceObject ="Report.SocietàIscritte"
+                    LinkChildFields ="Turno"
+                    LinkMasterFields ="Turno"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =56
+                    Top =9241
+                    Width =10470
+                    Height =270
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="TitoloTurno"
+                    ControlSource ="Titolo"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =56
+                    Top =7823
+                    Width =10470
+                    Height =480
+                    FontSize =16
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="LabelProgrammaGare"
+                    FontName ="Arial"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =3344
+                    Top =1417
+                    Width =4080
+                    Height =1200
+                    Name ="Immagine176"
+                    Picture ="C:\\Master\\LogoStampaCen.jpg"
+                End
+                Begin PageBreak
+                    Top =14173
+                    Name ="InterruzionePaginaElencoSocieta"
+                End
+                Begin PageBreak
+                    Top =14513
+                    Name ="InterruzionePagina180"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =783
+                    Top =13549
+                    Width =9090
+                    Height =285
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =10
+                    Name ="Note"
+                    ControlSource ="Note"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =1020
+            BreakLevel =1
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo4"
+            Begin
+                Begin TextBox
+                    FontItalic = NotDefault
+                    TextFontFamily =49
+                    Left =56
+                    Top =226
+                    Width =6753
+                    Height =375
+                    FontSize =14
+                    FontWeight =700
+                    Name ="TitoloGaraTxt"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[TitoloGaraEng] & IIf([OrdineGara]>"
+                        "1,\" ____continua\",\"\"),[TitoloGara] & IIf([OrdineGara]>1,\" ____continua\",\""
+                        "\"))"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =8791
+                    Top =260
+                    Width =1803
+                    Height =285
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="GaraTurno"
+                    ControlSource ="GaraTurno"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    Left =6973
+                    Top =260
+                    Width =1758
+                    Height =285
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Testo187"
+                    ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[Vasca],\"Vasca \" & [Vasca])"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =4251
+                    Top =226
+                    Width =801
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Titologara"
+                    ControlSource ="GaraTxtProgramma"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =5442
+                    Top =226
+                    Width =801
+                    FontWeight =700
+                    TabIndex =5
+                    Name ="TitologaraEng"
+                    ControlSource ="GaraTxtProgrammaEng"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =1757
+                    Top =226
+                    Width =801
+                    Height =291
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="Staffetta"
+                    ControlSource ="Staffetta"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =9297
+                    Top =339
+                    Width =645
+                    Height =180
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Vasca"
+                    ControlSource ="Vasca"
+                End
+                Begin Label
+                    Width =10590
+                    Height =177
+                    FontWeight =400
+                    Name ="Etichetta194"
+                    Caption ="--------------------------------------------------------------------------------"
+                        "--------------------------------------------------------------------------------"
+                        "---------------"
+                End
+                Begin Label
+                    Top =793
+                    Width =10590
+                    Height =177
+                    FontWeight =400
+                    Name ="Testo193"
+                    Caption ="--------------------------------------------------------------------------------"
+                        "--------------------------------------------------------------------------------"
+                        "--------------"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    IMESentenceMode =3
+                    Left =4932
+                    Top =566
+                    Width =5800
+                    Height =245
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="txtInizioBloccoPT"
+                    ControlSource ="=IIf(IsNull([OraInizioGaraPT]),\"\",\"Inizio previsto \" & Format([OraInizioGara"
+                        "PT],\"hh:nn\")) & IIf(IsNull([OraFineGaraPT]),\"\",\"   Fine prevista \" & Forma"
+                        "t([OraFineGaraPT],\"hh:nn\"))"
+                End
+            End
+        End
+        Begin BreakHeader
+            CanGrow = NotDefault
+            CanShrink = NotDefault
+            Height =0
+            BreakLevel =2
+            Name ="IntestazioneGruppo0"
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            CanShrink = NotDefault
+            Height =457
+            OnFormat ="[Event Procedure]"
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextFontFamily =49
+                    Left =453
+                    Width =3910
+                    Height =231
+                    FontSize =9
+                    TabIndex =11
+                    Name ="AtletaStaffetta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    CanGrow = NotDefault
+                    CanShrink = NotDefault
+                    TextFontFamily =49
+                    IMESentenceMode =3
+                    Left =566
+                    Top =226
+                    Width =10086
+                    Height =231
+                    FontSize =9
+                    TabIndex =12
+                    Name ="AtletiStaffetta"
+                    ControlSource ="AtletiStaffetta"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =4818
+                    Width =1190
+                    Height =231
+                    FontSize =9
+                    TabIndex =10
+                    Name ="DescCategoriaStaffetta"
+                    ControlSource ="DescCategoria"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    RunningSum =1
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =737
+                    Top =113
+                    Width =381
+                    Height =231
+                    FontSize =9
+                    Name ="OrdineGara"
+                    ControlSource ="=1"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextFontFamily =49
+                    Left =1487
+                    Width =2891
+                    Height =231
+                    FontSize =9
+                    TabIndex =1
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextFontFamily =49
+                    Left =5889
+                    Width =3190
+                    Height =231
+                    FontSize =9
+                    TabIndex =2
+                    Name ="Società"
+                    ControlSource ="Società"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =49
+                    Left =9655
+                    Width =895
+                    Height =231
+                    FontSize =9
+                    TabIndex =3
+                    Name ="TempoIscrizioneTxt"
+                    ControlSource ="TempoIscrizioneTxt"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =49
+                    Left =5385
+                    Width =515
+                    Height =231
+                    FontSize =9
+                    TabIndex =4
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =456
+                    Width =1041
+                    Height =231
+                    FontSize =9
+                    TabIndex =5
+                    Name ="ColonnaCodiceAtleta"
+                    ControlSource ="CodiceAtletaProgramma"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =49
+                    Left =4422
+                    Width =395
+                    Height =231
+                    FontSize =9
+                    TabIndex =6
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    Format =">"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =4829
+                    Width =545
+                    Height =231
+                    FontSize =9
+                    TabIndex =7
+                    Name ="DescCategoria2"
+                    ControlSource ="DescCategoria"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    TextFontFamily =49
+                    Left =9070
+                    Width =561
+                    Height =231
+                    FontSize =9
+                    TabIndex =8
+                    Name ="Nazione"
+                    ControlSource ="Nazione"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextFontFamily =49
+                    Left =7823
+                    Width =456
+                    Height =231
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="Veterano"
+                    ControlSource ="Veterano"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =2154
+                    Width =381
+                    Height =231
+                    FontSize =9
+                    TabIndex =13
+                    Name ="Corsia"
+                    ControlSource ="Corsia"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =49
+                    Width =381
+                    Height =231
+                    FontSize =9
+                    TabIndex =14
+                    Name ="Ordine"
+                    ControlSource ="Ordine"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =1
+                    TextFontFamily =49
+                    Left =2777
+                    Width =381
+                    Height =231
+                    FontSize =9
+                    TabIndex =15
+                    Name ="OrdineTempoIscrizione"
+                    ControlSource ="OrdineTempoIscrizione"
+                    FontName ="Courier New"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            CanShrink = NotDefault
+            Height =340
+            BreakLevel =2
+            Name ="PièDiPaginaGruppo2"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =49
+                    Top =56
+                    Width =10651
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo169"
+                    ControlSource ="=\"Serie \" & [Batteria] & \" (\" & [SerieCrono] & \")\" & IIf(IsNull([OraInizio"
+                        "SeriePT]),\"\",\"   Inizio previsto \" & Format([OraInizioSeriePT],\"hh:nn\")) &"
+                        " IIf(IsNull([OraMinFineBatteria]),\"\",\"   Fine prevista \" & Format([OraMinFin"
+                        "eBatteria],\"hh:nn\"))"
+                    FontName ="Courier New"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =7993
+                    Top =113
+                    Width =1251
+                    Height =171
+                    TabIndex =1
+                    Name ="OraMinFineBatteria"
+                    ControlSource ="OraMinFineBatteria"
+                    Format ="Short Time"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =0
+            OnFormat ="[Event Procedure]"
+            Name ="PièDiPaginaGruppo1"
+        End
+        Begin PageFooter
+            Height =566
+            Name ="PièPaginaPagina2"
+            Begin
+                Begin UnboundObjectFrame
+                    Locked = NotDefault
+                    SizeMode =1
+                    OldBorderStyle =0
+                    Left =56
+                    Top =56
+                    Width =10488
+                    Height =454
+                    Name ="FondoPaginaUispNazionale"
+                    OleData = Begin
+                        0x005a0000d0cf11e0a1b11ae1000000000000000000000000000000003e000300 ,
+                        0xfeff090006000000000000000000000001000000010000000000000000100000 ,
+                        0x0200000001000000feffffff0000000000000000ffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xfffffffffdffffff2a000000feffffff0400000005000000060000002b000000 ,
+                        0x08000000090000000a0000000b0000000c0000000d0000000e0000000f000000 ,
+                        0x1000000011000000120000001300000014000000150000001600000017000000 ,
+                        0xfeffffff190000001a0000001b0000001c0000001d0000001e0000001f000000 ,
+                        0x2000000021000000220000002300000024000000250000002600000027000000 ,
+                        0x2800000029000000fefffffffefffffffeffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffff52006f006f007400200045006e007400720079000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000016000500ffffffffffffffff020000000003000000000000c0000000 ,
+                        0x00000046000000000000000000000000006019f86e86dd010300000040080000 ,
+                        0x0000000001004f006c0065000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000a000201ffffffffffffffffffffffff000000000000000000000000 ,
+                        0x00000000000000000000000000000000000000000000000000000000f7070000 ,
+                        0x0000000002004f006c0065005000720065007300300030003000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x00000000180002010100000003000000ffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000700000088210000 ,
+                        0x0000000002004f006c0065005000720065007300300030003100000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000018000201ffffffff04000000ffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000001800000006220000 ,
+                        0x0000000001000000020000000300000004000000050000000600000007000000 ,
+                        0x08000000090000000a0000000b0000000c0000000d0000000e0000000f000000 ,
+                        0x1000000011000000120000001300000014000000150000001600000017000000 ,
+                        0x18000000190000001a0000001b0000001c0000001d0000001e0000001f000000 ,
+                        0xfefffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ,
+                        0xffffffff01000002000000000100000000000000000000005c00000003030000 ,
+                        0x00000000c00000000000004602002600000044424d656574696e675c4d6f6465 ,
+                        0x6c6c695c466f6e646f506167696e61556973702e646f6300ffffadde00000000 ,
+                        0x0000000000000000000000000000000000000000530700000303000000000000 ,
+                        0xc0000000000000460000300000005c5c4c6170746f702d66616d6265745c635c ,
+                        0x44424d4545547e315c4d6f64656c6c695c464f4e444f507e312e444f43001100 ,
+                        0xadde0000000000000000000000000000000000000000ed0600006e0000000300 ,
+                        0x5c005c004c006100700074006f0070002d00660061006d006200650074005c00 ,
+                        0x63005c00440042004d0065006500740069006e0067005c004d006f0064006500 ,
+                        0x6c006c0069005c0046006f006e0064006f0050006100670069006e0061005500 ,
+                        0x6900730070002e0064006f0063007306000005004c0000000114020000000000 ,
+                        0xc00000000000004682020000200000009bcdab1bb214da0103fcb3d75f42da01 ,
+                        0x002f43e63b54cf01006400000000000001000000000000000000000000000000 ,
+                        0x680000001c0000000200000000000000000000001c0000004200000026000000 ,
+                        0x020000001400000000000000000002005c5c4c4150544f502d46414d4245545c ,
+                        0x430044424d656574696e675c4d6f64656c6c695c466f6e646f506167696e6155 ,
+                        0x6973702e646f630028000000090000a01c00000031535053e28a5846bc4c3843 ,
+                        0xbbfc139326986dce00000000000000001f0200000c0000a014001f580d1a2cf0 ,
+                        0x21be504388b07367fc96ef3cbb000000b500bbaf933ba7000400000000004900 ,
+                        0x00003153505330f125b7ef471a10a5f102608c9eebac2d0000000a000000001f ,
+                        0x0000000e0000004c006100700074006f0070002d00660061006d006200650074 ,
+                        0x000000000000002d000000315350533aa4bddeb337834391e74498da2995ab11 ,
+                        0x00000003000000001300000000000000000000002d000000315350537343e50a ,
+                        0xbe43ad4f85e469dc8633986e110000000b000000000b000000ffff0000000000 ,
+                        0x000000000000002c00c301c55c5c4c6170746f702d66616d6265745c63004d69 ,
+                        0x63726f736f6674204e6574776f726b0000020058003100003000002858219611 ,
+                        0x0044424d4545547e310000400008000400efbe6b571c7a295855342a000000a7 ,
+                        0x800000000009000000000000000000000000000000440042004d006500650074 ,
+                        0x0069006e0067000000180052003100004000002758fa7610004d6f64656c6c69 ,
+                        0x003c0008000400efbe6b571d7a295855342a0000003a81000000000700000000 ,
+                        0x00000000000000000000004d006f00640065006c006c00690000001600700032 ,
+                        0x00006400008944adac2000464f4e444f507e312e444f430000540008000400ef ,
+                        0xbe6b571d7a2858fc922a0000004d810000000008000000000000000000000000 ,
+                        0x00000046006f006e0064006f0050006100670069006e00610055006900730070 ,
+                        0x002e0064006f00630000001c00000014030000010000a05c5c4c6170746f702d ,
+                        0x66616d6265745c635c44424d656574696e675c4d6f64656c6c695c466f6e646f ,
+                        0x506167696e61556973702e646f63000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000005c005c004c ,
+                        0x006100700074006f0070002d00660061006d006200650074005c0063005c0044 ,
+                        0x0042004d0065006500740069006e0067005c004d006f00640065006c006c0069 ,
+                        0x005c0046006f006e0064006f0050006100670069006e00610055006900730070 ,
+                        0x002e0064006f0063000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x00000060000000030000a058000000000000006c6170746f702d66616d626574 ,
+                        0x00000090b298225ab30d419a1a763906ead5da68d0ab9941abee11aa2e3052cb ,
+                        0x47bb6090b298225ab30d419a1a763906ead5da68d0ab9941abee11aa2e3052cb ,
+                        0x47bb6000000000ffffffff0609020000000000c00000000000004600000000ff ,
+                        0xffffffa0c230ecc542da01a0c230ecc542da01002f43e63b54cf010000000000 ,
+                        0x00000000ffffffff030000000400000001000000ffffffff0200000000000000 ,
+                        0x6a420000d90200001a2100000100090000038d1000000400760c00000000760c ,
+                        0x000026060f00e218574d46430100000000000100a99b0000000001000000c018 ,
+                        0x000000000000c0180000010000006c0000003100000000000000150500003800 ,
+                        0x0000000000000000000069420000d802000020454d4600000100c01800004300 ,
+                        0x00000400000000000000000000000000000076060000eb080000d20000002201 ,
+                        0x00000000000000000000000000008a340300956c0400160000000c0000001800 ,
+                        0x00000a00000010000000000000000000000009000000100000003b0500003900 ,
+                        0x0000520000007001000001000000e4ffffff000000000000000000000000bc02 ,
+                        0x0000000000000740002241007200690061006c0020004e006100720072006f00 ,
+                        0x7700000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000041269001000000000000 ,
+                        0x000000000000870200000008000000000000000000009f000000000000004100 ,
+                        0x7200690061006c00200000006100720072006f007700000000000000000068ac ,
+                        0x4e030000000055f78477a8da120068ac4e030000000060da1200aab4023060da ,
+                        0x12004c3eaf3078da12006476000800000000250000000c000000010000005200 ,
+                        0x00007001000002000000dfffffff000000000000000000000000900100000000 ,
+                        0x000007400012540069006d006500730020004e0065007700200052006f006d00 ,
+                        0x61006e0000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000000000000000000000000000000000000000000000000000000cb30 ,
+                        0x093000000000000000005cbbae30083109304716900100000000000000000000 ,
+                        0x0000ff3a00e0417800c00900000000000000ff01000000000000540069006d00 ,
+                        0x650073002000000065007700200052006f006d0061006e000000060000000600 ,
+                        0x0000bd2d093050bbae30781e2d000000000060da1200aab4023060da12004c3e ,
+                        0xaf3078da12006476000800000000250000000c00000002000000120000000c00 ,
+                        0x000001000000250000000c00000001000000180000000c000000007934025400 ,
+                        0x00006c00000058010000000000008f0100001e00000001000000d6244b41c93d ,
+                        0x4b415801000018000000050000004c0000000400000000000000000000003b05 ,
+                        0x0000390000005800000055006900730070002000030011000000060000000d00 ,
+                        0x00000e0000000600000054000000540000009001000000000000970100001e00 ,
+                        0x000001000000d6244b41c93d4b419001000018000000010000004c0000000400 ,
+                        0x000000000000000000003b05000039000000500000002d000300080000005400 ,
+                        0x0000140100009801000000000000e30200001e00000001000000d6244b41c93d ,
+                        0x4b419801000018000000210000004c0000000400000000000000000000003b05 ,
+                        0x00003900000090000000200055006e0069006f006e0065002000490074006100 ,
+                        0x6c00690061006e0061002000530070006f007200740020005000650072002000 ,
+                        0x740075007400740069002000000006000000110000000e000000060000000e00 ,
+                        0x00000e0000000d0000000600000006000000080000000d000000060000000600 ,
+                        0x00000d0000000e0000000d000000060000000f0000000e0000000e0000000800 ,
+                        0x000008000000060000000f0000000d0000000900000006000000080000000e00 ,
+                        0x0000070000000800000006000000060000005400000054000000e40200000000 ,
+                        0x0000eb0200001e00000001000000d6244b41c93d4b41e4020000180000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002d00 ,
+                        0x0000080000005400000070000000ec020000000000002d0300001e0000000100 ,
+                        0x0000d6244b41c93d4b41ec02000018000000060000004c000000040000000000 ,
+                        0x0000000000003b050000390000005800000020004c0065006700610020000600 ,
+                        0x00000e0000000d0000000e0000000d0000000600000054000000600000002e03 ,
+                        0x000000000000590300001e00000001000000d6244b41c93d4b412e0300001800 ,
+                        0x0000030000004c0000000400000000000000000000003b050000390000005400 ,
+                        0x00005200650067000400110000000d0000000e00000054000000640000005a03 ,
+                        0x000000000000870300001e00000001000000d6244b41c93d4b415a0300001800 ,
+                        0x0000040000004c0000000400000000000000000000003b050000390000005400 ,
+                        0x000069006f006e006100060000000e0000000d0000000d000000540000005800 ,
+                        0x000088030000000000009a0300001e00000001000000d6244b41c93d4b418803 ,
+                        0x000018000000020000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000006c006500060000000d00000054000000700000009b0300000000 ,
+                        0x0000e20300001e00000001000000d6244b41c93d4b419b030000180000000600 ,
+                        0x00004c0000000400000000000000000000003b05000039000000580000002000 ,
+                        0x4e0075006f0074006f0006000000110000000e0000000e000000070000000e00 ,
+                        0x0000250000000c00000002000000180000000c00000000000002540000005400 ,
+                        0x0000e303000000000000f00300001f00000001000000d6244b41c93d4b41e303 ,
+                        0x000018000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x000050000000200009000e000000520000007001000003000000eaffffff0000 ,
+                        0x0000000000000000000090010000000000000740002241007200690061006c00 ,
+                        0x20004e006100720072006f007700000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000412690010000000000000000000000008702000000080000000000000000 ,
+                        0x00009f0000000000000041007200690061006c00200000006100720072006f00 ,
+                        0x7700000000000000000060dd12005cda120001000000c4b8cc0170dd12000000 ,
+                        0x000060da1200aab4023060da12004c3eaf3078da120064760008000000002500 ,
+                        0x00000c00000003000000120000000c00000001000000180000000c0000000079 ,
+                        0x3402540000006c000000310000001f000000620000003800000001000000d624 ,
+                        0x4b41c93d4b413100000034000000050000004c00000004000000000000000000 ,
+                        0x00003b05000039000000580000003500300031003200360003000a0000000a00 ,
+                        0x00000a0000000a0000000a0000005400000054000000630000001f0000006700 ,
+                        0x00003800000001000000d6244b41c93d4b416300000034000000010000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000200000000500 ,
+                        0x00005400000078000000680000001f000000a40000003800000001000000d624 ,
+                        0x4b41c93d4b416800000034000000070000004c00000004000000000000000000 ,
+                        0x00003b050000390000005c00000046006900720065006e007a00650000000b00 ,
+                        0x000004000000060000000a0000000a000000090000000b000000540000005800 ,
+                        0x0000a50000001f000000af0000003800000001000000d6244b41c93d4b41a500 ,
+                        0x000034000000020000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000002000280005000000060000005400000058000000b00000001f00 ,
+                        0x0000bf0000003800000001000000d6244b41c93d4b41b0000000340000000200 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000004600 ,
+                        0x49000c000000040000005400000058000000c00000001f000000ca0000003800 ,
+                        0x000001000000d6244b41c93d4b41c000000034000000020000004c0000000400 ,
+                        0x000000000000000000003b050000390000005000000029002000060000000500 ,
+                        0x00005400000054000000cb0000001f000000d00000003800000001000000d624 ,
+                        0x4b41c93d4b41cb00000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002d00520306000000540000006c000000d100 ,
+                        0x00001f000000f50000003800000001000000d6244b41c93d4b41d10000003400 ,
+                        0x0000050000004c0000000400000000000000000000003b050000390000005800 ,
+                        0x0000200056006900610020000000050000000d000000040000000a0000000500 ,
+                        0x00005400000084000000f60000001f000000400100003800000001000000d624 ,
+                        0x4b41c93d4b41f600000034000000090000004c00000004000000000000000000 ,
+                        0x00003b050000390000006000000046002e00200042006f006300630068006900 ,
+                        0x00000b00000005000000050000000c0000000a00000009000000090000000a00 ,
+                        0x0000040000005400000058000000410100001f0000004b010000380000000100 ,
+                        0x0000d6244b41c93d4b414101000034000000020000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002c00200006000000050000005400 ,
+                        0x0000580000004c0100001f0000005f0100003800000001000000d6244b41c93d ,
+                        0x4b414c01000034000000020000004c0000000400000000000000000000003b05 ,
+                        0x00003900000050000000330032000a0000000a00000054000000540000006001 ,
+                        0x00001f000000640100003800000001000000d6244b41c93d4b41600100003400 ,
+                        0x0000010000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x000020000300050000005400000054000000650100001f0000006a0100003800 ,
+                        0x000001000000d6244b41c93d4b416501000034000000010000004c0000000400 ,
+                        0x000000000000000000003b05000039000000500000002d000400060000005400 ,
+                        0x0000940000006b0100001f000000cb0100003800000001000000d6244b41c93d ,
+                        0x4b416b010000340000000c0000004c0000000400000000000000000000003b05 ,
+                        0x000039000000640000002000540065006c002e0020002b00330039002e003000 ,
+                        0x3500050000000b0000000a0000000400000005000000050000000b0000000a00 ,
+                        0x00000a000000060000000a0000000a0000005400000054000000cc0100001f00 ,
+                        0x0000d50100003800000001000000d6244b41c93d4b41cc010000340000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000003500 ,
+                        0x70000a0000005400000054000000d60100001f000000da010000380000000100 ,
+                        0x0000d6244b41c93d4b41d601000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002e00450005000000540000007800 ,
+                        0x0000db0100001f000000210200003800000001000000d6244b41c93d4b41db01 ,
+                        0x000034000000070000004c0000000400000000000000000000003b0500003900 ,
+                        0x00005c000000300031003200350036003200330045000a0000000a0000000a00 ,
+                        0x00000b0000000a0000000a0000000a0000005400000054000000220200001f00 ,
+                        0x0000260200003800000001000000d6244b41c93d4b4122020000340000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002000 ,
+                        0x6700050000005400000054000000270200001f0000002c020000380000000100 ,
+                        0x0000d6244b41c93d4b412702000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002d00000006000000540000009400 ,
+                        0x00002d0200001f000000920200003800000001000000d6244b41c93d4b412d02 ,
+                        0x0000340000000c0000004c0000000400000000000000000000003b0500003900 ,
+                        0x00006400000020004600610078002e0020002b00330039002e00300035000500 ,
+                        0x00000b0000000a0000000900000006000000050000000b0000000a0000000a00 ,
+                        0x0000050000000a0000000a0000005400000054000000930200001f0000009c02 ,
+                        0x00003800000001000000d6244b41c93d4b419302000034000000010000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000350043000a00 ,
+                        0x000054000000540000009d0200001f000000a10200003800000001000000d624 ,
+                        0x4b41c93d4b419d02000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002e002000050000005400000078000000a202 ,
+                        0x00001f000000e80200003800000001000000d6244b41c93d4b41a20200003400 ,
+                        0x0000070000004c0000000400000000000000000000003b050000390000005c00 ,
+                        0x0000300031003200350036003200310059000a0000000a0000000b0000000a00 ,
+                        0x00000a0000000a0000000a0000005400000054000000e90200001f000000ed02 ,
+                        0x00003800000001000000d6244b41c93d4b41e902000034000000010000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000200074000500 ,
+                        0x00005400000054000000ee0200001f000000f30200003800000001000000d624 ,
+                        0x4b41c93d4b41ee02000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002d007400060000005400000058000000f402 ,
+                        0x00001f000000020300003800000001000000d6244b41c93d4b41f40200003400 ,
+                        0x0000020000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x000020006500050000000a0000005400000054000000030300001f0000000803 ,
+                        0x00003800000001000000d6244b41c93d4b410303000034000000010000004c00 ,
+                        0x00000400000000000000000000003b05000039000000500000002d0023000600 ,
+                        0x00005400000070000000090300001f000000340300003800000001000000d624 ,
+                        0x4b41c93d4b410903000034000000060000004c00000004000000000000000000 ,
+                        0x00003b05000039000000580000006d00610069006c003a002000100000000a00 ,
+                        0x0000040000000400000005000000050000005400000078000000350300001f00 ,
+                        0x0000740300003800000001000000d6244b41c93d4b4135030000340000000700 ,
+                        0x00004c0000000400000000000000000000003b050000390000005c0000007400 ,
+                        0x6f007300630061006e0061005200050000000a00000009000000090000000b00 ,
+                        0x00000a0000000a0000005400000084000000750300001f000000bb0300003800 ,
+                        0x000001000000d6244b41c93d4b417503000034000000090000004c0000000400 ,
+                        0x000000000000000000003b050000390000006000000040007500690073007000 ,
+                        0x2e006900740020007300120000000a000000040000000a0000000a0000000500 ,
+                        0x00000400000005000000050000005400000054000000bc0300001f000000c103 ,
+                        0x00003800000001000000d6244b41c93d4b41bc03000034000000010000004c00 ,
+                        0x00000400000000000000000000003b05000039000000500000002d0065000600 ,
+                        0x00005400000054000000c20300001f000000c60300003800000001000000d624 ,
+                        0x4b41c93d4b41c203000034000000010000004c00000004000000000000000000 ,
+                        0x00003b0500003900000050000000200000000500000054000000c4000000c703 ,
+                        0x00001f0000006c0400003800000001000000d6244b41c93d4b41c70300003400 ,
+                        0x0000140000004c0000000400000000000000000000003b050000390000007400 ,
+                        0x00007700770077002e0075006900730070002e00690074002f0074006f007300 ,
+                        0x630061006e00610020000d0000000d0000000d000000060000000a0000000400 ,
+                        0x0000090000000a00000005000000040000000500000005000000060000000a00 ,
+                        0x000009000000090000000a0000000a0000000a00000005000000540000005400 ,
+                        0x00006d0400001f000000720400003800000001000000d6244b41c93d4b416d04 ,
+                        0x000034000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000002d00740006000000540000006c000000730400001f0000009a04 ,
+                        0x00003800000001000000d6244b41c93d4b417304000034000000050000004c00 ,
+                        0x00000400000000000000000000003b0500003900000058000000200043002e00 ,
+                        0x46002e007200050000000d000000050000000b00000006000000540000009000 ,
+                        0x00009b0400001f000000090500003800000001000000d6244b41c93d4b419b04 ,
+                        0x0000340000000b0000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000640000003900340030003700310033003500300034003800350065000a00 ,
+                        0x00000a0000000a0000000a0000000a0000000a0000000a0000000b0000000a00 ,
+                        0x00000a0000000a00000054000000540000000a0500001f000000150500003800 ,
+                        0x000001000000d6244b41c93d4b410a05000034000000010000004c0000000400 ,
+                        0x000000000000000000003b0500003900000050000000200031000c0000001800 ,
+                        0x00000c00000000000002250000000c0000000e0000800e000000140000000000 ,
+                        0x000010000000140000000400000003010800050000000b020000000005000000 ,
+                        0x0c021500e201040000002e0118001c000000fb02f6ff000000000000bc020000 ,
+                        0x000007400022417269616c204e6172726f770000000000000000000000000000 ,
+                        0x000000000000040000002d0100001c000000fb02f4ff00000000000090010000 ,
+                        0x00000740001254696d6573204e657720526f6d616e0000000000000000000000 ,
+                        0x000000000000040000002d0101000400000002010100040000002d0100000500 ,
+                        0x000009020079340213000000320a09007c000500040000000000e20115005569 ,
+                        0x7370206e060002000500050002000d000000320a090090000100040000000000 ,
+                        0xe20115002d0003003d000000320a090093002100040000000000e20115002055 ,
+                        0x6e696f6e65204974616c69616e612053706f7274205065722074757474692001 ,
+                        0x0200060005000200050005000500020002000300050002000200050005000500 ,
+                        0x0200050005000500030003000200060004000300030003000500020003000200 ,
+                        0x02000d000000320a09000a010100040000000000e20115002d00030014000000 ,
+                        0x320a09000d010600040000000000e2011500204c656761200200050005000500 ,
+                        0x0500020010000000320a090025010300040000000000e2011500526567670600 ,
+                        0x0500050011000000320a090035010400040000000000e2011500696f6e610200 ,
+                        0x0500050004000e000000320a090045010200040000000000e20115006c650200 ,
+                        0x050014000000320a09004c010600040000000000e2011500204e756f746f0200 ,
+                        0x06000500050003000500040000002d010100050000000902000000020d000000 ,
+                        0x320a090066010100040000000000e2011500200005001c000000fb02f8ff0000 ,
+                        0x0000000090010000000007400022417269616c204e6172726f77000000000000 ,
+                        0x0000000000000000000000000000040000002d01020004000000020101000500 ,
+                        0x000009020079340213000000320a130012000500040000000000e20115003530 ,
+                        0x3132366f030004000300040004000d000000320a130024000100040000000000 ,
+                        0xe20115002000010016000000320a130025000700040000000000e20115004669 ,
+                        0x72656e7a650004000200020004000300030004000e000000320a13003b000200 ,
+                        0x040000000000e20115002028020002000e000000320a13003f00020004000000 ,
+                        0x0000e20115004649050001000e000000320a130045000200040000000000e201 ,
+                        0x15002920020002000d000000320a130049000100040000000000e20115002d00 ,
+                        0x020013000000320a13004b000500040000000000e201150020566961207a0200 ,
+                        0x050001000400020019000000320a130059000900040000000000e2011500462e ,
+                        0x20426f63636869000300020002000400040003000300040002000e000000320a ,
+                        0x130074000200040000000000e20115002c20020001000e000000320a13007700 ,
+                        0x0200040000000000e20115003332040004000d000000320a13007f0001000400 ,
+                        0x00000000e2011500200001000d000000320a130080000100040000000000e201 ,
+                        0x15002d0003001d000000320a130083000c00040000000000e20115002054656c ,
+                        0x2e202b33392e3035010004000400010002000200040004000300020004000400 ,
+                        0x0d000000320a1300a6000100040000000000e2011500350003000d000000320a ,
+                        0x1300a9000100040000000000e20115002e00020016000000320a1300ab000700 ,
+                        0x040000000000e201150030313235363233000400030004000400030004000300 ,
+                        0x0d000000320a1300c4000100040000000000e2011500200002000d000000320a ,
+                        0x1300c6000100040000000000e20115002d0002001d000000320a1300c8000c00 ,
+                        0x040000000000e2011500204661782e202b33392e303502000400040003000200 ,
+                        0x02000400040003000200040003000d000000320a1300ed000100040000000000 ,
+                        0xe2011500350004000d000000320a1300f1000100040000000000e20115002e00 ,
+                        0x020016000000320a1300f3000700040000000000e20115003031323536323100 ,
+                        0x03000400040003000400030004000d000000320a13000c010100040000000000 ,
+                        0xe2011500200002000d000000320a13000e010100040000000000e20115002d00 ,
+                        0x02000e000000320a130010010200040000000000e20115002065020003000d00 ,
+                        0x0000320a130015010100040000000000e20115002d00030014000000320a1300 ,
+                        0x18010600040000000000e20115006d61696c3a20050004000100020002000100 ,
+                        0x16000000320a130027010700040000000000e2011500746f7363616e61000200 ,
+                        0x04000300030004000400030019000000320a13003e010900040000000000e201 ,
+                        0x150040756973702e697420010700040001000400030002000100020002000d00 ,
+                        0x0000320a130058010100040000000000e20115002d0002000d000000320a1300 ,
+                        0x5a010100040000000000e20115002000020029000000320a13005c0114000400 ,
+                        0x00000000e20115007777772e756973702e69742f746f7363616e612005000400 ,
+                        0x0500020004000100030004000200010002000200020004000300030004000300 ,
+                        0x040002000d000000320a130098010100040000000000e20115002d0002001300 ,
+                        0x0000320a13009a010500040000000000e201150020432e462e6e020004000200 ,
+                        0x040002001c000000320a1300a8010b00040000000000e2011500393430373133 ,
+                        0x353034383500040003000400040003000400030004000400040003000d000000 ,
+                        0x320a1300d0010100040000000000e20115002000040005000000090200000002 ,
+                        0x1c000000fb020600030000000000bc02000000000102022253797374656d003f ,
+                        0x3f3f3f3f3f3f3f3f3f3f3f3f0000000001003f3f3f3f3f00040000002d010300 ,
+                        0x0300000000000000000000000000000000000000000000004e414e4901000000 ,
+                        0xffffffff0e0000000000000001000000ffffffff40000000b631000011020000 ,
+                        0x1600000010000000180000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x00000000ffffffff0e0000000400000001000000ffffffff1000000000000000 ,
+                        0xb631000011020000de210000010009000003ef1000000400dc0c00000000dc0c ,
+                        0x000026060f00ae19574d46430100000000000100245800000000010000008c19 ,
+                        0x0000000000008c190000010000006c0000003100000000000000150500003800 ,
+                        0x0000000000000000000069420000d802000020454d46000001008c1900004600 ,
+                        0x00000400000000000000000000000000000076060000eb080000d20000002201 ,
+                        0x00000000000000000000000000008a340300956c0400460000002c0000002000 ,
+                        0x0000454d462b014001001c000000100000000210c0db00000000c8000000c800 ,
+                        0x0000460000005c00000050000000454d462b224004000c000000000000001e40 ,
+                        0x09000c00000000000000244001000c0000000000000030400200100000000400 ,
+                        0x00000000803f214007000c00000000000000044000000c000000000000001600 ,
+                        0x00000c000000180000000a000000100000000000000000000000090000001000 ,
+                        0x00003b05000039000000250000000c0000000e000080120000000c0000000100 ,
+                        0x0000520000007001000001000000e4ffffff000000000000000000000000bc02 ,
+                        0x0000000000000740002241007200690061006c0020004e006100720072006f00 ,
+                        0x7700000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000041269001000000000000 ,
+                        0x000000000000870200000008000000000000000000009f000000000000004100 ,
+                        0x7200690061006c00200000006100720072006f007700000000000000000068ac ,
+                        0x4e030000000055f78477a8da120068ac4e030000000060da1200aab4023060da ,
+                        0x12004c3eaf3078da12006476000800000000250000000c000000010000001800 ,
+                        0x00000c00000000793402540000006c00000058010000000000008f0100001e00 ,
+                        0x000001000000d6244b41c93d4b415801000018000000050000004c0000000400 ,
+                        0x000000000000000000003b050000390000005800000055006900730070002000 ,
+                        0x000011000000060000000d0000000e0000000600000054000000540000009001 ,
+                        0x000000000000970100001e00000001000000d6244b41c93d4b41900100001800 ,
+                        0x0000010000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x00002d0012000800000054000000140100009801000000000000e30200001e00 ,
+                        0x000001000000d6244b41c93d4b419801000018000000210000004c0000000400 ,
+                        0x000000000000000000003b0500003900000090000000200055006e0069006f00 ,
+                        0x6e00650020004900740061006c00690061006e0061002000530070006f007200 ,
+                        0x7400200050006500720020007400750074007400690020000000060000001100 ,
+                        0x00000e000000060000000e0000000e0000000d00000006000000060000000800 ,
+                        0x00000d00000006000000060000000d0000000e0000000d000000060000000f00 ,
+                        0x00000e0000000e0000000800000008000000060000000f0000000d0000000900 ,
+                        0x000006000000080000000e000000070000000800000006000000060000005400 ,
+                        0x000054000000e402000000000000eb0200001e00000001000000d6244b41c93d ,
+                        0x4b41e402000018000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002d005300080000005400000070000000ec0200000000 ,
+                        0x00002d0300001e00000001000000d6244b41c93d4b41ec020000180000000600 ,
+                        0x00004c0000000400000000000000000000003b05000039000000580000002000 ,
+                        0x4c006500670061002000060000000e0000000d0000000e0000000d0000000600 ,
+                        0x000054000000600000002e03000000000000590300001e00000001000000d624 ,
+                        0x4b41c93d4b412e03000018000000030000004c00000004000000000000000000 ,
+                        0x00003b05000039000000540000005200650067004b41110000000d0000000e00 ,
+                        0x000054000000640000005a03000000000000870300001e00000001000000d624 ,
+                        0x4b41c93d4b415a03000018000000040000004c00000004000000000000000000 ,
+                        0x00003b050000390000005400000069006f006e006100060000000e0000000d00 ,
+                        0x00000d000000540000005800000088030000000000009a0300001e0000000100 ,
+                        0x0000d6244b41c93d4b418803000018000000020000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000006c006500060000000d0000005400 ,
+                        0x0000700000009b03000000000000e20300001e00000001000000d6244b41c93d ,
+                        0x4b419b03000018000000060000004c0000000400000000000000000000003b05 ,
+                        0x0000390000005800000020004e0075006f0074006f0006000000110000000e00 ,
+                        0x00000e000000070000000e000000520000007001000002000000dfffffff0000 ,
+                        0x00000000000000000000900100000000000007400012540069006d0065007300 ,
+                        0x20004e0065007700200052006f006d0061006e00000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000cb30093000000000000000005cbbae300831 ,
+                        0x093047169001000000000000000000000000ff3a00e0417800c0090000000000 ,
+                        0x0000ff01000000000000540069006d0065007300200000006500770020005200 ,
+                        0x6f006d0061006e0000000600000006000000bd2d093050bbae30781e2d000000 ,
+                        0x000060da1200aab4023060da12004c3eaf3078da120064760008000000002500 ,
+                        0x00000c00000002000000180000000c000000000000025400000054000000e303 ,
+                        0x000000000000f00300001f00000001000000d6244b41c93d4b41e30300001800 ,
+                        0x0000010000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x0000200000000e000000120000000c0000000100000052000000700100000300 ,
+                        0x0000eaffffff0000000000000000000000009001000000000000074000224100 ,
+                        0x7200690061006c0020004e006100720072006f00770000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000041269001000000000000000000000000870200000008 ,
+                        0x000000000000000000009f0000000000000041007200690061006c0020000000 ,
+                        0x6100720072006f007700000000000000000060dd12005cda120001000000c4b8 ,
+                        0xcc0170dd12000000000060da1200aab4023060da12004c3eaf3078da12006476 ,
+                        0x000800000000250000000c00000003000000180000000c000000007934025400 ,
+                        0x00006c000000310000001f000000620000003800000001000000d6244b41c93d ,
+                        0x4b413100000034000000050000004c0000000400000000000000000000003b05 ,
+                        0x000039000000580000003500300031003200360000000a0000000a0000000a00 ,
+                        0x00000a0000000a0000005400000054000000630000001f000000670000003800 ,
+                        0x000001000000d6244b41c93d4b416300000034000000010000004c0000000400 ,
+                        0x000000000000000000003b050000390000005000000020000000050000005400 ,
+                        0x000078000000680000001f000000a40000003800000001000000d6244b41c93d ,
+                        0x4b416800000034000000070000004c0000000400000000000000000000003b05 ,
+                        0x0000390000005c00000046006900720065006e007a00650000000b0000000400 ,
+                        0x0000060000000a0000000a000000090000000b0000005400000058000000a500 ,
+                        0x00001f000000af0000003800000001000000d6244b41c93d4b41a50000003400 ,
+                        0x0000020000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x00002000280005000000060000005400000058000000b00000001f000000bf00 ,
+                        0x00003800000001000000d6244b41c93d4b41b000000034000000020000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000460049000c00 ,
+                        0x0000040000005400000058000000c00000001f000000ca000000380000000100 ,
+                        0x0000d6244b41c93d4b41c000000034000000020000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002900200006000000050000005400 ,
+                        0x000054000000cb0000001f000000d00000003800000001000000d6244b41c93d ,
+                        0x4b41cb00000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002d00000006000000540000006c000000d10000001f00 ,
+                        0x0000f50000003800000001000000d6244b41c93d4b41d1000000340000000500 ,
+                        0x00004c0000000400000000000000000000003b05000039000000580000002000 ,
+                        0x56006900610020000000050000000d000000040000000a000000050000005400 ,
+                        0x000084000000f60000001f000000400100003800000001000000d6244b41c93d ,
+                        0x4b41f600000034000000090000004c0000000400000000000000000000003b05 ,
+                        0x0000390000006000000046002e00200042006f00630063006800690000000b00 ,
+                        0x000005000000050000000c0000000a00000009000000090000000a0000000400 ,
+                        0x00005400000058000000410100001f0000004b0100003800000001000000d624 ,
+                        0x4b41c93d4b414101000034000000020000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002c0020000600000005000000540000005800 ,
+                        0x00004c0100001f0000005f0100003800000001000000d6244b41c93d4b414c01 ,
+                        0x000034000000020000004c0000000400000000000000000000003b0500003900 ,
+                        0x000050000000330032000a0000000a0000005400000054000000600100001f00 ,
+                        0x0000640100003800000001000000d6244b41c93d4b4160010000340000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002000 ,
+                        0x4b41050000005400000054000000650100001f0000006a010000380000000100 ,
+                        0x0000d6244b41c93d4b416501000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002d00000006000000540000009400 ,
+                        0x00006b0100001f000000cb0100003800000001000000d6244b41c93d4b416b01 ,
+                        0x0000340000000c0000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000640000002000540065006c002e0020002b00330039002e00300035000500 ,
+                        0x00000b0000000a0000000400000005000000050000000b0000000a0000000a00 ,
+                        0x0000060000000a0000000a0000005400000054000000cc0100001f000000d501 ,
+                        0x00003800000001000000d6244b41c93d4b41cc01000034000000010000004c00 ,
+                        0x00000400000000000000000000003b050000390000005000000035004b410a00 ,
+                        0x00005400000054000000d60100001f000000da0100003800000001000000d624 ,
+                        0x4b41c93d4b41d601000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002e000000050000005400000078000000db01 ,
+                        0x00001f000000210200003800000001000000d6244b41c93d4b41db0100003400 ,
+                        0x0000070000004c0000000400000000000000000000003b050000390000005c00 ,
+                        0x0000300031003200350036003200330000000a0000000a0000000a0000000b00 ,
+                        0x00000a0000000a0000000a0000005400000054000000220200001f0000002602 ,
+                        0x00003800000001000000d6244b41c93d4b412202000034000000010000004c00 ,
+                        0x00000400000000000000000000003b050000390000005000000020004b410500 ,
+                        0x00005400000054000000270200001f0000002c0200003800000001000000d624 ,
+                        0x4b41c93d4b412702000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002d0000000600000054000000940000002d02 ,
+                        0x00001f000000920200003800000001000000d6244b41c93d4b412d0200003400 ,
+                        0x00000c0000004c0000000400000000000000000000003b050000390000006400 ,
+                        0x000020004600610078002e0020002b00330039002e0030003500050000000b00 ,
+                        0x00000a0000000900000006000000050000000b0000000a0000000a0000000500 ,
+                        0x00000a0000000a0000005400000054000000930200001f0000009c0200003800 ,
+                        0x000001000000d6244b41c93d4b419302000034000000010000004c0000000400 ,
+                        0x000000000000000000003b050000390000005000000035004b410a0000005400 ,
+                        0x0000540000009d0200001f000000a10200003800000001000000d6244b41c93d ,
+                        0x4b419d02000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002e000000050000005400000078000000a20200001f00 ,
+                        0x0000e80200003800000001000000d6244b41c93d4b41a2020000340000000700 ,
+                        0x00004c0000000400000000000000000000003b050000390000005c0000003000 ,
+                        0x31003200350036003200310000000a0000000a0000000b0000000a0000000a00 ,
+                        0x00000a0000000a0000005400000054000000e90200001f000000ed0200003800 ,
+                        0x000001000000d6244b41c93d4b41e902000034000000010000004c0000000400 ,
+                        0x000000000000000000003b050000390000005000000020004b41050000005400 ,
+                        0x000054000000ee0200001f000000f30200003800000001000000d6244b41c93d ,
+                        0x4b41ee02000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002d004b41060000005400000058000000f40200001f00 ,
+                        0x0000020300003800000001000000d6244b41c93d4b41f4020000340000000200 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002000 ,
+                        0x6500050000000a0000005400000054000000030300001f000000080300003800 ,
+                        0x000001000000d6244b41c93d4b410303000034000000010000004c0000000400 ,
+                        0x000000000000000000003b05000039000000500000002d000000060000005400 ,
+                        0x000070000000090300001f000000340300003800000001000000d6244b41c93d ,
+                        0x4b410903000034000000060000004c0000000400000000000000000000003b05 ,
+                        0x000039000000580000006d00610069006c003a002000100000000a0000000400 ,
+                        0x00000400000005000000050000005400000078000000350300001f0000007403 ,
+                        0x00003800000001000000d6244b41c93d4b413503000034000000070000004c00 ,
+                        0x00000400000000000000000000003b050000390000005c00000074006f007300 ,
+                        0x630061006e0061007300050000000a00000009000000090000000b0000000a00 ,
+                        0x00000a0000005400000084000000750300001f000000bb030000380000000100 ,
+                        0x0000d6244b41c93d4b417503000034000000090000004c000000040000000000 ,
+                        0x0000000000003b0500003900000060000000400075006900730070002e006900 ,
+                        0x740020000000120000000a000000040000000a0000000a000000050000000400 ,
+                        0x000005000000050000005400000054000000bc0300001f000000c10300003800 ,
+                        0x000001000000d6244b41c93d4b41bc03000034000000010000004c0000000400 ,
+                        0x000000000000000000003b05000039000000500000002d004b41060000005400 ,
+                        0x000054000000c20300001f000000c60300003800000001000000d6244b41c93d ,
+                        0x4b41c203000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x00003900000050000000200000000500000054000000c4000000c70300001f00 ,
+                        0x00006c0400003800000001000000d6244b41c93d4b41c7030000340000001400 ,
+                        0x00004c0000000400000000000000000000003b05000039000000740000007700 ,
+                        0x770077002e0075006900730070002e00690074002f0074006f00730063006100 ,
+                        0x6e00610020000d0000000d0000000d000000060000000a000000040000000900 ,
+                        0x00000a00000005000000040000000500000005000000060000000a0000000900 ,
+                        0x0000090000000a0000000a0000000a0000000500000054000000540000006d04 ,
+                        0x00001f000000720400003800000001000000d6244b41c93d4b416d0400003400 ,
+                        0x0000010000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x00002d00000006000000540000006c000000730400001f0000009a0400003800 ,
+                        0x000001000000d6244b41c93d4b417304000034000000050000004c0000000400 ,
+                        0x000000000000000000003b0500003900000058000000200043002e0046002e00 ,
+                        0x0000050000000d000000050000000b0000000600000054000000900000009b04 ,
+                        0x00001f000000090500003800000001000000d6244b41c93d4b419b0400003400 ,
+                        0x00000b0000004c0000000400000000000000000000003b050000390000006400 ,
+                        0x00003900340030003700310033003500300034003800350031000a0000000a00 ,
+                        0x00000a0000000a0000000a0000000a0000000a0000000b0000000a0000000a00 ,
+                        0x00000a00000054000000540000000a0500001f00000015050000380000000100 ,
+                        0x0000d6244b41c93d4b410a05000034000000010000004c000000040000000000 ,
+                        0x0000000000003b0500003900000050000000200000000c000000180000000c00 ,
+                        0x000000000002250000000c0000000e000080460000003400000028000000454d ,
+                        0x462b2a40000024000000180000000000803f00000080000000800000803f0000 ,
+                        0x008000000080460000001c00000010000000454d462b024000000c0000000000 ,
+                        0x00000e0000001400000000000000100000001400000004000000030108000500 ,
+                        0x00000b0200000000050000000c021500e201040000002e0118001c000000fb02 ,
+                        0x0600030000000000bc02000000000102022253797374656d003f3f3f3f3f3f3f ,
+                        0x3f3f3f3f3f3f0000000001003f3f3f3f3f00040000002d010000040000000201 ,
+                        0x01001c000000fb02f6ff000000000000bc020000000007400022417269616c20 ,
+                        0x4e6172726f770000000000000000000000000000000000000000040000002d01 ,
+                        0x01000500000009020079340213000000320a09007c000500040000000000e201 ,
+                        0x150055697370206e060002000500050002000d000000320a0900900001000400 ,
+                        0x00000000e20115002dff03003d000000320a090093002100040000000000e201 ,
+                        0x150020556e696f6e65204974616c69616e612053706f72742050657220747574 ,
+                        0x7469200102000600050002000500050005000200020003000500020002000500 ,
+                        0x0500050002000500050005000300030002000600040003000300030005000200 ,
+                        0x0300020002000d000000320a09000a010100040000000000e20115002dff0300 ,
+                        0x14000000320a09000d010600040000000000e2011500204c6567612002000500 ,
+                        0x050005000500020010000000320a090025010300040000000000e20115005265 ,
+                        0x676706000500050011000000320a090035010400040000000000e2011500696f ,
+                        0x6e6102000500050004000e000000320a090045010200040000000000e2011500 ,
+                        0x6c650200050014000000320a09004c010600040000000000e2011500204e756f ,
+                        0x746f0200060005000500030005001c000000fb02f4ff00000000000090010000 ,
+                        0x00000740001254696d6573204e657720526f6d616e0000000000000000000000 ,
+                        0x000000000000040000002d010200050000000902000000020d000000320a0900 ,
+                        0x66010100040000000000e201150020ff050004000000020101001c000000fb02 ,
+                        0xf8ff00000000000090010000000007400022417269616c204e6172726f770000 ,
+                        0x000000000000000000000000000000000000040000002d010300050000000902 ,
+                        0x0079340213000000320a130012000500040000000000e201150035303132366f ,
+                        0x030004000300040004000d000000320a130024000100040000000000e2011500 ,
+                        0x20ff010016000000320a130025000700040000000000e2011500466972656e7a ,
+                        0x650004000200020004000300030004000e000000320a13003b00020004000000 ,
+                        0x0000e20115002028020002000e000000320a13003f000200040000000000e201 ,
+                        0x15004649050001000e000000320a130045000200040000000000e20115002920 ,
+                        0x020002000d000000320a130049000100040000000000e20115002dff02001300 ,
+                        0x0000320a13004b000500040000000000e201150020566961207a020005000100 ,
+                        0x0400020019000000320a130059000900040000000000e2011500462e20426f63 ,
+                        0x636869000300020002000400040003000300040002000e000000320a13007400 ,
+                        0x0200040000000000e20115002c20020001000e000000320a1300770002000400 ,
+                        0x00000000e20115003332040004000d000000320a13007f000100040000000000 ,
+                        0xe201150020ff01000d000000320a130080000100040000000000e20115002dff ,
+                        0x03001d000000320a130083000c00040000000000e20115002054656c2e202b33 ,
+                        0x392e30350100040004000100020002000400040003000200040004000d000000 ,
+                        0x320a1300a6000100040000000000e201150035ff03000d000000320a1300a900 ,
+                        0x0100040000000000e20115002eff020016000000320a1300ab00070004000000 ,
+                        0x0000e2011500303132353632330004000300040004000300040003000d000000 ,
+                        0x320a1300c4000100040000000000e201150020ff02000d000000320a1300c600 ,
+                        0x0100040000000000e20115002dff02001d000000320a1300c8000c0004000000 ,
+                        0x0000e2011500204661782e202b33392e30350200040004000300020002000400 ,
+                        0x040003000200040003000d000000320a1300ed000100040000000000e2011500 ,
+                        0x35ff04000d000000320a1300f1000100040000000000e20115002eff02001600 ,
+                        0x0000320a1300f3000700040000000000e2011500303132353632310003000400 ,
+                        0x040003000400030004000d000000320a13000c010100040000000000e2011500 ,
+                        0x20ff02000d000000320a13000e010100040000000000e20115002dff02000e00 ,
+                        0x0000320a130010010200040000000000e20115002065020003000d000000320a ,
+                        0x130015010100040000000000e20115002dff030014000000320a130018010600 ,
+                        0x040000000000e20115006d61696c3a2005000400010002000200010016000000 ,
+                        0x320a130027010700040000000000e2011500746f7363616e6100020004000300 ,
+                        0x030004000400030019000000320a13003e010900040000000000e20115004075 ,
+                        0x6973702e697420010700040001000400030002000100020002000d000000320a ,
+                        0x130058010100040000000000e20115002dff02000d000000320a13005a010100 ,
+                        0x040000000000e201150020ff020029000000320a13005c011400040000000000 ,
+                        0xe20115007777772e756973702e69742f746f7363616e61200500040005000200 ,
+                        0x0400010003000400020001000200020002000400030003000400030004000200 ,
+                        0x0d000000320a130098010100040000000000e20115002dff020013000000320a ,
+                        0x13009a010500040000000000e201150020432e462e6e02000400020004000200 ,
+                        0x1c000000320a1300a8010b00040000000000e201150039343037313335303438 ,
+                        0x3500040003000400040003000400030004000400040003000d000000320a1300 ,
+                        0xd0010100040000000000e201150020ff04000500000009020000000204000000 ,
+                        0x2d01000003000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000003004100630063006500730073004f0062006a005300690074006500 ,
+                        0x4400610074006100000000000000000000000000000000000000000000000000 ,
+                        0x0000000026000200ffffffffffffffffffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000002000000038000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000ffffffffffffffffffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000ffffffffffffffffffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000ffffffffffffffffffffffff000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000038000000000000000100000000000000000000000000000000000000 ,
+                        0x0000000038000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000300000032210000080000006a420000d9020000f8010000910a26ea ,
+                        0xffffffff0100090000038d1000000400760c00000000760c000026060f00e218 ,
+                        0x574d46430100000000000100a99b0000000001000000c018000000000000c018 ,
+                        0x0000010000006c00000031000000000000001505000038000000000000000000 ,
+                        0x000069420000d802000020454d4600000100c018000043000000040000000000 ,
+                        0x0000000000000000000076060000eb080000d200000022010000000000000000 ,
+                        0x0000000000008a340300956c0400160000000c000000180000000a0000001000 ,
+                        0x0000000000000000000009000000100000003b05000039000000520000007001 ,
+                        0x000001000000e4ffffff000000000000000000000000bc020000000000000740 ,
+                        0x002241007200690061006c0020004e006100720072006f007700000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000412690010000000000000000000000008702 ,
+                        0x00000008000000000000000000009f0000000000000041007200690061006c00 ,
+                        0x200000006100720072006f007700000000000000000068ac4e030000000055f7 ,
+                        0x8477a8da120068ac4e030000000060da1200aab4023060da12004c3eaf3078da ,
+                        0x12006476000800000000250000000c0000000100000052000000700100000200 ,
+                        0x0000dfffffff0000000000000000000000009001000000000000074000125400 ,
+                        0x69006d006500730020004e0065007700200052006f006d0061006e0000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x00000000000000000000000000000000000000000000cb300930000000000000 ,
+                        0x00005cbbae300831093047169001000000000000000000000000ff3a00e04178 ,
+                        0x00c00900000000000000ff01000000000000540069006d006500730020000000 ,
+                        0x65007700200052006f006d0061006e0000000600000006000000bd2d093050bb ,
+                        0xae30781e2d000000000060da1200aab4023060da12004c3eaf3078da12006476 ,
+                        0x000800000000250000000c00000002000000120000000c000000010000002500 ,
+                        0x00000c00000001000000180000000c00000000793402540000006c0000005801 ,
+                        0x0000000000008f0100001e00000001000000d6244b41c93d4b41580100001800 ,
+                        0x0000050000004c0000000400000000000000000000003b050000390000005800 ,
+                        0x000055006900730070002000030011000000060000000d0000000e0000000600 ,
+                        0x000054000000540000009001000000000000970100001e00000001000000d624 ,
+                        0x4b41c93d4b419001000018000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002d0003000800000054000000140100009801 ,
+                        0x000000000000e30200001e00000001000000d6244b41c93d4b41980100001800 ,
+                        0x0000210000004c0000000400000000000000000000003b050000390000009000 ,
+                        0x0000200055006e0069006f006e00650020004900740061006c00690061006e00 ,
+                        0x61002000530070006f0072007400200050006500720020007400750074007400 ,
+                        0x69002000000006000000110000000e000000060000000e0000000e0000000d00 ,
+                        0x00000600000006000000080000000d00000006000000060000000d0000000e00 ,
+                        0x00000d000000060000000f0000000e0000000e00000008000000080000000600 ,
+                        0x00000f0000000d0000000900000006000000080000000e000000070000000800 ,
+                        0x000006000000060000005400000054000000e402000000000000eb0200001e00 ,
+                        0x000001000000d6244b41c93d4b41e402000018000000010000004c0000000400 ,
+                        0x000000000000000000003b05000039000000500000002d000000080000005400 ,
+                        0x000070000000ec020000000000002d0300001e00000001000000d6244b41c93d ,
+                        0x4b41ec02000018000000060000004c0000000400000000000000000000003b05 ,
+                        0x0000390000005800000020004c006500670061002000060000000e0000000d00 ,
+                        0x00000e0000000d0000000600000054000000600000002e030000000000005903 ,
+                        0x00001e00000001000000d6244b41c93d4b412e03000018000000030000004c00 ,
+                        0x00000400000000000000000000003b0500003900000054000000520065006700 ,
+                        0x0400110000000d0000000e00000054000000640000005a030000000000008703 ,
+                        0x00001e00000001000000d6244b41c93d4b415a03000018000000040000004c00 ,
+                        0x00000400000000000000000000003b050000390000005400000069006f006e00 ,
+                        0x6100060000000e0000000d0000000d0000005400000058000000880300000000 ,
+                        0x00009a0300001e00000001000000d6244b41c93d4b4188030000180000000200 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000006c00 ,
+                        0x6500060000000d00000054000000700000009b03000000000000e20300001e00 ,
+                        0x000001000000d6244b41c93d4b419b03000018000000060000004c0000000400 ,
+                        0x000000000000000000003b050000390000005800000020004e0075006f007400 ,
+                        0x6f0006000000110000000e0000000e000000070000000e000000250000000c00 ,
+                        0x000002000000180000000c000000000000025400000054000000e30300000000 ,
+                        0x0000f00300001f00000001000000d6244b41c93d4b41e3030000180000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002000 ,
+                        0x09000e000000520000007001000003000000eaffffff00000000000000000000 ,
+                        0x000090010000000000000740002241007200690061006c0020004e0061007200 ,
+                        0x72006f0077000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000412690010000 ,
+                        0x00000000000000000000870200000008000000000000000000009f0000000000 ,
+                        0x000041007200690061006c00200000006100720072006f007700000000000000 ,
+                        0x000060dd12005cda120001000000c4b8cc0170dd12000000000060da1200aab4 ,
+                        0x023060da12004c3eaf3078da12006476000800000000250000000c0000000300 ,
+                        0x0000120000000c00000001000000180000000c00000000793402540000006c00 ,
+                        0x0000310000001f000000620000003800000001000000d6244b41c93d4b413100 ,
+                        0x000034000000050000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000580000003500300031003200360003000a0000000a0000000a0000000a00 ,
+                        0x00000a0000005400000054000000630000001f00000067000000380000000100 ,
+                        0x0000d6244b41c93d4b416300000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002000000005000000540000007800 ,
+                        0x0000680000001f000000a40000003800000001000000d6244b41c93d4b416800 ,
+                        0x000034000000070000004c0000000400000000000000000000003b0500003900 ,
+                        0x00005c00000046006900720065006e007a00650000000b000000040000000600 ,
+                        0x00000a0000000a000000090000000b0000005400000058000000a50000001f00 ,
+                        0x0000af0000003800000001000000d6244b41c93d4b41a5000000340000000200 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002000 ,
+                        0x280005000000060000005400000058000000b00000001f000000bf0000003800 ,
+                        0x000001000000d6244b41c93d4b41b000000034000000020000004c0000000400 ,
+                        0x000000000000000000003b0500003900000050000000460049000c0000000400 ,
+                        0x00005400000058000000c00000001f000000ca0000003800000001000000d624 ,
+                        0x4b41c93d4b41c000000034000000020000004c00000004000000000000000000 ,
+                        0x00003b0500003900000050000000290020000600000005000000540000005400 ,
+                        0x0000cb0000001f000000d00000003800000001000000d6244b41c93d4b41cb00 ,
+                        0x000034000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000002d00520306000000540000006c000000d10000001f000000f500 ,
+                        0x00003800000001000000d6244b41c93d4b41d100000034000000050000004c00 ,
+                        0x00000400000000000000000000003b0500003900000058000000200056006900 ,
+                        0x610020000000050000000d000000040000000a00000005000000540000008400 ,
+                        0x0000f60000001f000000400100003800000001000000d6244b41c93d4b41f600 ,
+                        0x000034000000090000004c0000000400000000000000000000003b0500003900 ,
+                        0x00006000000046002e00200042006f00630063006800690000000b0000000500 ,
+                        0x0000050000000c0000000a00000009000000090000000a000000040000005400 ,
+                        0x000058000000410100001f0000004b0100003800000001000000d6244b41c93d ,
+                        0x4b414101000034000000020000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002c002000060000000500000054000000580000004c01 ,
+                        0x00001f0000005f0100003800000001000000d6244b41c93d4b414c0100003400 ,
+                        0x0000020000004c0000000400000000000000000000003b050000390000005000 ,
+                        0x0000330032000a0000000a0000005400000054000000600100001f0000006401 ,
+                        0x00003800000001000000d6244b41c93d4b416001000034000000010000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000200003000500 ,
+                        0x00005400000054000000650100001f0000006a0100003800000001000000d624 ,
+                        0x4b41c93d4b416501000034000000010000004c00000004000000000000000000 ,
+                        0x00003b05000039000000500000002d0004000600000054000000940000006b01 ,
+                        0x00001f000000cb0100003800000001000000d6244b41c93d4b416b0100003400 ,
+                        0x00000c0000004c0000000400000000000000000000003b050000390000006400 ,
+                        0x00002000540065006c002e0020002b00330039002e0030003500050000000b00 ,
+                        0x00000a0000000400000005000000050000000b0000000a0000000a0000000600 ,
+                        0x00000a0000000a0000005400000054000000cc0100001f000000d50100003800 ,
+                        0x000001000000d6244b41c93d4b41cc01000034000000010000004c0000000400 ,
+                        0x000000000000000000003b0500003900000050000000350070000a0000005400 ,
+                        0x000054000000d60100001f000000da0100003800000001000000d6244b41c93d ,
+                        0x4b41d601000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002e004500050000005400000078000000db0100001f00 ,
+                        0x0000210200003800000001000000d6244b41c93d4b41db010000340000000700 ,
+                        0x00004c0000000400000000000000000000003b050000390000005c0000003000 ,
+                        0x31003200350036003200330045000a0000000a0000000a0000000b0000000a00 ,
+                        0x00000a0000000a0000005400000054000000220200001f000000260200003800 ,
+                        0x000001000000d6244b41c93d4b412202000034000000010000004c0000000400 ,
+                        0x000000000000000000003b050000390000005000000020006700050000005400 ,
+                        0x000054000000270200001f0000002c0200003800000001000000d6244b41c93d ,
+                        0x4b412702000034000000010000004c0000000400000000000000000000003b05 ,
+                        0x000039000000500000002d0000000600000054000000940000002d0200001f00 ,
+                        0x0000920200003800000001000000d6244b41c93d4b412d020000340000000c00 ,
+                        0x00004c0000000400000000000000000000003b05000039000000640000002000 ,
+                        0x4600610078002e0020002b00330039002e0030003500050000000b0000000a00 ,
+                        0x00000900000006000000050000000b0000000a0000000a000000050000000a00 ,
+                        0x00000a0000005400000054000000930200001f0000009c020000380000000100 ,
+                        0x0000d6244b41c93d4b419302000034000000010000004c000000040000000000 ,
+                        0x0000000000003b0500003900000050000000350043000a000000540000005400 ,
+                        0x00009d0200001f000000a10200003800000001000000d6244b41c93d4b419d02 ,
+                        0x000034000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000002e002000050000005400000078000000a20200001f000000e802 ,
+                        0x00003800000001000000d6244b41c93d4b41a202000034000000070000004c00 ,
+                        0x00000400000000000000000000003b050000390000005c000000300031003200 ,
+                        0x350036003200310059000a0000000a0000000b0000000a0000000a0000000a00 ,
+                        0x00000a0000005400000054000000e90200001f000000ed020000380000000100 ,
+                        0x0000d6244b41c93d4b41e902000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002000740005000000540000005400 ,
+                        0x0000ee0200001f000000f30200003800000001000000d6244b41c93d4b41ee02 ,
+                        0x000034000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000500000002d007400060000005400000058000000f40200001f0000000203 ,
+                        0x00003800000001000000d6244b41c93d4b41f402000034000000020000004c00 ,
+                        0x00000400000000000000000000003b0500003900000050000000200065000500 ,
+                        0x00000a0000005400000054000000030300001f00000008030000380000000100 ,
+                        0x0000d6244b41c93d4b410303000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002d00230006000000540000007000 ,
+                        0x0000090300001f000000340300003800000001000000d6244b41c93d4b410903 ,
+                        0x000034000000060000004c0000000400000000000000000000003b0500003900 ,
+                        0x0000580000006d00610069006c003a002000100000000a000000040000000400 ,
+                        0x000005000000050000005400000078000000350300001f000000740300003800 ,
+                        0x000001000000d6244b41c93d4b413503000034000000070000004c0000000400 ,
+                        0x000000000000000000003b050000390000005c00000074006f00730063006100 ,
+                        0x6e0061005200050000000a00000009000000090000000b0000000a0000000a00 ,
+                        0x00005400000084000000750300001f000000bb0300003800000001000000d624 ,
+                        0x4b41c93d4b417503000034000000090000004c00000004000000000000000000 ,
+                        0x00003b0500003900000060000000400075006900730070002e00690074002000 ,
+                        0x7300120000000a000000040000000a0000000a00000005000000040000000500 ,
+                        0x0000050000005400000054000000bc0300001f000000c1030000380000000100 ,
+                        0x0000d6244b41c93d4b41bc03000034000000010000004c000000040000000000 ,
+                        0x0000000000003b05000039000000500000002d00650006000000540000005400 ,
+                        0x0000c20300001f000000c60300003800000001000000d6244b41c93d4b41c203 ,
+                        0x000034000000010000004c0000000400000000000000000000003b0500003900 ,
+                        0x000050000000200000000500000054000000c4000000c70300001f0000006c04 ,
+                        0x00003800000001000000d6244b41c93d4b41c703000034000000140000004c00 ,
+                        0x00000400000000000000000000003b0500003900000074000000770077007700 ,
+                        0x2e0075006900730070002e00690074002f0074006f007300630061006e006100 ,
+                        0x20000d0000000d0000000d000000060000000a00000004000000090000000a00 ,
+                        0x000005000000040000000500000005000000060000000a000000090000000900 ,
+                        0x00000a0000000a0000000a0000000500000054000000540000006d0400001f00 ,
+                        0x0000720400003800000001000000d6244b41c93d4b416d040000340000000100 ,
+                        0x00004c0000000400000000000000000000003b05000039000000500000002d00 ,
+                        0x740006000000540000006c000000730400001f0000009a040000380000000100 ,
+                        0x0000d6244b41c93d4b417304000034000000050000004c000000040000000000 ,
+                        0x0000000000003b0500003900000058000000200043002e0046002e0072000500 ,
+                        0x00000d000000050000000b0000000600000054000000900000009b0400001f00 ,
+                        0x0000090500003800000001000000d6244b41c93d4b419b040000340000000b00 ,
+                        0x00004c0000000400000000000000000000003b05000039000000640000003900 ,
+                        0x340030003700310033003500300034003800350065000a0000000a0000000a00 ,
+                        0x00000a0000000a0000000a0000000a0000000b0000000a0000000a0000000a00 ,
+                        0x000054000000540000000a0500001f000000150500003800000001000000d624 ,
+                        0x4b41c93d4b410a05000034000000010000004c00000004000000000000000000 ,
+                        0x00003b0500003900000050000000200031000c000000180000000c0000000000 ,
+                        0x0002250000000c0000000e0000800e0000001400000000000000100000001400 ,
+                        0x00000400000003010800050000000b0200000000050000000c021500e2010400 ,
+                        0x00002e0118001c000000fb02f6ff000000000000bc0200000000074000224172 ,
+                        0x69616c204e6172726f7700000000000000000000000000000000000000000400 ,
+                        0x00002d0100001c000000fb02f4ff000000000000900100000000074000125469 ,
+                        0x6d6573204e657720526f6d616e00000000000000000000000000000000000400 ,
+                        0x00002d0101000400000002010100040000002d01000005000000090200793402 ,
+                        0x13000000320a09007c000500040000000000e201150055697370206e06000200 ,
+                        0x0500050002000d000000320a090090000100040000000000e20115002d000300 ,
+                        0x3d000000320a090093002100040000000000e201150020556e696f6e65204974 ,
+                        0x616c69616e612053706f72742050657220747574746920010200060005000200 ,
+                        0x0500050005000200020003000500020002000500050005000200050005000500 ,
+                        0x03000300020006000400030003000300050002000300020002000d000000320a ,
+                        0x09000a010100040000000000e20115002d00030014000000320a09000d010600 ,
+                        0x040000000000e2011500204c6567612002000500050005000500020010000000 ,
+                        0x320a090025010300040000000000e20115005265676706000500050011000000 ,
+                        0x320a090035010400040000000000e2011500696f6e6102000500050004000e00 ,
+                        0x0000320a090045010200040000000000e20115006c650200050014000000320a ,
+                        0x09004c010600040000000000e2011500204e756f746f02000600050005000300 ,
+                        0x0500040000002d010100050000000902000000020d000000320a090066010100 ,
+                        0x040000000000e2011500200005001c000000fb02f8ff00000000000090010000 ,
+                        0x000007400022417269616c204e6172726f770000000000000000000000000000 ,
+                        0x000000000000040000002d010200040000000201010005000000090200793402 ,
+                        0x13000000320a130012000500040000000000e201150035303132366f03000400 ,
+                        0x0300040004000d000000320a130024000100040000000000e201150020000100 ,
+                        0x16000000320a130025000700040000000000e2011500466972656e7a65000400 ,
+                        0x0200020004000300030004000e000000320a13003b000200040000000000e201 ,
+                        0x15002028020002000e000000320a13003f000200040000000000e20115004649 ,
+                        0x050001000e000000320a130045000200040000000000e2011500292002000200 ,
+                        0x0d000000320a130049000100040000000000e20115002d00020013000000320a ,
+                        0x13004b000500040000000000e201150020566961207a02000500010004000200 ,
+                        0x19000000320a130059000900040000000000e2011500462e20426f6363686900 ,
+                        0x0300020002000400040003000300040002000e000000320a1300740002000400 ,
+                        0x00000000e20115002c20020001000e000000320a130077000200040000000000 ,
+                        0xe20115003332040004000d000000320a13007f000100040000000000e2011500 ,
+                        0x200001000d000000320a130080000100040000000000e20115002d0003001d00 ,
+                        0x0000320a130083000c00040000000000e20115002054656c2e202b33392e3035 ,
+                        0x0100040004000100020002000400040003000200040004000d000000320a1300 ,
+                        0xa6000100040000000000e2011500350003000d000000320a1300a90001000400 ,
+                        0x00000000e20115002e00020016000000320a1300ab000700040000000000e201 ,
+                        0x1500303132353632330004000300040004000300040003000d000000320a1300 ,
+                        0xc4000100040000000000e2011500200002000d000000320a1300c60001000400 ,
+                        0x00000000e20115002d0002001d000000320a1300c8000c00040000000000e201 ,
+                        0x1500204661782e202b33392e3035020004000400030002000200040004000300 ,
+                        0x0200040003000d000000320a1300ed000100040000000000e201150035000400 ,
+                        0x0d000000320a1300f1000100040000000000e20115002e00020016000000320a ,
+                        0x1300f3000700040000000000e201150030313235363231000300040004000300 ,
+                        0x0400030004000d000000320a13000c010100040000000000e201150020000200 ,
+                        0x0d000000320a13000e010100040000000000e20115002d0002000e000000320a ,
+                        0x130010010200040000000000e20115002065020003000d000000320a13001501 ,
+                        0x0100040000000000e20115002d00030014000000320a13001801060004000000 ,
+                        0x0000e20115006d61696c3a2005000400010002000200010016000000320a1300 ,
+                        0x27010700040000000000e2011500746f7363616e610002000400030003000400 ,
+                        0x0400030019000000320a13003e010900040000000000e201150040756973702e ,
+                        0x697420010700040001000400030002000100020002000d000000320a13005801 ,
+                        0x0100040000000000e20115002d0002000d000000320a13005a01010004000000 ,
+                        0x0000e20115002000020029000000320a13005c011400040000000000e2011500 ,
+                        0x7777772e756973702e69742f746f7363616e6120050004000500020004000100 ,
+                        0x030004000200010002000200020004000300030004000300040002000d000000 ,
+                        0x320a130098010100040000000000e20115002d00020013000000320a13009a01 ,
+                        0x0500040000000000e201150020432e462e6e020004000200040002001c000000 ,
+                        0x320a1300a8010b00040000000000e20115003934303731333530343835000400 ,
+                        0x03000400040003000400030004000400040003000d000000320a1300d0010100 ,
+                        0x040000000000e201150020000400050000000902000000021c000000fb020600 ,
+                        0x030000000000bc02000000000102022253797374656d003f3f3f3f3f3f3f3f3f ,
+                        0x3f3f3f3f0000000001003f3f3f3f3f00040000002d010300030000000000b631 ,
+                        0x000011020000
+                    End
+                    Class ="Word.Document.8"
+                    SourceDoc ="C:\\Master\\Modelli\\FondoPaginaUisp.doc"
+                    OLEClass ="Microsoft Word 97 - 2003"
+                    SourceObject ="C:\\DBMeeting\\Modelli\\FondoPaginaUisp.doc"
+                End
+            End
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="PièPaginaReport4"
+        End
+    End
+End
+CodeBehindForm
+' See "MeetingStampaProgramma.cls"

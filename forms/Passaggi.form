@@ -1,0 +1,386 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    Modal = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    NavigationButtons = NotDefault
+    AllowDesignChanges = NotDefault
+    ScrollBars =2
+    ViewsAllowed =1
+    TabularFamily =255
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6406
+    DatasheetFontHeight =10
+    ItemSuffix =25
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x682407cad75be440
+    End
+    RecordSource ="QryPassaggi"
+    Caption ="Inserimento Passaggi Intermedi"
+    BeforeUpdate ="[Event Procedure]"
+    AfterUpdate ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    OnError ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin FormHeader
+            Height =453
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1051
+                    Top =56
+                    Width =1011
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="Labeldistanza"
+                    Caption ="Distanza"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2192
+                    Top =56
+                    Width =645
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="LabelMin"
+                    Caption ="Min"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2967
+                    Top =56
+                    Width =645
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="LabelSec"
+                    Caption ="Sec"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3742
+                    Top =56
+                    Width =645
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="LabelCent"
+                    Caption ="Cent"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4517
+                    Top =60
+                    Width =585
+                    Height =345
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="Etichetta20"
+                    Caption ="Valido"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =210
+                    Top =60
+                    Width =705
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="LabelPassaggio"
+                    Caption ="Pass."
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =5195
+                    Top =60
+                    Width =1050
+                    Height =315
+                    FontSize =12
+                    BackColor =12632256
+                    Name ="Etichetta24"
+                    Caption ="PassPost"
+                    FontName ="Haettenschweiler"
+                End
+            End
+        End
+        Begin Section
+            Height =453
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    AutoTab = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2168
+                    Top =56
+                    Width =645
+                    Height =300
+                    TabIndex =2
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Min"
+                    ControlSource ="Min"
+                    Format ="00"
+                    DefaultValue ="0"
+                    FontName ="Arial"
+                    InputMask ="##"
+                    OnKeyPress ="[Event Procedure]"
+                End
+                Begin TextBox
+                    AutoTab = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2950
+                    Top =56
+                    Width =645
+                    Height =300
+                    TabIndex =3
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Sec"
+                    ControlSource ="Sec"
+                    Format ="00"
+                    DefaultValue ="0"
+                    FontName ="Arial"
+                    InputMask ="##"
+                End
+                Begin TextBox
+                    AutoTab = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =3732
+                    Top =56
+                    Width =645
+                    Height =300
+                    TabIndex =4
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Cent"
+                    ControlSource ="Cent"
+                    Format ="00"
+                    DefaultValue ="0"
+                    FontName ="Arial"
+                    InputMask ="##"
+                End
+                Begin TextBox
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1020
+                    Top =56
+                    Width =1011
+                    Height =300
+                    TabIndex =1
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Distanza"
+                    ControlSource ="Distanza"
+                    FontName ="Arial"
+                End
+                Begin ComboBox
+                    RowSourceTypeInt =1
+                    SpecialEffect =4
+                    BorderWidth =3
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =4514
+                    Top =56
+                    Width =585
+                    Height =300
+                    TabIndex =5
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Valido"
+                    ControlSource ="Valido"
+                    RowSourceType ="Value List"
+                    RowSource ="Sì;No"
+                    FontName ="Arial"
+                    Format ="Yes/No"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =247
+                    TextAlign =2
+                    Left =4365
+                    Top =113
+                    Width =411
+                    Height =300
+                    TabIndex =6
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Registrazione"
+                    ControlSource ="Registrazione"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =226
+                    Top =56
+                    Width =690
+                    Height =300
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="Passaggio"
+                    ControlSource ="NumPassaggio"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =5159
+                    Top =56
+                    Width =1050
+                    Height =300
+                    TabIndex =7
+                    BackColor =16777088
+                    BorderColor =8421440
+                    Name ="PassaggioPost"
+                    ControlSource ="PassaggioPost"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =1134
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+            Begin
+                Begin TextBox
+                    FELineBreak = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =854
+                    Top =566
+                    Width =4536
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =12632256
+                    BorderColor =8421440
+                    Name ="AtletaTxt"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    FELineBreak = NotDefault
+                    SpecialEffect =0
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =850
+                    Top =113
+                    Width =4536
+                    Height =330
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    BorderColor =8421440
+                    Name ="DescGaraTxt"
+                    FontName ="Arial"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "Passaggi.cls"

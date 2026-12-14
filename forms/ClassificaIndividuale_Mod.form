@@ -1,0 +1,178 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    MaxButton = NotDefault
+    AutoCenter = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =22
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    Toolbar ="FoglioDati"
+    RecSrcDt = Begin
+        0xe53c763a9d6ae240
+    End
+    RecordSource ="SELECT [MiglioriPunteggi].[Sesso], [MiglioriPunteggi].[Categoria], [MiglioriPunt"
+        "eggi].[Piazzamento], [MiglioriPunteggi].[CodiceAtleta], [MiglioriPunteggi].[Atle"
+        "ta], [MiglioriPunteggi].[TotPunti], [MiglioriPunteggi].[Ori], [MiglioriPunteggi]"
+        ".[SL], [MiglioriPunteggi].[DO], [MiglioriPunteggi].[RA], [MiglioriPunteggi].[FA]"
+        ", [MiglioriPunteggi].[MI] FROM MiglioriPunteggi WHERE ((([MiglioriPunteggi].[Pia"
+        "zzamento])<=[Forms]![ClassificheStagionali]![InClassifica])) ORDER BY [MiglioriP"
+        "unteggi].[Sesso], [MiglioriPunteggi].[Categoria], [MiglioriPunteggi].[Piazzament"
+        "o]; "
+    MenuBar ="Vuota"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =4208
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1814
+                    Top =56
+                    ColumnWidth =675
+                    Name ="Piazzamento"
+                    ControlSource ="Piazzamento"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =56
+                            Width =1035
+                            Height =240
+                            Name ="Etichetta10"
+                            Caption ="Piazz"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1416
+                    Top =396
+                    ColumnWidth =705
+                    TabIndex =1
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =396
+                            Width =555
+                            Height =240
+                            Name ="Etichetta11"
+                            Caption ="Sesso"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1473
+                    Top =793
+                    ColumnWidth =1080
+                    TabIndex =2
+                    Name ="Categoria"
+                    ControlSource ="Categoria"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =793
+                            Width =840
+                            Height =240
+                            Name ="Etichetta12"
+                            Caption ="Categoria"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1416
+                    Top =1417
+                    ColumnWidth =2325
+                    TabIndex =3
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =1417
+                            Width =570
+                            Height =240
+                            Name ="Etichetta14"
+                            Caption ="Atleta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1416
+                    Top =1757
+                    ColumnWidth =945
+                    TabIndex =4
+                    Name ="TotPunti"
+                    ControlSource ="TotPunti"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =1757
+                            Width =735
+                            Height =240
+                            Name ="Etichetta15"
+                            Caption ="TotPunti"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1416
+                    Top =2097
+                    ColumnWidth =435
+                    TabIndex =5
+                    Name ="Ori"
+                    ControlSource ="Ori"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =2097
+                            Width =345
+                            Height =240
+                            Name ="Etichetta16"
+                            Caption ="Ori"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

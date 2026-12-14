@@ -1,0 +1,70 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStaffetteAtletiNonDefiniti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atleti": {
+        "ColumnWidth": 5835,
+        "AggregateType": -1
+      },
+      "Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 389
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 181,
+          "Top": 6,
+          "Right": 277,
+          "Bottom": 122,
+          "ScrollTop": 40
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 391,
+          "Top": 4,
+          "Right": 487,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 513,
+          "Top": 5,
+          "Right": 609,
+          "Bottom": 121,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

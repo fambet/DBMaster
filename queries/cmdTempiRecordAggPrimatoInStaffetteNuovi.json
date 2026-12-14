@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggPrimatoInStaffetteNuovi"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 90,
+        "top": 164,
+        "right": 1250,
+        "bottom": 658
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1145,
+        "bottom": 314
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 153,
+          "Bottom": 229,
+          "ScrollTop": 34
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 235,
+          "Top": 6,
+          "Right": 331,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 412,
+          "Top": 137,
+          "Right": 584,
+          "Bottom": 255,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

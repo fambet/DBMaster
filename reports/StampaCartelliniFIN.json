@@ -1,0 +1,28 @@
+﻿{
+  "Info": {
+    "Class": "clsDbReport",
+    "Description": "StampaCartelliniFIN Print Settings"
+  },
+  "Items": {
+    "Printer": {
+      "Orientation": "Portrait",
+      "PaperSize": 512
+    },
+    "Margins": {
+      "LeftMargin": 0.1972,
+      "TopMargin": 0.1972,
+      "RightMargin": 0.1972,
+      "BotMargin": 0.1972,
+      "DataOnly": false,
+      "Width": 3.334,
+      "Height": 6.9292,
+      "DefaultSize": true,
+      "Columns": 1,
+      "ColumnSpacing": 0.25,
+      "RowSpacing": 0,
+      "ItemLayout": "Horizontal Columns",
+      "FastPrint": 1,
+      "Datasheet": 1
+    }
+  }
+}

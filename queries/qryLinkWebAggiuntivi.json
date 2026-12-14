@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryLinkWebAggiuntivi"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "LinkWebAggiuntivi.LinkDesc": {
+        "ColumnWidth": 4725,
+        "AggregateType": -1
+      },
+      "LinkWebAggiuntivi.LinkPath": {
+        "ColumnWidth": 9885,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1090,
+        "bottom": 389
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1017,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "LinkWebAggiuntivi",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 107,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

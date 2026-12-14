@@ -1,0 +1,491 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    Cycle =1
+    GridY =10
+    Width =7086
+    DatasheetFontHeight =10
+    ItemSuffix =20
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xee6bd404bf3ee240
+    End
+    Caption ="Stampa Risultati - Riepilogo"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            FontItalic = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            BackColor =8421440
+            ForeColor =16777215
+            FontName ="Times New Roman"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            SpecialEffect =1
+            LabelAlign =2
+            TextAlign =1
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1350
+            Height =300
+            LabelX =675
+            LabelY =-397
+            FontSize =10
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin FormHeader
+            Height =737
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =150
+                    Top =150
+                    Width =2775
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Testo12"
+                    Caption ="Riepilogo risultati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =120
+                    Top =120
+                    Width =2775
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo13"
+                    Caption ="Riepilogo risultati"
+                    FontName ="MS Sans Serif"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =6350
+                    Top =56
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando0"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4939
+                    Top =56
+                    Width =891
+                    Height =576
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Stampa"
+                    Caption ="ESEGUI"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Tahoma"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Elabora le richieste impostate"
+                End
+            End
+        End
+        Begin Section
+            Height =2834
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =34
+                    ColumnCount =2
+                    ListWidth =1965
+                    Left =113
+                    Top =567
+                    Width =4095
+                    FontSize =9
+                    Name ="Società"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT Società.CodSocietà, Società.Società FROM Società INNER JOIN (Mee"
+                        "tingAtleti INNER JOIN MeetingIscritti ON MeetingAtleti.CodiceAtleta = MeetingIsc"
+                        "ritti.CodiceAtleta) ON Società.CodSocietà = MeetingAtleti.CodSocietà WHERE (((Me"
+                        "etingIscritti.IdLocalità)=[Forms]![ImpostaLocalitàMeeting]![CercaLocalità])); UN"
+                        "ION SELECT \"0\" AS CodSocietà, \"Tutte\" AS Società FROM Società;"
+                    ColumnWidths ="0;1965"
+                    DefaultValue ="\"0\""
+                    FontName ="Tahoma"
+                    OnNotInList ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =113
+                            Top =170
+                            Width =4095
+                            Height =315
+                            FontSize =9
+                            Name ="Società_Etichetta"
+                            Caption ="Società"
+                            FontName ="Tahoma"
+                        End
+                    End
+                End
+                Begin OptionGroup
+                    SpecialEffect =4
+                    BackStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    Left =4762
+                    Top =170
+                    Width =2152
+                    Height =1588
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="TipoStampa"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="2"
+                    Begin
+                        Begin CheckBox
+                            OverlapFlags =87
+                            Left =4917
+                            Top =352
+                            OptionValue =1
+                            Name ="CasellaControllo12"
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =1
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =34
+                                    Left =5122
+                                    Top =345
+                                    Width =1545
+                                    Height =315
+                                    FontSize =8
+                                    ForeColor =0
+                                    Name ="Etichetta13"
+                                    Caption ="Elaborazione"
+                                    FontName ="Tahoma"
+                                End
+                            End
+                        End
+                        Begin CheckBox
+                            OverlapFlags =87
+                            Left =4917
+                            Top =821
+                            OptionValue =2
+                            Name ="CasellaControllo14"
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =1
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =34
+                                    Left =5107
+                                    Top =795
+                                    Width =1560
+                                    Height =315
+                                    FontSize =8
+                                    ForeColor =0
+                                    Name ="Etichetta15"
+                                    Caption ="Solo Copia"
+                                    FontName ="Tahoma"
+                                End
+                            End
+                        End
+                        Begin CheckBox
+                            OverlapFlags =87
+                            Left =4917
+                            Top =1273
+                            OptionValue =3
+                            Name ="CasellaControllo9"
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OldBorderStyle =1
+                                    BorderWidth =1
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    TextFontFamily =34
+                                    Left =5092
+                                    Top =1245
+                                    Width =1590
+                                    Height =315
+                                    FontSize =8
+                                    ForeColor =0
+                                    Name ="Etichetta10"
+                                    Caption ="Solo Stampa"
+                                    FontName ="Tahoma"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =3911
+                    Top =1417
+                    Width =609
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="btnFile"
+                    Caption ="..."
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadadadadadadadad00000000000adada ,
+                        0x003333333330adad0b03333333330ada0fb03333333330ad0bfb03333333330a ,
+                        0x0fbfb000000000000bfbfbfbfb0adada0fbfbfbfbf0dadad0bfb0000000adada ,
+                        0xa000adadadad000ddadadadadadad00aadadadad0dad0d0ddadadadad000dada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="Tahoma"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =170
+                    Top =1417
+                    Width =3630
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="NomePercorso"
+                    FontName ="Tahoma"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextFontFamily =34
+                            Left =170
+                            Top =1020
+                            Width =3630
+                            Height =300
+                            FontSize =9
+                            Name ="Etichetta143"
+                            Caption ="Salva In ..."
+                            FontName ="Tahoma"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =170
+                    Top =2297
+                    TabIndex =4
+                    Name ="dbmeeting"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =0
+                            BackStyle =0
+                            OverlapFlags =247
+                            TextAlign =0
+                            Left =400
+                            Top =2267
+                            Width =1080
+                            Height =315
+                            Name ="Etichetta12"
+                            Caption ="DBMeeting"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1644
+                    Top =2327
+                    TabIndex =5
+                    Name ="FileTxt"
+                    DefaultValue ="True"
+                    Begin
+                        Begin Label
+                            SpecialEffect =0
+                            BackStyle =0
+                            OverlapFlags =247
+                            TextAlign =0
+                            Left =1874
+                            Top =2297
+                            Width =1080
+                            Height =315
+                            Name ="Etichetta14"
+                            Caption ="File Txt"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =3175
+                    Top =2327
+                    TabIndex =6
+                    Name ="FileExcel"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =0
+                            BackStyle =0
+                            OverlapFlags =247
+                            TextAlign =0
+                            Left =3405
+                            Top =2297
+                            Width =1080
+                            Height =315
+                            Name ="Etichetta16"
+                            Caption ="File Excel"
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =170
+                    Top =1870
+                    Width =4320
+                    Height =300
+                    FontSize =9
+                    Name ="Etichetta17"
+                    Caption ="Formati da Elaborare"
+                    FontName ="Tahoma"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =4818
+                    Top =1957
+                    TabIndex =7
+                    Name ="StampaPassaggi"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =0
+                            BackStyle =0
+                            OverlapFlags =247
+                            TextAlign =0
+                            Left =5055
+                            Top =1920
+                            Width =1500
+                            Height =315
+                            Name ="Etichetta19"
+                            Caption ="Stampa Passaggi"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "StampaRiepilogoRisultati.cls"

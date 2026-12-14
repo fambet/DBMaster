@@ -1,0 +1,127 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    TabularFamily =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =6
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x67a6b556debce240
+    End
+    RecordSource ="qrySocietàDiverseIM"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =2834
+                    Top =566
+                    ColumnWidth =4500
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1140
+                            Top =570
+                            Width =1560
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Società da importare"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1077
+                    Top =1247
+                    ColumnWidth =1260
+                    TabIndex =2
+                    Name ="Aggiungere"
+                    ControlSource ="Aggiungere"
+                    OnEnter ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =1307
+                            Top =1217
+                            Width =900
+                            Height =240
+                            Name ="Etichetta5"
+                            Caption ="Aggiungere"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2884
+                    Top =910
+                    ColumnWidth =3675
+                    TabIndex =1
+                    Name ="SocietàEsistente"
+                    ControlSource ="SocietàNew"
+                    AfterUpdate ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1185
+                            Top =900
+                            Width =1305
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Società esistente"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "SocietàDaImportareIM.cls"

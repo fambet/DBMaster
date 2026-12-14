@@ -1,0 +1,118 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ShortcutMenu = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ScrollBars =0
+    ViewsAllowed =2
+    TabularFamily =90
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xc7252ba5b13be440
+    End
+    RecordSource ="SELECT qryPersonalizzaColonneReportRisultati.* FROM qryPersonalizzaColonneReport"
+        "Risultati;"
+    Caption ="Personalizzazione colonne punteggi nei report"
+    MenuBar ="Barra menu DBNuoto"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2154
+                    Top =340
+                    ColumnWidth =1860
+                    Name ="Scelta_Punteggio"
+                    ControlSource ="Scelta_Punteggio"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =453
+                            Top =340
+                            Width =1380
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Scelta Punteggio"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2154
+                    Top =680
+                    ColumnWidth =1905
+                    TabIndex =1
+                    Name ="Descriz_Colonna"
+                    ControlSource ="Descriz_Colonna"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =450
+                            Top =675
+                            Width =1515
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Descrizione"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2154
+                    Top =1020
+                    ColumnWidth =2175
+                    TabIndex =2
+                    Name ="Descriz_Colonna_Inglese"
+                    ControlSource ="Descriz_Colonna_Inglese"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =450
+                            Top =1020
+                            Width =1470
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Descrizione Inglese"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

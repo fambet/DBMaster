@@ -1,0 +1,92 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPariMeritoStaff"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "PariMerito": {
+        "ColumnWidth": 1140,
+        "AggregateType": -1
+      },
+      "Staffette.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 19,
+        "top": 20,
+        "right": 981,
+        "bottom": 344
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 279,
+          "Top": 4,
+          "Right": 375,
+          "Bottom": 107,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 449,
+          "Top": 4,
+          "Right": 586,
+          "Bottom": 107,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 639,
+          "Top": 2,
+          "Right": 735,
+          "Bottom": 105,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 784,
+          "Top": 2,
+          "Right": 880,
+          "Bottom": 120,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

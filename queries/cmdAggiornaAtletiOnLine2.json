@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggiornaAtletiOnLine2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 98,
+        "right": 1258,
+        "bottom": 496
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1139,
+        "bottom": 218
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 261,
+          "Top": 7,
+          "Right": 384,
+          "Bottom": 170,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 422,
+          "Top": 6,
+          "Right": 551,
+          "Bottom": 196,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

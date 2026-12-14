@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaAtletiTurnoGaraNo50sl"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 981,
+        "bottom": 603
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 949,
+        "bottom": 228
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 234,
+          "Top": 98,
+          "Right": 378,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 453,
+          "Top": 18,
+          "Right": 597,
+          "Bottom": 162,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

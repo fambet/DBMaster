@@ -1,0 +1,27 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Distanze",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Distanze",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdGara]",
+    "FieldProperties": {
+      "Descrizione": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2670
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

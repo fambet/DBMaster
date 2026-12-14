@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdRitiri"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1002,
+        "bottom": 371
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Statistica3",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 183,
+          "Bottom": 120,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

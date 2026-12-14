@@ -1,0 +1,4 @@
+﻿SELECT
+  RisultatiSocietaAppoggio.*
+FROM
+  RisultatiSocietaAppoggio;

@@ -1,0 +1,192 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingRiepilogoStatisticoTot_solo_iscritti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "MeetingRiepilogoStatistico.CodiceSocietà": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "MeetingRiepilogoStatistico.Denominazione": {
+        "ColumnWidth": 3390,
+        "AggregateType": -1
+      },
+      "MeetingRiepilogoStatistico.DescLocalità": {
+        "ColumnWidth": 2505,
+        "AggregateType": -1
+      },
+      "Nrf": {
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "NrFA": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "NrFM": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      },
+      "Nrm": {
+        "ColumnWidth": 450,
+        "AggregateType": -1
+      },
+      "NrMA": {
+        "ColumnWidth": 675,
+        "AggregateType": -1
+      },
+      "NrMM": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "PrGrF": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "PrGrM": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "Regione": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "Regioni.Codice": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "Regioni.Straniera": {
+        "ColumnWidth": 960,
+        "AggregateType": -1
+      },
+      "Staff": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "StaffF": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "StaffM": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "StaffZ": {
+        "ColumnWidth": 690,
+        "AggregateType": -1
+      },
+      "Tot": {
+        "ColumnWidth": 390,
+        "AggregateType": -1
+      },
+      "TotA": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "TotM": {
+        "ColumnWidth": 615,
+        "AggregateType": -1
+      },
+      "TotPG": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 65,
+        "top": 33,
+        "right": 1119,
+        "bottom": 528
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1035,
+        "bottom": 315
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 23,
+          "Top": 6,
+          "Right": 198,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 680,
+          "Top": 175,
+          "Right": 776,
+          "Bottom": 278,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "MeetingRiepilogoStatistico",
+          "Alias": "",
+          "Left": 385,
+          "Top": 6,
+          "Right": 611,
+          "Bottom": 139,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 407,
+          "Top": 145,
+          "Right": 503,
+          "Bottom": 278,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiFemmineTotAgonisti",
+          "Alias": "",
+          "Left": 798,
+          "Top": 112,
+          "Right": 975,
+          "Bottom": 200,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiFemmineTotMaster",
+          "Alias": "",
+          "Left": 22,
+          "Top": 197,
+          "Right": 200,
+          "Bottom": 285,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiMaschiTotAgonisti",
+          "Alias": "",
+          "Left": 21,
+          "Top": 102,
+          "Right": 199,
+          "Bottom": 190,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiMaschiTotMaster",
+          "Alias": "",
+          "Left": 805,
+          "Top": 11,
+          "Right": 977,
+          "Bottom": 99,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

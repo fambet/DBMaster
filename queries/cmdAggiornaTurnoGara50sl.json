@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggiornaTurnoGara50sl"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 981,
+        "bottom": 502
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 949,
+        "bottom": 236
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "AtletiTurnoGaraNo50sl",
+          "Alias": "",
+          "Left": 484,
+          "Top": 24,
+          "Right": 628,
+          "Bottom": 168,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 705,
+          "Top": 8,
+          "Right": 849,
+          "Bottom": 152,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 247,
+          "Top": 17,
+          "Right": 391,
+          "Bottom": 201,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità_1",
+          "Alias": "",
+          "Left": 46,
+          "Top": 8,
+          "Right": 190,
+          "Bottom": 152,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

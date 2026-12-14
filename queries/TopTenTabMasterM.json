@@ -1,0 +1,77 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "TopTenTabMasterM"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 16,
+    "Columns": {
+      "qrySelezioneTopTenTabellareX.400SL": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellareX.Atleta": {
+        "ColumnWidth": 2520,
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellareX.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellareX.Società": {
+        "ColumnWidth": 3300,
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellareX.TipoAtleta": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellareX.Totale": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "z_qry_selezione_X.Atleta": {
+        "ColumnWidth": 2340,
+        "AggregateType": -1
+      },
+      "z_qry_selezione_X.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "z_qry_selezione_X.Società": {
+        "ColumnWidth": 2925,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 389
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "qrySelezioneTopTenTabellareX",
+          "Alias": "",
+          "Left": 46,
+          "Top": 4,
+          "Right": 255,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

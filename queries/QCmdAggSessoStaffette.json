@@ -1,0 +1,67 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggSessoStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "MeetingStaffette.CategoriaStaffetta": {
+        "ColumnWidth": 1875,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 25,
+        "top": 188,
+        "right": 965,
+        "bottom": 525
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 152,
+          "Bottom": 113,
+          "ScrollTop": 18
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 190,
+          "Top": 6,
+          "Right": 286,
+          "Bottom": 113,
+          "ScrollTop": 4
+        }
+      ]
+    }
+  }
+}

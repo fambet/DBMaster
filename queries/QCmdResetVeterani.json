@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdResetVeterani"
+  },
+  "Items": {
+    "QueryType": 48,
+    "OptionFlag": 8,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 241,
+        "top": 92,
+        "right": 1082,
+        "bottom": 517
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 826,
+        "bottom": 247
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 7,
+          "Top": 7,
+          "Right": 103,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 15,
+          "Top": 119,
+          "Right": 111,
+          "Bottom": 220,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 230,
+          "Top": 6,
+          "Right": 357,
+          "Bottom": 197,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 451,
+          "Top": 10,
+          "Right": 547,
+          "Bottom": 111,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

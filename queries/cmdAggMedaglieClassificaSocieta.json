@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggMedaglieClassificaSocieta"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 878,
+        "bottom": 455
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 802,
+        "bottom": 178
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MedaglieClassificaSocieta",
+          "Alias": "",
+          "Left": 193,
+          "Top": 5,
+          "Right": 412,
+          "Bottom": 123,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

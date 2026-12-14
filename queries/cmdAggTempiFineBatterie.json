@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggTempiFineBatterie"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 32,
+        "top": 53,
+        "right": 892,
+        "bottom": 433
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 828,
+        "bottom": 168
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempiProgressiviCronologicoBatterie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 277,
+          "Bottom": 152,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiProgressiviCronologicoBatterie_1",
+          "Alias": "",
+          "Left": 425,
+          "Top": 11,
+          "Right": 674,
+          "Bottom": 157,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

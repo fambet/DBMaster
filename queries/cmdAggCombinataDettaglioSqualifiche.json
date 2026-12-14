@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggCombinataDettaglioSqualifiche"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1035,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1003,
+        "bottom": 367
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "CombinataPenalitaSqualifiche",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 233,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 339,
+          "Top": 10,
+          "Right": 483,
+          "Bottom": 260,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrizioniBatterieMiste_old"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 23,
+        "top": 52,
+        "right": 963,
+        "bottom": 494
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 264
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni2",
+          "Alias": "",
+          "Left": 70,
+          "Top": 11,
+          "Right": 208,
+          "Bottom": 187,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 455,
+          "Top": 8,
+          "Right": 551,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 288,
+          "Top": 7,
+          "Right": 384,
+          "Bottom": 198,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

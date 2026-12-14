@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportOnlineFin6"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 69,
+        "right": 1258,
+        "bottom": 498
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 178
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportOnlineNew",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 484,
+          "Bottom": 122,
+          "ScrollTop": 17
+        }
+      ]
+    }
+  }
+}

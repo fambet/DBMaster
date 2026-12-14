@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCancStaffettaVirtualeNonValida"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1060,
+        "bottom": 574
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1028,
+        "bottom": 271
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "staffettaVirtualeNonValide",
+          "Alias": "",
+          "Left": 285,
+          "Top": 20,
+          "Right": 429,
+          "Bottom": 164,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffettaVirtualePuntiTab",
+          "Alias": "",
+          "Left": 58,
+          "Top": 21,
+          "Right": 244,
+          "Bottom": 165,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggMeetingIscrizioniSessoGaraPFin"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 857,
+        "bottom": 501
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 784,
+        "bottom": 256
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 158,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "SessoGaraPfin",
+          "Alias": "",
+          "Left": 453,
+          "Top": 21,
+          "Right": 578,
+          "Bottom": 137,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 242,
+          "Top": 107,
+          "Right": 376,
+          "Bottom": 223,
+          "ScrollTop": 15
+        }
+      ]
+    }
+  }
+}

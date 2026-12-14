@@ -1,0 +1,86 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryEsportaRisultatiXls"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 2220,
+        "AggregateType": -1
+      },
+      "Categoria": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "Pos": {
+        "ColumnWidth": 525,
+        "AggregateType": -1
+      },
+      "Punti": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "QryEsportaRisultati.Gara": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "Società": {
+        "ColumnWidth": 3030,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -150,
+        "top": 120,
+        "right": 986,
+        "bottom": 442
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1104,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryEsportaRisultati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 192,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 315,
+          "Top": 6,
+          "Right": 411,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 449,
+          "Top": 6,
+          "Right": 545,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

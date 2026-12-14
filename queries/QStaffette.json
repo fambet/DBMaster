@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 210,
+        "top": 229,
+        "right": 926,
+        "bottom": 535
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 684,
+        "bottom": 110
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 204,
+          "Top": 10,
+          "Right": 300,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 338,
+          "Top": 7,
+          "Right": 519,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 547,
+          "Top": 2,
+          "Right": 643,
+          "Bottom": 116,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

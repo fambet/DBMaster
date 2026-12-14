@@ -1,0 +1,28 @@
+﻿{
+  "Info": {
+    "Class": "clsDbReport",
+    "Description": "MeetingStampaProgramma2 Print Settings"
+  },
+  "Items": {
+    "Printer": {
+      "Orientation": "Landscape",
+      "PaperSize": "A5"
+    },
+    "Margins": {
+      "LeftMargin": 0.2757,
+      "TopMargin": 0.2757,
+      "RightMargin": 0.2757,
+      "BotMargin": 0.2757,
+      "DataOnly": false,
+      "Width": 7.6375,
+      "Height": 0.275,
+      "DefaultSize": true,
+      "Columns": 1,
+      "ColumnSpacing": 0.25,
+      "RowSpacing": 0,
+      "ItemLayout": "Horizontal Columns",
+      "FastPrint": 1,
+      "Datasheet": 1
+    }
+  }
+}

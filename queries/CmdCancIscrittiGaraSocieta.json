@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdCancIscrittiGaraSocieta"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 73,
+        "top": 59,
+        "right": 822,
+        "bottom": 396
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 734,
+        "bottom": 159
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "SelezioneCodSocietaTemp",
+          "Alias": "",
+          "Left": 16,
+          "Top": 6,
+          "Right": 199,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 230,
+          "Top": 7,
+          "Right": 326,
+          "Bottom": 108,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 368,
+          "Top": 13,
+          "Right": 484,
+          "Bottom": 114,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

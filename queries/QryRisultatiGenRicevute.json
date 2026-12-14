@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiGenRicevute"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 162,
+        "top": 2,
+        "right": 978,
+        "bottom": 315
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 809,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "RisultatiGen",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 120,
+          "ScrollTop": 12
+        }
+      ]
+    }
+  }
+}

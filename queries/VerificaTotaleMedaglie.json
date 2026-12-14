@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "VerificaTotaleMedaglie"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "Medaglie Argento": {
+        "ColumnWidth": 1845,
+        "AggregateType": -1
+      },
+      "Medaglie Bronzo": {
+        "ColumnWidth": 1770,
+        "AggregateType": -1
+      },
+      "Medaglie Oro": {
+        "ColumnWidth": 1230,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 78,
+        "top": 164,
+        "right": 876,
+        "bottom": 470
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 791,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "VerificaMedagliereQ",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 179,
+          "Bottom": 113,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaRisultatiStaffettenew"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 80,
+        "top": 6,
+        "right": 1128,
+        "bottom": 648
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1033,
+        "bottom": 464
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "TempiRecordMondialiStaffette",
+          "Alias": "",
+          "Left": 77,
+          "Top": 210,
+          "Right": 268,
+          "Bottom": 386,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordEuropeiStaffette",
+          "Alias": "",
+          "Left": 81,
+          "Top": 8,
+          "Right": 268,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordItalianiStaffette",
+          "Alias": "",
+          "Left": 716,
+          "Top": 6,
+          "Right": 907,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryStampaRisultatiStaffettePP",
+          "Alias": "",
+          "Left": 432,
+          "Top": 2,
+          "Right": 616,
+          "Bottom": 418,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempoBaseStaffette",
+          "Alias": "",
+          "Left": 714,
+          "Top": 227,
+          "Right": 871,
+          "Bottom": 418,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

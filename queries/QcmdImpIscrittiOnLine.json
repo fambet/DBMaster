@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrittiOnLine"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 44,
+        "top": 22,
+        "right": 984,
+        "bottom": 497
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 297
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 50,
+          "Top": 9,
+          "Right": 146,
+          "Bottom": 155,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 212,
+          "Top": 9,
+          "Right": 426,
+          "Bottom": 155,
+          "ScrollTop": 9
+        }
+      ]
+    }
+  }
+}

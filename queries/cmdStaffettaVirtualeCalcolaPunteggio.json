@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdStaffettaVirtualeCalcolaPunteggio"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 43,
+        "top": 9,
+        "right": 923,
+        "bottom": 510
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 848,
+        "bottom": 289
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Punteggi",
+          "Alias": "",
+          "Left": 32,
+          "Top": 23,
+          "Right": 159,
+          "Bottom": 199,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffettaVirtualeClassifica",
+          "Alias": "",
+          "Left": 198,
+          "Top": 29,
+          "Right": 434,
+          "Bottom": 173,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

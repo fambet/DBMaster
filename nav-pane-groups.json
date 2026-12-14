@@ -1,0 +1,31 @@
+﻿{
+  "Info": {
+    "Class": "clsDbNavPaneGroup",
+    "Description": "Navigation Pane Custom Groups"
+  },
+  "Items": {
+    "Categories": [
+      {
+        "Name": "Personalizzato",
+        "Flags": 0,
+        "Position": 2,
+        "Groups": [
+          {
+            "Name": "Gruppo personalizzato 1",
+            "Flags": 0,
+            "Position": 0,
+            "Objects": [
+            ]
+          },
+          {
+            "Name": "Oggetti non assegnati",
+            "Flags": 4,
+            "Position": 1,
+            "Objects": [
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

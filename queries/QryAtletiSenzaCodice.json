@@ -1,0 +1,93 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAtletiSenzaCodice"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "DescLocalità": {
+        "ColumnWidth": 6090,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 2205,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 3285,
+        "Format": {
+          "Type": "dbText",
+          "Value": ">"
+        },
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 53,
+        "top": 48,
+        "right": 1130,
+        "bottom": 372
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1062,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 161,
+          "Top": 12,
+          "Right": 257,
+          "Bottom": 100,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 317,
+          "Top": 11,
+          "Right": 413,
+          "Bottom": 99,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 474,
+          "Top": 9,
+          "Right": 606,
+          "Bottom": 97,
+          "ScrollTop": 19
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 676,
+          "Top": 7,
+          "Right": 772,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 109,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

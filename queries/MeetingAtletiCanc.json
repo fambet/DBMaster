@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingAtletiCanc"
+  },
+  "Items": {
+    "QueryType": 32,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 53,
+        "top": 22,
+        "right": 769,
+        "bottom": 328
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 709,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 769,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 118,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

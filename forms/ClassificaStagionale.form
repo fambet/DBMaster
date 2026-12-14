@@ -1,0 +1,341 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowEditing = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DataEntry = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    BorderStyle =1
+    GridX =5
+    GridY =5
+    Width =7029
+    ItemSuffix =61
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x77b4983a9e8be140
+    End
+    Caption ="Classifica Stagionale"
+    OnClose ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =907
+            BackColor =8421504
+            Name ="IntestazioneScheda0"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =143
+                    Top =256
+                    Width =3150
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Classifica Stagionale"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =113
+                    Top =226
+                    Width =3150
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Classifica Stagionale"
+                End
+                Begin CommandButton
+                    Default = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =3855
+                    Top =113
+                    Width =1026
+                    Height =576
+                    Name ="Cerca"
+                    Caption ="Master"
+                    OnClick ="[Event Procedure]"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    Cancel = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =6236
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Esci"
+                    Caption ="Pulsante38"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5102
+                    Top =113
+                    Width =907
+                    Height =574
+                    TabIndex =2
+                    Name ="StagionaleAgonisti"
+                    Caption ="Agonisti"
+                    OnClick ="[Event Procedure]"
+                End
+            End
+        End
+        Begin Section
+            Height =1247
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin ComboBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =2721
+                    Top =907
+                    Width =3064
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="TipoCampionato"
+                    RowSourceType ="Table/Query"
+                    RowSource ="TipoCampionato"
+                    ColumnWidths ="0;1701"
+                    DefaultValue ="2"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1700
+                    Top =907
+                    Width =915
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo9"
+                    Caption ="Tipo Campionato"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =572
+                    Width =1860
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="ProveBonus"
+                    DefaultValue ="3"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =113
+                    Width =1860
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta16"
+                    Caption ="Prove x Bonus (num.)"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =4535
+                    Top =370
+                    TabIndex =2
+                    Name ="ClassificaFinale"
+                    DefaultValue ="=False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =4
+                            OldBorderStyle =1
+                            BorderWidth =3
+                            OverlapFlags =119
+                            Left =4765
+                            Top =340
+                            Width =1935
+                            Height =330
+                            FontSize =10
+                            FontWeight =700
+                            Name ="Etichetta57"
+                            Caption ="Classifica Finale"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =907
+                    Width =630
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="UltimaData"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1020
+                    Top =907
+                    Width =630
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    BackColor =16776960
+                    Name ="UltimaManifestazione"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2381
+                    Top =573
+                    Width =1950
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =16776960
+                    Name ="MaggiorazioneBonus"
+                    DefaultValue ="10"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            FontItalic = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =2381
+                            Top =113
+                            Width =1950
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421440
+                            ForeColor =16777215
+                            Name ="Etichetta60"
+                            Caption ="Maggioraz. Bonus (%)"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =10130742
+            Name ="PièPaginaScheda1"
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificaStagionale.cls"

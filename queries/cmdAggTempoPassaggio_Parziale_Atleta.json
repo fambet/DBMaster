@@ -1,0 +1,63 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggTempoPassaggio_Parziale_Atleta"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Passaggi.Distanza": {
+        "ColumnWidth": 1815,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1344,
+        "bottom": 463
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1268,
+        "bottom": 213
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 156,
+          "Bottom": 140,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Passaggi_1",
+          "Alias": "",
+          "Left": 231,
+          "Top": 2,
+          "Right": 359,
+          "Bottom": 136,
+          "ScrollTop": 11
+        }
+      ]
+    }
+  }
+}

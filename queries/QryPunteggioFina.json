@@ -1,0 +1,93 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPunteggioFina"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "GareLocalità.IdGara": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdVasca": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 48,
+        "top": 28,
+        "right": 1005,
+        "bottom": 531
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 942,
+        "bottom": 325
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 706,
+          "Top": 30,
+          "Right": 824,
+          "Bottom": 266,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PuntiFina",
+          "Alias": "",
+          "Left": 518,
+          "Top": 125,
+          "Right": 614,
+          "Bottom": 256,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 79,
+          "Top": 15,
+          "Right": 212,
+          "Bottom": 251,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 282,
+          "Top": 94,
+          "Right": 378,
+          "Bottom": 285,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

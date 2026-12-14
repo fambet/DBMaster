@@ -1,0 +1,81 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryTopTen_Stagionale"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Località.Località": {
+        "ColumnWidth": 1815,
+        "AggregateType": -1
+      },
+      "TopTen.Atleta": {
+        "ColumnWidth": 1665,
+        "AggregateType": -1
+      },
+      "TopTen.Categoria": {
+        "ColumnWidth": 1305,
+        "AggregateType": -1
+      },
+      "TopTen.DescGara": {
+        "ColumnWidth": 1590,
+        "AggregateType": -1
+      },
+      "TopTen.Punteggio": {
+        "ColumnWidth": 1365,
+        "AggregateType": -1
+      },
+      "TopTen.Sesso": {
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      },
+      "TopTen.Società": {
+        "ColumnWidth": 3180,
+        "AggregateType": -1
+      },
+      "TopTen.TempogaraTxt": {
+        "ColumnWidth": 1740,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 942,
+        "bottom": 515
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 870,
+        "bottom": 148
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "TopTen",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 195,
+          "Bottom": 169,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 243,
+          "Top": 12,
+          "Right": 387,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

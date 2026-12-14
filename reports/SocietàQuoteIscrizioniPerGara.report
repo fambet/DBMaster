@@ -1,0 +1,500 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    FilterOn = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10722
+    ItemSuffix =121
+    Left =135
+    Top =135
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xd8f6c5ff7981e240
+    End
+    RecordSource ="QryQuoteIscrizioniSocietà"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            Width =1701
+            Height =1701
+        End
+        Begin BreakLevel
+            ControlSource ="Straniera"
+        End
+        Begin BreakLevel
+            ControlSource ="DescNazione"
+        End
+        Begin BreakLevel
+            ControlSource ="Regione"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            KeepTogether =1
+            ControlSource ="Società"
+        End
+        Begin BreakLevel
+            ControlSource ="DescIscrizione"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="IntestazioneReport3"
+        End
+        Begin PageHeader
+            Height =2494
+            Name ="IntestazionePagina"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1352
+                    Top =1304
+                    Width =8056
+                    Height =375
+                    FontSize =14
+                    Name ="Testo38"
+                    Caption ="RIEPILOGO QUOTE ISCRIZIONI PER SOCIETA' "
+                    FontName ="Arial"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =397
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaDs"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =397
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaSn"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1352
+                    Top =624
+                    Width =8056
+                    Height =576
+                    FontSize =11
+                    FontWeight =700
+                    Name ="DescLocalità"
+                    ControlSource ="DescLocalità"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Top =340
+                    Width =10651
+                    Name ="Linea53"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    Left =56
+                    Top =1929
+                    Width =3117
+                    Height =403
+                    BackColor =12632256
+                    Name ="Testo7"
+                    Caption ="Società"
+                End
+                Begin Line
+                    Left =56
+                    Top =1871
+                    Width =10606
+                    Name ="Linea48"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =6630
+                    Width =4020
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Campo92"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Campo93"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Left =4251
+                    Width =2280
+                    Height =240
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =12632256
+                    Name ="ComunicatoTxt"
+                    ControlSource ="=\"Pagina \" & [Page] & \" di \" & [Pages]"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =113
+            BreakLevel =3
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin Line
+                    Top =56
+                    Width =10711
+                    Name ="Linea103"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            Height =283
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    HideDuplicates = NotDefault
+                    Left =453
+                    Width =3057
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    Name ="Società"
+                    ControlSource ="Società"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =5669
+                    Width =342
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Numero"
+                    ControlSource ="Numero"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =6122
+                    Width =225
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta90"
+                    Caption ="x"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =7611
+                    Width =792
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="ImportoTot"
+                    ControlSource ="ImportoTot"
+                    Format ="€ #,##0.00;-€ #,##0.00"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =3528
+                    Width =2010
+                    Height =283
+                    FontSize =9
+                    TabIndex =3
+                    Name ="DescIscrizione"
+                    ControlSource ="DescIscrizione"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =6466
+                    Width =627
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Importo"
+                    ControlSource ="Importo"
+                    Format ="€ #,##0.00;-€ #,##0.00"
+                End
+                Begin TextBox
+                    Left =7206
+                    Width =330
+                    Height =283
+                    FontSize =9
+                    TabIndex =5
+                    Name ="Testo109"
+                    ControlSource ="=\" = \""
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    Left =2154
+                    Width =233
+                    Height =223
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="CodSocietà"
+                    ControlSource ="CodSocietà"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    RunningSum =1
+                    Left =3174
+                    Width =284
+                    Height =114
+                    TabIndex =7
+                    Name ="ConteggioGruppoGare"
+                    ControlSource ="=1"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8520
+                    Width =2130
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta117"
+                    Caption ="_______________________"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =2
+                    TextAlign =3
+                    Left =4905
+                    Width =747
+                    Height =210
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="ImportoVersato"
+                    ControlSource ="ImportoVersato"
+                    Format ="€ #,##0.00;-€ #,##0.00"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextAlign =3
+                    Left =8565
+                    Width =2022
+                    Height =210
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="Testo119"
+                    ControlSource ="=IIf([ImportoVersato]>0,\"Versato \" & Format([ImportoVersato],\"€ #,##0.00\"),\""
+                        "\")"
+                End
+                Begin TextBox
+                    HideDuplicates = NotDefault
+                    TextAlign =1
+                    Width =391
+                    Height =283
+                    FontWeight =700
+                    TabIndex =10
+                    Name ="Nro"
+                    ControlSource ="=[ConteggioSocietà]"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =255
+            BreakLevel =3
+            OnFormat ="[Event Procedure]"
+            Name ="PièDiPaginaGruppo1"
+            Begin
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =3
+                    Left =7611
+                    Width =792
+                    Height =255
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="TotQuota"
+                    ControlSource ="=Sum([ImportoTot])"
+                    Format ="€ #,##0.00;-€ #,##0.00"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    RunningSum =2
+                    Left =623
+                    Top =56
+                    Width =284
+                    Height =114
+                    TabIndex =1
+                    Name ="ConteggioSocietà"
+                    ControlSource ="=1"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8507
+                    Width =2130
+                    Height =255
+                    FontSize =9
+                    Name ="Etichetta100"
+                    Caption ="_______________________"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =3
+                    Left =5549
+                    Width =462
+                    Height =255
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="TotAtletiPerSocietà"
+                    ControlSource ="=Sum([Numero])"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextAlign =3
+                    Left =8490
+                    Width =2151
+                    Height =210
+                    FontSize =9
+                    TabIndex =3
+                    Name ="Versato"
+                    ControlSource ="=Sum([ImportoVersato])"
+                    Format ="#,###.##"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièDiPaginaPagina"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =566
+            Name ="PièPaginaReport4"
+            Begin
+                Begin Line
+                    LineSlant = NotDefault
+                    Top =56
+                    Width =10722
+                    Name ="Linea10"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =2
+                    Left =7596
+                    Top =226
+                    Width =807
+                    Height =340
+                    ColumnWidth =645
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="TotQuote"
+                    ControlSource ="=Sum([ImportoTot])"
+                    Format ="Standard"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =2
+                    Top =226
+                    Width =1427
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="Campo49"
+                    ControlSource ="=\"TOTALI\""
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    TextAlign =1
+                    Left =1474
+                    Top =226
+                    Width =2560
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Campo50"
+                    ControlSource ="=\"N. \" & [ConteggioSocietà] & \" SOCIETA' \""
+                End
+                Begin Line
+                    Top =113
+                    Width =10722
+                    Name ="Linea51"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextAlign =3
+                    Left =8503
+                    Top =226
+                    Width =2151
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Testo120"
+                    ControlSource ="=IIf(Sum([ImportoVersato])>0,\"Importo Versato \" & Format(Sum([ImportoVersato])"
+                        ",\"€ #,##0.00\"),\"\")"
+                    Format ="#,###.##"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "SocietàQuoteIscrizioniPerGara.cls"

@@ -1,0 +1,29 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    TabularFamily =255
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xf51b4ec0bc00e340
+    End
+    RecordSource ="qryParametri"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+        End
+    End
+End

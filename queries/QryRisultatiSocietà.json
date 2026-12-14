@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 147,
+        "top": 127,
+        "right": 1037,
+        "bottom": 487
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 875,
+        "bottom": 173
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "RisultatiSocietaAppoggio",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 260,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

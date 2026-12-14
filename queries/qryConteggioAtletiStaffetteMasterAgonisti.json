@@ -1,0 +1,69 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryConteggioAtletiStaffetteMasterAgonisti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atleti_Agonisti": {
+        "ColumnWidth": 1440,
+        "AggregateType": -1
+      },
+      "Atleti_Master": {
+        "ColumnWidth": 1335,
+        "AggregateType": -1
+      },
+      "Staff_Agonisti": {
+        "ColumnWidth": 1380,
+        "AggregateType": -1
+      },
+      "Staff_Master": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "Tot_Staff": {
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1344,
+        "bottom": 530
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1264,
+        "bottom": 265
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "qryConteggioAtletiMasterAgonisti",
+          "Alias": "",
+          "Left": 30,
+          "Top": 29,
+          "Right": 241,
+          "Bottom": 147,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryConteggioStaffetteMasterAgonisti",
+          "Alias": "",
+          "Left": 308,
+          "Top": 40,
+          "Right": 550,
+          "Bottom": 158,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+﻿CREATE TABLE [CodiciAtletiTemp] (
+  [CodiceAtleta] VARCHAR (12) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL
+)

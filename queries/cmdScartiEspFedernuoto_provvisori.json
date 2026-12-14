@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdScartiEspFedernuoto_provvisori"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "QryEsportaRisultati.AtletaTxt": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "QryEsportaRisultati.NomeSocietà": {
+        "ColumnWidth": 2715,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 368
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "QryEsportaRisultati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 234,
+          "Bottom": 94,
+          "ScrollTop": 24
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 272,
+          "Top": 6,
+          "Right": 368,
+          "Bottom": 109,
+          "ScrollTop": 14
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 406,
+          "Top": 6,
+          "Right": 502,
+          "Bottom": 109,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

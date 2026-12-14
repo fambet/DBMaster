@@ -1,0 +1,45 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "LocalitàQ"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "Località.NComunicato": {
+        "ColumnWidth": 1500,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 97,
+        "top": 37,
+        "right": 885,
+        "bottom": 359
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 773,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 107,
+          "ScrollTop": 64
+        }
+      ]
+    }
+  }
+}

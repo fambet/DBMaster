@@ -1,0 +1,99 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAccodaRicevuteTipo2"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "DescIscrizione": {
+        "ColumnWidth": 2295,
+        "AggregateType": -1
+      },
+      "GruppoGare": {
+        "ColumnWidth": 1320,
+        "AggregateType": -1
+      },
+      "ImportoTot": {
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "Numero": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "QryGarePerSocietà.Società": {
+        "ColumnWidth": 2130,
+        "AggregateType": -1
+      },
+      "QuotaPerGara": {
+        "ColumnWidth": 885,
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 95,
+        "top": 176,
+        "right": 1257,
+        "bottom": 520
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1147,
+        "bottom": 164
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "QryGarePerSocietà",
+          "Alias": "",
+          "Left": 373,
+          "Top": 6,
+          "Right": 519,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QuotaPerGara",
+          "Alias": "",
+          "Left": 239,
+          "Top": 6,
+          "Right": 335,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 568,
+          "Top": 9,
+          "Right": 664,
+          "Bottom": 127,
+          "ScrollTop": 13
+        }
+      ]
+    }
+  }
+}

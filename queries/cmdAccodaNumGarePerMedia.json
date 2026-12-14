@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaNumGarePerMedia"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 98,
+        "right": 943,
+        "bottom": 461
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 824,
+        "bottom": 180
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "RisultatiSocietaAppoggio",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 262,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrittiNuoviAtleti"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "IscrittiAtletiTemp.Anno": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.Atleta": {
+        "ColumnWidth": 2355,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.CodSocietà": {
+        "ColumnWidth": 1245,
+        "AggregateType": -1
+      },
+      "IscrittiAtletiTemp.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 108,
+        "top": 125,
+        "right": 1042,
+        "bottom": 540
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 919,
+        "bottom": 237
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 215,
+          "Top": 9,
+          "Right": 340,
+          "Bottom": 155,
+          "ScrollTop": 10
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 682,
+          "Top": 20,
+          "Right": 811,
+          "Bottom": 196,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

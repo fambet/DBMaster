@@ -1,0 +1,27 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Categorie",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Categorie",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[TipoAtleta], [Sesso], [AnnoNascita]",
+    "FieldProperties": {
+      "EtaStaffetta": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1200
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

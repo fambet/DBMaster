@@ -1,0 +1,163 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryTrasferimentoGare"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "CentG1": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "Gara": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 1350,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 510,
+        "AggregateType": -1
+      },
+      "Stagione": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 66,
+        "top": 169,
+        "right": 995,
+        "bottom": 608
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 914,
+        "bottom": 259
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 313,
+          "Top": 145,
+          "Right": 409,
+          "Bottom": 233,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 48,
+          "Top": 8,
+          "Right": 144,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 177,
+          "Top": 146,
+          "Right": 273,
+          "Bottom": 234,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 749,
+          "Top": 109,
+          "Right": 845,
+          "Bottom": 197,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 452,
+          "Top": 124,
+          "Right": 548,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 590,
+          "Top": 5,
+          "Right": 686,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 452,
+          "Top": 7,
+          "Right": 548,
+          "Bottom": 95,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 586,
+          "Top": 111,
+          "Right": 708,
+          "Bottom": 219,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 180,
+          "Top": 4,
+          "Right": 276,
+          "Bottom": 139,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 306,
+          "Top": 4,
+          "Right": 402,
+          "Bottom": 92,
+          "ScrollTop": 23
+        }
+      ]
+    }
+  }
+}

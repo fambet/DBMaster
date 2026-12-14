@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryGareUominiTot"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 105,
+        "top": 87,
+        "right": 1258,
+        "bottom": 400
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1146,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareUomini",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 105,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

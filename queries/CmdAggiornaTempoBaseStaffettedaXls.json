@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdAggiornaTempoBaseStaffettedaXls"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1032,
+        "bottom": 516
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 263
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempoBaseStaffette",
+          "Alias": "",
+          "Left": 36,
+          "Top": 11,
+          "Right": 169,
+          "Bottom": 203,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempoBaseStaffetteXls",
+          "Alias": "",
+          "Left": 273,
+          "Top": 19,
+          "Right": 418,
+          "Bottom": 203,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

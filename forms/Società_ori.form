@@ -1,0 +1,724 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    KeyPreview = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    GridX =5
+    GridY =5
+    Width =9751
+    ItemSuffix =47
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xf9392b27ffcee240
+    End
+    RecordSource ="QrySocietà"
+    Caption ="DBMEETING - Dati società"
+    OnCurrent ="[Event Procedure]"
+    BeforeUpdate ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    OnKeyDown ="[Event Procedure]"
+    OnError ="[Event Procedure]"
+    Begin
+        Begin Label
+            FontItalic = NotDefault
+            SpecialEffect =2
+            TextAlign =2
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            BackColor =10130742
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            Width =2275
+            Height =285
+            LabelX =-1701
+            FontSize =10
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin ComboBox
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =907
+            BackColor =8421504
+            Name ="IntestazioneScheda2"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =150
+                    Top =150
+                    Width =1335
+                    Height =420
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Società"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =120
+                    Top =120
+                    Width =1335
+                    Height =420
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Società"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =1587
+                    Top =120
+                    Width =3296
+                    Height =300
+                    BackColor =9868950
+                    ForeColor =16777215
+                    Name ="Etichetta23"
+                    Caption ="Cerca Società (Denominaz. F2)"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =9068
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Pulsante0"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiude la maschera"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =8313
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Cancella"
+                    Caption ="Pulsante18"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadad0000000dadaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adadda00000000000adaad0fffffffff0daddad000000000dada ,
+                        0xadadad000dadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Cancella record corrente"
+                End
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    ColumnCount =2
+                    ListWidth =2400
+                    Left =1587
+                    Top =453
+                    Width =3296
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    BorderColor =16777215
+                    ForeColor =13107
+                    Name ="CercaSocietà"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Società].[CodSocietà], Format([Società]![Società],\">\") AS Società FROM"
+                        " Società ORDER BY Format([Società]![Società],\">\"); "
+                    ColumnWidths ="0;2400"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                    OnNotInList ="[Event Procedure]"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =4988
+                    Top =113
+                    Width =1466
+                    Height =300
+                    BackColor =9868950
+                    ForeColor =16777215
+                    Name ="Etichetta42"
+                    Caption ="Cerca Cod.(F3)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =0
+                    Left =4988
+                    Top =446
+                    Width =1466
+                    Height =300
+                    FontSize =9
+                    TabIndex =3
+                    BackColor =12632256
+                    BorderColor =16777215
+                    ForeColor =13107
+                    Name ="CercaCodSocietà"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =7558
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =4
+                    Name ="Stampa"
+                    Caption ="Comando37"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Stampa elenco società selezionate"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =6803
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =5
+                    Name ="NuovaSocietà"
+                    Caption ="Comando45"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadadadadadadadaddadadadadadadada ,
+                        0xadadadadadadadadd1dadadadadadadaa11dadadada4adadd111dadad4d4d4da ,
+                        0xa1111dadad444dadd11111da4444444aa1111dadad444dadd111dadad4d4d4da ,
+                        0xa11dadadada4adadd1dadadadadadadaadadadadadadadaddadadadadadadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Aggiungi record"
+                End
+            End
+        End
+        Begin Section
+            Height =5445
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1598
+                    Top =566
+                    Width =5905
+                    Height =300
+                    FontSize =9
+                    TabIndex =2
+                    BackColor =16764057
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Format =">"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1587
+                    Top =1020
+                    Width =5905
+                    Height =300
+                    ColumnWidth =1845
+                    TabIndex =3
+                    Name ="Presso"
+                    ControlSource ="Presso"
+                    OnEnter ="[Event Procedure]"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =113
+                    Top =1796
+                    Width =3855
+                    Height =300
+                    TabIndex =4
+                    Name ="Indirizzo"
+                    ControlSource ="Indirizzo"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2040
+                    Top =2267
+                    Width =1935
+                    Height =300
+                    TabIndex =7
+                    Name ="Telefono1"
+                    ControlSource ="Telefono1"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =5102
+                    Top =2267
+                    Width =1935
+                    Height =300
+                    TabIndex =9
+                    Name ="Fax"
+                    ControlSource ="Fax"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =4081
+                    Top =1814
+                    Width =910
+                    Height =300
+                    TabIndex =5
+                    Name ="Cap"
+                    ControlSource ="Cap"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =5102
+                    Top =1814
+                    Width =2380
+                    Height =300
+                    TabIndex =6
+                    Name ="Città"
+                    ControlSource ="Città"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =3753
+                    Top =3514
+                    Width =5770
+                    Height =300
+                    TabIndex =11
+                    Name ="Responsabile"
+                    ControlSource ="Responsabile"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =113
+                    Top =4407
+                    Width =3520
+                    Height =300
+                    TabIndex =12
+                    Name ="Recapito"
+                    ControlSource ="RecapitoResp"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =3741
+                    Top =4406
+                    Width =2845
+                    Height =300
+                    ColumnWidth =2160
+                    TabIndex =13
+                    Name ="TelefonoResp"
+                    ControlSource ="TelefonoResp"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =6683
+                    Top =4406
+                    Width =2800
+                    Height =300
+                    TabIndex =14
+                    Name ="FaxResp"
+                    ControlSource ="FaxResp"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =113
+                    Width =1410
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo1"
+                    Caption ="Cod Reg"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =566
+                    Width =1380
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo2"
+                    Caption ="Denominazione"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =1474
+                    Width =3855
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo3"
+                    Caption ="Indirizzo"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =1020
+                    Width =1365
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo4"
+                    Caption ="C/O"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =4065
+                    Top =1470
+                    Width =930
+                    Height =285
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo5"
+                    Caption ="Cap"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =5102
+                    Top =1474
+                    Width =2385
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo6"
+                    Caption ="Città"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =105
+                    Top =2265
+                    Width =1830
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo8"
+                    Caption ="Telefono 1"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =4081
+                    Top =2267
+                    Width =900
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo9"
+                    Caption ="Fax"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =3174
+                    Width =9405
+                    Height =225
+                    FontSize =6
+                    BackColor =12632256
+                    Name ="Testo10"
+                    Caption ="--------------------------------------------------------------------------------"
+                        "------------------------------"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =4082
+                    Width =3510
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo11"
+                    Caption ="Recapito"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =3741
+                    Top =4081
+                    Width =2845
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo14"
+                    Caption ="Tel. Resp."
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =6683
+                    Top =4081
+                    Width =2800
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo15"
+                    Caption ="Fax Resp."
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =113
+                    Top =3530
+                    Width =3510
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo17"
+                    Caption ="Responsabile"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2040
+                    Top =2687
+                    Width =1935
+                    Height =300
+                    TabIndex =8
+                    Name ="Telefono2"
+                    ControlSource ="Telefono2"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =105
+                    Top =2685
+                    Width =1830
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta30"
+                    Caption ="Telefono 2"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =5102
+                    Top =2687
+                    Width =4425
+                    Height =300
+                    TabIndex =10
+                    Name ="Email"
+                    ControlSource ="Email"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =4065
+                    Top =2685
+                    Width =930
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta34"
+                    Caption ="E-mail"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =3757
+                    Top =4950
+                    Width =4425
+                    Height =300
+                    TabIndex =15
+                    Name ="EmailResp"
+                    ControlSource ="EmailResp"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =120
+                    Top =4950
+                    Width =3510
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta36"
+                    Caption ="E-mail"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =6350
+                    Top =113
+                    Width =1140
+                    Height =300
+                    FontSize =9
+                    TabIndex =1
+                    BackColor =16764057
+                    Name ="CodProgrSocietà"
+                    ControlSource ="CodProgrSocietà"
+                    Format ="000000"
+                    DefaultValue ="0"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    Left =4762
+                    Top =113
+                    Width =1410
+                    Height =300
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta41"
+                    Caption ="Progressivo"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =7710
+                    Top =120
+                    Width =1920
+                    Height =285
+                    BackColor =65280
+                    Name ="Etichetta44"
+                    Caption ="CTRL Q  --> Uscita"
+                End
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =1598
+                    Top =113
+                    Width =2025
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =16764057
+                    Name ="CodRegSocietà"
+                    ControlSource ="CodRegSocietà"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Regioni.Codice, Regioni.Regione FROM Regioni WHERE (((Regioni.Codice)<>\""
+                        "---\")) ORDER BY Regioni.Straniera DESC , Regioni.Regione;"
+                    ColumnWidths ="0;2268"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =9868950
+            Name ="PièPaginaScheda3"
+        End
+    End
+End
+CodeBehindForm
+' See "Società_ori.cls"

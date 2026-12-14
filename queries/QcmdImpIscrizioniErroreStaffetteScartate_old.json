@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrizioniErroreStaffetteScartate_old"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "ImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "QryImpIscrizioniSelezione.Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "QryImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 39,
+        "top": 74,
+        "right": 882,
+        "bottom": 559
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 828,
+        "bottom": 307
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 193,
+          "Top": 6,
+          "Right": 313,
+          "Bottom": 242,
+          "ScrollTop": 32
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 21,
+          "Top": 11,
+          "Right": 117,
+          "Bottom": 232,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 445,
+          "Top": 7,
+          "Right": 541,
+          "Bottom": 258,
+          "ScrollTop": 4
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,270 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    Cycle =1
+    GridY =10
+    Width =5952
+    DatasheetFontHeight =10
+    ItemSuffix =6
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x06ec071b1f45e240
+    End
+    Caption ="Canellazione Iscrizioni Societa Selezionate"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            Width =585
+            Height =255
+            LabelX =-1701
+            BackColor =16776960
+        End
+        Begin ListBox
+            SpecialEffect =2
+            Width =1701
+            Height =1417
+            LabelX =-1701
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =1247
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =256
+                    Top =143
+                    Width =3495
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Cancellazione iscrizioni"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =226
+                    Top =113
+                    Width =3495
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Cancellazione iscrizioni"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =2
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =226
+                    Top =737
+                    Width =3760
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =5101
+                    Top =113
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    ForeColor =0
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =4251
+                    Top =113
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    ForeColor =0
+                    Name ="Cancella"
+                    Caption ="Comando31"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadad0000000dadaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adadda00000000000adaad0fffffffff0daddad000000000dada ,
+                        0xadadad000dadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Elimina record"
+                End
+            End
+        End
+        Begin Section
+            Height =3401
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =66
+                    MultiSelect =1
+                    ColumnCount =2
+                    Left =170
+                    Top =510
+                    Width =5445
+                    Height =2092
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="LboSelezioneSocieta"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT Società.CodSocietà, Società.Società FROM Società INNER JOIN (Mee"
+                        "tingIscrizioni INNER JOIN MeetingAtleti ON MeetingIscrizioni.CodiceAtleta = Meet"
+                        "ingAtleti.CodiceAtleta) ON Società.CodSocietà = MeetingAtleti.CodSocietà WHERE ("
+                        "((MeetingIscrizioni.IdLocalità)=[forms]![ImpostaLocalitàMeeting]![CercaLocalità]"
+                        ")) GROUP BY Società.CodSocietà, Società.Società ORDER BY Società.Società;"
+                    ColumnWidths ="0;2268"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =165
+                    Top =165
+                    Width =5490
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelSceltaGare"
+                    Caption ="Selezione Società per cancellazione iscritti"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =170
+                    Top =2834
+                    Width =1680
+                    Height =420
+                    FontWeight =700
+                    TabIndex =1
+                    ForeColor =0
+                    Name ="Seleziona"
+                    Caption ="Seleziona Tutti"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Arial"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =3968
+                    Top =2834
+                    Width =1680
+                    Height =420
+                    FontWeight =700
+                    TabIndex =2
+                    ForeColor =0
+                    Name ="Deselezione"
+                    Caption ="Deseleziona Tutti"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "CancIscrizioniGareSoc.cls"

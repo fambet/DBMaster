@@ -1,0 +1,100 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdCreaRicevuteTipo1"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "DescIscrizione": {
+        "ColumnWidth": 1515,
+        "AggregateType": -1
+      },
+      "ImportoTot": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "Numero": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "QryQuoteIscrizioni.QuotaPerGara": {
+        "ColumnWidth": 1515,
+        "AggregateType": -1
+      },
+      "QryRisultatiGenRicevute.Idlocalità": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "QryRisultatiGenRicevute.Società": {
+        "ColumnWidth": 2115,
+        "AggregateType": -1
+      },
+      "RisultatiGen.Idlocalità": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "RisultatiGen.Società": {
+        "ColumnWidth": 2115,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 59,
+        "top": 23,
+        "right": 977,
+        "bottom": 347
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 903,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "QryQuoteIscrizioni",
+          "Alias": "",
+          "Left": 117,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryRisultatiGenRicevute",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 479,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 517,
+          "Top": 6,
+          "Right": 613,
+          "Bottom": 124,
+          "ScrollTop": 13
+        }
+      ]
+    }
+  }
+}

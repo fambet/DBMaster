@@ -1,0 +1,217 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDesignChanges = NotDefault
+    ScrollBars =2
+    ViewsAllowed =1
+    TabularFamily =48
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =10374
+    DatasheetFontHeight =10
+    ItemSuffix =8
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    AfterInsert ="[Event Procedure]"
+    RecSrcDt = Begin
+        0x635678b69cbfe540
+    End
+    RecordSource ="qryLinkWebAggiuntivi"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin FormHeader
+            Height =1133
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =90
+                    Width =4095
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Link aggiuntivi da pubblicare"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =60
+                    Width =4095
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Link aggiuntivi da pubblicare"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =105
+                    Top =795
+                    Width =5220
+                    Height =240
+                    FontWeight =700
+                    Name ="Etichetta4"
+                    Caption ="FILE DA PUBBLICARE"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =5430
+                    Top =795
+                    Width =4920
+                    Height =240
+                    FontWeight =700
+                    Name ="Etichetta5"
+                    Caption ="DESCRIZIONE"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =9637
+                    Top =56
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =0
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =7148
+                    Top =56
+                    Width =2091
+                    Height =583
+                    FontWeight =700
+                    TabIndex =1
+                    ForeColor =0
+                    Name ="PubblicaLinkAggiuntivi"
+                    Caption ="AGGIORNA PUBBLICAZIONE WEB"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin Section
+            Height =600
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =93
+                    IMESentenceMode =3
+                    Left =113
+                    Top =56
+                    Width =5181
+                    Height =255
+                    ColumnWidth =5040
+                    Name ="LinkPathTxt"
+                    ControlSource ="=IIf([Percorso]<>\"\",[percorso] & \"\\\" & [LinkPath],\"\")"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =5440
+                    Top =56
+                    Width =4866
+                    Height =255
+                    ColumnWidth =6585
+                    TabIndex =1
+                    Name ="LinkDesc"
+                    ControlSource ="LinkDesc"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    IMESentenceMode =3
+                    Left =4195
+                    Width =966
+                    TabIndex =2
+                    Name ="Percorso"
+                    ControlSource ="Percorso"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    IMESentenceMode =3
+                    Left =3118
+                    Width =966
+                    TabIndex =3
+                    Name ="LinkPath"
+                    ControlSource ="LinkPath"
+                    AfterUpdate ="[Event Procedure]"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "LinkWebAggiuntivi.cls"

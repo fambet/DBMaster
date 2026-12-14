@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCreaTabellaPunteggiValidiStaffetteTot"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "LimiteClassifica": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "LimitePosizione": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      },
+      "NumPartecipanti": {
+        "ColumnWidth": 1620,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 68,
+        "right": 1258,
+        "bottom": 560
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 314
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 389,
+          "Top": 14,
+          "Right": 485,
+          "Bottom": 145,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 539,
+          "Top": 16,
+          "Right": 656,
+          "Bottom": 132,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 214,
+          "Top": 8,
+          "Right": 339,
+          "Bottom": 259,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

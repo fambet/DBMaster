@@ -1,0 +1,136 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryCalcoloTempiPerGara_old"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Batterie": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Gara": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Iscritti": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      },
+      "Località.Intervallo": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "N_G": {
+        "ColumnWidth": 540,
+        "AggregateType": -1
+      },
+      "Partenti": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Tempo Gara": {
+        "ColumnWidth": 1335,
+        "AggregateType": -1
+      },
+      "Tempo Progress": {
+        "ColumnWidth": 870,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 59,
+        "right": 1089,
+        "bottom": 615
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 998,
+        "bottom": 376
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 311,
+          "Top": 152,
+          "Right": 407,
+          "Bottom": 285,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 438,
+          "Top": 149,
+          "Right": 534,
+          "Bottom": 282,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 741,
+          "Top": 3,
+          "Right": 837,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 593,
+          "Top": 1,
+          "Right": 689,
+          "Bottom": 224,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Sesso",
+          "Alias": "",
+          "Left": 746,
+          "Top": 119,
+          "Right": 842,
+          "Bottom": 207,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryCalcoloTempiPerGaraTMedio",
+          "Alias": "",
+          "Left": 337,
+          "Top": 32,
+          "Right": 433,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 159,
+          "Top": 16,
+          "Right": 290,
+          "Bottom": 104,
+          "ScrollTop": 40
+        }
+      ]
+    }
+  }
+}

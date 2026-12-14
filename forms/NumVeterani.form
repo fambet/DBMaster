@@ -1,0 +1,85 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    TabularFamily =124
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3968
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xfdb0559b2010e340
+    End
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1133
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =66
+                    Left =2777
+                    Top =278
+                    Width =906
+                    Height =405
+                    FontSize =12
+                    Name ="Testo1"
+                    ControlSource ="=DLookUp(\"NumVeterani\",\"qryNumVeterani\")"
+                    FontName ="Comic Sans MS"
+                    Begin
+                        Begin Label
+                            SpecialEffect =4
+                            OldBorderStyle =1
+                            BorderWidth =3
+                            OverlapFlags =85
+                            TextFontFamily =66
+                            Left =340
+                            Top =278
+                            Width =2265
+                            Height =390
+                            FontSize =12
+                            FontWeight =700
+                            Name ="Etichetta2"
+                            Caption ="Veterani Iscritti"
+                            FontName ="Comic Sans MS"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "NumVeterani.cls"

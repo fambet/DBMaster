@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStaffetteLocalità"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 72,
+        "top": 116,
+        "right": 1012,
+        "bottom": 438
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 411,
+          "Top": 3,
+          "Right": 513,
+          "Bottom": 89,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 227,
+          "Top": 8,
+          "Right": 362,
+          "Bottom": 109,
+          "ScrollTop": 59
+        }
+      ]
+    }
+  }
+}

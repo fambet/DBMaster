@@ -1,0 +1,130 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingRiepilogoStatisticoTot"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "MeetingRiepilogoStatistico.CodiceSocietà": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "Nrf": {
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "Nrm": {
+        "ColumnWidth": 450,
+        "AggregateType": -1
+      },
+      "PrGrF": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "PrGrM": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "Staff": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "StaffF": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "StaffM": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "StaffZ": {
+        "ColumnWidth": 690,
+        "AggregateType": -1
+      },
+      "Tot": {
+        "ColumnWidth": 390,
+        "AggregateType": -1
+      },
+      "TotPG": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 65,
+        "top": 33,
+        "right": 1119,
+        "bottom": 489
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1039,
+        "bottom": 278
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 237,
+          "Top": 1,
+          "Right": 333,
+          "Bottom": 87,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 202,
+          "Top": 123,
+          "Right": 333,
+          "Bottom": 224,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "MeetingRiepilogoStatistico",
+          "Alias": "",
+          "Left": 375,
+          "Top": 6,
+          "Right": 601,
+          "Bottom": 137,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiFemmineTot",
+          "Alias": "",
+          "Left": 641,
+          "Top": 5,
+          "Right": 764,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiMaschiTot",
+          "Alias": "",
+          "Left": 645,
+          "Top": 102,
+          "Right": 762,
+          "Bottom": 188,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 137,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffettePrincipali"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 25,
+        "right": 1205,
+        "bottom": 419
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1086,
+        "bottom": 216
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 73,
+          "Top": 14,
+          "Right": 236,
+          "Bottom": 130,
+          "ScrollTop": 35
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 337,
+          "Top": 21,
+          "Right": 433,
+          "Bottom": 137,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

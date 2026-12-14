@@ -1,0 +1,357 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowFilters = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6349
+    RowHeight =450
+    DatasheetFontHeight =10
+    ItemSuffix =16
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xb63d7bab6f47e240
+    End
+    RecordSource ="LocalitàTurni"
+    Caption ="LocalitàTurni"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            BackColor =-2147483633
+            ForeColor =-2147483630
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            SpecialEffect =3
+            Width =1701
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            BackStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ListBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin Subform
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =1
+            Width =4536
+            Height =2835
+        End
+        Begin ToggleButton
+            Width =283
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin Tab
+            BackStyle =0
+            Width =5100
+            Height =3420
+        End
+        Begin FormHeader
+            Height =0
+            BackColor =-2147483633
+            Name ="IntestazioneMaschera"
+        End
+        Begin Section
+            Height =3344
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1677
+                    Top =114
+                    Width =900
+                    Height =255
+                    ColumnWidth =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =57
+                            Top =114
+                            Width =1560
+                            Height =255
+                            Name ="IdLocalità Etichetta"
+                            Caption ="IdLocalità"
+                            EventProcPrefix ="IdLocalità_Etichetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =456
+                    Width =600
+                    Height =255
+                    ColumnWidth =570
+                    TabIndex =1
+                    Name ="Turno"
+                    ControlSource ="Turno"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =57
+                            Top =456
+                            Width =1560
+                            Height =255
+                            Name ="Turno Etichetta"
+                            Caption ="Turno"
+                            EventProcPrefix ="Turno_Etichetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1677
+                    Top =798
+                    Width =825
+                    Height =255
+                    ColumnWidth =900
+                    TabIndex =2
+                    Name ="DataI"
+                    ControlSource ="DataI"
+                    Format ="dd/mm/yy"
+                    InputMask ="99/99/00;0;_"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =57
+                            Top =798
+                            Width =1560
+                            Height =255
+                            Name ="DataI Etichetta"
+                            Caption ="Data"
+                            EventProcPrefix ="DataI_Etichetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1677
+                    Top =1482
+                    Width =615
+                    Height =255
+                    ColumnWidth =1035
+                    TabIndex =4
+                    Name ="AperturaVasca"
+                    ControlSource ="AperturaVasca"
+                    Format ="Short Time"
+                    InputMask ="00,00;0;0"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =57
+                            Top =1482
+                            Width =1560
+                            Height =255
+                            Name ="AperturaVasca Etichetta"
+                            Caption ="Ap.Vasca"
+                            EventProcPrefix ="AperturaVasca_Etichetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1677
+                    Top =1824
+                    Width =615
+                    Height =255
+                    ColumnWidth =1140
+                    TabIndex =5
+                    Name ="InizioGare"
+                    ControlSource ="InizioGare"
+                    Format ="Short Time"
+                    InputMask ="00,00;0;0"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =57
+                            Top =1824
+                            Width =1560
+                            Height =255
+                            Name ="InizioGare Etichetta"
+                            Caption ="Inizio Gare"
+                            EventProcPrefix ="InizioGare_Etichetta"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    OverlapFlags =85
+                    ColumnCount =2
+                    Left =1677
+                    Top =1140
+                    Width =1155
+                    ColumnWidth =1365
+                    TabIndex =3
+                    Name ="Periodo"
+                    ControlSource ="Periodo"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Periodo.Periodo, Periodo.DescPeriodo FROM Periodo;"
+                    ColumnWidths ="0;730"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =57
+                            Top =1140
+                            Width =1560
+                            Height =255
+                            Name ="Periodo Etichetta"
+                            Caption ="Periodo"
+                            EventProcPrefix ="Periodo_Etichetta"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1644
+                    Top =2381
+                    ColumnWidth =1830
+                    TabIndex =6
+                    Name ="Titolo"
+                    ControlSource ="Titolo"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =113
+                            Top =2381
+                            Width =1365
+                            Height =240
+                            Name ="Etichetta12"
+                            Caption ="Titolo"
+                        End
+                    End
+                End
+                Begin TextBox
+                    EnterKeyBehavior = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1643
+                    Top =2834
+                    Width =2892
+                    Height =348
+                    ColumnWidth =3105
+                    TabIndex =7
+                    Name ="Note"
+                    ControlSource ="Note"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =170
+                            Top =2834
+                            Width =465
+                            Height =240
+                            Name ="Etichetta15"
+                            Caption ="Note"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "LocalitàTurni.cls"

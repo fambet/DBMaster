@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryRicevuteLocalita"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 150,
+        "top": 130,
+        "right": 1344,
+        "bottom": 455
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1179,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 125,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

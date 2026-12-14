@@ -1,0 +1,79 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryUltimaGaraTxt"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "GaraTxt": {
+        "ColumnWidth": 2520,
+        "AggregateType": -1
+      },
+      "GaraTxtEng_": {
+        "ColumnWidth": 1500,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdGaraLocalità": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 131,
+        "top": 33,
+        "right": 1046,
+        "bottom": 472
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 896,
+        "bottom": 261
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryUltimaGaraEffettuata",
+          "Alias": "",
+          "Left": 32,
+          "Top": 6,
+          "Right": 201,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 224,
+          "Top": 6,
+          "Right": 320,
+          "Bottom": 182,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 374,
+          "Top": 6,
+          "Right": 525,
+          "Bottom": 92,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 31,
+          "Top": 135,
+          "Right": 155,
+          "Bottom": 221,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

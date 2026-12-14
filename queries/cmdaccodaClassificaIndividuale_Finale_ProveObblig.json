@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdaccodaClassificaIndividuale_Finale_ProveObblig"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 147,
+        "top": 127,
+        "right": 1258,
+        "bottom": 482
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1096,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ClassificaIndividuale_MiglioriPunteggi",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 298,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryClassificheIndividuale_FiltroLocalitàDiverse",
+          "Alias": "",
+          "Left": 355,
+          "Top": 8,
+          "Right": 631,
+          "Bottom": 88,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

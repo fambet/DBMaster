@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "StaffetteDescGara",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "StaffetteDescGara",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[GaraStaffetta]"
+  }
+}

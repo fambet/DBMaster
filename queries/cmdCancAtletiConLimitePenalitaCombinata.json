@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCancAtletiConLimitePenalitaCombinata"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 58,
+        "right": 1258,
+        "bottom": 380
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1167,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CodiciAtletaDaCancTemp",
+          "Alias": "",
+          "Left": 314,
+          "Top": 6,
+          "Right": 483,
+          "Bottom": 77,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

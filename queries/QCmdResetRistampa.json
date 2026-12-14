@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdResetRistampa"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 84,
+        "top": 66,
+        "right": 778,
+        "bottom": 371
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 687,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 39,
+          "Top": 3,
+          "Right": 135,
+          "Bottom": 110,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

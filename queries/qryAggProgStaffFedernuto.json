@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryAggProgStaffFedernuto"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 37,
+        "top": 1,
+        "right": 977,
+        "bottom": 323
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2587,
+      "Tables": [
+        {
+          "Name": "qryStaffetteLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 206,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

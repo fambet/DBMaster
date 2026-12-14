@@ -1,0 +1,91 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    TabularFamily =102
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5159
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x1ea3b2d56eece540
+    End
+    RecordSource ="SELECT Fasce.NumeroAtleti, Fasce.DescFascia FROM Fasce WHERE (((Fasce.NumeroAtle"
+        "ti)>0)) ORDER BY Fasce.NumeroAtleti WITH OWNERACCESS OPTION;"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2891
+                    Top =680
+                    ColumnWidth =1095
+                    Name ="NumeroAtleti"
+                    ControlSource ="NumeroAtleti"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1190
+                            Top =680
+                            Width =1065
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Num Atleti"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2891
+                    Top =1020
+                    ColumnWidth =3075
+                    TabIndex =1
+                    Name ="DescFascia"
+                    ControlSource ="DescFascia"
+                    AfterUpdate ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1190
+                            Top =1020
+                            Width =930
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Descrizione"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "Fascie.cls"

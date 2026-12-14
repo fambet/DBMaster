@@ -1,0 +1,109 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySelezioneTopTenTabellareX"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "100DO": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "100FA": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "100RA": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "100SL": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "200DO": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "200MX": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "200SL": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "50DO": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "50FA": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "50RA": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      },
+      "50SL": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "PIVOT": {
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "qrySelezioneTopTenTabellare.Società": {
+        "ColumnWidth": 3090,
+        "AggregateType": -1
+      },
+      "Totale": {
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "Totale di PuntiTab": {
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 420
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "qrySelezioneTopTenTabellare",
+          "Alias": "",
+          "Left": 28,
+          "Top": 12,
+          "Right": 235,
+          "Bottom": 128,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

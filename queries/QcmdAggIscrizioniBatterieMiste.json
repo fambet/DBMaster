@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggIscrizioniBatterieMiste"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 146,
+        "top": 222,
+        "right": 1086,
+        "bottom": 544
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 342,
+          "Top": 7,
+          "Right": 471,
+          "Bottom": 93,
+          "ScrollTop": 7
+        },
+        {
+          "Name": "QryImpIscrizioniBatterieMiste",
+          "Alias": "",
+          "Left": 595,
+          "Top": 4,
+          "Right": 811,
+          "Bottom": 105,
+          "ScrollTop": 5
+        }
+      ]
+    }
+  }
+}

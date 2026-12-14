@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggFasciaSocietà"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 1002,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "AtletiSocietàCoppaToscana",
+          "Alias": "",
+          "Left": 141,
+          "Top": 17,
+          "Right": 329,
+          "Bottom": 103,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 413,
+          "Top": 7,
+          "Right": 566,
+          "Bottom": 153,
+          "ScrollTop": 13
+        }
+      ]
+    }
+  }
+}

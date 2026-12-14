@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryImpIscrizioniBatterieMisteConCategoria"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 78,
+        "top": 38,
+        "right": 1018,
+        "bottom": 480
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 908,
+        "bottom": 247
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni2",
+          "Alias": "",
+          "Left": 62,
+          "Top": 11,
+          "Right": 208,
+          "Bottom": 172,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 455,
+          "Top": 8,
+          "Right": 551,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 288,
+          "Top": 7,
+          "Right": 384,
+          "Bottom": 198,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

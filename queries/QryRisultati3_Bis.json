@@ -1,0 +1,72 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultati3_Bis"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "RecordsetType": {
+        "Type": 2,
+        "Value": 1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 55,
+        "top": 74,
+        "right": 867,
+        "bottom": 444
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 793,
+        "bottom": 192
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 199,
+          "Top": 11,
+          "Right": 295,
+          "Bottom": 127,
+          "ScrollTop": 15
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 581,
+          "Top": 20,
+          "Right": 677,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 365,
+          "Top": 11,
+          "Right": 498,
+          "Bottom": 142,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

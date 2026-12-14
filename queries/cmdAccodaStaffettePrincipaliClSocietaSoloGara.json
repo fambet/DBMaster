@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffettePrincipaliClSocietaSoloGara"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 155,
+        "top": 47,
+        "right": 1091,
+        "bottom": 438
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 921,
+        "bottom": 211
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Staffette_ClassificaSocieta_Appoggio_SoloGara",
+          "Alias": "",
+          "Left": 58,
+          "Top": 25,
+          "Right": 341,
+          "Bottom": 165,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

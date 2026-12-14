@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryControlloStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Cat1": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "Cat2": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "Cat3": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "Cat4": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "CatCalc": {
+        "ColumnWidth": 870,
+        "AggregateType": -1
+      },
+      "CatStaff": {
+        "ColumnWidth": 870,
+        "AggregateType": -1
+      },
+      "MeetingStaffette.DescStaffetta": {
+        "ColumnWidth": 2415,
+        "AggregateType": -1
+      },
+      "MeetingStaffette.Società": {
+        "ColumnWidth": 2490,
+        "AggregateType": -1
+      },
+      "Reg": {
+        "ColumnWidth": 525,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 41,
+        "right": 1258,
+        "bottom": 566
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 347
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 44,
+          "Top": 7,
+          "Right": 188,
+          "Bottom": 303,
+          "ScrollTop": 63
+        }
+      ]
+    }
+  }
+}

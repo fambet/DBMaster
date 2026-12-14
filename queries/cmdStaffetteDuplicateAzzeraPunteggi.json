@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdStaffetteDuplicateAzzeraPunteggi"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 49,
+        "top": 89,
+        "right": 969,
+        "bottom": 572
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 905,
+        "bottom": 303
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 242,
+          "Top": 3,
+          "Right": 386,
+          "Bottom": 301,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 55,
+          "Top": 43,
+          "Right": 151,
+          "Bottom": 161,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette_Duplicate_AzzeraPunteggi",
+          "Alias": "",
+          "Left": 470,
+          "Top": 23,
+          "Right": 690,
+          "Bottom": 171,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

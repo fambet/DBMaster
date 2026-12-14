@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStaffettaVirtualeConteggio"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1011,
+        "bottom": 574
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 979,
+        "bottom": 220
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "StaffettaVirtualePuntiTab",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 271,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

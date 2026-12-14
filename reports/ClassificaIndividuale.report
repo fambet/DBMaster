@@ -1,0 +1,509 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10763
+    ItemSuffix =210
+    Left =1485
+    Top =315
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xcb932f718f7be340
+    End
+    RecordSource ="qryClassificaIndividualeX"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Sesso"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            KeepTogether =2
+            ControlSource ="Cat"
+        End
+        Begin BreakLevel
+            ControlSource ="Piazzamento"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneReport3"
+        End
+        Begin PageHeader
+            Height =1762
+            Name ="IntestazionePagina0"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo137"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Campo93"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9411
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaDs"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaSn"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1417
+                    Top =1246
+                    Width =7770
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Titolo2"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Left =3854
+                    Top =340
+                    Width =2895
+                    Height =330
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =12632256
+                    Name ="ComunicatoTxt"
+                    ControlSource ="=\"Pagina \" & [page] & \" di \" & [Pages]"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    Left =1417
+                    Top =793
+                    Width =7770
+                    Height =375
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Titolo1"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =56
+            Name ="IntestazioneGruppo3"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =850
+            BreakLevel =1
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Top =114
+                    Width =10713
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="LabelCategoria"
+                    ControlSource ="=[DescSesso] & \" - \" & [Categ] & IIf([Piazzamento]>1,\" ____continua\",\"\")"
+                End
+                Begin Label
+                    TextAlign =1
+                    Top =567
+                    Width =337
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta146"
+                    Caption ="Ord."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =340
+                    Top =567
+                    Width =2446
+                    Height =283
+                    Name ="Etichetta147"
+                    Caption ="Atleta"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =2778
+                    Top =567
+                    Width =447
+                    Height =283
+                    Name ="Etichetta148"
+                    Caption ="A."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =3232
+                    Top =567
+                    Width =1928
+                    Height =283
+                    Name ="Etichetta149"
+                    Caption ="Società"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =5159
+                    Top =566
+                    Width =567
+                    Height =284
+                    Name ="Etichetta187"
+                    Caption ="P."
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =5725
+                    Top =566
+                    Width =624
+                    Height =284
+                    Name ="Etichetta188"
+                    Caption ="1"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =6349
+                    Top =566
+                    Width =623
+                    Height =284
+                    Name ="Etichetta189"
+                    Caption ="2"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =6972
+                    Top =566
+                    Width =624
+                    Height =284
+                    Name ="Etichetta190"
+                    Caption ="3"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =7596
+                    Top =566
+                    Width =624
+                    Height =284
+                    Name ="Etichetta192"
+                    Caption ="4"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8220
+                    Top =566
+                    Width =623
+                    Height =284
+                    Name ="Etichetta193"
+                    Caption ="5"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =8503
+                    Width =1086
+                    Height =231
+                    TabIndex =1
+                    Name ="DescSesso"
+                    ControlSource ="DescSesso"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =7256
+                    Width =1086
+                    Height =231
+                    TabIndex =2
+                    Name ="Testo203"
+                    ControlSource ="Categ"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8843
+                    Top =566
+                    Width =624
+                    Height =284
+                    Name ="Etichetta207"
+                    Caption ="6"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =9467
+                    Top =566
+                    Width =623
+                    Height =284
+                    Name ="Etichetta208"
+                    Caption ="7"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =10090
+                    Top =566
+                    Width =624
+                    Height =284
+                    Name ="Etichetta209"
+                    Caption ="8"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =283
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =3232
+                    Width =1928
+                    Height =283
+                    FontSize =8
+                    Name ="Societa"
+                    ControlSource ="Societa"
+                    Format ="<"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =340
+                    Width =2446
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Width =337
+                    Height =283
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Piazzamento"
+                    ControlSource ="Piazzamento"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =2778
+                    Width =447
+                    Height =283
+                    FontSize =9
+                    TabIndex =3
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    DecimalPlaces =1
+                    TextAlign =2
+                    Left =5159
+                    Width =567
+                    Height =283
+                    ColumnWidth =945
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Punti"
+                    ControlSource ="Punti"
+                    Format ="#.0"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =5725
+                    Width =624
+                    Height =283
+                    FontSize =9
+                    TabIndex =5
+                    Name ="1"
+                    ControlSource ="1"
+                    EventProcPrefix ="Ctl1"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =6349
+                    Width =623
+                    Height =283
+                    FontSize =9
+                    TabIndex =6
+                    Name ="2"
+                    ControlSource ="2"
+                    EventProcPrefix ="Ctl2"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =6972
+                    Width =624
+                    Height =283
+                    FontSize =9
+                    TabIndex =7
+                    Name ="3"
+                    ControlSource ="3"
+                    EventProcPrefix ="Ctl3"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =7596
+                    Width =624
+                    Height =283
+                    FontSize =9
+                    TabIndex =8
+                    Name ="4"
+                    ControlSource ="4"
+                    EventProcPrefix ="Ctl4"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =8220
+                    Width =623
+                    Height =283
+                    FontSize =9
+                    TabIndex =9
+                    Name ="5"
+                    ControlSource ="5"
+                    EventProcPrefix ="Ctl5"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =8843
+                    Width =624
+                    Height =283
+                    FontSize =9
+                    TabIndex =10
+                    Name ="6"
+                    ControlSource ="6"
+                    EventProcPrefix ="Ctl6"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =9467
+                    Width =623
+                    Height =283
+                    FontSize =9
+                    TabIndex =11
+                    Name ="7"
+                    ControlSource ="7"
+                    EventProcPrefix ="Ctl7"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =10090
+                    Width =624
+                    Height =283
+                    FontSize =9
+                    TabIndex =12
+                    Name ="8"
+                    ControlSource ="8"
+                    EventProcPrefix ="Ctl8"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièPaginaPagina2"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="PièPaginaReport4"
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificaIndividuale.cls"

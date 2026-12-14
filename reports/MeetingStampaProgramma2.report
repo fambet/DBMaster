@@ -1,0 +1,485 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10998
+    ItemSuffix =206
+    Left =435
+    Top =315
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x858c5af4f805e440
+    End
+    RecordSource ="QryStampaProgramma2"
+    OnOpen ="=PTPrimaDiStampareSerie()"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Rectangle
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Turno"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            KeepTogether =1
+            ControlSource ="SerieCrono"
+        End
+        Begin BreakLevel
+            ControlSource ="Corsia"
+        End
+        Begin BreakLevel
+            ControlSource ="TempoIscrizioneTxt"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =0
+            Name ="IntestazioneGruppo1"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =1129
+            BreakLevel =1
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo6"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    Left =3054
+                    Top =453
+                    Width =915
+                    Height =223
+                    FontSize =9
+                    Name ="LabelCodice_ITA"
+                    Caption ="Codice"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8792
+                    Top =453
+                    Width =1914
+                    Height =255
+                    FontSize =9
+                    Name ="LabelTempoGara"
+                    Caption ="Tempo Gara / Squalif."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =7484
+                    Top =453
+                    Width =843
+                    Height =223
+                    FontSize =9
+                    Name ="LabelTempo_ITA"
+                    Caption ="Tempo"
+                End
+                Begin Label
+                    Left =5101
+                    Top =453
+                    Width =2380
+                    Height =223
+                    FontSize =9
+                    Name ="LabelSocieta_ITA"
+                    Caption ="Società"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =4535
+                    Top =453
+                    Width =566
+                    Height =223
+                    FontSize =9
+                    Name ="LabelAnno_ITA"
+                    Caption ="Anno"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    Left =566
+                    Top =453
+                    Width =2501
+                    Height =223
+                    FontSize =9
+                    Name ="LabelAtleta_ITA"
+                    Caption ="Nome"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    TextAlign =2
+                    Left =3914
+                    Top =453
+                    Width =566
+                    Height =223
+                    FontSize =9
+                    Name ="LabelAnno_ENG"
+                    Caption ="Year"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    Top =453
+                    Width =516
+                    Height =223
+                    FontSize =9
+                    Name ="LabelCorsia"
+                    Caption ="S/Cor"
+                End
+                Begin Line
+                    Left =56
+                    Width =10572
+                    Name ="Linea58"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    FontItalic = NotDefault
+                    Left =56
+                    Width =8148
+                    Height =330
+                    FontSize =11
+                    FontWeight =700
+                    Name ="TitoloGaraTxt"
+                    ControlSource ="=[Titologara] & \" -- \" & [DescBatteria]"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =3
+                    Left =6633
+                    Top =56
+                    Width =618
+                    Height =285
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="DescBatteria"
+                    ControlSource ="DescBatteria"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    Left =2154
+                    Top =396
+                    Width =645
+                    Height =240
+                    FontSize =9
+                    Name ="Etichetta153"
+                    Caption ="Vasca"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FontItalic = NotDefault
+                    Left =4365
+                    Top =56
+                    Width =1083
+                    Height =285
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo154"
+                    ControlSource ="=IIf(Forms!LocalitàDati!Livello<>3,\"vasca \" & [Vasca],\"Pool \" & [vasca])"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =5725
+                    Top =56
+                    Width =801
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Titologara"
+                    ControlSource ="GaraTxtProgramma"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =4025
+                    Top =453
+                    Width =511
+                    Height =223
+                    FontSize =9
+                    Name ="LabelCategoria"
+                    Caption ="Cat."
+                End
+                Begin TextBox
+                    TextAlign =3
+                    IMESentenceMode =3
+                    Left =8198
+                    Width =2736
+                    Height =396
+                    ColumnWidth =1995
+                    FontSize =8
+                    TabIndex =4
+                    Name ="DescLocalita"
+                    ControlSource ="DescLocalita"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =8333
+                    Top =453
+                    Width =468
+                    Height =223
+                    FontSize =9
+                    Name ="Label_Reg"
+                    Caption ="Reg."
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =10714
+                    Top =453
+                    Width =243
+                    Height =255
+                    FontSize =8
+                    Name ="Etichetta197"
+                    Caption ="Cor"
+                End
+                Begin Line
+                    Left =56
+                    Top =454
+                    Width =10617
+                    Name ="Linea136"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =7993
+                    Top =113
+                    Width =921
+                    Height =231
+                    TabIndex =5
+                    Name ="Staffetta"
+                    ControlSource ="Staffetta"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    IMESentenceMode =3
+                    Left =56
+                    Top =793
+                    Width =3900
+                    Height =245
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="InizioBatteria"
+                    ControlSource ="InizioBatteria"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =396
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    CanGrow = NotDefault
+                    Left =570
+                    Width =3971
+                    Height =283
+                    FontSize =8
+                    TabIndex =10
+                    Name ="AtletaStaffetta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    Left =566
+                    Width =2501
+                    Height =283
+                    FontSize =9
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    Left =5159
+                    Width =2380
+                    Height =283
+                    FontSize =8
+                    TabIndex =1
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =7528
+                    Width =798
+                    Height =283
+                    TabIndex =2
+                    Name ="TempoIscrizioneTxt"
+                    ControlSource ="TempoIscrizioneTxt"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4535
+                    Width =626
+                    Height =283
+                    FontSize =8
+                    TabIndex =3
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Width =516
+                    Height =283
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="SerieCorsia"
+                    ControlSource ="Corsia"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4025
+                    Width =511
+                    Height =283
+                    FontSize =9
+                    TabIndex =5
+                    Name ="DescCategoria"
+                    ControlSource ="DescCategoria"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =1984
+                    Width =621
+                    Height =276
+                    ColumnWidth =1650
+                    TabIndex =6
+                    Name ="OrdinePartenza"
+                    ControlSource ="OrdinePartenza"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8333
+                    Width =468
+                    Height =283
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="Registrazione"
+                    ControlSource ="Registrazione"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =10714
+                    Width =243
+                    Height =283
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="Corsiapos2"
+                    ControlSource ="Corsia"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =3054
+                    Width =915
+                    Height =283
+                    FontSize =8
+                    TabIndex =9
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8787
+                    Width =1920
+                    Height =283
+                    FontSize =8
+                    TabIndex =11
+                    Name ="CasellaTempo"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =1463
+            BreakLevel =1
+            Name ="PièDiPaginaGruppo2"
+            Begin
+                Begin Rectangle
+                    Top =68
+                    Width =10887
+                    Height =1395
+                    Name ="Casella189"
+                End
+                Begin Rectangle
+                    Left =8788
+                    Top =847
+                    Width =2097
+                    Height =615
+                    Name ="Casella190"
+                End
+                Begin Label
+                    Top =56
+                    Width =1020
+                    Height =225
+                    FontSize =9
+                    Name ="Etichetta191"
+                    Caption ="Annotazioni"
+                End
+                Begin Label
+                    Left =8788
+                    Top =622
+                    Width =1065
+                    Height =225
+                    FontSize =9
+                    Name ="Etichetta192"
+                    Caption ="Firma G.A."
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "MeetingStampaProgramma2.cls"

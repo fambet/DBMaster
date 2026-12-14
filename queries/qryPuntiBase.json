@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryPuntiBase"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -193,
+        "top": 44,
+        "right": 1047,
+        "bottom": 448
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1208,
+        "bottom": 158
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClSocietaAggiuntiva",
+          "Alias": "",
+          "Left": 450,
+          "Top": 12,
+          "Right": 594,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

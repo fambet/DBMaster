@@ -1,0 +1,4 @@
+﻿CREATE TABLE [DistanzeAggCodiciFin] (
+  [IdGara] VARCHAR (15) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [codiceFin] VARCHAR (3) CONSTRAINT [CodiceFin] UNIQUE
+)

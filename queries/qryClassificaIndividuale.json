@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryClassificaIndividuale"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "ClassificaIndividuale.Atleta": {
+        "ColumnWidth": 3480,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 24,
+        "top": 64,
+        "right": 966,
+        "bottom": 510
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1128,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ClassificaIndividuale",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 319,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

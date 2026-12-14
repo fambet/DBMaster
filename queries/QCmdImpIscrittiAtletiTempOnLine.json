@@ -1,0 +1,54 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdImpIscrittiAtletiTempOnLine"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "ImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2985,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 223,
+        "top": 19,
+        "right": 1157,
+        "bottom": 367
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 919,
+        "bottom": 170
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 170,
+          "Top": 4,
+          "Right": 365,
+          "Bottom": 135,
+          "ScrollTop": 32
+        }
+      ]
+    }
+  }
+}

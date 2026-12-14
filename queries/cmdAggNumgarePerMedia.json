@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggNumgarePerMedia"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 280,
+        "top": 41,
+        "right": 880,
+        "bottom": 439
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 568,
+        "bottom": 201
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 262,
+          "Top": 4,
+          "Right": 389,
+          "Bottom": 182,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "NumGarePerMedia",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 172,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

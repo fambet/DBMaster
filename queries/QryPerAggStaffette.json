@@ -1,0 +1,86 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPerAggStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Staffette.CategoriaStaffetta": {
+        "ColumnWidth": 1875,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 25,
+        "top": 66,
+        "right": 965,
+        "bottom": 621
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 366
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 307,
+          "Top": 5,
+          "Right": 420,
+          "Bottom": 322,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 60,
+          "Top": 5,
+          "Right": 179,
+          "Bottom": 112,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 60,
+          "Top": 123,
+          "Right": 180,
+          "Bottom": 230,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 527,
+          "Top": 6,
+          "Right": 646,
+          "Bottom": 113,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 524,
+          "Top": 125,
+          "Right": 648,
+          "Bottom": 232,
+          "ScrollTop": 4
+        }
+      ]
+    }
+  }
+}

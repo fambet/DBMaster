@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryGaraInDueTurni"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "qryAtletiGaraTurni.Atleta": {
+        "ColumnWidth": 2445,
+        "AggregateType": -1
+      },
+      "qryAtletiGaraTurni.Società": {
+        "ColumnWidth": 3045,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 981,
+        "bottom": 603
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 949,
+        "bottom": 279
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "qryAtletiGaraTurni",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

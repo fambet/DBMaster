@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPassaggio"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 84,
+        "top": 66,
+        "right": 1002,
+        "bottom": 444
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 903,
+        "bottom": 198
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 22,
+          "Top": 19,
+          "Right": 118,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 184,
+          "Top": 5,
+          "Right": 301,
+          "Bottom": 153,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescPassaggiAustraliana",
+          "Alias": "",
+          "Left": 346,
+          "Top": 11,
+          "Right": 517,
+          "Bottom": 129,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

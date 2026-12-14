@@ -1,0 +1,236 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "[DescCategorie].[DescCategoria2]": {
+        "ColumnWidth": 1635,
+        "AggregateType": -1
+      },
+      "Età2": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultati": {
+        "ColumnWidth": 4065,
+        "AggregateType": -1
+      },
+      "GareLocalità.Id": {
+        "ColumnWidth": 600,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdVasca": {
+        "ColumnWidth": 885,
+        "AggregateType": -1
+      },
+      "Vasca.Vasca": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -190,
+        "top": 48,
+        "right": 932,
+        "bottom": 579
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1090,
+        "bottom": 285
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 17,
+          "Top": 12,
+          "Right": 113,
+          "Bottom": 98,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 560,
+          "Top": 208,
+          "Right": 656,
+          "Bottom": 294,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 134,
+          "Top": 7,
+          "Right": 246,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 155,
+          "Top": 122,
+          "Right": 267,
+          "Bottom": 208,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 17,
+          "Top": 92,
+          "Right": 113,
+          "Bottom": 178,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 559,
+          "Top": 115,
+          "Right": 655,
+          "Bottom": 201,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 289,
+          "Top": 20,
+          "Right": 385,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 14,
+          "Top": 190,
+          "Right": 110,
+          "Bottom": 276,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 561,
+          "Top": 4,
+          "Right": 666,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 959,
+          "Top": 128,
+          "Right": 1071,
+          "Bottom": 228,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 682,
+          "Top": 118,
+          "Right": 792,
+          "Bottom": 204,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 929,
+          "Top": 5,
+          "Right": 1039,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 675,
+          "Top": 4,
+          "Right": 771,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 402,
+          "Top": 4,
+          "Right": 527,
+          "Bottom": 180,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 806,
+          "Top": 10,
+          "Right": 902,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_1",
+          "Alias": "",
+          "Left": 1071,
+          "Top": 7,
+          "Right": 1167,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_2",
+          "Alias": "",
+          "Left": 822,
+          "Top": 123,
+          "Right": 918,
+          "Bottom": 209,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_3",
+          "Alias": "",
+          "Left": 1089,
+          "Top": 128,
+          "Right": 1185,
+          "Bottom": 229,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 685,
+          "Top": 207,
+          "Right": 781,
+          "Bottom": 293,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 1205,
+          "Top": 6,
+          "Right": 1301,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

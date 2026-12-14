@@ -1,0 +1,25 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Chiudi",
+    "Position": 1,
+    "Protection": 0,
+    "Type": 1,
+    "Controls": [
+      {
+        "ControlIdName": "Close Master View",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 1567
+      }
+    ]
+  }
+}

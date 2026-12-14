@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryRisultatiInStampa"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 190,
+        "top": 34,
+        "right": 1344,
+        "bottom": 480
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1139,
+        "bottom": 261
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2587,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 17,
+          "Top": 3,
+          "Right": 113,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 647,
+          "Top": 12,
+          "Right": 770,
+          "Bottom": 187,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 160,
+          "Top": 5,
+          "Right": 256,
+          "Bottom": 123,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 56,
+          "Top": 140,
+          "Right": 179,
+          "Bottom": 221,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 293,
+          "Top": 5,
+          "Right": 389,
+          "Bottom": 217,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 440,
+          "Top": 9,
+          "Right": 569,
+          "Bottom": 217,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

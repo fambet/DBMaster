@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "GareLocalità",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "GareLocalità",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdGaraLocalità]",
+    "FieldProperties": {
+      "Turno": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 660
+        }
+      },
+      "IdLocalità": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1005
+        }
+      },
+      "GaraNum": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1290
+        }
+      },
+      "Sesso": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 735
+        }
+      },
+      "Stampato": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1020
+        }
+      },
+      "IdVasca": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 885
+        }
+      },
+      "Id": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 495
+        }
+      },
+      "Categoria": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1305
+        }
+      },
+      "intervalloGara": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1740
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

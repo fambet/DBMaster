@@ -1,0 +1,135 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    NavigationButtons = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ViewsAllowed =2
+    TabularFamily =255
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =2211
+    DatasheetFontHeight =10
+    ItemSuffix =5
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x59cc7fb9de80e240
+    End
+    RecordSource ="SELECT QuotaPerGara.* FROM QuotaPerGara WHERE ((([QuotaPerGara].[Staffetta])=Yes"
+        ")); "
+    BeforeUpdate ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =113
+                    Top =339
+                    Width =825
+                    ColumnWidth =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =113
+                            Top =56
+                            Width =825
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="IdLocalità:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1020
+                    Top =339
+                    Width =795
+                    ColumnWidth =1110
+                    TabIndex =1
+                    Name ="NumGare"
+                    ControlSource ="NumGare"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1020
+                            Top =60
+                            Width =795
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Num Staff."
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =113
+                    Top =906
+                    Width =705
+                    ColumnWidth =885
+                    TabIndex =2
+                    Name ="Importo"
+                    ControlSource ="Importo"
+                    Format ="Standard"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =113
+                            Top =623
+                            Width =705
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Importo"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1020
+                    Top =978
+                    Width =795
+                    ColumnWidth =510
+                    TabIndex =3
+                    Name ="Staffetta"
+                    ControlSource ="Staffetta"
+                    DefaultValue ="Yes"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "QuotePerStaffetta.cls"

@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qriStampaIscrittiPerSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "QryRisultati.Vasca": {
+        "ColumnWidth": 1875,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 134,
+        "top": 116,
+        "right": 1258,
+        "bottom": 429
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1113,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryIscrittiPerSocieta",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

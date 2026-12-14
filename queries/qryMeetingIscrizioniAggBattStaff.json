@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryMeetingIscrizioniAggBattStaff"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 88,
+        "top": 69,
+        "right": 1064,
+        "bottom": 491
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 944,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 18,
+          "Top": 15,
+          "Right": 114,
+          "Bottom": 101,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 380,
+          "Top": 25,
+          "Right": 588,
+          "Bottom": 171,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

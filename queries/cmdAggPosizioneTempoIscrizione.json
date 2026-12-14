@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPosizioneTempoIscrizione"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 23,
+        "top": 22,
+        "right": 973,
+        "bottom": 417
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 926,
+        "bottom": 190
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 413,
+          "Top": 16,
+          "Right": 609,
+          "Bottom": 153,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ParametriSerie",
+          "Alias": "",
+          "Left": 658,
+          "Top": 14,
+          "Right": 834,
+          "Bottom": 159,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 40,
+          "Top": 14,
+          "Right": 184,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 232,
+          "Top": 12,
+          "Right": 376,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

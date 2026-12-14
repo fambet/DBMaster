@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggIdRecordInStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 42,
+        "top": 23,
+        "right": 989,
+        "bottom": 532
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 932,
+        "bottom": 331
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 561,
+          "Top": 13,
+          "Right": 657,
+          "Bottom": 219,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 384,
+          "Top": 105,
+          "Right": 480,
+          "Bottom": 251,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 158,
+          "Bottom": 231,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

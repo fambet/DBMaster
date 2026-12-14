@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggPrimatoInStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 540,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 480,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 59,
+        "right": 1002,
+        "bottom": 520
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 285
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 135,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 319,
+          "Top": 66,
+          "Right": 415,
+          "Bottom": 210,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 536,
+          "Top": 6,
+          "Right": 685,
+          "Bottom": 225,
+          "ScrollTop": 41
+        }
+      ]
+    }
+  }
+}

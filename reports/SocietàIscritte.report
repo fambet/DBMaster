@@ -1,0 +1,638 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    PageHeader =1
+    DateGrouping =1
+    GridY =10
+    Width =10831
+    ItemSuffix =88
+    Left =195
+    Top =180
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xfc5f9b3a9e8be140
+    End
+    RecordSource ="MeetingRiepilogoStatistico"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            Width =1701
+            Height =1701
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            KeepTogether =1
+            ControlSource ="Turno"
+        End
+        Begin BreakLevel
+            ControlSource ="Denominazione"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =1530
+            Name ="IntestazioneReport3"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1368
+                    Top =736
+                    Width =8056
+                    Height =375
+                    FontSize =14
+                    Name ="Testo38"
+                    Caption ="ELENCO SOCIETA' PARTECIPANTI"
+                    FontName ="Arial"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =113
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaDs"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =113
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaSn"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1360
+                    Top =113
+                    Width =8056
+                    Height =576
+                    FontSize =11
+                    FontWeight =700
+                    Name ="Testo50"
+                    ControlSource ="DescLocalità"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Top =56
+                    Width =10651
+                    Name ="Linea53"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1368
+                    Top =1138
+                    Width =8056
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo87"
+                    ControlSource ="=\"Turno gare n.\" & [Turno]"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =510
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin Label
+                    TextFontFamily =34
+                    Left =623
+                    Top =114
+                    Width =3417
+                    Height =283
+                    FontSize =9
+                    Name ="Testo7"
+                    Caption ="Società"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4137
+                    Top =114
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo9"
+                    Caption ="Mas."
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4704
+                    Top =114
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo14"
+                    Caption ="Fem."
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5271
+                    Top =114
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo19"
+                    Caption ="Tot"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5963
+                    Top =114
+                    Width =626
+                    Height =283
+                    FontSize =9
+                    Name ="Testo24"
+                    Caption ="Gare M"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6655
+                    Top =114
+                    Width =626
+                    Height =283
+                    FontSize =9
+                    Name ="Testo29"
+                    Caption ="Gare F"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7392
+                    Top =114
+                    Width =656
+                    Height =283
+                    FontSize =9
+                    Name ="Testo34"
+                    Caption ="T. Gare"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Left =66
+                    Top =454
+                    Width =10606
+                    Name ="Linea45"
+                End
+                Begin Line
+                    Left =56
+                    Width =10606
+                    Name ="Linea47"
+                End
+                Begin Line
+                    Left =56
+                    Top =56
+                    Width =10606
+                    Name ="Linea48"
+                End
+                Begin Label
+                    TextFontFamily =34
+                    Top =114
+                    Width =563
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta67"
+                    Caption ="N.ro"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =8277
+                    Top =113
+                    Width =551
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta73"
+                    Caption ="St F"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =10148
+                    Top =113
+                    Width =525
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta74"
+                    Caption ="Staff."
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =8900
+                    Top =113
+                    Width =551
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta75"
+                    Caption ="St M"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =9547
+                    Top =107
+                    Width =510
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta83"
+                    Caption ="St Mi"
+                    FontName ="Arial"
+                End
+            End
+        End
+        Begin Section
+            Height =339
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    Left =623
+                    Top =56
+                    Width =3417
+                    Height =283
+                    FontSize =9
+                    TabIndex =6
+                    Name ="Società"
+                    ControlSource ="Denominazione"
+                    Format =">"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4126
+                    Top =56
+                    Width =509
+                    Height =283
+                    ColumnWidth =450
+                    Name ="NrM"
+                    ControlSource ="NrM"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =4693
+                    Top =56
+                    Width =509
+                    Height =283
+                    ColumnWidth =405
+                    TabIndex =1
+                    Name ="NrF"
+                    ControlSource ="NrF"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =5260
+                    Top =56
+                    Width =509
+                    Height =283
+                    ColumnWidth =390
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Tot"
+                    ControlSource ="Tot"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =5952
+                    Top =56
+                    Width =626
+                    Height =283
+                    ColumnWidth =630
+                    TabIndex =3
+                    Name ="PrGrM"
+                    ControlSource ="PrGrM"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =6644
+                    Top =56
+                    Width =626
+                    Height =283
+                    ColumnWidth =585
+                    TabIndex =4
+                    Name ="PrGrF"
+                    ControlSource ="PrGrF"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =7381
+                    Top =56
+                    Width =656
+                    Height =283
+                    ColumnWidth =645
+                    TabIndex =5
+                    BackColor =12632256
+                    Name ="TotPG"
+                    ControlSource ="TotPG"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    RunningSum =2
+                    TextAlign =2
+                    Left =340
+                    Top =112
+                    Width =226
+                    Height =170
+                    TabIndex =7
+                    Name ="Nro"
+                    ControlSource ="=1"
+                End
+                Begin TextBox
+                    RunningSum =2
+                    TextAlign =2
+                    Top =56
+                    Width =563
+                    Height =283
+                    FontSize =9
+                    TabIndex =8
+                    Name ="Campo53"
+                    ControlSource ="=[Nro] & \")\""
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8277
+                    Top =56
+                    Width =551
+                    Height =283
+                    TabIndex =9
+                    Name ="StaffF"
+                    ControlSource ="StaffF"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =8900
+                    Top =56
+                    Width =551
+                    Height =283
+                    TabIndex =10
+                    Name ="StaffM"
+                    ControlSource ="StaffM"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =10148
+                    Top =56
+                    Width =525
+                    Height =283
+                    TabIndex =11
+                    BackColor =12632256
+                    Name ="Staff"
+                    ControlSource ="Staff"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =9524
+                    Top =56
+                    Width =551
+                    Height =283
+                    TabIndex =12
+                    Name ="StaffZ"
+                    ControlSource ="StaffZ"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =452
+            Name ="PièDiPaginaGruppo0"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =4123
+                    Top =112
+                    Width =509
+                    Height =340
+                    ColumnWidth =450
+                    FontSize =9
+                    FontWeight =700
+                    Name ="Totale generale_NrM"
+                    ControlSource ="=Sum([NrM])"
+                    EventProcPrefix ="Totale_generale_NrM"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =4690
+                    Top =112
+                    Width =509
+                    Height =340
+                    ColumnWidth =405
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Totale generale_NrF"
+                    ControlSource ="=Sum([NrF])"
+                    EventProcPrefix ="Totale_generale_NrF"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =5257
+                    Top =112
+                    Width =509
+                    Height =340
+                    ColumnWidth =390
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Totale generale_Tot"
+                    ControlSource ="=Sum([Tot])"
+                    EventProcPrefix ="Totale_generale_Tot"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =5960
+                    Top =112
+                    Width =626
+                    Height =340
+                    ColumnWidth =630
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Totale generale_PrGrM"
+                    ControlSource ="=Sum([PrGrM])"
+                    EventProcPrefix ="Totale_generale_PrGr"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =6641
+                    Top =112
+                    Width =626
+                    Height =340
+                    ColumnWidth =585
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Totale generale_PrGrF"
+                    ControlSource ="=Sum([PrGrF])"
+                    EventProcPrefix ="Totale_generale_PrG1"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =7378
+                    Top =112
+                    Width =656
+                    Height =340
+                    ColumnWidth =645
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =12632256
+                    Name ="Totale generale_TotPG"
+                    ControlSource ="=Sum([TotPG])"
+                    EventProcPrefix ="Totale_generale_TotP"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Top =112
+                    Width =1427
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =6
+                    BackColor =12632256
+                    Name ="Campo49"
+                    ControlSource ="=\"TOTALI\""
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Left =1424
+                    Top =112
+                    Width =2560
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    BackColor =12632256
+                    Name ="Campo50"
+                    ControlSource ="=\"N. \" & Count([Denominazione]) & \" SOCIETA' ISCRITTE\""
+                End
+                Begin Line
+                    Top =56
+                    Width =10812
+                    Name ="Linea51"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =8274
+                    Top =112
+                    Width =551
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="Testo79"
+                    ControlSource ="=Sum([StaffF])"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =8897
+                    Top =112
+                    Width =551
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="Testo80"
+                    ControlSource ="=Sum([StaffM])"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    Left =10145
+                    Top =112
+                    Width =525
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =10
+                    BackColor =12632256
+                    Name ="Testo81"
+                    ControlSource ="=Sum([Staff])"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    BackStyle =0
+                    Left =9521
+                    Top =112
+                    Width =551
+                    Height =340
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =11
+                    Name ="Testo86"
+                    ControlSource ="=Sum([StaffZ])"
+                End
+            End
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="PièPaginaReport4"
+        End
+    End
+End
+CodeBehindForm
+' See "SocietàIscritte.cls"

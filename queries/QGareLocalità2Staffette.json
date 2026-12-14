@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QGareLocalità2Staffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "DistanzeTemp.GaraNum": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "GaraTxt": {
+        "ColumnWidth": 3675,
+        "AggregateType": -1
+      },
+      "GaraTxtEng": {
+        "ColumnWidth": 2715,
+        "AggregateType": -1
+      },
+      "GareLocalità.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 152,
+        "top": 86,
+        "right": 1049,
+        "bottom": 445
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 878,
+        "bottom": 179
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 370,
+          "Top": 6,
+          "Right": 466,
+          "Bottom": 94,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 208,
+          "Top": 5,
+          "Right": 304,
+          "Bottom": 138,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

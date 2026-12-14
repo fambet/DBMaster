@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggioTabellareStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Espr1": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 135,
+        "top": 23,
+        "right": 1357,
+        "bottom": 555
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1207,
+        "bottom": 352
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 300,
+          "Top": 6,
+          "Right": 396,
+          "Bottom": 124,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 462,
+          "Top": 77,
+          "Right": 581,
+          "Bottom": 285,
+          "ScrollTop": 27
+        },
+        {
+          "Name": "TempoBaseStaffette",
+          "Alias": "",
+          "Left": 48,
+          "Top": 87,
+          "Right": 190,
+          "Bottom": 250,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

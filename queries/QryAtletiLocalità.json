@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAtletiLocalità"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atletatxt": {
+        "ColumnWidth": 2760,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.AnnoNascita": {
+        "ColumnWidth": 1335,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Regione": {
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 550
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 921,
+        "bottom": 328
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 107,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryMeetingAtleti",
+          "Alias": "",
+          "Left": 297,
+          "Top": 2,
+          "Right": 432,
+          "Bottom": 253,
+          "ScrollTop": 14
+        }
+      ]
+    }
+  }
+}

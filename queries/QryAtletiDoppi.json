@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAtletiDoppi"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "CodSocietàCampo": {
+        "ColumnWidth": 2100,
+        "AggregateType": -1
+      },
+      "NumDuplicati": {
+        "ColumnWidth": 1695,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 162,
+        "top": 104,
+        "right": 1316,
+        "bottom": 428
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1122,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

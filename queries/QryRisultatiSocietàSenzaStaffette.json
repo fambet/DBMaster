@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiSocietàSenzaStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "QryRisultati.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "QryRisultati.CodSocietà": {
+        "ColumnWidth": 1245,
+        "AggregateType": -1
+      },
+      "QryRisultati.IdLocalità": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "QryRisultati.Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 2,
+        "top": 196,
+        "right": 964,
+        "bottom": 501
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

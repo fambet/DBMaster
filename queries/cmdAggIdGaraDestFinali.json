@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggIdGaraDestFinali"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 98,
+        "right": 936,
+        "bottom": 516
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 817,
+        "bottom": 240
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 158,
+          "Bottom": 182,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 211,
+          "Top": 5,
+          "Right": 307,
+          "Bottom": 196,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità_1",
+          "Alias": "",
+          "Left": 367,
+          "Top": 9,
+          "Right": 499,
+          "Bottom": 185,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

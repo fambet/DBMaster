@@ -1,0 +1,59 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAccodaMiglioriPunteggi"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Vittorie": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 32,
+        "top": 305,
+        "right": 994,
+        "bottom": 610
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "QryMiglioriPunteggiPerStile",
+          "Alias": "",
+          "Left": 21,
+          "Top": 12,
+          "Right": 234,
+          "Bottom": 104,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryMiglioriPunteggiOri",
+          "Alias": "",
+          "Left": 272,
+          "Top": 6,
+          "Right": 421,
+          "Bottom": 83,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

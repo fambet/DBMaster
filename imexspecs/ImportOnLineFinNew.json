@@ -1,0 +1,503 @@
+﻿{
+  "Info": {
+    "Class": "clsDbImexSpec",
+    "Description": "Import/Export Specification from MSysIMEXSpecs"
+  },
+  "Items": {
+    "SpecID": 19,
+    "DateDelim": "/",
+    "DateFourDigitYear": true,
+    "DateLeadingZeros": false,
+    "DateOrder": 0,
+    "DecimalPoint": ",",
+    "FieldSeparator": ";",
+    "FileType": -535,
+    "SpecName": "ImportOnLineFinNew",
+    "SpecType": 1,
+    "StartRow": 0,
+    "TextDelim": "",
+    "TimeDelim": ".",
+    "Columns": {
+      "AnnoGaraAl": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 154,
+        "Width": 5
+      },
+      "AnnoGaraDal": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 149,
+        "Width": 5
+      },
+      "Batteria": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 10,
+        "Width": 1
+      },
+      "CategoriaAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 5,
+        "Width": 2
+      },
+      "CategoriaAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 221,
+        "Width": 2
+      },
+      "CategoriaAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 259,
+        "Width": 2
+      },
+      "CategoriaAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 297,
+        "Width": 2
+      },
+      "CategoriaAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 335,
+        "Width": 2
+      },
+      "CategoriaGara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 143,
+        "Width": 2
+      },
+      "CodiceAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 12,
+        "Width": 7
+      },
+      "CodiceAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 186,
+        "Width": 7
+      },
+      "CodiceAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 223,
+        "Width": 6
+      },
+      "CodiceAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 261,
+        "Width": 7
+      },
+      "CodiceAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 299,
+        "Width": 7
+      },
+      "CodiceSocieta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 54,
+        "Width": 5
+      },
+      "CodiceSocietaOrigine": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 104,
+        "Width": 5
+      },
+      "Cognome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 19,
+        "Width": 11
+      },
+      "CognomeAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 193,
+        "Width": 8
+      },
+      "CognomeAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 229,
+        "Width": 10
+      },
+      "CognomeAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 268,
+        "Width": 9
+      },
+      "CognomeAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 306,
+        "Width": 9
+      },
+      "Concentramento": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 168,
+        "Width": 2
+      },
+      "Corsia": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 11,
+        "Width": 1
+      },
+      "DataGiornata": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 172,
+        "Width": 9
+      },
+      "DataNascitaAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 212,
+        "Width": 9
+      },
+      "DataNascitaAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 250,
+        "Width": 9
+      },
+      "DataNascitaAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 288,
+        "Width": 9
+      },
+      "DataNascitaAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 326,
+        "Width": 9
+      },
+      "DataNascitaTxt": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 45,
+        "Width": 9
+      },
+      "FuoriClassifica": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 145,
+        "Width": 2
+      },
+      "GaraFin": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 7,
+        "Width": 3
+      },
+      "IscrittoSegnalazione": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 139,
+        "Width": 2
+      },
+      "NazionalitaAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 85,
+        "Width": 4
+      },
+      "NazionalitaSocieta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 89,
+        "Width": 4
+      },
+      "Nome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 30,
+        "Width": 15
+      },
+      "NomeAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 201,
+        "Width": 9
+      },
+      "NomeAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 239,
+        "Width": 9
+      },
+      "NomeAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 277,
+        "Width": 9
+      },
+      "NomeAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 315,
+        "Width": 9
+      },
+      "Numerocartellino": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 132,
+        "Width": 5
+      },
+      "Numeroturni": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 147,
+        "Width": 2
+      },
+      "OraGiornata": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 181,
+        "Width": 5
+      },
+      "Parte": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 170,
+        "Width": 2
+      },
+      "ProgressivoStaffetta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 337,
+        "Width": 2
+      },
+      "RapportoVasca": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 159,
+        "Width": 8
+      },
+      "Regione": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 339,
+        "Width": 10
+      },
+      "SessoAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 3,
+        "Width": 2
+      },
+      "SessoAtleta1": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 210,
+        "Width": 2
+      },
+      "SessoAtleta2": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 248,
+        "Width": 2
+      },
+      "SessoAtleta3": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 286,
+        "Width": 2
+      },
+      "SessoAtleta4": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 324,
+        "Width": 2
+      },
+      "SessoGara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 141,
+        "Width": 2
+      },
+      "Societa": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 59,
+        "Width": 26
+      },
+      "SocietaMilitare": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 100,
+        "Width": 2
+      },
+      "SocietaOrigine": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 109,
+        "Width": 23
+      },
+      "StranieroResidenteDal": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 167,
+        "Width": 1
+      },
+      "TempoTxt": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 93,
+        "Width": 7
+      },
+      "TipoAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 1,
+        "Width": 2
+      },
+      "TipoTesseramento": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 102,
+        "Width": 2
+      },
+      "Wildcard": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 137,
+        "Width": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStampaProgramaStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 103,
+        "right": 1160,
+        "bottom": 538
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1128,
+        "bottom": 240
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2699,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni_1",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 440,
+          "Top": 6,
+          "Right": 536,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 574,
+          "Top": 6,
+          "Right": 670,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie_1",
+          "Alias": "",
+          "Left": 708,
+          "Top": 6,
+          "Right": 804,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso_1",
+          "Alias": "",
+          "Left": 842,
+          "Top": 6,
+          "Right": 938,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 976,
+          "Top": 6,
+          "Right": 1072,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 126,
+          "Right": 134,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LivelloGara",
+          "Alias": "",
+          "Left": 172,
+          "Top": 126,
+          "Right": 268,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 306,
+          "Top": 126,
+          "Right": 402,
+          "Bottom": 197,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "IdGaraLocalitaCategoria_temp",
+          "Alias": "",
+          "Left": 440,
+          "Top": 126,
+          "Right": 536,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 574,
+          "Top": 126,
+          "Right": 670,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 708,
+          "Top": 126,
+          "Right": 804,
+          "Bottom": 227,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 842,
+          "Top": 126,
+          "Right": 938,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 976,
+          "Top": 126,
+          "Right": 1072,
+          "Bottom": 242,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

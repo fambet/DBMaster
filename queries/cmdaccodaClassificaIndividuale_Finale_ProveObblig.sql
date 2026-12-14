@@ -1,0 +1,6 @@
+﻿INSERT INTO ClassificaIndividuale_MiglioriPunteggi_Finale
+SELECT
+  ClassificaIndividuale_MiglioriPunteggi.*
+FROM
+  ClassificaIndividuale_MiglioriPunteggi
+  INNER JOIN qryClassificheIndividuale_FiltroLocalitàDiverse ON ClassificaIndividuale_MiglioriPunteggi.CodiceAtleta = qryClassificheIndividuale_FiltroLocalitàDiverse.CodiceAtleta;

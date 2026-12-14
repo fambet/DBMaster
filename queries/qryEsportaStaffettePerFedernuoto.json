@@ -1,0 +1,186 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryEsportaStaffettePerFedernuoto"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "AnnoA": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "AnnoDa": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Cognome": {
+        "ColumnWidth": 1065,
+        "AggregateType": -1
+      },
+      "GareLocalità.Livello": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "Nome": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Passaggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "Punteggio_ottenuto": {
+        "ColumnWidth": 1860,
+        "AggregateType": -1
+      },
+      "Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Staffette.ProgressivoSocietà": {
+        "ColumnWidth": 1980,
+        "AggregateType": -1
+      },
+      "WildCard": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 125,
+        "top": 0,
+        "right": 1070,
+        "bottom": 575
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 913,
+        "bottom": 380
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 31,
+          "Top": 221,
+          "Right": 127,
+          "Bottom": 307,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 697,
+          "Top": 8,
+          "Right": 800,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 27,
+          "Top": 10,
+          "Right": 123,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 351,
+          "Top": 107,
+          "Right": 460,
+          "Bottom": 193,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 28,
+          "Top": 108,
+          "Right": 124,
+          "Bottom": 194,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 213,
+          "Top": 24,
+          "Right": 309,
+          "Bottom": 215,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 701,
+          "Top": 189,
+          "Right": 797,
+          "Bottom": 275,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 700,
+          "Top": 99,
+          "Right": 796,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 701,
+          "Top": 282,
+          "Right": 813,
+          "Bottom": 368,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 480,
+          "Top": 4,
+          "Right": 605,
+          "Bottom": 300,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Squalifiche",
+          "Alias": "",
+          "Left": 347,
+          "Top": 198,
+          "Right": 443,
+          "Bottom": 299,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CategoriaFin",
+          "Alias": "",
+          "Left": 165,
+          "Top": 216,
+          "Right": 261,
+          "Bottom": 317,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

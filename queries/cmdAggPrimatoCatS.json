@@ -1,0 +1,94 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPrimatoCatS"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "AnnoRif": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "AnnoRifGara": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 40,
+        "right": 1217,
+        "bottom": 384
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1184,
+        "bottom": 163
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 503,
+          "Top": 10,
+          "Right": 627,
+          "Bottom": 129,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 214,
+          "Top": 2,
+          "Right": 310,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 64,
+          "Top": 1,
+          "Right": 160,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 348,
+          "Top": 6,
+          "Right": 444,
+          "Bottom": 125,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 674,
+          "Top": 9,
+          "Right": 770,
+          "Bottom": 128,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

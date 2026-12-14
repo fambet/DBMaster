@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaIscrittiPerSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 58,
+        "right": 972,
+        "bottom": 410
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 881,
+        "bottom": 174
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingRiepilogoStatisticoTot2",
+          "Alias": "",
+          "Left": 259,
+          "Top": 7,
+          "Right": 468,
+          "Bottom": 133,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryRisultatiPerProgrammaSocieta",
+          "Alias": "",
+          "Left": 85,
+          "Top": 7,
+          "Right": 205,
+          "Bottom": 139,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

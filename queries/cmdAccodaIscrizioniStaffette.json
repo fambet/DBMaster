@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaIscrizioniStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 66,
+        "top": 185,
+        "right": 969,
+        "bottom": 587
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 888,
+        "bottom": 222
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 132,
+          "Bottom": 169,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 256,
+          "Top": 5,
+          "Right": 389,
+          "Bottom": 168,
+          "ScrollTop": 20
+        },
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 478,
+          "Top": 4,
+          "Right": 574,
+          "Bottom": 152,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultati3"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "RecordsetType": {
+        "Type": 2,
+        "Value": 1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 48,
+        "top": 56,
+        "right": 1182,
+        "bottom": 490
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1119,
+        "bottom": 254
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 18,
+          "Top": 110,
+          "Right": 114,
+          "Bottom": 198,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 22,
+          "Top": 14,
+          "Right": 118,
+          "Bottom": 102,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 348,
+          "Top": 94,
+          "Right": 444,
+          "Bottom": 182,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 184,
+          "Top": 5,
+          "Right": 280,
+          "Bottom": 213,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 494,
+          "Top": 5,
+          "Right": 603,
+          "Bottom": 153,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 939,
+          "Top": 9,
+          "Right": 1075,
+          "Bottom": 202,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 805,
+          "Top": 5,
+          "Right": 901,
+          "Bottom": 198,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 666,
+          "Top": 15,
+          "Right": 762,
+          "Bottom": 148,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

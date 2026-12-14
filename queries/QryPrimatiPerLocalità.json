@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPrimatiPerLocalità"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 43,
+        "top": 23,
+        "right": 998,
+        "bottom": 345
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 936,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "PrimatiPerLocalita",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 192,
+          "Bottom": 115,
+          "ScrollTop": 13
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 230,
+          "Top": 6,
+          "Right": 326,
+          "Bottom": 122,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

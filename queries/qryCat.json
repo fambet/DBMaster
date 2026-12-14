@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryCat"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Categorie.ClassificaPerAnno": {
+        "ColumnWidth": 2085,
+        "AggregateType": -1
+      },
+      "Categorie.Età": {
+        "ColumnWidth": 615,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1060,
+        "bottom": 662
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1028,
+        "bottom": 338
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 264,
+          "Bottom": 161,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

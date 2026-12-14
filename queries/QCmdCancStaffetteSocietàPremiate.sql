@@ -1,0 +1,3 @@
+﻿DELETE StaffetteSocietàPremiate.*
+FROM
+  StaffetteSocietàPremiate;

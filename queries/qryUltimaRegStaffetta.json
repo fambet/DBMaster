@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryUltimaRegStaffetta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 40,
+        "right": 1258,
+        "bottom": 408
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 161
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 28,
+          "Top": 6,
+          "Right": 140,
+          "Bottom": 124,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 207,
+          "Top": 8,
+          "Right": 303,
+          "Bottom": 126,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

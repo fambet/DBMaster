@@ -1,0 +1,263 @@
+﻿{
+  "Info": {
+    "Class": "clsDbImexSpec",
+    "Description": "Import/Export Specification from MSysIMEXSpecs"
+  },
+  "Items": {
+    "SpecID": 38,
+    "DateDelim": "/",
+    "DateFourDigitYear": true,
+    "DateLeadingZeros": false,
+    "DateOrder": 0,
+    "DecimalPoint": ",",
+    "FieldSeparator": ";",
+    "FileType": 1252,
+    "SpecName": "EsportaFinCsvNew",
+    "SpecType": 1,
+    "StartRow": 0,
+    "TextDelim": "\"",
+    "TimeDelim": ":",
+    "Columns": {
+      "All_Anno_nascita": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 19,
+        "Width": 11
+      },
+      "Batteria": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 187,
+        "Width": 6
+      },
+      "Categoria_gara_programma": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 3,
+        "Width": 4
+      },
+      "Codice_atleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 31,
+        "Width": 12
+      },
+      "Codice_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 1,
+        "Width": 2
+      },
+      "Codice_società": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 103,
+        "Width": 12
+      },
+      "Cognome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 43,
+        "Width": 30
+      },
+      "Corsia": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 193,
+        "Width": 6
+      },
+      "Cronometraggio": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 206,
+        "Width": 1
+      },
+      "Dall_Anno_nascita": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 8,
+        "Width": 11
+      },
+      "Data_Gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 315,
+        "Width": 8
+      },
+      "Denominazione_società": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 115,
+        "Width": 60
+      },
+      "Fuori_classifica": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 359,
+        "Width": 1
+      },
+      "Livello_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 30,
+        "Width": 1
+      },
+      "Luogo_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 333,
+        "Width": 20
+      },
+      "Motivazione_squalifica": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 208,
+        "Width": 50
+      },
+      "Nome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 73,
+        "Width": 30
+      },
+      "Nome_manifestazione": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 265,
+        "Width": 50
+      },
+      "Numero_Cartellino": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 373,
+        "Width": 50
+      },
+      "Ora_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 323,
+        "Width": 4
+      },
+      "Passaggio": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 259,
+        "Width": 6
+      },
+      "Piazzamento": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 353,
+        "Width": 6
+      },
+      "Progressivo_società_staffetta": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 175,
+        "Width": 6
+      },
+      "Progressivo_staffettista": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 181,
+        "Width": 6
+      },
+      "Punteggio_ottenuto": {
+        "Attributes": 0,
+        "DataType": 6,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 360,
+        "Width": 13
+      },
+      "Sesso_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 7,
+        "Width": 1
+      },
+      "Status": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 207,
+        "Width": 1
+      },
+      "Tempo_risultato": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 199,
+        "Width": 7
+      },
+      "Tipo_risultato": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 258,
+        "Width": 1
+      },
+      "Vasca": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 327,
+        "Width": 6
+      }
+    }
+  }
+}

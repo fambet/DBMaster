@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaRisultatiWeb"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "Columns": {
+      "AtletaTxt": {
+        "ColumnWidth": 2805,
+        "AggregateType": -1
+      },
+      "DescClassificaPerAnno": {
+        "ColumnWidth": 2220,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultatiEng": {
+        "ColumnWidth": 1920,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1770,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 46,
+        "top": 9,
+        "right": 1086,
+        "bottom": 491
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1016,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

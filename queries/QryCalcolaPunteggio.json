@@ -1,0 +1,93 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggio"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 184,
+        "top": 55,
+        "right": 1094,
+        "bottom": 503
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 895,
+        "bottom": 268
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 312,
+          "Top": 102,
+          "Right": 408,
+          "Bottom": 190,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 486,
+          "Top": 102,
+          "Right": 626,
+          "Bottom": 190,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 178,
+          "Top": 7,
+          "Right": 274,
+          "Bottom": 185,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 330,
+          "Top": 3,
+          "Right": 448,
+          "Bottom": 91,
+          "ScrollTop": 39
+        },
+        {
+          "Name": "Punteggi",
+          "Alias": "",
+          "Left": 504,
+          "Top": 11,
+          "Right": 600,
+          "Bottom": 99,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,220 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaRisultatiStaffette_new2"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "GaraTxtRisultati": {
+        "ColumnWidth": 4065,
+        "AggregateType": -1
+      },
+      "RecManif": {
+        "ColumnWidth": 4665,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 93,
+        "top": 35,
+        "right": 1330,
+        "bottom": 587
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1218,
+        "bottom": 372
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 17,
+          "Top": 12,
+          "Right": 113,
+          "Bottom": 100,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 565,
+          "Top": 245,
+          "Right": 661,
+          "Bottom": 333,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 134,
+          "Top": 7,
+          "Right": 246,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 17,
+          "Top": 92,
+          "Right": 134,
+          "Bottom": 180,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 686,
+          "Top": 224,
+          "Right": 782,
+          "Bottom": 312,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 285,
+          "Top": 11,
+          "Right": 381,
+          "Bottom": 114,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 14,
+          "Top": 190,
+          "Right": 141,
+          "Bottom": 278,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 566,
+          "Top": 3,
+          "Right": 671,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 959,
+          "Top": 127,
+          "Right": 1065,
+          "Bottom": 215,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 682,
+          "Top": 118,
+          "Right": 792,
+          "Bottom": 206,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 929,
+          "Top": 5,
+          "Right": 1039,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 695,
+          "Top": 3,
+          "Right": 791,
+          "Bottom": 91,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 402,
+          "Top": 4,
+          "Right": 527,
+          "Bottom": 197,
+          "ScrollTop": 37
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 842,
+          "Top": 1,
+          "Right": 938,
+          "Bottom": 89,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_1",
+          "Alias": "",
+          "Left": 1080,
+          "Top": 3,
+          "Right": 1176,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_2",
+          "Alias": "",
+          "Left": 822,
+          "Top": 123,
+          "Right": 918,
+          "Bottom": 211,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Categorie_3",
+          "Alias": "",
+          "Left": 1089,
+          "Top": 128,
+          "Right": 1185,
+          "Bottom": 231,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 157,
+          "Top": 260,
+          "Right": 253,
+          "Bottom": 333,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 1205,
+          "Top": 6,
+          "Right": 1301,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 832,
+          "Top": 210,
+          "Right": 954,
+          "Bottom": 298,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

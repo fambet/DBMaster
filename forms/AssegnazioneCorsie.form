@@ -1,0 +1,117 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    TabularFamily =101
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3288
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    Filter ="((AssegnazioneCorsie.Corsia=0))"
+    RecSrcDt = Begin
+        0xd7afebe85655e440
+    End
+    RecordSource ="AssegnazioneCorsie"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =215
+                    IMESentenceMode =3
+                    Left =1133
+                    Top =170
+                    ColumnWidth =1185
+                    Name ="NumCorsie"
+                    ControlSource ="NumCorsie"
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =340
+                            Top =170
+                            Width =900
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="NumCorsie:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1133
+                    Top =510
+                    ColumnWidth =795
+                    TabIndex =1
+                    Name ="Ordine"
+                    ControlSource ="Ordine"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =340
+                            Top =510
+                            Width =615
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Ordine:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1133
+                    Top =851
+                    ColumnWidth =750
+                    TabIndex =2
+                    Name ="Corsia"
+                    ControlSource ="Corsia"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =340
+                            Top =851
+                            Width =585
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Corsia:"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

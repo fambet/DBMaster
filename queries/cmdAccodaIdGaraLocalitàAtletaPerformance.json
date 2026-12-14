@@ -1,0 +1,68 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaIdGaraLocalitàAtletaPerformance"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Y_TempSelGaraLocalitàAtleta.IdGaraLocalità": {
+        "ColumnWidth": 4095,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1064,
+        "bottom": 458
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 988,
+        "bottom": 209
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 324,
+          "Top": 3,
+          "Right": 420,
+          "Bottom": 121,
+          "ScrollTop": 15
+        },
+        {
+          "Name": "Y_TempSelGaraLocalitàAtleta",
+          "Alias": "",
+          "Left": 497,
+          "Top": 5,
+          "Right": 593,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

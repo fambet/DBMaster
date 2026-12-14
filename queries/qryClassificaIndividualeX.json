@@ -1,0 +1,96 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryClassificaIndividualeX"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "1": {
+        "ColumnWidth": 1740,
+        "AggregateType": -1
+      },
+      "Atleta": {
+        "ColumnWidth": 2385,
+        "AggregateType": -1
+      },
+      "Cat": {
+        "ColumnWidth": 480,
+        "AggregateType": -1
+      },
+      "Categ": {
+        "ColumnWidth": 690,
+        "AggregateType": -1
+      },
+      "Punti": {
+        "ColumnWidth": 870,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 86,
+        "top": 145,
+        "right": 1246,
+        "bottom": 490
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1145,
+        "bottom": 165
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "ClassificaIndividuale",
+          "Alias": "",
+          "Left": 293,
+          "Top": 8,
+          "Right": 463,
+          "Bottom": 111,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 44,
+          "Top": 116,
+          "Right": 140,
+          "Bottom": 219,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 41,
+          "Top": 8,
+          "Right": 137,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaIndividuale_MiglioriPunteggi_Finale",
+          "Alias": "",
+          "Left": 494,
+          "Top": 8,
+          "Right": 846,
+          "Bottom": 126,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 919,
+          "Top": 23,
+          "Right": 1015,
+          "Bottom": 141,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

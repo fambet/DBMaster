@@ -1,0 +1,63 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaIdGaraLocalitaCronologicoTemp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "MaxDiTempoIscrizione": {
+        "ColumnWidth": 2535,
+        "AggregateType": -1
+      },
+      "TempoBatteria": {
+        "ColumnWidth": 1845,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 46,
+        "top": 24,
+        "right": 927,
+        "bottom": 503
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 849,
+        "bottom": 260
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 11,
+          "Top": 6,
+          "Right": 146,
+          "Bottom": 223,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 182,
+          "Top": 7,
+          "Right": 330,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

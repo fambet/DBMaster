@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySelClSocietaGaraCat"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 124,
+        "top": 248,
+        "right": 1321,
+        "bottom": 590
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 162
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 226,
+          "Bottom": 124,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "ClassificaSocietaTemp",
+          "Alias": "",
+          "Left": 354,
+          "Top": 8,
+          "Right": 543,
+          "Bottom": 126,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 581,
+          "Top": 6,
+          "Right": 677,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

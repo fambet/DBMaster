@@ -1,0 +1,87 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryMiglioriPuntiPerGara"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "Categoria": {
+        "ColumnOrder": 2,
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "DO": {
+        "ColumnOrder": 6,
+        "ColumnWidth": 435,
+        "AggregateType": -1
+      },
+      "FA": {
+        "ColumnOrder": 8,
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "MI": {
+        "ColumnOrder": 9,
+        "ColumnWidth": 375,
+        "AggregateType": -1
+      },
+      "RA": {
+        "ColumnOrder": 7,
+        "ColumnWidth": 420,
+        "AggregateType": -1
+      },
+      "SL": {
+        "ColumnOrder": 5,
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "StoricoGare.Atleta": {
+        "ColumnOrder": 4,
+        "AggregateType": -1
+      },
+      "StoricoGare.CodiceAtleta": {
+        "ColumnOrder": 3,
+        "AggregateType": -1
+      },
+      "StoricoGare.Sesso": {
+        "ColumnOrder": 1,
+        "AggregateType": -1
+      },
+      "TotPunti": {
+        "ColumnOrder": 10,
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 349
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "StoricoGare",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 113,
+          "ScrollTop": 13
+        }
+      ]
+    }
+  }
+}

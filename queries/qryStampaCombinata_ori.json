@@ -1,0 +1,175 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaCombinata_ori"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "<>": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "CentG1": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      },
+      "DescGara": {
+        "ColumnWidth": 3195,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultati": {
+        "ColumnWidth": 4065,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OreG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "TempoGara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 137,
+        "top": 26,
+        "right": 1248,
+        "bottom": 419
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1096,
+        "bottom": 213
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 510,
+          "Top": 6,
+          "Right": 627,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 322,
+          "Top": 11,
+          "Right": 418,
+          "Bottom": 189,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 161,
+          "Top": 6,
+          "Right": 257,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 164,
+          "Top": 167,
+          "Right": 258,
+          "Bottom": 270,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescIdCombinata",
+          "Alias": "",
+          "Left": 659,
+          "Top": 8,
+          "Right": 786,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 462,
+          "Top": 175,
+          "Right": 572,
+          "Bottom": 263,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 615,
+          "Top": 171,
+          "Right": 711,
+          "Bottom": 259,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 39,
+          "Top": 127,
+          "Right": 135,
+          "Bottom": 215,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 815,
+          "Top": 9,
+          "Right": 911,
+          "Bottom": 97,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryRiepilogoGareCombinataAtleta",
+          "Alias": "",
+          "Left": 887,
+          "Top": 130,
+          "Right": 1072,
+          "Bottom": 218,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ProgrammaGare",
+          "Alias": "",
+          "Left": 940,
+          "Top": 6,
+          "Right": 1045,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

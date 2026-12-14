@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggIscrizioniConCategoria"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 447
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 908,
+        "bottom": 192
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 323,
+          "Top": 7,
+          "Right": 471,
+          "Bottom": 152,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryImpIscrizioniConCategoria",
+          "Alias": "",
+          "Left": 519,
+          "Top": 12,
+          "Right": 703,
+          "Bottom": 168,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

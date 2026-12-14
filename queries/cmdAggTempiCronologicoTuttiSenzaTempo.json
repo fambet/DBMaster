@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggTempiCronologicoTuttiSenzaTempo"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 68,
+        "top": 22,
+        "right": 1301,
+        "bottom": 491
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1201,
+        "bottom": 169
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempiProgressiviCronologicoBatterie",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 281,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 322,
+          "Top": 14,
+          "Right": 466,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 514,
+          "Top": 12,
+          "Right": 658,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

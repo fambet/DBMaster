@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "DescCategorie",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "DescCategorie",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Categoria]",
+    "FieldProperties": {
+      "Categoria": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1305
+        }
+      },
+      "DescCategoria": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1860
+        }
+      },
+      "DescCategoria2": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1995
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

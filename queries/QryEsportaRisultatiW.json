@@ -1,0 +1,152 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryEsportaRisultatiW"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    },
+    "Columns": {
+      "Atleta1": {
+        "ColumnOrder": 21,
+        "AggregateType": -1
+      },
+      "AtletaTxt": {
+        "ColumnOrder": 9,
+        "ColumnWidth": 2565,
+        "AggregateType": -1
+      },
+      "DescGara": {
+        "ColumnOrder": 25,
+        "ColumnWidth": 2460,
+        "AggregateType": -1
+      },
+      "DescRido": {
+        "ColumnWidth": 7725,
+        "AggregateType": -1
+      },
+      "Gara": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 810,
+        "AggregateType": -1
+      },
+      "LocalitàTxt": {
+        "ColumnOrder": 2,
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "NomeSocietà": {
+        "ColumnOrder": 13,
+        "ColumnWidth": 2550,
+        "AggregateType": -1
+      },
+      "QryRisultati.AnnoNascita": {
+        "ColumnOrder": 10,
+        "AggregateType": -1
+      },
+      "QryRisultati.Categoria": {
+        "ColumnOrder": 12,
+        "AggregateType": -1
+      },
+      "QryRisultati.CodiceAtleta": {
+        "ColumnOrder": 8,
+        "AggregateType": -1
+      },
+      "QryRisultati.CodSocietà": {
+        "ColumnOrder": 24,
+        "AggregateType": -1
+      },
+      "QryRisultati.DataI": {
+        "ColumnOrder": 1,
+        "ColumnWidth": 1110,
+        "AggregateType": -1
+      },
+      "QryRisultati.DescCategoria": {
+        "ColumnOrder": 20,
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "QryRisultati.EsitoGara": {
+        "ColumnOrder": 27,
+        "AggregateType": -1
+      },
+      "QryRisultati.GaraAustraliana": {
+        "ColumnOrder": 15,
+        "AggregateType": -1
+      },
+      "QryRisultati.GaraValida": {
+        "ColumnOrder": 5,
+        "AggregateType": -1
+      },
+      "QryRisultati.IdGaraLocalità": {
+        "ColumnOrder": 3,
+        "AggregateType": -1
+      },
+      "QryRisultati.Piazzamento": {
+        "ColumnOrder": 6,
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "QryRisultati.PiazzamentoTxt": {
+        "ColumnOrder": 7,
+        "AggregateType": -1
+      },
+      "QryRisultati.PuntiTab": {
+        "ColumnOrder": 19,
+        "AggregateType": -1
+      },
+      "QryRisultati.Registrazione": {
+        "ColumnOrder": 28,
+        "AggregateType": -1
+      },
+      "QryRisultati.Staffetta": {
+        "ColumnOrder": 23,
+        "AggregateType": -1
+      },
+      "QryRisultati.TempoGaraTxt": {
+        "ColumnOrder": 14,
+        "AggregateType": -1
+      },
+      "SessoTxt": {
+        "ColumnOrder": 11,
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "TempoFrazione1": {
+        "ColumnOrder": 22,
+        "ColumnWidth": 2265,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 17,
+        "top": 152,
+        "right": 1210,
+        "bottom": 474
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1178,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

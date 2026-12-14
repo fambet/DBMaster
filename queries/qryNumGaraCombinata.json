@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryNumGaraCombinata"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 32,
+        "top": 48,
+        "right": 835,
+        "bottom": 412
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 779,
+        "bottom": 133
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "NumGaraCombinata",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 224,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,316 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowEditing = NotDefault
+    AllowFilters = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    BorderStyle =1
+    PictureSizeMode =1
+    GridX =5
+    GridY =5
+    Width =6689
+    ItemSuffix =35
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x3999a42a958be140
+    End
+    Caption ="DB MEETING - NUOTO MASTER"
+    OnOpen ="[Event Procedure]"
+    OnKeyDown ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    OnLoad ="[Event Procedure]"
+    Begin
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin UnboundObjectFrame
+            Width =4536
+            Height =2835
+        End
+        Begin Section
+            Height =3628
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =82
+                    Left =330
+                    Top =120
+                    Width =5940
+                    Height =375
+                    FontSize =12
+                    BackColor =8421504
+                    ForeColor =16751052
+                    Name ="Testo0"
+                    Caption ="DB MEETING - MASTER"
+                    FontName ="Broadway BT"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =0
+                    Left =5100
+                    Top =3175
+                    Width =1125
+                    Height =345
+                    FontSize =7
+                    BackColor =9868950
+                    Name ="Testo2"
+                    Caption ="By\015\012Fabio Bettinelli"
+                    FontName ="Matura MT Script Capitals"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =2948
+                    Width =3405
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16744576
+                    ForeColor =16777215
+                    Name ="Località"
+                    FontName ="Footlight MT Light"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =82
+                    Left =2146
+                    Top =907
+                    Width =4080
+                    Height =1710
+                    FontSize =20
+                    BackColor =8421504
+                    ForeColor =16751052
+                    Name ="LogoScritto"
+                    FontName ="Broadway BT"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =4875
+                    Top =2607
+                    Width =1354
+                    Height =226
+                    Name ="SceltaApplicazione"
+                End
+                Begin Image
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    SizeMode =1
+                    PictureType =1
+                    Left =340
+                    Top =907
+                    Width =1695
+                    Height =1710
+                    Name ="LOGO"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =1700
+                    Top =566
+                    Width =1354
+                    Height =226
+                    TabIndex =1
+                    Name ="Stagione"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =113
+                    Top =2607
+                    Width =1354
+                    Height =226
+                    TabIndex =2
+                    Name ="Parametro1"
+                    DefaultValue ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =1587
+                    Top =2607
+                    Width =1354
+                    Height =226
+                    TabIndex =3
+                    Name ="Parametro2"
+                    DefaultValue ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =3061
+                    Top =2607
+                    Width =1354
+                    Height =226
+                    TabIndex =4
+                    Name ="parametro3"
+                    DefaultValue ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3174
+                    Top =566
+                    Width =1354
+                    Height =226
+                    TabIndex =5
+                    Name ="DescStatistica"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =226
+                    Top =566
+                    Width =1354
+                    Height =226
+                    TabIndex =6
+                    Name ="Comitato"
+                    DefaultValue ="\"FIN\""
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    Left =680
+                    Top =1700
+                    Width =1129
+                    Height =226
+                    TabIndex =7
+                    Name ="ClCombinata"
+                    DefaultValue ="1"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =255
+                    Left =680
+                    Top =2046
+                    Width =1129
+                    Height =226
+                    TabIndex =8
+                    Name ="AnteprimaCartellino"
+                    DefaultValue ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =226
+                    Top =3174
+                    Width =1354
+                    Height =226
+                    TabIndex =9
+                    Name ="Turno"
+                    DefaultValue ="1000"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =215
+                    Left =1700
+                    Top =3174
+                    Width =1354
+                    Height =226
+                    TabIndex =10
+                    Name ="GaraNum"
+                    DefaultValue ="1000"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    Left =226
+                    Top =912
+                    Width =1354
+                    Height =226
+                    TabIndex =11
+                    Name ="TipoPunteggio"
+                    DefaultValue ="1"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =4648
+                    Top =566
+                    Width =1354
+                    Height =226
+                    TabIndex =12
+                    Name ="TurnoRifTopTen"
+                    DefaultValue ="0"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    Left =566
+                    Top =1247
+                    Width =1129
+                    Height =226
+                    TabIndex =13
+                    Name ="TestoFissoRicevuta"
+                    DefaultValue ="1"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =247
+                    Left =340
+                    Top =2267
+                    Width =1129
+                    Height =226
+                    TabIndex =14
+                    Name ="flagManutenzione"
+                    DefaultValue ="0"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "Inizio.cls"

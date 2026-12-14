@@ -1,0 +1,112 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaScartiIM"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "MeetingAtletiImp.Atleta": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.TempoIscrizione": {
+        "ColumnWidth": 1725,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioniImp.TempoIscrizione": {
+        "ColumnWidth": 1725,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 13,
+        "top": 31,
+        "right": 1178,
+        "bottom": 476
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1150,
+        "bottom": 267
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2699,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 17,
+          "Top": 8,
+          "Right": 113,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalitàImp",
+          "Alias": "",
+          "Left": 149,
+          "Top": 18,
+          "Right": 262,
+          "Bottom": 104,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 671,
+          "Top": 126,
+          "Right": 797,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "SocietàImp",
+          "Alias": "",
+          "Left": 145,
+          "Top": 127,
+          "Right": 241,
+          "Bottom": 213,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtletiImp",
+          "Alias": "",
+          "Left": 294,
+          "Top": 121,
+          "Right": 426,
+          "Bottom": 207,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "MeetingIscrizioniImp",
+          "Alias": "",
+          "Left": 478,
+          "Top": 10,
+          "Right": 615,
+          "Bottom": 141,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 668,
+          "Top": 7,
+          "Right": 798,
+          "Bottom": 93,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

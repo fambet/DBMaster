@@ -1,0 +1,838 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ControlBox = NotDefault
+    AutoCenter = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    GridX =5
+    GridY =5
+    Width =8617
+    ItemSuffix =95
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x134c49563f4ce240
+    End
+    Caption ="Anagrafica Atleti"
+    OnClose ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            SpecialEffect =1
+            TextAlign =3
+            FontWeight =700
+            BackColor =10130742
+        End
+        Begin Rectangle
+            SpecialEffect =2
+            Width =850
+            Height =850
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin OptionButton
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin CheckBox
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            LabelAlign =3
+            Width =1369
+            Height =255
+            LabelX =-236
+            BackColor =16776960
+        End
+        Begin ListBox
+            SpecialEffect =2
+            LabelAlign =3
+            Width =1701
+            Height =1417
+            LabelX =-236
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            LabelAlign =3
+            Width =1701
+            Height =255
+            LabelX =-236
+        End
+        Begin Subform
+            SpecialEffect =2
+            Width =1701
+            Height =1701
+        End
+        Begin FormHeader
+            Height =793
+            BackColor =8421504
+            Name ="IntestazioneScheda1"
+            Begin
+                Begin Label
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =150
+                    Width =2850
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Unione Codici Atleti"
+                End
+                Begin Label
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =120
+                    Width =2850
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Unione Codici Atleti"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6911
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =4648
+                    Top =113
+                    Height =583
+                    TabIndex =1
+                    Name ="AbilitaModifiche"
+                    Caption ="ESEGUI\015\012UNIONE"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =5102
+            BackColor =8421376
+            Name ="Detail0"
+            Begin
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =130
+                    Top =793
+                    Width =3730
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo8"
+                    Caption ="Atleta"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6222
+                    Top =793
+                    Width =670
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo59"
+                    Caption ="Sesso"
+                    FontName ="Haettenschweiler"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    RowSourceTypeInt =1
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ListWidth =1134
+                    Left =6222
+                    Top =1133
+                    Width =670
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="SessoOrig"
+                    RowSourceType ="Value List"
+                    RowSource ="F;M"
+                    ColumnWidths ="1134"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2375
+                    Top =1587
+                    Width =1485
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo58"
+                    Caption ="Categoria"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1405
+                    Top =1587
+                    Width =720
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo64"
+                    Caption ="Anno"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1405
+                    Top =1928
+                    Width =720
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="AnnoNascitaOrig"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4207
+                    Top =1587
+                    Width =4305
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Testo79"
+                    Caption ="Società"
+                    FontName ="Haettenschweiler"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =4197
+                    Top =1927
+                    Width =4315
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =6
+                    BackColor =16776960
+                    Name ="SocietàOrig"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Società].[CodSocietà], Format([Società],\">\") AS SocietàTxt FROM Societ"
+                        "à; "
+                    ColumnWidths ="0;3969"
+                    StatusBarText ="Per effettuare ricerche generiche inserire '*' seguito da una parte qualsiasi de"
+                        "l testo contenuto nella denominazione Società"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    ListWidth =4536
+                    Left =113
+                    Top =1133
+                    Width =3730
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BoundColumn =1
+                    BackColor =16776960
+                    Name ="AtletaOrig"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT MeetingAtleti.Atleta, MeetingAtleti.CodiceAtleta FROM MeetingAtleti ORDER"
+                        " BY MeetingAtleti.Atleta, MeetingAtleti.CodiceRegione, Left([CodiceAtleta],3) DE"
+                        "SC;"
+                    ColumnWidths ="2552;1419"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4197
+                    Top =793
+                    Width =1500
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta47"
+                    Caption ="Codice"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4197
+                    Top =1134
+                    Width =1500
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="CodiceAtletaOrig"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    DecimalPlaces =0
+                    ColumnCount =2
+                    Left =2363
+                    Top =1927
+                    Width =1480
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =16776960
+                    Name ="CategoriaOrig"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [DescCategorie].[Categoria], [DescCategorie].[DescCategoria], [DescCatego"
+                        "rie].[Ordinamento] FROM DescCategorie ORDER BY [DescCategorie].[Ordinamento]; "
+                    ColumnWidths ="0;1474"
+                    FontName ="Times New Roman"
+                    Format ="Fixed"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7417
+                    Top =793
+                    Width =1095
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta57"
+                    Caption ="Data Nascita"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7417
+                    Top =1134
+                    Width =1095
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="DataNascitaOrig"
+                    Format ="Short Date"
+                    FontName ="Times New Roman"
+                End
+                Begin Line
+                    OverlapFlags =93
+                    Left =5850
+                    Top =2605
+                    Width =2091
+                    Name ="Linea66"
+                End
+                Begin Rectangle
+                    SpecialEffect =1
+                    OverlapFlags =87
+                    Left =113
+                    Top =2494
+                    Width =7742
+                    Height =114
+                    BackColor =9868950
+                    Name ="Casella71"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1606
+                    Top =226
+                    Width =4425
+                    Height =330
+                    FontSize =10
+                    BackColor =255
+                    Name ="Etichetta72"
+                    Caption ="CODICE ORIGINE"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1587
+                    Top =2834
+                    Width =4440
+                    Height =330
+                    FontSize =10
+                    BackColor =65280
+                    Name ="Etichetta73"
+                    Caption ="CODICE DESTINAZIONE"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =130
+                    Top =3401
+                    Width =3730
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta74"
+                    Caption ="Atleta"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6222
+                    Top =3401
+                    Width =670
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta75"
+                    Caption ="Sesso"
+                    FontName ="Haettenschweiler"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    RowSourceTypeInt =1
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ListWidth =1134
+                    Left =6222
+                    Top =3741
+                    Width =670
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =9
+                    BackColor =16776960
+                    Name ="SessoDest"
+                    RowSourceType ="Value List"
+                    RowSource ="F;M"
+                    ColumnWidths ="1134"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =2290
+                    Top =4195
+                    Width =1485
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta77"
+                    Caption ="Categoria"
+                    FontName ="Haettenschweiler"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1389
+                    Top =4195
+                    Width =720
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta78"
+                    Caption ="Anno"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1389
+                    Top =4535
+                    Width =720
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =11
+                    Name ="AnnoNascitaDest"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4197
+                    Top =4199
+                    Width =4315
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta81"
+                    Caption ="Società"
+                    FontName ="Haettenschweiler"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =4197
+                    Top =4539
+                    Width =4315
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =13
+                    BackColor =16776960
+                    Name ="SocietàDest"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Società].[CodSocietà], Format([Società],\">\") AS SocietàTxt FROM Societ"
+                        "à; "
+                    ColumnWidths ="0;3969"
+                    StatusBarText ="Per effettuare ricerche generiche inserire '*' seguito da una parte qualsiasi de"
+                        "l testo contenuto nella denominazione Società"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    ListWidth =4536
+                    Left =113
+                    Top =3741
+                    Width =3730
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =7
+                    BoundColumn =1
+                    BackColor =16776960
+                    Name ="AtletaDest"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT MeetingAtleti.Atleta, MeetingAtleti.CodiceAtleta FROM MeetingAtleti ORDER"
+                        " BY MeetingAtleti.Atleta, MeetingAtleti.CodiceRegione, Left([CodiceAtleta],3);"
+                    ColumnWidths ="2552;1418"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4197
+                    Top =3401
+                    Width =1500
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta84"
+                    Caption ="Codice"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4197
+                    Top =3742
+                    Width =1500
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="CodiceAtletaDest"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    DecimalPlaces =0
+                    ColumnCount =2
+                    Left =2290
+                    Top =4535
+                    Width =1485
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =12
+                    BackColor =16776960
+                    Name ="CategoriaDest"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [DescCategorie].[Categoria], [DescCategorie].[DescCategoria], [DescCatego"
+                        "rie].[Ordinamento] FROM DescCategorie ORDER BY [DescCategorie].[Ordinamento]; "
+                    ColumnWidths ="0;1474"
+                    FontName ="Times New Roman"
+                    Format ="Fixed"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7417
+                    Top =3401
+                    Width =1095
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta89"
+                    Caption ="Data Nascita"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7417
+                    Top =3742
+                    Width =1095
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =10
+                    Name ="DataNascitaDest"
+                    Format ="Short Date"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =105
+                    Top =1590
+                    Width =1050
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta91"
+                    Caption ="Tipo Atleta"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =1928
+                    Width =1020
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =14
+                    Name ="TipoAtletaOrig"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =226
+                    Top =4195
+                    Width =1050
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta93"
+                    Caption ="Tipo Atleta"
+                    FontName ="Haettenschweiler"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =234
+                    Top =4533
+                    Width =1020
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =15
+                    Name ="TipoAtletaDest"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =8421504
+            Name ="PièPaginaScheda2"
+        End
+    End
+End
+CodeBehindForm
+' See "UnioneCodiciAtleti.cls"

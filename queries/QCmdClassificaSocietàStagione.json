@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdClassificaSocietàStagione"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 31,
+        "top": 67,
+        "right": 993,
+        "bottom": 465
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 201
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "QryRisultatiSocietà",
+          "Alias": "",
+          "Left": 67,
+          "Top": 10,
+          "Right": 194,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 275,
+          "Top": 5,
+          "Right": 401,
+          "Bottom": 153,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

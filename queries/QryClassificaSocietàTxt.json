@@ -1,0 +1,83 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryClassificaSocietàTxt"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 66,
+        "top": 115,
+        "right": 1178,
+        "bottom": 586
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1097,
+        "bottom": 233
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 303,
+          "Top": 8,
+          "Right": 451,
+          "Bottom": 94,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 635,
+          "Top": 5,
+          "Right": 731,
+          "Bottom": 121,
+          "ScrollTop": 7
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 168,
+          "Top": 9,
+          "Right": 264,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 92,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 769,
+          "Top": 6,
+          "Right": 865,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Fasce",
+          "Alias": "",
+          "Left": 496,
+          "Top": 78,
+          "Right": 592,
+          "Bottom": 179,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

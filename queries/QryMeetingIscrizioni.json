@@ -1,0 +1,116 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryMeetingIscrizioni"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "MeetingAtleti.AnnoNascita": {
+        "ColumnWidth": 1290,
+        "AggregateType": -1
+      },
+      "MeetingIscritti.RecordCartellino": {
+        "ColumnWidth": 1605,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 120,
+        "top": 10,
+        "right": 1117,
+        "bottom": 438
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 978,
+        "bottom": 248
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 3,
+          "Right": 134,
+          "Bottom": 91,
+          "ScrollTop": 8
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 505,
+          "Top": 124,
+          "Right": 642,
+          "Bottom": 212,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 364,
+          "Top": 105,
+          "Right": 460,
+          "Bottom": 208,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 195,
+          "Top": 3,
+          "Right": 291,
+          "Bottom": 211,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 508,
+          "Top": 9,
+          "Right": 604,
+          "Bottom": 97,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoCampionato",
+          "Alias": "",
+          "Left": 639,
+          "Top": 6,
+          "Right": 735,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 368,
+          "Top": 3,
+          "Right": 464,
+          "Bottom": 91,
+          "ScrollTop": 4
+        }
+      ]
+    }
+  }
+}

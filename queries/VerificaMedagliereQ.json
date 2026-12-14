@@ -1,0 +1,109 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "VerificaMedagliereQ"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "Argento": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "Bronzo": {
+        "ColumnWidth": 690,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 3750,
+        "AggregateType": -1
+      },
+      "NumeroAtleti": {
+        "ColumnWidth": 1185,
+        "AggregateType": -1
+      },
+      "Oro": {
+        "ColumnWidth": 405,
+        "AggregateType": -1
+      },
+      "QryRisultatiGen.GaraNum": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "QryRisultatiGen.GaraTxtRisultati": {
+        "ColumnWidth": 3075,
+        "AggregateType": -1
+      },
+      "QryRisultatiGen.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 238,
+        "top": 55,
+        "right": 1094,
+        "bottom": 549
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 841,
+        "bottom": 316
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "QryRisultatiGen",
+          "Alias": "",
+          "Left": 315,
+          "Top": 10,
+          "Right": 451,
+          "Bottom": 216,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 567,
+          "Top": 139,
+          "Right": 663,
+          "Bottom": 225,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 572,
+          "Top": 16,
+          "Right": 668,
+          "Bottom": 102,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 29,
+          "Top": 28,
+          "Right": 125,
+          "Bottom": 114,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 171,
+          "Top": 36,
+          "Right": 267,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

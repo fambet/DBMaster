@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggCodFiscale2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 47,
+        "top": 170,
+        "right": 836,
+        "bottom": 531
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 774,
+        "bottom": 183
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 84,
+          "Top": 9,
+          "Right": 221,
+          "Bottom": 125,
+          "ScrollTop": 12
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 259,
+          "Top": 6,
+          "Right": 355,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

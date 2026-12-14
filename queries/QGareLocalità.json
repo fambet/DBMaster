@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QGareLocalità"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "ReplicableBool": {
+        "Type": 1,
+        "Value": true
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 114,
+        "top": 36,
+        "right": 947,
+        "bottom": 589
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 809,
+        "bottom": 327
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 81,
+          "Top": 10,
+          "Right": 219,
+          "Bottom": 205,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 522,
+          "Top": 202,
+          "Right": 665,
+          "Bottom": 322,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 521,
+          "Top": 13,
+          "Right": 666,
+          "Bottom": 173,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 297,
+          "Top": 13,
+          "Right": 456,
+          "Bottom": 321,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 78,
+          "Top": 215,
+          "Right": 220,
+          "Bottom": 325,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySelClSocietaMPStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 124,
+        "top": 158,
+        "right": 1321,
+        "bottom": 501
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 162
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietaTemp",
+          "Alias": "",
+          "Left": 531,
+          "Top": 12,
+          "Right": 720,
+          "Bottom": 116,
+          "ScrollTop": 8
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 46,
+          "Top": 6,
+          "Right": 142,
+          "Bottom": 110,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 218,
+          "Top": 5,
+          "Right": 406,
+          "Bottom": 124,
+          "ScrollTop": 14
+        }
+      ]
+    }
+  }
+}

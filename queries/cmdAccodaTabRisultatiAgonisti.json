@@ -1,0 +1,123 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaTabRisultatiAgonisti"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Categorie.ClassificaPerAnno": {
+        "ColumnWidth": 1770,
+        "AggregateType": -1
+      },
+      "Data": {
+        "ColumnWidth": 1140,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdGara": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "Giovanissimi": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1935,
+        "AggregateType": -1
+      },
+      "NumProve": {
+        "ColumnWidth": 1065,
+        "AggregateType": -1
+      },
+      "Posizione": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 40,
+        "right": 1258,
+        "bottom": 388
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 170
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 224,
+          "Top": 3,
+          "Right": 320,
+          "Bottom": 119,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 358,
+          "Top": 7,
+          "Right": 454,
+          "Bottom": 123,
+          "ScrollTop": 13
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 513,
+          "Top": 4,
+          "Right": 609,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 81,
+          "Top": 7,
+          "Right": 177,
+          "Bottom": 123,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 651,
+          "Top": 22,
+          "Right": 747,
+          "Bottom": 138,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 781,
+          "Top": 6,
+          "Right": 930,
+          "Bottom": 122,
+          "ScrollTop": 8
+        }
+      ]
+    }
+  }
+}

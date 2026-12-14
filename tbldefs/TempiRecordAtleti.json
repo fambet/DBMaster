@@ -1,0 +1,58 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempiRecordAtleti",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "TempiRecordAtleti",
+    "Attributes": 1073741824,
+    "FieldProperties": {
+      "IdLocalità": {
+        "ColumnOrder": {
+          "Type": 3,
+          "Value": 1
+        }
+      },
+      "IdRecord": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 945
+        },
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "Atleta": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 6015
+        }
+      },
+      "Societa": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2415
+        }
+      },
+      "AnnoRif": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 855
+        },
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "Localita": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1170
+        }
+      }
+    }
+  }
+}

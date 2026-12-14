@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggStaffetteImportaIscrizioni"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 74,
+        "top": 296,
+        "right": 992,
+        "bottom": 620
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 886,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 415,
+          "Top": 5,
+          "Right": 514,
+          "Bottom": 120,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 585,
+          "Top": 10,
+          "Right": 681,
+          "Bottom": 113,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 183,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

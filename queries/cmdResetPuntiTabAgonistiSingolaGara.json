@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdResetPuntiTabAgonistiSingolaGara"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 108,
+        "top": 49,
+        "right": 1082,
+        "bottom": 458
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 959,
+        "bottom": 233
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 154,
+          "Top": 16,
+          "Right": 281,
+          "Bottom": 190,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 326,
+          "Top": 15,
+          "Right": 422,
+          "Bottom": 174,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 13,
+          "Top": 18,
+          "Right": 125,
+          "Bottom": 102,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

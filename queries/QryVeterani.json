@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryVeterani"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 50,
+        "top": 31,
+        "right": 1069,
+        "bottom": 476
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1004,
+        "bottom": 267
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 448,
+          "Top": 12,
+          "Right": 544,
+          "Bottom": 173,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 154,
+          "Top": 14,
+          "Right": 250,
+          "Bottom": 115,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 294,
+          "Top": 8,
+          "Right": 390,
+          "Bottom": 184,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

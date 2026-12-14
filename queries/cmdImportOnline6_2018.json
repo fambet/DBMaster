@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportOnline6_2018"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 69,
+        "right": 1258,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportOnlineNew",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 473,
+          "Bottom": 113,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

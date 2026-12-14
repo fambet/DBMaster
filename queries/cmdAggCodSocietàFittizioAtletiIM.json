@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggCodSocietàFittizioAtletiIM"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 408
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 184
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2627,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 256,
+          "Top": 8,
+          "Right": 352,
+          "Bottom": 111,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "MeetingAtletiImp",
+          "Alias": "",
+          "Left": 474,
+          "Top": 9,
+          "Right": 611,
+          "Bottom": 112,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "QryAtletiDoppiGen",
+          "Alias": "",
+          "Left": 38,
+          "Top": 7,
+          "Right": 134,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 649,
+          "Top": 6,
+          "Right": 745,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

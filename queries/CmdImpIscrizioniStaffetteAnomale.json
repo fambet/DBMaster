@@ -1,0 +1,50 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdImpIscrizioniStaffetteAnomale"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "ErroreStaffetta": {
+        "ColumnWidth": 8805,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 1258,
+        "bottom": 443
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "qryStaffetteAtletiNonDefiniti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 367,
+          "Bottom": 122,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

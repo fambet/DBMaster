@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioCoefficientiAgonisti"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 140,
+        "top": 53,
+        "right": 1106,
+        "bottom": 557
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 951,
+        "bottom": 323
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 362,
+          "Top": 47,
+          "Right": 477,
+          "Bottom": 256,
+          "ScrollTop": 8
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 551,
+          "Top": 8,
+          "Right": 670,
+          "Bottom": 247,
+          "ScrollTop": 40
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 188,
+          "Top": 108,
+          "Right": 284,
+          "Bottom": 227,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Coefficienti",
+          "Alias": "",
+          "Left": 20,
+          "Top": 19,
+          "Right": 129,
+          "Bottom": 153,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 708,
+          "Top": 6,
+          "Right": 804,
+          "Bottom": 80,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

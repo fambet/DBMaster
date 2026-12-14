@@ -1,0 +1,59 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportaLocalità"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "LocalitàImp.Descrizione": {
+        "ColumnWidth": 6000,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1002,
+        "bottom": 468
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 244
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "LocalitàImp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 184,
+          "Bottom": 184,
+          "ScrollTop": 71
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 244,
+          "Top": 7,
+          "Right": 365,
+          "Bottom": 200,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

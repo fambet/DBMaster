@@ -1,0 +1,17 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Vuota",
+    "Position": 1,
+    "Protection": 5,
+    "Type": 1,
+    "Controls": [
+    ]
+  }
+}

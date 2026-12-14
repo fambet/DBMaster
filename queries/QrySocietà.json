@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QrySocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 716,
+        "top": 5,
+        "right": 1255,
+        "bottom": 620
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 524,
+        "bottom": 435
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 45,
+          "Top": 7,
+          "Right": 179,
+          "Bottom": 383,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryVerificaPiazzamento"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 1258,
+        "bottom": 555
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 256
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 220,
+          "Top": 9,
+          "Right": 330,
+          "Bottom": 125,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 376,
+          "Top": 12,
+          "Right": 472,
+          "Bottom": 173,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 554,
+          "Top": 9,
+          "Right": 650,
+          "Bottom": 170,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 22,
+          "Top": 24,
+          "Right": 134,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 695,
+          "Top": 16,
+          "Right": 791,
+          "Bottom": 132,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

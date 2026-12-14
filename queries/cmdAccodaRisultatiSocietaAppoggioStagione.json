@@ -1,0 +1,218 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRisultatiSocietaAppoggioStagione"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "[MeetingIscrizioni].[CentG]": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[MinG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[OreG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[SecG]": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      },
+      "AnnoN": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "Argento": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "Atleta2": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "Bronzo": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "CentG1": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      },
+      "CodiceAtletaProgramma": {
+        "ColumnWidth": 2295,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 4620,
+        "AggregateType": -1
+      },
+      "GaraTurno": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnWidth": 1230,
+        "AggregateType": -1
+      },
+      "LocalitàTurni.Titolo": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Cent": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Min": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Sec": {
+        "ColumnWidth": 510,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OrdinePunteggio": {
+        "ColumnWidth": 1620,
+        "AggregateType": -1
+      },
+      "OreG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "Oro": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "TempoGaraTxt": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "TipoGara": {
+        "ColumnWidth": 960,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 191,
+        "top": -13,
+        "right": 1164,
+        "bottom": 584
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 958,
+        "bottom": 419
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 8,
+          "Top": 92,
+          "Right": 104,
+          "Bottom": 178,
+          "ScrollTop": 10
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 114,
+          "Top": 244,
+          "Right": 210,
+          "Bottom": 330,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 361,
+          "Top": 231,
+          "Right": 457,
+          "Bottom": 317,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 123,
+          "Top": 16,
+          "Right": 265,
+          "Bottom": 222,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 361,
+          "Top": 138,
+          "Right": 457,
+          "Bottom": 224,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 491,
+          "Top": 123,
+          "Right": 587,
+          "Bottom": 209,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 322,
+          "Top": 21,
+          "Right": 418,
+          "Bottom": 107,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 628,
+          "Top": 111,
+          "Right": 724,
+          "Bottom": 257,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 463,
+          "Top": 8,
+          "Right": 579,
+          "Bottom": 94,
+          "ScrollTop": 53
+        }
+      ]
+    }
+  }
+}

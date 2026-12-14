@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryTempiRecordEsp"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 2730,
+        "AggregateType": -1
+      },
+      "TempiRecordEsp.Cat": {
+        "ColumnWidth": 2325,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 10,
+        "top": 63,
+        "right": 972,
+        "bottom": 387
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 127
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 387,
+          "Top": 10,
+          "Right": 483,
+          "Bottom": 98,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 37,
+          "Top": 14,
+          "Right": 133,
+          "Bottom": 102,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordEsp",
+          "Alias": "",
+          "Left": 176,
+          "Top": 8,
+          "Right": 326,
+          "Bottom": 96,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

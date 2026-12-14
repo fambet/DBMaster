@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRecordEuXls"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 20,
+        "top": 50,
+        "right": 960,
+        "bottom": 395
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 169
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "TempirecordEu",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 177,
+          "Bottom": 105,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Rec_EuropeiXls",
+          "Alias": "",
+          "Left": 477,
+          "Top": 6,
+          "Right": 573,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

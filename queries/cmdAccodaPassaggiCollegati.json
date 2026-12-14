@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaPassaggiCollegati"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1023,
+        "bottom": 662
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 991,
+        "bottom": 321
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 226,
+          "Top": 9,
+          "Right": 397,
+          "Bottom": 291,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 34,
+          "Top": 12,
+          "Right": 178,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi_1",
+          "Alias": "",
+          "Left": 445,
+          "Top": 12,
+          "Right": 589,
+          "Bottom": 290,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaProgramma2_singolabatteriaprecedenteversione"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "IdVasca": {
+        "ColumnWidth": 885,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma_percartellini.Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma_percartellini.SerieCrono": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma_percartellini.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma_percartellini.Società": {
+        "ColumnWidth": 2535,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 143,
+        "top": 32,
+        "right": 1129,
+        "bottom": 540
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 971,
+        "bottom": 328
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryStampaProgramma_percartellini",
+          "Alias": "",
+          "Left": 244,
+          "Top": 6,
+          "Right": 473,
+          "Bottom": 289,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,344 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    PageHeader =1
+    DateGrouping =1
+    GridY =10
+    Width =10719
+    ItemSuffix =40
+    Left =1350
+    Top =480
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xb579095b7f87e240
+    End
+    RecordSource ="QryAtletiSenzaCodice"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin BreakLevel
+            GroupFooter = NotDefault
+            ControlSource ="Società"
+        End
+        Begin BreakLevel
+            ControlSource ="Atleta"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =2040
+            Name ="IntestazioneReport3"
+            Begin
+                Begin Line
+                    Top =112
+                    Width =9584
+                    Name ="Linea14"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =340
+                    Width =1095
+                    Height =1065
+                    Name ="LogoIntDS"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =340
+                    Width =1095
+                    Height =1065
+                    Name ="LogoIntSn"
+                    Picture ="LogoStampasn.jpg"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1360
+                    Top =340
+                    Width =8056
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    Name ="DescLocalità"
+                    ControlSource ="DescLocalità"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo187"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo188"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =1360
+                    Top =907
+                    Width =8056
+                    Height =480
+                    FontSize =14
+                    Name ="Etichetta20"
+                    Caption ="Atleti senza codice"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextFontFamily =66
+                    Left =56
+                    Top =1587
+                    Width =3645
+                    Height =285
+                    Name ="Etichetta33"
+                    Caption ="Atleta"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextFontFamily =66
+                    Left =3855
+                    Top =1587
+                    Width =4320
+                    Height =285
+                    Name ="Etichetta34"
+                    Caption ="Società"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Top =1929
+                    Width =10589
+                    Name ="Linea35"
+                End
+            End
+        End
+        Begin PageHeader
+            Height =1927
+            Name ="IntestazionePagina0"
+            Begin
+                Begin Label
+                    TextFontFamily =66
+                    Left =56
+                    Top =1474
+                    Width =3645
+                    Height =285
+                    Name ="Testo7"
+                    Caption ="Atleta"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextFontFamily =66
+                    Left =3855
+                    Top =1474
+                    Width =4320
+                    Height =285
+                    Name ="Testo9"
+                    Caption ="Società"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Top =1816
+                    Width =10589
+                    Name ="Linea19"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =340
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine27"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =340
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine28"
+                    Picture ="LogoStampasn.jpg"
+                End
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo30"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo31"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Label
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =1360
+                    Top =566
+                    Width =8056
+                    Height =480
+                    FontSize =14
+                    Name ="Etichetta32"
+                    Caption ="Atleti senza codice"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            Height =340
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =56
+                    Width =3646
+                    Height =285
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =3855
+                    Width =4321
+                    Height =285
+                    ColumnWidth =2580
+                    TabIndex =1
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Format =">"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =226
+            Name ="PièDiPaginaGruppo0"
+            Begin
+                Begin Line
+                    Top =113
+                    Width =10589
+                    Name ="Linea16"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =459
+            Name ="PièPaginaPagina2"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    Left =2835
+                    Top =226
+                    Width =5094
+                    Height =233
+                    FontSize =9
+                    Name ="PiePagina"
+                    ControlSource ="=\"Pagina \" & [Page]"
+                End
+                Begin Line
+                    Left =53
+                    Top =340
+                    Width =2781
+                    Name ="Linea37"
+                End
+                Begin Line
+                    Left =7937
+                    Top =340
+                    Width =2781
+                    Name ="Linea38"
+                End
+            End
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            Height =2721
+            Name ="PièPaginaReport4"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =705
+                    Top =285
+                    Width =9360
+                    Height =1815
+                    FontSize =16
+                    Name ="Etichetta39"
+                    Caption ="I responsabili delle Società degli Atleti indicati nell'elenco sono pregati di c"
+                        "omunicare al più presto il\015\012\015\012CODICE ATLETA DEFINITIVO"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "AtletiSenzaCodice.cls"

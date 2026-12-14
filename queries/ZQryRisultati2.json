@@ -1,0 +1,92 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "ZQryRisultati2"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 27,
+        "top": 15,
+        "right": 984,
+        "bottom": 518
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 308
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 13,
+          "Top": 69,
+          "Right": 141,
+          "Bottom": 215,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 182,
+          "Top": 23,
+          "Right": 278,
+          "Bottom": 259,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 488,
+          "Top": 9,
+          "Right": 654,
+          "Bottom": 125,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 316,
+          "Top": 6,
+          "Right": 412,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 497,
+          "Top": 149,
+          "Right": 593,
+          "Bottom": 265,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 323,
+          "Top": 144,
+          "Right": 419,
+          "Bottom": 260,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 692,
+          "Top": 126,
+          "Right": 788,
+          "Bottom": 242,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

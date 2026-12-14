@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryEsportaClassificaSocieta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 573,
+        "bottom": 442
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1002,
+        "bottom": 169
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 242,
+          "Bottom": 156,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 352,
+          "Top": 12,
+          "Right": 496,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

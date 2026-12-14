@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdRicevuteTipo1"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 29,
+        "right": 1002,
+        "bottom": 353
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "RicevuteT1",
+          "Alias": "",
+          "Left": 23,
+          "Top": 3,
+          "Right": 119,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 194,
+          "Top": 2,
+          "Right": 290,
+          "Bottom": 105,
+          "ScrollTop": 11
+        }
+      ]
+    }
+  }
+}

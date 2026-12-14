@@ -1,0 +1,97 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPariMeritoCombinata"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "PariMerito": {
+        "ColumnWidth": 1140,
+        "AggregateType": -1
+      },
+      "Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 81,
+        "top": 64,
+        "right": 1043,
+        "bottom": 588
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 344
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 23,
+          "Top": 6,
+          "Right": 119,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 169,
+          "Top": 26,
+          "Right": 265,
+          "Bottom": 234,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 22,
+          "Top": 153,
+          "Right": 118,
+          "Bottom": 286,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 303,
+          "Top": 141,
+          "Right": 399,
+          "Bottom": 244,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 312,
+          "Top": 9,
+          "Right": 429,
+          "Bottom": 112,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 467,
+          "Top": 6,
+          "Right": 563,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAssegnazioneCorsie"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordsetType": {
+        "Type": 2,
+        "Value": 1
+      }
+    },
+    "Columns": {
+      "MeetingIscrizioni.OrdinePartenza": {
+        "ColumnWidth": 1650,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.PosizioneTempoIscrizione": {
+        "ColumnWidth": 2445,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 105,
+        "top": 103,
+        "right": 1134,
+        "bottom": 583
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1014,
+        "bottom": 302
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 255,
+          "Top": 22,
+          "Right": 351,
+          "Bottom": 198,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 73,
+          "Top": 9,
+          "Right": 196,
+          "Bottom": 230,
+          "ScrollTop": 56
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 409,
+          "Top": 35,
+          "Right": 550,
+          "Bottom": 118,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

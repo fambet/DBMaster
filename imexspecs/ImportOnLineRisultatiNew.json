@@ -1,0 +1,271 @@
+﻿{
+  "Info": {
+    "Class": "clsDbImexSpec",
+    "Description": "Import/Export Specification from MSysIMEXSpecs"
+  },
+  "Items": {
+    "SpecID": 26,
+    "DateDelim": "/",
+    "DateFourDigitYear": false,
+    "DateLeadingZeros": false,
+    "DateOrder": 0,
+    "DecimalPoint": ",",
+    "FieldSeparator": ";",
+    "FileType": -535,
+    "SpecName": "ImportOnLineRisultatiNew",
+    "SpecType": 1,
+    "StartRow": 0,
+    "TextDelim": "",
+    "TimeDelim": ".",
+    "Columns": {
+      "All_Anno_nascita": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 67,
+        "Width": 17
+      },
+      "AnnoNascita": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 446,
+        "Width": 10
+      },
+      "Batteria": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 233,
+        "Width": 9
+      },
+      "CategoriaAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 13,
+        "Width": 25
+      },
+      "CodFiscale": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 456,
+        "Width": 10
+      },
+      "CodiceAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 97,
+        "Width": 14
+      },
+      "CodiceSocieta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 137,
+        "Width": 15
+      },
+      "Cognome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 111,
+        "Width": 16
+      },
+      "Corsia": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 242,
+        "Width": 7
+      },
+      "Cronometraggio": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 265,
+        "Width": 15
+      },
+      "Dall_Anno_nascita": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 49,
+        "Width": 18
+      },
+      "Data_Gara": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 362,
+        "Width": 10
+      },
+      "Fuori_classifica": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 410,
+        "Width": 17
+      },
+      "GaraFin": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 1,
+        "Width": 12
+      },
+      "Livello_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 84,
+        "Width": 13
+      },
+      "Luogo_gara": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 387,
+        "Width": 11
+      },
+      "Motivazione_squalifica": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 287,
+        "Width": 23
+      },
+      "Nome": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 127,
+        "Width": 10
+      },
+      "Nome_manifestazione": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 335,
+        "Width": 27
+      },
+      "Ora_gara": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 372,
+        "Width": 9
+      },
+      "Passaggio": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 325,
+        "Width": 10
+      },
+      "Piazzamento": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 398,
+        "Width": 12
+      },
+      "Progressivo_staffettista": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 208,
+        "Width": 25
+      },
+      "Punteggio_ottenuto": {
+        "Attributes": 0,
+        "DataType": 7,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 427,
+        "Width": 19
+      },
+      "SessoAtleta": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 38,
+        "Width": 11
+      },
+      "Societa": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 152,
+        "Width": 26
+      },
+      "Staffetta": {
+        "Attributes": 0,
+        "DataType": 3,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 178,
+        "Width": 30
+      },
+      "Status": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 280,
+        "Width": 7
+      },
+      "TempoTxt": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 249,
+        "Width": 16
+      },
+      "Tipo_risultato": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 310,
+        "Width": 15
+      },
+      "Vasca": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": true,
+        "Start": 381,
+        "Width": 6
+      }
+    }
+  }
+}

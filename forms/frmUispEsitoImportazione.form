@@ -1,0 +1,171 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowEdits = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =11700
+    DatasheetFontHeight =11
+    ItemSuffix =8
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0xf563091740a1e640
+    End
+    Caption ="Importazione UISP"
+    DatasheetFontName ="Calibri"
+    OnLoad ="=UispEsitoCarica()"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =6820
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =250
+                    Top =230
+                    Width =11200
+                    Height =1050
+                    FontSize =10
+                    Name ="txtEsito"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =250
+                    Top =1420
+                    Width =1800
+                    Height =410
+                    TabIndex =1
+                    Name ="cmdScarti"
+                    Caption ="Solo scarti"
+                    OnClick ="=UispEsitoFiltra(1)"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2190
+                    Top =1420
+                    Width =1900
+                    Height =410
+                    TabIndex =2
+                    Name ="cmdTutte"
+                    Caption ="Tutte le righe"
+                    OnClick ="=UispEsitoFiltra(0)"
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =5
+                    Left =250
+                    Top =1970
+                    Width =11200
+                    Height =2820
+                    TabIndex =3
+                    Name ="lstRighe"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;720;1480;3400;4800"
+                    AfterUpdate ="=UispEsitoLeggiRiga()"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =250
+                    Top =4950
+                    Width =6600
+                    Height =300
+                    Name ="Etichetta4"
+                    Caption ="Dati e motivo completo della riga selezionata"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    ScrollBars =2
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =250
+                    Top =5280
+                    Width =11200
+                    Height =780
+                    TabIndex =4
+                    Name ="txtMotivo"
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =7010
+                    Top =6300
+                    Width =2050
+                    Height =410
+                    TabIndex =5
+                    Name ="cmdConferma"
+                    Caption ="Conferma importazione"
+                    OnClick ="=UispEsitoConferma()"
+                End
+                Begin CommandButton
+                    Cancel = NotDefault
+                    OverlapFlags =85
+                    Left =9280
+                    Top =6300
+                    Width =2170
+                    Height =410
+                    TabIndex =6
+                    Name ="cmdChiudi"
+                    Caption ="Chiudi"
+                    OnClick ="=UispEsitoChiudi()"
+                End
+            End
+        End
+    End
+End

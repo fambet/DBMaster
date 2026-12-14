@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggiornaCorsiaDueAtletiCorsia"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 43,
+        "top": 17,
+        "right": 961,
+        "bottom": 549
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 894,
+        "bottom": 332
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 457,
+          "Top": 28,
+          "Right": 608,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 34,
+          "Top": 10,
+          "Right": 181,
+          "Bottom": 324,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 660,
+          "Top": 12,
+          "Right": 789,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PartentiPerBatteria",
+          "Alias": "",
+          "Left": 663,
+          "Top": 170,
+          "Right": 790,
+          "Bottom": 314,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AssegnazioneCorsieDueAtleti",
+          "Alias": "",
+          "Left": 231,
+          "Top": 91,
+          "Right": 407,
+          "Bottom": 235,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

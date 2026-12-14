@@ -1,0 +1,47 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "Copia di qryStampaProgrammaTiming_daverificare"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 29,
+        "right": 1099,
+        "bottom": 592
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1049,
+        "bottom": 245
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryStampaProgramma",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 239,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiProgressiviCronologicoBatterie",
+          "Alias": "",
+          "Left": 353,
+          "Top": 10,
+          "Right": 581,
+          "Bottom": 238,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

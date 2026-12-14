@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaCodiciAtletiTemp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 73,
+        "top": 57,
+        "right": 969,
+        "bottom": 406
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 881,
+        "bottom": 171
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 195,
+          "Bottom": 122,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 304,
+          "Top": 6,
+          "Right": 400,
+          "Bottom": 122,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

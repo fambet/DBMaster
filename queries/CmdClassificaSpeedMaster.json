@@ -1,0 +1,107 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdClassificaSpeedMaster"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 87,
+        "top": 55,
+        "right": 978,
+        "bottom": 564
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 859,
+        "bottom": 278
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 207,
+          "Top": 174,
+          "Right": 331,
+          "Bottom": 307,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 194,
+          "Top": 12,
+          "Right": 338,
+          "Bottom": 145,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 442,
+          "Top": 9,
+          "Right": 586,
+          "Bottom": 142,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 633,
+          "Top": 72,
+          "Right": 777,
+          "Bottom": 205,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 369,
+          "Top": 173,
+          "Right": 513,
+          "Bottom": 306,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoCampionato",
+          "Alias": "",
+          "Left": 20,
+          "Top": 13,
+          "Right": 140,
+          "Bottom": 101,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Fasce",
+          "Alias": "",
+          "Left": 27,
+          "Top": 172,
+          "Right": 147,
+          "Bottom": 275,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiSocietàCoppaToscana",
+          "Alias": "",
+          "Left": 561,
+          "Top": 221,
+          "Right": 728,
+          "Bottom": 309,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPenalitaCombinata"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 58,
+        "right": 818,
+        "bottom": 468
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 710,
+        "bottom": 215
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 185,
+          "Top": 17,
+          "Right": 317,
+          "Bottom": 178,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DefCombinata",
+          "Alias": "",
+          "Left": 391,
+          "Top": 14,
+          "Right": 586,
+          "Bottom": 115,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

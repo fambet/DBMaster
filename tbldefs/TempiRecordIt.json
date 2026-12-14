@@ -1,0 +1,19 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempiRecordIt",
+    "Connect": ";DATABASE=rel:TabelleTempiFin.mdb",
+    "SourceTableName": "TempiRecordIt",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Gara], [IdVasca], [IdCategoria], [Sesso]",
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaNumRicevutaTemp"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 24,
+        "top": 91,
+        "right": 869,
+        "bottom": 413
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 830,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 183,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

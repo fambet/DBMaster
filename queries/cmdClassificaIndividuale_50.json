@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdClassificaIndividuale_50"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 17,
+        "top": 67,
+        "right": 1137,
+        "bottom": 409
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1088,
+        "bottom": 130
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 411,
+          "Top": 5,
+          "Right": 572,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaIndividuale_MiglioriPunteggi",
+          "Alias": "",
+          "Left": 618,
+          "Top": 8,
+          "Right": 861,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 245,
+          "Top": 5,
+          "Right": 341,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 899,
+          "Top": 6,
+          "Right": 995,
+          "Bottom": 107,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

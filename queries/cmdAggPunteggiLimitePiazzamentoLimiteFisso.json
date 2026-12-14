@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggiLimitePiazzamentoLimiteFisso"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 122,
+        "right": 1032,
+        "bottom": 495
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 879,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 536,
+          "Top": 14,
+          "Right": 703,
+          "Bottom": 132,
+          "ScrollTop": 37
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 367,
+          "Top": 21,
+          "Right": 481,
+          "Bottom": 139,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 189,
+          "Top": 24,
+          "Right": 310,
+          "Bottom": 142,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 28,
+          "Top": 26,
+          "Right": 150,
+          "Bottom": 99,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

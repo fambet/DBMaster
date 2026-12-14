@@ -1,0 +1,102 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaRisultatiFin"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "QryStampaRisultatiPP.DescSesso": {
+        "ColumnWidth": 1155,
+        "AggregateType": -1
+      },
+      "RecManif": {
+        "ColumnWidth": 3705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 76,
+        "top": 0,
+        "right": 995,
+        "bottom": 578
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 904,
+        "bottom": 400
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryStampaRisultatiPP",
+          "Alias": "",
+          "Left": 213,
+          "Top": 5,
+          "Right": 342,
+          "Bottom": 331,
+          "ScrollTop": 37
+        },
+        {
+          "Name": "TempiRecordMondiali",
+          "Alias": "",
+          "Left": 41,
+          "Top": 7,
+          "Right": 153,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordEu",
+          "Alias": "",
+          "Left": 40,
+          "Top": 182,
+          "Right": 136,
+          "Bottom": 328,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordIt",
+          "Alias": "",
+          "Left": 401,
+          "Top": 11,
+          "Right": 503,
+          "Bottom": 112,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempoBase",
+          "Alias": "",
+          "Left": 398,
+          "Top": 207,
+          "Right": 502,
+          "Bottom": 338,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 544,
+          "Top": 89,
+          "Right": 640,
+          "Bottom": 220,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 678,
+          "Top": 6,
+          "Right": 803,
+          "Bottom": 122,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

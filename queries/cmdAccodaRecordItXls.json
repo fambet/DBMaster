@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRecordItXls"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 20,
+        "top": 50,
+        "right": 960,
+        "bottom": 421
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 169
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "TempiRecordIt",
+          "Alias": "",
+          "Left": 151,
+          "Top": 13,
+          "Right": 276,
+          "Bottom": 127,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Rec_ItalianiXls",
+          "Alias": "",
+          "Left": 467,
+          "Top": 11,
+          "Right": 619,
+          "Bottom": 125,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "PunteggiStaffette",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "PunteggiStaffette",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità], [Graduatoria]"
+  }
+}

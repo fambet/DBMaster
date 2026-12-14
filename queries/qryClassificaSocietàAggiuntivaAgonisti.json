@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryClassificaSocietàAggiuntivaAgonisti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 39,
+        "top": 88,
+        "right": 1052,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 981,
+        "bottom": 319
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ClSocietaAggiuntiva",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 226,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

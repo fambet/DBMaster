@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggBattNonEliminatorie1DuePerCorsia_temp"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 124,
+        "top": 34,
+        "right": 1009,
+        "bottom": 405
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 861,
+        "bottom": 135
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ParametriSerie",
+          "Alias": "",
+          "Left": 52,
+          "Top": 14,
+          "Right": 214,
+          "Bottom": 157,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 267,
+          "Top": 19,
+          "Right": 404,
+          "Bottom": 163,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 471,
+          "Top": 10,
+          "Right": 615,
+          "Bottom": 154,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

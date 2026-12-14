@@ -1,0 +1,107 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStatisticaIscrittiSocietaPresenti"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "A": {
+        "ColumnWidth": 390,
+        "AggregateType": -1
+      },
+      "F": {
+        "ColumnOrder": 2,
+        "ColumnWidth": 300,
+        "AggregateType": -1
+      },
+      "IscrittiTot": {
+        "ColumnWidth": 975,
+        "AggregateType": -1
+      },
+      "M": {
+        "ColumnOrder": 3,
+        "ColumnWidth": 390,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.TipoAtleta": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "Presenti": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Presentii": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 945,
+        "AggregateType": -1
+      },
+      "PresentiiTot": {
+        "ColumnWidth": 1215,
+        "AggregateType": -1
+      },
+      "Società.CodSocietà": {
+        "ColumnWidth": 3255,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnOrder": 1,
+        "ColumnWidth": 3390,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 41,
+        "right": 1070,
+        "bottom": 404
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1037,
+        "bottom": 182
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 110,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 110,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 110,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

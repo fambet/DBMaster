@@ -1,0 +1,124 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AutoCenter = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =4
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x96d247801f4be240
+    End
+    RecordSource ="QryClassificaSocietà"
+    Caption ="Classifica di Società"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin Section
+            Height =2607
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1700
+                    Top =170
+                    ColumnWidth =735
+                    Name ="Piazzamento"
+                    ControlSource ="Piazzamento"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =340
+                            Top =170
+                            Width =1020
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Piazz."
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =2041
+                    Top =566
+                    ColumnWidth =3855
+                    TabIndex =1
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =737
+                            Top =566
+                            Width =660
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Società"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1870
+                    Top =1020
+                    ColumnWidth =1125
+                    TabIndex =2
+                    Name ="Punteggio"
+                    ControlSource ="Punteggio"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =169
+                            Top =1020
+                            Width =1035
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Punteggio"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1984
+                    Top =1644
+                    ColumnWidth =3405
+                    TabIndex =3
+                    Name ="Note"
+                    ControlSource ="Note"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =566
+                            Top =1587
+                            Width =795
+                            Height =240
+                            Name ="Etichetta3"
+                            Caption ="Note"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

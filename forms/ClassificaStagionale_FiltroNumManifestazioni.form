@@ -1,0 +1,307 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowEditing = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DataEntry = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    BorderStyle =1
+    GridX =5
+    GridY =5
+    Width =5669
+    ItemSuffix =58
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x77b4983a9e8be140
+    End
+    Caption ="Classifica Stagionale"
+    OnClose ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =907
+            BackColor =8421504
+            Name ="IntestazioneScheda0"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =143
+                    Top =256
+                    Width =3150
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Classifica Stagionale"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =113
+                    Top =226
+                    Width =3150
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Classifica Stagionale"
+                End
+                Begin CommandButton
+                    Default = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4081
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Cerca"
+                    Caption ="Pulsante37"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    Cancel = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4875
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Esci"
+                    Caption ="Pulsante38"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+            End
+        End
+        Begin Section
+            Height =1927
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =248
+                    Top =684
+                    Width =3064
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="TipoCampionato"
+                    RowSourceType ="Table/Query"
+                    RowSource ="TipoCampionato"
+                    ColumnWidths ="0;1701"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =229
+                    Width =3090
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo9"
+                    Caption ="Tipo Campionato"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3628
+                    Top =684
+                    Width =1800
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="ProveValide"
+                    DefaultValue ="5"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3615
+                    Top =226
+                    Width =1830
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta16"
+                    Caption ="Prove valide (num.)"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1927
+                    Top =1390
+                    TabIndex =2
+                    Name ="ClassificaFinale"
+                    DefaultValue ="=False"
+                    Begin
+                        Begin Label
+                            SpecialEffect =4
+                            OldBorderStyle =1
+                            BorderWidth =3
+                            OverlapFlags =119
+                            Left =2157
+                            Top =1360
+                            Width =1935
+                            Height =330
+                            FontSize =10
+                            FontWeight =700
+                            Name ="Etichetta57"
+                            Caption ="Classifica Finale"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =1133
+                    Width =630
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="UltimaData"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    FELineBreak = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =340
+                    Top =1474
+                    Width =630
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    BackColor =16776960
+                    Name ="UltimaManifestazione"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =10130742
+            Name ="PièPaginaScheda1"
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificaStagionale_FiltroNumManifestazioni.cls"

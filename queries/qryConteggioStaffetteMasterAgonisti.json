@@ -1,0 +1,110 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryConteggioStaffetteMasterAgonisti"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "Agonisti": {
+        "ColumnOrder": 3,
+        "ColumnWidth": 885,
+        "AggregateType": -1
+      },
+      "Denominazione": {
+        "ColumnOrder": 2,
+        "ColumnWidth": 3975,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnOrder": 1,
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "Master": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "TotStaffette": {
+        "ColumnOrder": 5,
+        "ColumnWidth": 1170,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1344,
+        "bottom": 432
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1268,
+        "bottom": 183
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 440,
+          "Top": 6,
+          "Right": 536,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 574,
+          "Top": 6,
+          "Right": 670,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 708,
+          "Top": 6,
+          "Right": 844,
+          "Bottom": 124,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

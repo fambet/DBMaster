@@ -1,0 +1,104 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    ShortcutMenu = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3458
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x797158868c39e240
+    End
+    RecordSource ="PunteggiStaffette"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1303
+                    Top =113
+                    ColumnWidth =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =113
+                            Width =810
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="IdLocalità:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1303
+                    Top =453
+                    ColumnWidth =1035
+                    TabIndex =1
+                    Name ="Graduatoria"
+                    ControlSource ="Graduatoria"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =453
+                            Width =945
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Piazzam."
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1303
+                    Top =793
+                    ColumnWidth =1125
+                    TabIndex =2
+                    Name ="Punteggio"
+                    ControlSource ="Punteggio"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =793
+                            Width =840
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Punteggio"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

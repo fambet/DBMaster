@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioCombinata"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 184,
+        "top": 55,
+        "right": 1077,
+        "bottom": 556
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 878,
+        "bottom": 321
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Punteggi",
+          "Alias": "",
+          "Left": 469,
+          "Top": 127,
+          "Right": 614,
+          "Bottom": 260,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 271,
+          "Top": 39,
+          "Right": 388,
+          "Bottom": 187,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 139,
+          "Top": 48,
+          "Right": 235,
+          "Bottom": 196,
+          "ScrollTop": 13
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 16,
+          "Top": 52,
+          "Right": 112,
+          "Bottom": 155,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 469,
+          "Top": 4,
+          "Right": 640,
+          "Bottom": 122,
+          "ScrollTop": 57
+        }
+      ]
+    }
+  }
+}

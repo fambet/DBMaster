@@ -1,0 +1,27 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Combinata",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Combinata",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdCombinata], [IdLocalità], [CodiceAtleta]",
+    "FieldProperties": {
+      "ClAssolutaCombinata": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2055
+        }
+      },
+      "PunteggioCombinata": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1980
+        }
+      }
+    }
+  }
+}

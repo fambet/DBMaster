@@ -1,0 +1,241 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "MeetingIscrizioni",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "MeetingIscrizioni",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdGaraLocalità], [CodiceAtleta]",
+    "FieldProperties": {
+      "IdLocalità": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1005
+        }
+      },
+      "Min": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 495
+        }
+      },
+      "Sec": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 525
+        }
+      },
+      "Cent": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 585
+        }
+      },
+      "OreG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 645
+        }
+      },
+      "MinG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 645
+        }
+      },
+      "SecG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 675
+        }
+      },
+      "CentG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 735
+        }
+      },
+      "TempoGara": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1185
+        }
+      },
+      "Piazzamento": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1605
+        }
+      },
+      "Punteggio": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1050
+        }
+      },
+      "EsitoGara": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1050
+        }
+      },
+      "Primato": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1155
+        }
+      },
+      "Record": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 795
+        }
+      },
+      "Trasferito": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 975
+        }
+      },
+      "GaraValida": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1140
+        }
+      },
+      "Corsia": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 990
+        }
+      },
+      "PuntiTab": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1185
+        }
+      },
+      "IdRecord": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1245
+        }
+      },
+      "PiazzAss": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1200
+        }
+      },
+      "OnLine": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 795
+        }
+      },
+      "PiazzamentoVeterani": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2415
+        }
+      },
+      "IdGaraDest": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "PuntiValidiClSocietà": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1950
+        }
+      },
+      "PuntiValidiClSocietàPerformance": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3045
+        }
+      },
+      "SqualificaDalNumPassaggio": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "CodiceSqualifica": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "SessoGaraPFin": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1770
+        }
+      },
+      "NumeroCartellino": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "Serie": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "Batteria": {
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "PosizioneTempoIscrizione": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2850
+        },
+        "DecimalPlaces": {
+          "Type": 2,
+          "Value": 255
+        }
+      },
+      "PiazzGruppoCat": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1875
+        }
+      },
+      "flagTempoRettificato": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2385
+        }
+      },
+      "flagTempoMedia": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1995
+        }
+      },
+      "TempoOrigine": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1755
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

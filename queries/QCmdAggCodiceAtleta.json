@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggCodiceAtleta"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 60,
+        "top": 155,
+        "right": 978,
+        "bottom": 614
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 911,
+        "bottom": 244
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "IscrittiAtletiTemp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 208,
+          "Bottom": 165,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 292,
+          "Top": 18,
+          "Right": 388,
+          "Bottom": 177,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,281 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdEsportaPerFedernuotoCT_sessogaradaportale"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "AnnoA": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "AnnoDa": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Batteria": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "Categoria_gara_programma": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "CategoriaGara": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "Codice_Gara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "CodiceGara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "CodProgAtleta": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "CodRegAtleta": {
+        "ColumnWidth": 1455,
+        "AggregateType": -1
+      },
+      "DataGara": {
+        "ColumnWidth": 1110,
+        "AggregateType": -1
+      },
+      "Livello_gara": {
+        "ColumnWidth": 1260,
+        "AggregateType": -1
+      },
+      "LivelloGara": {
+        "ColumnWidth": 1260,
+        "AggregateType": -1
+      },
+      "Località": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 915,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Cognome": {
+        "ColumnWidth": 1185,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Nome": {
+        "ColumnWidth": 1065,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Batteria": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Corsia": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.OraGara": {
+        "ColumnWidth": 960,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.WildCard": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "NomeManifestazione": {
+        "ColumnWidth": 6900,
+        "AggregateType": -1
+      },
+      "Passaggio": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "ProgressivoStaffetta": {
+        "ColumnWidth": 2055,
+        "AggregateType": -1
+      },
+      "ProgressivoStaffettista": {
+        "ColumnWidth": 2265,
+        "AggregateType": -1
+      },
+      "QryCategoriaAnno.Categoria": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "Sesso_gara": {
+        "ColumnWidth": 1170,
+        "AggregateType": -1
+      },
+      "SessoGara": {
+        "ColumnWidth": 1170,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "Staffetta": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Status": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "TipoRisultato": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "Vasca": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 63,
+        "top": 55,
+        "right": 1205,
+        "bottom": 506
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1118,
+        "bottom": 239
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 5,
+          "Top": 14,
+          "Right": 101,
+          "Bottom": 100,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 9,
+          "Top": 108,
+          "Right": 105,
+          "Bottom": 224,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 144,
+          "Top": 12,
+          "Right": 240,
+          "Bottom": 143,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CategoriaFin",
+          "Alias": "",
+          "Left": 146,
+          "Top": 151,
+          "Right": 242,
+          "Bottom": 237,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 271,
+          "Top": 10,
+          "Right": 367,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 666,
+          "Top": 131,
+          "Right": 762,
+          "Bottom": 217,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 831,
+          "Top": 126,
+          "Right": 927,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 955,
+          "Top": 99,
+          "Right": 1051,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 588,
+          "Top": 7,
+          "Right": 733,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Squalifiche",
+          "Alias": "",
+          "Left": 268,
+          "Top": 151,
+          "Right": 364,
+          "Bottom": 237,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 403,
+          "Top": 7,
+          "Right": 519,
+          "Bottom": 123,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 506,
+          "Top": 131,
+          "Right": 647,
+          "Bottom": 217,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

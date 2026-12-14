@@ -1,0 +1,152 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStampaProgramaGare"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 26,
+        "top": -4,
+        "right": 1186,
+        "bottom": 553
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1128,
+        "bottom": 366
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 13,
+          "Top": 273,
+          "Right": 127,
+          "Bottom": 352,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 621,
+          "Top": 187,
+          "Right": 717,
+          "Bottom": 303,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 241,
+          "Top": 189,
+          "Right": 337,
+          "Bottom": 305,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 378,
+          "Top": 189,
+          "Right": 474,
+          "Bottom": 305,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 929,
+          "Top": 16,
+          "Right": 1034,
+          "Bottom": 132,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 14,
+          "Top": 84,
+          "Right": 131,
+          "Bottom": 167,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 13,
+          "Top": 177,
+          "Right": 126,
+          "Bottom": 266,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 242,
+          "Top": 6,
+          "Right": 338,
+          "Bottom": 167,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 15,
+          "Top": 6,
+          "Right": 132,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 485,
+          "Top": 187,
+          "Right": 581,
+          "Bottom": 303,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 756,
+          "Top": 12,
+          "Right": 884,
+          "Bottom": 167,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 621,
+          "Top": 16,
+          "Right": 719,
+          "Bottom": 166,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 426,
+          "Top": 6,
+          "Right": 539,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggNumgarePerMediaP2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 70,
+        "right": 1258,
+        "bottom": 468
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 218
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietà",
+          "Alias": "",
+          "Left": 262,
+          "Top": 4,
+          "Right": 389,
+          "Bottom": 182,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "NumGarePerMediaP2",
+          "Alias": "",
+          "Left": 427,
+          "Top": 6,
+          "Right": 586,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

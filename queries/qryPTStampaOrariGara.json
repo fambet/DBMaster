@@ -1,0 +1,9 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryPTStampaOrariGara"
+  },
+  "Items": {
+    "QueryType": 0
+  }
+}

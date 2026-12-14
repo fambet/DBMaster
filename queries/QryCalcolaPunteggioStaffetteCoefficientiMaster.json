@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioStaffetteCoefficientiMaster"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 140,
+        "top": 52,
+        "right": 1106,
+        "bottom": 553
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 951,
+        "bottom": 323
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 157,
+          "Top": 12,
+          "Right": 286,
+          "Bottom": 98,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 331,
+          "Top": 109,
+          "Right": 427,
+          "Bottom": 225,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CoefficientiStaffette",
+          "Alias": "",
+          "Left": 14,
+          "Top": 109,
+          "Right": 114,
+          "Bottom": 240,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 465,
+          "Top": 6,
+          "Right": 561,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 482,
+          "Top": 107,
+          "Right": 578,
+          "Bottom": 223,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

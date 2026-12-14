@@ -1,0 +1,106 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "Statistica2-ori"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "DescGaraTxT": {
+        "ColumnWidth": 1680,
+        "AggregateType": -1
+      },
+      "IscrittiDTxt": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "IscrittiUTxt": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "PresentiDTxt": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "PresentiUTxt": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 207,
+        "top": 75,
+        "right": 1032,
+        "bottom": 602
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 818,
+        "bottom": 351
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 24,
+          "Top": 13,
+          "Right": 120,
+          "Bottom": 226,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DistanzeTemp",
+          "Alias": "",
+          "Left": 157,
+          "Top": 55,
+          "Right": 264,
+          "Bottom": 158,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "IscrittiDonnePerGara",
+          "Alias": "",
+          "Left": 338,
+          "Top": 5,
+          "Right": 499,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "IscrittiUominiPerGara",
+          "Alias": "",
+          "Left": 335,
+          "Top": 133,
+          "Right": 498,
+          "Bottom": 218,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PresentiDonnePerGara",
+          "Alias": "",
+          "Left": 333,
+          "Top": 230,
+          "Right": 504,
+          "Bottom": 318,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "PresentiUominiPerGara",
+          "Alias": "",
+          "Left": 524,
+          "Top": 55,
+          "Right": 692,
+          "Bottom": 149,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

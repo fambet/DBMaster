@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAtletiStaffette1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 1258,
+        "bottom": 511
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 212
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 154,
+          "Bottom": 174,
+          "ScrollTop": 43
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 299,
+          "Top": 3,
+          "Right": 445,
+          "Bottom": 149,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

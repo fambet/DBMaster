@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryGarePerSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 52,
+        "top": 74,
+        "right": 992,
+        "bottom": 387
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "RisultatiGen",
+          "Alias": "",
+          "Left": 231,
+          "Top": 5,
+          "Right": 346,
+          "Bottom": 119,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

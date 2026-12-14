@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdAggiornaRecordEudaXls"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 935,
+        "bottom": 392
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 866,
+        "bottom": 158
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempirecordEu",
+          "Alias": "",
+          "Left": 410,
+          "Top": 7,
+          "Right": 542,
+          "Bottom": 126,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Rec_EuropeiXls",
+          "Alias": "",
+          "Left": 202,
+          "Top": 6,
+          "Right": 360,
+          "Bottom": 120,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

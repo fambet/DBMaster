@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggNumgarePerMediaStagione"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1258,
+        "bottom": 467
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 218
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "NumGarePerMedia",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 172,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClassificaStagionale",
+          "Alias": "",
+          "Left": 427,
+          "Top": 6,
+          "Right": 561,
+          "Bottom": 169,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

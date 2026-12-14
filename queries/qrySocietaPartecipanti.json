@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySocietaPartecipanti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 98,
+        "top": 94,
+        "right": 1258,
+        "bottom": 416
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1145,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 185,
+          "Top": 3,
+          "Right": 281,
+          "Bottom": 119,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

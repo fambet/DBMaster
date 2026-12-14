@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryEsportarisultatiWeb"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    },
+    "Columns": {
+      "Descturno": {
+        "ColumnWidth": 2055,
+        "AggregateType": -1
+      },
+      "IdLinkHtml": {
+        "ColumnWidth": 2760,
+        "AggregateType": -1
+      },
+      "NomeFileWeb": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      },
+      "qryStampaRisultatiWeb.GareLocalità.Turno": {
+        "ColumnWidth": 2775,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 66,
+        "top": 49,
+        "right": 1158,
+        "bottom": 496
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1077,
+        "bottom": 269
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "IndiceGare",
+          "Alias": "",
+          "Left": 57,
+          "Top": 25,
+          "Right": 182,
+          "Bottom": 186,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 435,
+          "Top": 6,
+          "Right": 588,
+          "Bottom": 122,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "qryStampaRisultatiWeb",
+          "Alias": "",
+          "Left": 246,
+          "Top": 6,
+          "Right": 400,
+          "Bottom": 227,
+          "ScrollTop": 8
+        }
+      ]
+    }
+  }
+}

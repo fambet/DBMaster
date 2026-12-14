@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggio2"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -23,
+        "top": 54,
+        "right": 947,
+        "bottom": 482
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 938,
+        "bottom": 231
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 809,
+          "Top": 73,
+          "Right": 905,
+          "Bottom": 161,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 156,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 585,
+          "Top": 7,
+          "Right": 733,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 289,
+          "Top": 7,
+          "Right": 386,
+          "Bottom": 200,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

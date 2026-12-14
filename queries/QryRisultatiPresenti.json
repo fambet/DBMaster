@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiPresenti"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 29,
+        "top": 76,
+        "right": 991,
+        "bottom": 381
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 955,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 561,
+          "Top": 2,
+          "Right": 657,
+          "Bottom": 101,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 209,
+          "Top": 6,
+          "Right": 305,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 366,
+          "Top": 6,
+          "Right": 499,
+          "Bottom": 105,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

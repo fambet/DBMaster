@@ -1,0 +1,79 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggiornaIdGaraLocalità"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 145,
+        "top": 58,
+        "right": 883,
+        "bottom": 524
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 731,
+        "bottom": 283
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2627,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 166,
+          "Top": 5,
+          "Right": 325,
+          "Bottom": 104,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 529,
+          "Top": 20,
+          "Right": 625,
+          "Bottom": 149,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 346,
+          "Top": 77,
+          "Right": 442,
+          "Bottom": 236,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità_1",
+          "Alias": "",
+          "Left": 20,
+          "Top": 77,
+          "Right": 116,
+          "Bottom": 236,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

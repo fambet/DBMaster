@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaRisultatiPP_old2"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "Columns": {
+      "AtletaTxt": {
+        "ColumnWidth": 2805,
+        "AggregateType": -1
+      },
+      "DescClassificaPerAnno": {
+        "ColumnWidth": 2220,
+        "AggregateType": -1
+      },
+      "DescPrimatoTxt": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultati": {
+        "ColumnWidth": 3870,
+        "AggregateType": -1
+      },
+      "GaraTxtRisultatiEng": {
+        "ColumnWidth": 1920,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1770,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 133,
+        "top": 30,
+        "right": 1173,
+        "bottom": 540
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1025,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

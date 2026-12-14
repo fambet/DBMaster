@@ -1,0 +1,183 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    TabularFamily =106
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =6
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    Toolbar ="FoglioDati"
+    RecSrcDt = Begin
+        0x6b2bf6bf3bd3e540
+    End
+    RecordSource ="SELECT qryPuntiBase.* FROM qryPuntiBase;"
+    Caption ="Punti Base da Sommare alla Classifica Società"
+    MenuBar ="Barra menu DBNuoto"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =2721
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =453
+                    ColumnWidth =4185
+                    ColumnOrder =1
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =453
+                            Width =660
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Società"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =861
+                    ColumnWidth =1380
+                    ColumnOrder =2
+                    TabIndex =1
+                    Name ="PuntiBase"
+                    ControlSource ="PuntiBase"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =861
+                            Width =840
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Punti Base"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =1269
+                    ColumnWidth =735
+                    ColumnOrder =3
+                    TabIndex =2
+                    Name ="Oro"
+                    ControlSource ="Oro"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =1269
+                            Width =405
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Oro"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =1677
+                    ColumnWidth =720
+                    ColumnOrder =4
+                    TabIndex =3
+                    Name ="Arg"
+                    ControlSource ="Arg"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =1677
+                            Width =390
+                            Height =240
+                            Name ="Etichetta3"
+                            Caption ="Arg"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =2085
+                    ColumnWidth =720
+                    ColumnOrder =5
+                    TabIndex =4
+                    Name ="Bro"
+                    ControlSource ="Bro"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =2085
+                            Width =375
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Bro"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =2211
+                    Top =56
+                    ColumnWidth =1350
+                    ColumnOrder =0
+                    TabIndex =5
+                    Name ="TipoClassifica"
+                    ControlSource ="TipoClassifica"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =510
+                            Top =56
+                            Width =1020
+                            Height =240
+                            Name ="LabTipoAtleta"
+                            Caption ="Tipo Atleta"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End

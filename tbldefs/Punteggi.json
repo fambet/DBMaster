@@ -1,0 +1,21 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Punteggi",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Punteggi",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità], [Graduatoria]",
+    "FieldProperties": {
+      "PuntiCombinata": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1560
+        }
+      }
+    }
+  }
+}

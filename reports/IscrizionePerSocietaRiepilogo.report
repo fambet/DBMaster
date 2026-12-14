@@ -1,0 +1,519 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10488
+    ItemSuffix =97
+    Left =45
+    Top =285
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x71ad45c5cd3be240
+    End
+    RecordSource ="MeetingRiepilogoStatisticoTot"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            Width =1701
+            Height =1701
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="DescLocalità"
+        End
+        Begin BreakLevel
+            ControlSource ="Straniera"
+        End
+        Begin BreakLevel
+            GroupFooter = NotDefault
+            ControlSource ="Regione"
+        End
+        Begin BreakLevel
+            ControlSource ="Denominazione"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =0
+            Name ="IntestazioneReport3"
+        End
+        Begin PageHeader
+            Height =0
+            Name ="SezioneIntestazionePagina"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =396
+            Name ="IntestazioneGruppo1"
+            Begin
+                Begin Label
+                    TextFontFamily =66
+                    Left =2326
+                    Top =56
+                    Width =3012
+                    Height =283
+                    FontSize =9
+                    Name ="Testo7"
+                    Caption ="Società"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5396
+                    Top =58
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo9"
+                    Caption ="Mas."
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5963
+                    Top =58
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo14"
+                    Caption ="Fem."
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =6530
+                    Top =58
+                    Width =509
+                    Height =283
+                    FontSize =9
+                    Name ="Testo19"
+                    Caption ="Tot"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =7086
+                    Top =58
+                    Width =761
+                    Height =283
+                    FontSize =9
+                    Name ="Testo24"
+                    Caption ="Gare M"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =7894
+                    Top =58
+                    Width =746
+                    Height =283
+                    FontSize =9
+                    Name ="Testo29"
+                    Caption ="Gare F"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =8731
+                    Top =58
+                    Width =806
+                    Height =283
+                    FontSize =9
+                    Name ="Testo34"
+                    Caption ="T. Gare"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Top =396
+                    Width =9151
+                    Name ="Linea45"
+                End
+                Begin Line
+                    Width =9151
+                    Name ="Linea48"
+                End
+                Begin Label
+                    TextFontFamily =66
+                    Top =58
+                    Width =443
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta67"
+                    Caption ="N.ro"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextFontFamily =66
+                    Left =510
+                    Top =56
+                    Width =1752
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta87"
+                    Caption ="Regione"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =9637
+                    Top =56
+                    Width =806
+                    Height =283
+                    FontSize =9
+                    Name ="Etichetta94"
+                    Caption ="Staff."
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin Section
+            Height =270
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =2326
+                    Width =3012
+                    Height =270
+                    FontSize =8
+                    TabIndex =6
+                    Name ="Società"
+                    ControlSource ="Denominazione"
+                    Format =">"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5385
+                    Width =509
+                    Height =270
+                    ColumnWidth =450
+                    FontSize =8
+                    Name ="NrM"
+                    ControlSource ="NrM"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5952
+                    Width =509
+                    Height =270
+                    ColumnWidth =405
+                    FontSize =8
+                    TabIndex =1
+                    Name ="NrF"
+                    ControlSource ="NrF"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =6519
+                    Width =509
+                    Height =270
+                    ColumnWidth =390
+                    FontSize =8
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Tot"
+                    ControlSource ="Tot"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =7086
+                    Width =761
+                    Height =270
+                    ColumnWidth =630
+                    FontSize =8
+                    TabIndex =3
+                    Name ="PrGrM"
+                    ControlSource ="PrGrM"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =7883
+                    Width =746
+                    Height =270
+                    ColumnWidth =585
+                    FontSize =8
+                    TabIndex =4
+                    Name ="PrGrF"
+                    ControlSource ="PrGrF"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =8720
+                    Width =806
+                    Height =270
+                    ColumnWidth =645
+                    FontSize =8
+                    TabIndex =5
+                    BackColor =12632256
+                    Name ="TotPG"
+                    ControlSource ="TotPG"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    RunningSum =2
+                    TextAlign =2
+                    TextFontFamily =66
+                    Width =443
+                    Height =270
+                    FontSize =8
+                    TabIndex =7
+                    Name ="Nro"
+                    ControlSource ="=1"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =510
+                    Width =1752
+                    Height =270
+                    FontSize =8
+                    TabIndex =8
+                    Name ="Regione"
+                    ControlSource ="Regione"
+                    Format =">"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =9637
+                    Width =806
+                    Height =270
+                    FontSize =8
+                    TabIndex =9
+                    BackColor =12632256
+                    Name ="Testo95"
+                    ControlSource ="Staff"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =113
+            BreakLevel =2
+            Name ="PièDiPaginaGruppo1"
+        End
+        Begin PageFooter
+            Height =0
+            Name ="SezionePièDiPaginaPagina"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =326
+            Name ="PièPaginaReport4"
+            Begin
+                Begin Line
+                    LineSlant = NotDefault
+                    Width =9162
+                    Name ="Linea10"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =5385
+                    Top =56
+                    Width =509
+                    Height =270
+                    ColumnWidth =450
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Totale generale_NrM"
+                    ControlSource ="=Sum([NrM])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_NrM"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =5952
+                    Top =56
+                    Width =509
+                    Height =270
+                    ColumnWidth =405
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Totale generale_NrF"
+                    ControlSource ="=Sum([NrF])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_NrF"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =6519
+                    Top =56
+                    Width =509
+                    Height =270
+                    ColumnWidth =390
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Totale generale_Tot"
+                    ControlSource ="=Sum([Tot])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_Tot"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =7086
+                    Top =56
+                    Width =761
+                    Height =270
+                    ColumnWidth =630
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Totale generale_PrGrM"
+                    ControlSource ="=Sum([PrGrM])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_PrGr"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =7880
+                    Top =56
+                    Width =746
+                    Height =270
+                    ColumnWidth =585
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Totale generale_PrGrF"
+                    ControlSource ="=Sum([PrGrF])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_PrG1"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =8717
+                    Top =56
+                    Width =806
+                    Height =270
+                    ColumnWidth =645
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =12632256
+                    Name ="Totale generale_TotPG"
+                    ControlSource ="=Sum([TotPG])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_TotP"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Top =56
+                    Width =1427
+                    Height =270
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =6
+                    BackColor =12632256
+                    Name ="Campo49"
+                    ControlSource ="=\"TOTALI\""
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =66
+                    Left =1424
+                    Top =56
+                    Width =3265
+                    Height =270
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =7
+                    BackColor =12632256
+                    Name ="Campo50"
+                    ControlSource ="=\"N. \" & Count([Denominazione]) & \" SOCIETA' ISCRITTE\""
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Width =10422
+                    Name ="Linea51"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =9637
+                    Top =56
+                    Width =806
+                    Height =270
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =8
+                    BackColor =12632256
+                    Name ="Testo96"
+                    ControlSource ="=Sum([Staff])"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "IscrizionePerSocietaRiepilogo.cls"

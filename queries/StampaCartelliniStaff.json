@@ -1,0 +1,128 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "StampaCartelliniStaff"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 13,
+        "right": 1147,
+        "bottom": 516
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1070,
+        "bottom": 323
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 621,
+          "Top": 20,
+          "Right": 726,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 27,
+          "Top": 123,
+          "Right": 123,
+          "Bottom": 211,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 30,
+          "Top": 6,
+          "Right": 154,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 212,
+          "Top": 16,
+          "Right": 323,
+          "Bottom": 104,
+          "ScrollTop": 5
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 25,
+          "Top": 235,
+          "Right": 121,
+          "Bottom": 323,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 619,
+          "Top": 241,
+          "Right": 725,
+          "Bottom": 329,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 620,
+          "Top": 130,
+          "Right": 745,
+          "Bottom": 218,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 211,
+          "Top": 239,
+          "Right": 320,
+          "Bottom": 327,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 211,
+          "Top": 126,
+          "Right": 322,
+          "Bottom": 214,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 430,
+          "Top": 16,
+          "Right": 538,
+          "Bottom": 284,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 840,
+          "Top": 31,
+          "Right": 936,
+          "Bottom": 134,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

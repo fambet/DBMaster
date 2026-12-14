@@ -1,0 +1,77 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAssegnazioneCorsieStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordsetType": {
+        "Type": 2,
+        "Value": 1
+      }
+    },
+    "Columns": {
+      "Staffette.OrdinePartenza": {
+        "ColumnWidth": 1650,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 71,
+        "top": 6,
+        "right": 1100,
+        "bottom": 486
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 997,
+        "bottom": 268
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 43,
+          "Top": 94,
+          "Right": 157,
+          "Bottom": 270,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 234,
+          "Top": 8,
+          "Right": 347,
+          "Bottom": 259,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 46,
+          "Top": 6,
+          "Right": 178,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 404,
+          "Top": 7,
+          "Right": 535,
+          "Bottom": 258,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

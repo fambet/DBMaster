@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingConteggioGareFemmine"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "NumGare": {
+        "ColumnWidth": 1515,
+        "AggregateType": -1
+      },
+      "QMeeting.Denominazione": {
+        "ColumnWidth": 3840,
+        "AggregateType": -1
+      },
+      "QMeeting2.Denominazione": {
+        "ColumnWidth": 3840,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 53,
+        "top": 22,
+        "right": 769,
+        "bottom": 328
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 709,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 154,
+          "Top": 6,
+          "Right": 250,
+          "Bottom": 113,
+          "ScrollTop": 19
+        }
+      ]
+    }
+  }
+}

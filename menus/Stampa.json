@@ -1,0 +1,117 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Stampa",
+    "Position": 1,
+    "Protection": 0,
+    "Type": 0,
+    "Controls": [
+      {
+        "ControlIdName": "Print",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 4
+      },
+      {
+        "ControlIdName": "Print Preview",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 109
+      },
+      {
+        "ControlIdName": "Zoom",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Caption": "&Zoom:",
+        "DescriptionText": "",
+        "Enabled": false,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "OLEUsage": 3,
+        "Parameter": "",
+        "Style": 0,
+        "Tag": "",
+        "TooltipText": "&Zoom:",
+        "Type": 4,
+        "Visible": true,
+        "Id": 1733
+      },
+      {
+        "ControlIdName": "Page Setup",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 247
+      },
+      {
+        "ControlIdName": "Publish with Microsoft Word",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 567
+      },
+      {
+        "FaceIdName": "Analyze with Microsoft Excel",
+        "BeginGroup": false,
+        "BuiltIn": false,
+        "BuiltInFace": false,
+        "Caption": "Stampa report in Excel",
+        "DescriptionText": "",
+        "Enabled": true,
+        "FaceId": 566,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "HyperlinkType": 0,
+        "OLEUsage": 1,
+        "OnAction": "stampaReportInExcel",
+        "Parameter": "",
+        "ShortcutText": "",
+        "Style": 0,
+        "Tag": "",
+        "TooltipText": "Stampa report in Excel",
+        "Type": 1,
+        "Visible": true
+      },
+      {
+        "ControlIdName": "Close",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 106
+      },
+      {
+        "BeginGroup": false,
+        "BuiltIn": false,
+        "Caption": "PDF",
+        "DescriptionText": "",
+        "Enabled": true,
+        "HelpContextId": 0,
+        "HelpFile": "",
+        "HyperlinkType": 0,
+        "OLEUsage": 1,
+        "OnAction": "=ReportPdf()",
+        "Parameter": "",
+        "ShortcutText": "",
+        "Style": 3,
+        "Tag": "",
+        "TooltipText": "PDF",
+        "Type": 1,
+        "Visible": true,
+        "ImagePath": "rel:Stampa_Images\\PDF"
+      }
+    ]
+  }
+}

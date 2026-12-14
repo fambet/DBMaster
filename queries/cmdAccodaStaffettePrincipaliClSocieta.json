@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaStaffettePrincipaliClSocieta"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 155,
+        "top": 47,
+        "right": 742,
+        "bottom": 472
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 555,
+        "bottom": 211
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Staffette_ClassificaSocieta_Appoggio",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 286,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

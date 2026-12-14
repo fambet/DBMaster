@@ -1,0 +1,27 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TipoCampionato",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "TipoCampionato",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[TipoCampionato]",
+    "FieldProperties": {
+      "DescCampionato": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3030
+        }
+      },
+      "DescCampionatoAgonisti": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2745
+        }
+      }
+    }
+  }
+}

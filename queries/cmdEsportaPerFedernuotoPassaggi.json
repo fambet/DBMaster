@@ -1,0 +1,261 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdEsportaPerFedernuotoPassaggi"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "AnnoA": {
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "AnnoDa": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "CategoriaGara": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "CodiceGara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "CodProgAtleta": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "CodRegAtleta": {
+        "ColumnWidth": 1455,
+        "AggregateType": -1
+      },
+      "DataGara": {
+        "ColumnWidth": 1110,
+        "AggregateType": -1
+      },
+      "LivelloGara": {
+        "ColumnWidth": 1260,
+        "AggregateType": -1
+      },
+      "Località": {
+        "ColumnWidth": 915,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 915,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Cognome": {
+        "ColumnWidth": 1185,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Nome": {
+        "ColumnWidth": 1065,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Batteria": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Corsia": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.OraGara": {
+        "ColumnWidth": 960,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.WildCard": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "NomeManifestazione": {
+        "ColumnWidth": 4650,
+        "AggregateType": -1
+      },
+      "Passaggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "ProgressivoStaffetta": {
+        "ColumnWidth": 2055,
+        "AggregateType": -1
+      },
+      "ProgressivoStaffettista": {
+        "ColumnWidth": 2265,
+        "AggregateType": -1
+      },
+      "Sesso_gara": {
+        "ColumnWidth": 1170,
+        "AggregateType": -1
+      },
+      "SessoGara": {
+        "ColumnWidth": 1170,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      },
+      "Status": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "TipoRisultato": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "Vasca": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -223,
+        "top": 33,
+        "right": 919,
+        "bottom": 482
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1118,
+        "bottom": 186
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 5,
+          "Top": 14,
+          "Right": 101,
+          "Bottom": 100,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 9,
+          "Top": 106,
+          "Right": 105,
+          "Bottom": 237,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 143,
+          "Top": 10,
+          "Right": 239,
+          "Bottom": 111,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CategoriaFin",
+          "Alias": "",
+          "Left": 143,
+          "Top": 139,
+          "Right": 239,
+          "Bottom": 240,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 267,
+          "Top": 6,
+          "Right": 367,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 666,
+          "Top": 131,
+          "Right": 762,
+          "Bottom": 217,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 831,
+          "Top": 126,
+          "Right": 927,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 955,
+          "Top": 99,
+          "Right": 1051,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 588,
+          "Top": 7,
+          "Right": 733,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 403,
+          "Top": 7,
+          "Right": 516,
+          "Bottom": 138,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 551,
+          "Top": 131,
+          "Right": 647,
+          "Bottom": 217,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 267,
+          "Top": 124,
+          "Right": 363,
+          "Bottom": 225,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

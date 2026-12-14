@@ -1,0 +1,80 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaParametriNonEliminatorie1"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -202,
+        "top": 40,
+        "right": 878,
+        "bottom": 463
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1056,
+        "bottom": 202
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 143,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 240,
+          "Top": 12,
+          "Right": 384,
+          "Bottom": 143,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 432,
+          "Top": 51,
+          "Right": 576,
+          "Bottom": 162,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 624,
+          "Top": 12,
+          "Right": 768,
+          "Bottom": 143,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 816,
+          "Top": 12,
+          "Right": 960,
+          "Bottom": 143,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

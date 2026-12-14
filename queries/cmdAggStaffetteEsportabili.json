@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggStaffetteEsportabili"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 14,
+        "top": 65,
+        "right": 1214,
+        "bottom": 468
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 225
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 200,
+          "Top": 11,
+          "Right": 327,
+          "Bottom": 202,
+          "ScrollTop": 33
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 53,
+          "Top": 16,
+          "Right": 149,
+          "Bottom": 132,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

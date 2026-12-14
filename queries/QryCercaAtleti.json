@@ -1,0 +1,36 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCercaAtleti"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 1740,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 25,
+        "top": 127,
+        "right": 921,
+        "bottom": 451
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 881,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

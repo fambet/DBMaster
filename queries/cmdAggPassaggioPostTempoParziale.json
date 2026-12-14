@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPassaggioPostTempoParziale"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -345,
+        "top": 74,
+        "right": 678,
+        "bottom": 566
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 991,
+        "bottom": 175
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 221,
+          "Top": 11,
+          "Right": 365,
+          "Bottom": 223,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 31,
+          "Top": 10,
+          "Right": 175,
+          "Bottom": 154,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi_1",
+          "Alias": "",
+          "Left": 413,
+          "Top": 12,
+          "Right": 557,
+          "Bottom": 196,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

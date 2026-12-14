@@ -1,0 +1,101 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryEsportaCombinata"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 163,
+        "top": 145,
+        "right": 1258,
+        "bottom": 609
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1080,
+        "bottom": 284
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 650,
+          "Top": 8,
+          "Right": 746,
+          "Bottom": 111,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 819,
+          "Top": 134,
+          "Right": 915,
+          "Bottom": 237,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 461,
+          "Top": 13,
+          "Right": 557,
+          "Bottom": 116,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 106,
+          "Top": 5,
+          "Right": 202,
+          "Bottom": 108,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 114,
+          "Top": 130,
+          "Right": 210,
+          "Bottom": 233,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 282,
+          "Top": 27,
+          "Right": 378,
+          "Bottom": 130,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescIdCombinata",
+          "Alias": "",
+          "Left": 446,
+          "Top": 137,
+          "Right": 542,
+          "Bottom": 240,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 656,
+          "Top": 119,
+          "Right": 752,
+          "Bottom": 237,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

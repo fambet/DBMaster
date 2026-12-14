@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggiornaCorsiaStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 90,
+        "top": 15,
+        "right": 1008,
+        "bottom": 565
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 886,
+        "bottom": 369
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2627,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 460,
+          "Top": 44,
+          "Right": 556,
+          "Bottom": 162,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AssegnazioneCorsie",
+          "Alias": "",
+          "Left": 225,
+          "Top": 124,
+          "Right": 404,
+          "Bottom": 212,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 620,
+          "Top": 36,
+          "Right": 756,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 56,
+          "Top": 8,
+          "Right": 166,
+          "Bottom": 310,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

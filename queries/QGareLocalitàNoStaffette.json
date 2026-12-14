@@ -1,0 +1,30 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QGareLocalitàNoStaffette"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 109,
+        "top": 49,
+        "right": 847,
+        "bottom": 474
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 731,
+        "bottom": 253
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2062,
+      "Tables": [
+      ]
+    }
+  }
+}

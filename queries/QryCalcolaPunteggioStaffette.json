@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryCalcolaPunteggioStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 172,
+        "top": 53,
+        "right": 1170,
+        "bottom": 472
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 983,
+        "bottom": 239
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 43,
+          "Top": 6,
+          "Right": 186,
+          "Bottom": 184,
+          "ScrollTop": 8
+        },
+        {
+          "Name": "PunteggiStaffette",
+          "Alias": "",
+          "Left": 278,
+          "Top": 12,
+          "Right": 402,
+          "Bottom": 146,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 440,
+          "Top": 6,
+          "Right": 582,
+          "Bottom": 124,
+          "ScrollTop": 11
+        }
+      ]
+    }
+  }
+}

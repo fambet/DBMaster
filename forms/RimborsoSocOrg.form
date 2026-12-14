@@ -1,0 +1,308 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    TabularFamily =255
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5896
+    DatasheetFontHeight =10
+    ItemSuffix =8
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xbe00d4c27f81e240
+    End
+    RecordSource ="SELECT [Località].[IdLocalità], [Località].[SocietàOspitante], [Località].[TipoR"
+        "omborso], [Località].[Quota], [Località].[MoltiplicatoreRimborso] FROM Località "
+        "WHERE ((([Località].[IdLocalità])=[Forms]![ImpostaLocalitàMeeting]![CercaLocalit"
+        "à])); "
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            SpecialEffect =1
+            BackStyle =0
+            TextAlign =2
+            TextFontFamily =18
+            FontSize =9
+            FontWeight =700
+            ForeColor =16777215
+            FontName ="Times New Roman"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            SpecialEffect =1
+            LabelAlign =2
+            TextFontFamily =18
+            Width =2616
+            Height =300
+            LabelX =-740
+            FontSize =9
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin FormHeader
+            Height =680
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    SpecialEffect =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =143
+                    Top =143
+                    Width =3975
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Testo12"
+                    Caption ="Quota per società ospitante"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    SpecialEffect =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =113
+                    Top =113
+                    Width =3975
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo13"
+                    Caption ="Quota per società ospitante"
+                    FontName ="MS Sans Serif"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5215
+                    Top =56
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando0"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =4308
+                    Top =56
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Stampa"
+                    Caption ="Comando1"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Anteprima report"
+                End
+            End
+        End
+        Begin Section
+            Height =2324
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListWidth =1440
+                    Left =404
+                    Top =1479
+                    TabIndex =1
+                    Name ="TipoRimborso"
+                    ControlSource ="TipoRomborso"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [TipoRimborsoSocOrg].[TipoRimborso], [TipoRimborsoSocOrg].[DescTipoRimbor"
+                        "so] FROM TipoRimborsoSocOrg; "
+                    ColumnWidths ="0;1440"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =85
+                            Left =404
+                            Top =1138
+                            Width =2616
+                            Height =300
+                            BackColor =8421376
+                            Name ="Tipo Rimborso_Etichetta"
+                            Caption ="Tipo Rimborso"
+                            EventProcPrefix ="Tipo_Rimborso_Etichetta"
+                        End
+                    End
+                End
+                Begin Label
+                    BackStyle =1
+                    OverlapFlags =85
+                    Left =396
+                    Top =170
+                    Width =4425
+                    Height =285
+                    BackColor =8421376
+                    Name ="Etichetta32"
+                    Caption ="Società"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextAlign =1
+                    ColumnCount =2
+                    ListWidth =3686
+                    Left =396
+                    Top =508
+                    Width =4425
+                    FontSize =10
+                    Name ="SocietàOspitante"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT [Società].[CodSocietà], [Società].[Società] FROM (Società INNER "
+                        "JOIN MeetingAtleti ON [Società].[CodSocietà]=[MeetingAtleti].[CodSocietà]) INNER"
+                        " JOIN MeetingIscritti ON [MeetingAtleti].[CodiceAtleta]=[MeetingIscritti].[Codic"
+                        "eAtleta] WHERE ((([MeetingIscritti].[IdLocalità])=[Forms]![ImpostaLocalitàMeetin"
+                        "g]![CercaLocalità])) ORDER BY [Società].[Società]; "
+                    ColumnWidths ="0;3631"
+                    OnNotInList ="[Event Procedure]"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3300
+                    Top =1479
+                    Width =1521
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="Quota"
+                    ControlSource ="Quota"
+                    Format ="Standard"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =85
+                            Left =3300
+                            Top =1145
+                            Width =1521
+                            Height =300
+                            BackColor =8421376
+                            Name ="Etichetta5"
+                            Caption ="Quota"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =4932
+                    Top =226
+                    Width =786
+                    Height =225
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="MoltiplicatoreRimborso"
+                    ControlSource ="MoltiplicatoreRimborso"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "RimborsoSocOrg.cls"

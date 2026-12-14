@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAggPuntiPariMeritoStaff"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1002,
+        "bottom": 382
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 448,
+          "Top": 5,
+          "Right": 544,
+          "Bottom": 108,
+          "ScrollTop": 6
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 582,
+          "Top": 6,
+          "Right": 678,
+          "Bottom": 109,
+          "ScrollTop": 44
+        }
+      ]
+    }
+  }
+}

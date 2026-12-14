@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdImpTempiGara"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 23,
+        "top": 17,
+        "right": 963,
+        "bottom": 354
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 176
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 530,
+          "Top": 6,
+          "Right": 626,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiGara",
+          "Alias": "",
+          "Left": 212,
+          "Top": 8,
+          "Right": 308,
+          "Bottom": 77,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 369,
+          "Top": 6,
+          "Right": 465,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiGaraIncongruentiConTurnoGara",
+          "Alias": "",
+          "Left": 38,
+          "Top": 78,
+          "Right": 134,
+          "Bottom": 132,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiGaraDuplicati",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 160,
+          "Bottom": 60,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

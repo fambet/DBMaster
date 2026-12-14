@@ -1,0 +1,61 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdEsportaStaffettePerFedernuoto"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -331,
+        "top": 90,
+        "right": 817,
+        "bottom": 412
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1124,
+        "bottom": 110
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "qryEsportaStaffettePerFedernuoto",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 283,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StaffetteCodiciPassaggi",
+          "Alias": "",
+          "Left": 321,
+          "Top": 6,
+          "Right": 534,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

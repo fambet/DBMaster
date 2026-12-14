@@ -1,0 +1,42 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "LinkWebAggiuntivi",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "LinkWebAggiuntivi",
+    "Attributes": 1073741824,
+    "FieldProperties": {
+      "IdLocalità": {
+        "ColumnOrder": {
+          "Type": 3,
+          "Value": 1
+        },
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1005
+        }
+      },
+      "LinkDesc": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3855
+        }
+      },
+      "LinkPath": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 5175
+        }
+      },
+      "Percorso": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 6510
+        }
+      }
+    }
+  }
+}

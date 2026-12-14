@@ -1,0 +1,33 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempiRecordEuropeiStaffette",
+    "Connect": ";DATABASE=rel:TabelleTempiFin.mdb",
+    "SourceTableName": "TempiRecordEuropeiStaffette",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Sesso], [Gara], [IdVasca], [IdCategoria]",
+    "FieldProperties": {
+      "Min": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 495
+        }
+      },
+      "Sec": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 525
+        }
+      },
+      "Cent": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 585
+        }
+      }
+    }
+  }
+}

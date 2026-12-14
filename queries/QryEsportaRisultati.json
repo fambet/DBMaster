@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryEsportaRisultati"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 3,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Atleta1": {
+        "ColumnWidth": 2190,
+        "AggregateType": -1
+      },
+      "AtletaTxt": {
+        "ColumnWidth": 1905,
+        "AggregateType": -1
+      },
+      "DescGara": {
+        "ColumnWidth": 2400,
+        "AggregateType": -1
+      },
+      "LocalitàTxt": {
+        "ColumnWidth": 915,
+        "AggregateType": -1
+      },
+      "NomeSocietà": {
+        "ColumnWidth": 2550,
+        "AggregateType": -1
+      },
+      "QryRisultati.DataI": {
+        "ColumnWidth": 1110,
+        "AggregateType": -1
+      },
+      "SessoTxt": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 196,
+        "top": 169,
+        "right": 1123,
+        "bottom": 491
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 912,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

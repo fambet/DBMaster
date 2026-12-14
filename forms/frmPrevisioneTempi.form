@@ -1,0 +1,445 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DividingLines = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =14250
+    DatasheetFontHeight =11
+    ItemSuffix =27
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =15062992
+    RecSrcDt = Begin
+        0x12f758d274a1e640
+    End
+    Caption ="Previsione tempi"
+    DatasheetFontName ="Calibri"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin ComboBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =6590
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextFontFamily =34
+                    Left =260
+                    Top =240
+                    Width =700
+                    Height =290
+                    FontSize =9
+                    Name ="lblTurno"
+                    Caption ="Turno"
+                    FontName ="Tahoma"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =215
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =940
+                    Top =205
+                    Width =1050
+                    Height =350
+                    FontSize =9
+                    Name ="cboTurno"
+                    RowSourceType ="Table/Query"
+                    AfterUpdate ="=PTComando(\"aggiorna\")"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =2150
+                    Top =190
+                    Width =1220
+                    Height =390
+                    FontSize =9
+                    TabIndex =1
+                    Name ="cmdRicalcola"
+                    Caption ="Ricalcola"
+                    OnClick ="=PTComando(\"aggiorna\")"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =12770
+                    Top =190
+                    Width =1220
+                    Height =390
+                    FontSize =9
+                    TabIndex =2
+                    Name ="cmdChiudi"
+                    Caption ="Chiudi"
+                    OnClick ="=PTChiudi()"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =3630
+                    Top =235
+                    Width =8850
+                    Height =290
+                    FontSize =9
+                    Name ="lblRiepilogo"
+                    Caption =" "
+                    FontName ="Tahoma"
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    ColumnCount =9
+                    Left =260
+                    Top =760
+                    Width =9580
+                    Height =5330
+                    FontSize =9
+                    TabIndex =3
+                    Name ="lstSequenza"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;0;700;650;3320;1090;1090;800;1790"
+                    AfterUpdate ="=PTComando(\"selezione\")"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =760
+                    Width =3800
+                    Height =290
+                    FontSize =9
+                    Name ="lblSelezione"
+                    Caption ="Gara"
+                    FontName ="Tahoma"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    ColumnCount =4
+                    ListWidth =5540
+                    Left =10100
+                    Top =1060
+                    Width =3890
+                    Height =345
+                    FontSize =9
+                    TabIndex =4
+                    Name ="cboGara"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;3400;750;1150"
+                    AfterUpdate ="=PTComando(\"gara\")"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =1450
+                    Width =3850
+                    Height =290
+                    FontSize =9
+                    Name ="lblGara"
+                    Caption =" "
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =93
+                    TextFontFamily =34
+                    Left =10100
+                    Top =1830
+                    Width =3800
+                    Height =290
+                    FontSize =9
+                    Name ="lblIntervallo"
+                    Caption ="Intervallo gara (s). 0 = generale"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =10100
+                    Top =2140
+                    Width =1050
+                    Height =340
+                    FontSize =9
+                    TabIndex =5
+                    Name ="txtIntervallo"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =87
+                    TextFontFamily =34
+                    Left =11350
+                    Top =2120
+                    Width =2640
+                    Height =390
+                    FontSize =9
+                    TabIndex =6
+                    Name ="cmdIntervallo"
+                    Caption ="Salva intervallo"
+                    OnClick ="=PTComando(\"intervallo\")"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =2760
+                    Width =3800
+                    Height =290
+                    FontSize =9
+                    Name ="lblPausa"
+                    Caption ="Nuova pausa"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =3170
+                    Width =2770
+                    Height =290
+                    FontSize =9
+                    Name ="lblPosizione"
+                    Caption ="Prima della partenza n."
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =12920
+                    Top =3120
+                    Width =1070
+                    Height =340
+                    FontSize =9
+                    TabIndex =7
+                    Name ="txtPosizione"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =3630
+                    Width =3800
+                    Height =290
+                    FontSize =9
+                    Name ="lblDescrizione"
+                    Caption ="Descrizione"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =10100
+                    Top =3930
+                    Width =3890
+                    Height =340
+                    FontSize =9
+                    TabIndex =8
+                    Name ="txtDescrizione"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =4460
+                    Width =2770
+                    Height =290
+                    FontSize =9
+                    Name ="lblDurata"
+                    Caption ="Durata stimata (minuti)"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =12920
+                    Top =4410
+                    Width =1070
+                    Height =340
+                    FontSize =9
+                    TabIndex =9
+                    Name ="txtDurata"
+                    FontName ="Tahoma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =4900
+                    Width =3800
+                    Height =290
+                    FontSize =9
+                    Name ="lblFineFissa"
+                    Caption ="Fine fissa (facoltativa)"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =10100
+                    Top =5210
+                    Width =3890
+                    Height =340
+                    FontSize =9
+                    TabIndex =10
+                    Name ="txtFineFissa"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =5710
+                    Width =1180
+                    Height =390
+                    FontSize =9
+                    TabIndex =11
+                    Name ="cmdNuova"
+                    Caption ="Nuova"
+                    OnClick ="=PTComando(\"nuova\")"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =11380
+                    Top =5710
+                    Width =1340
+                    Height =390
+                    FontSize =9
+                    TabIndex =12
+                    Name ="cmdSalva"
+                    Caption ="Salva pausa"
+                    OnClick ="=PTComando(\"pausa\")"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =12820
+                    Top =5710
+                    Width =1170
+                    Height =390
+                    FontSize =9
+                    TabIndex =13
+                    Name ="cmdElimina"
+                    Caption ="Elimina"
+                    OnClick ="=PTComando(\"elimina\")"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =260
+                    Top =6250
+                    Width =400
+                    Height =280
+                    FontSize =9
+                    TabIndex =14
+                    Name ="txtManifestazione"
+                    FontName ="Tahoma"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    IMESentenceMode =3
+                    Left =680
+                    Top =6250
+                    Width =400
+                    Height =280
+                    FontSize =9
+                    TabIndex =15
+                    Name ="txtIdPausa"
+                    FontName ="Tahoma"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =10100
+                    Top =6160
+                    Width =3890
+                    Height =380
+                    FontSize =9
+                    TabIndex =16
+                    Name ="cmdIntervalloIndividuali"
+                    Caption ="Intervallo gare individuali"
+                    OnClick ="=PTIntervalloIndividuali()"
+                    FontName ="Tahoma"
+                End
+            End
+        End
+    End
+End

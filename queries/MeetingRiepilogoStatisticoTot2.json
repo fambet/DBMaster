@@ -1,0 +1,122 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingRiepilogoStatisticoTot2"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "NumF": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "NumM": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "PrGrF": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "PrGrU": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      },
+      "Tot": {
+        "ColumnWidth": 450,
+        "Format": {
+          "Type": "dbText",
+          "Value": "0"
+        },
+        "AggregateType": -1
+      },
+      "TotPG": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 35,
+        "top": 54,
+        "right": 1217,
+        "bottom": 517
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1175,
+        "bottom": 263
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 262,
+          "Top": 9,
+          "Right": 358,
+          "Bottom": 123,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 136,
+          "Top": 131,
+          "Right": 232,
+          "Bottom": 245,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 11,
+          "Top": 4,
+          "Right": 107,
+          "Bottom": 118,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "AtletiFemmineTot",
+          "Alias": "",
+          "Left": 466,
+          "Top": 6,
+          "Right": 592,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AtletiMaschiTot",
+          "Alias": "",
+          "Left": 465,
+          "Top": 98,
+          "Right": 596,
+          "Bottom": 182,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryGareUominiTot",
+          "Alias": "",
+          "Left": 626,
+          "Top": 104,
+          "Right": 722,
+          "Bottom": 188,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "qryGareDonneTot",
+          "Alias": "",
+          "Left": 630,
+          "Top": 6,
+          "Right": 726,
+          "Bottom": 90,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

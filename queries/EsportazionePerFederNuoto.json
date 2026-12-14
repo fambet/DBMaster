@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "EsportazionePerFederNuoto"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "NoFormat": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 247,
+        "right": 1246,
+        "bottom": 617
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1161,
+        "bottom": 115
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "EsportazioneCSV",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 224,
+          "Bottom": 92,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

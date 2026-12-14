@@ -1,0 +1,107 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggPrimatoInGareTot"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 540,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 480,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1175,
+        "bottom": 414
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1098,
+        "bottom": 192
+      },
+      "GridLeft": 0,
+      "GridTop": 7,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 590,
+          "Top": 28,
+          "Right": 720,
+          "Bottom": 131,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecordTemp",
+          "Alias": "",
+          "Left": 189,
+          "Top": 12,
+          "Right": 345,
+          "Bottom": 131,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 414,
+          "Top": 9,
+          "Right": 551,
+          "Bottom": 131,
+          "ScrollTop": 30
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 746,
+          "Top": 9,
+          "Right": 842,
+          "Bottom": 127,
+          "ScrollTop": 14
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 893,
+          "Top": 13,
+          "Right": 989,
+          "Bottom": 131,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 162,
+          "Bottom": 124,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

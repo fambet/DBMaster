@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaNumGarePerMediaStagione"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 104,
+        "top": 98,
+        "right": 805,
+        "bottom": 455
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 682,
+        "bottom": 177
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "RisultatiSocietaAppoggio",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 266,
+          "Bottom": 124,
+          "ScrollTop": 10
+        }
+      ]
+    }
+  }
+}

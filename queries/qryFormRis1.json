@@ -1,0 +1,106 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryFormRis1"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "[MeetingIscrizioni].[CentG]": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[MinG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[OreG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[SecG]": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      },
+      "CentG1": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Cent": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Min": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Sec": {
+        "ColumnWidth": 510,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OreG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 148,
+        "top": 62,
+        "right": 1056,
+        "bottom": 661
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 893,
+        "bottom": 419
+      },
+      "GridLeft": 39,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 119,
+          "Top": 8,
+          "Right": 230,
+          "Bottom": 351,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 283,
+          "Top": 21,
+          "Right": 379,
+          "Bottom": 109,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 424,
+          "Top": 8,
+          "Right": 529,
+          "Bottom": 141,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

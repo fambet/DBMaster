@@ -1,0 +1,21 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "TempiRecordMondiali",
+    "Connect": ";DATABASE=rel:TabelleTempiFin.mdb",
+    "SourceTableName": "TempiRecordMondiali",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Gara], [IdVasca], [IdCategoria], [Sesso]",
+    "FieldProperties": {
+      "Id": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 750
+        }
+      }
+    }
+  }
+}

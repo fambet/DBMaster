@@ -1,0 +1,45 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryPrestazioniLimiteRif"
+  },
+  "Items": {
+    "QueryType": 64,
+    "OptionFlag": 16,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1258,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1182,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "qryPrestazioneLimiteTutte",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 237,
+          "Bottom": 79,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

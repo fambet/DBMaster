@@ -1,0 +1,140 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DefaultView =0
+    DateGrouping =1
+    GrpKeepTogether =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =2080
+    DatasheetFontHeight =10
+    ItemSuffix =12
+    Left =4335
+    Top =135
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x0d571b3321e8e440
+    End
+    RecordSource ="qryGareLocalità_report"
+    Caption ="GareLocalità"
+    OnOpen ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextAlign =1
+            TextFontFamily =18
+            FontSize =9
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Rectangle
+            BackStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CheckBox
+            LabelX =230
+            LabelY =-30
+        End
+        Begin BoundObjectFrame
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            OldBorderStyle =0
+            TextFontFamily =18
+            BackStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Times New Roman"
+        End
+        Begin ListBox
+            TextFontFamily =18
+            OldBorderStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontName ="Times New Roman"
+        End
+        Begin ComboBox
+            OldBorderStyle =0
+            TextFontFamily =18
+            BackStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            Width =4536
+            Height =2835
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="IdLocalità"
+        End
+        Begin BreakLevel
+            ControlSource ="GaraNum"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =56
+            Name ="IntestazioneGruppo0"
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =396
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    RunningSum =2
+                    TextAlign =3
+                    TextFontFamily =34
+                    Top =56
+                    Width =285
+                    Height =255
+                    FontSize =9
+                    Name ="Progressivo"
+                    ControlSource ="=1"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =340
+                    Top =56
+                    Width =1740
+                    Height =255
+                    ColumnWidth =2385
+                    FontSize =9
+                    TabIndex =1
+                    Name ="GaraTxt"
+                    ControlSource ="GaraTxt"
+                    FontName ="Arial"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "GareLocalità.cls"

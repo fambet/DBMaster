@@ -1,0 +1,81 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggRecordEUIscrizioniS"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Espr1": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 280,
+        "top": 9,
+        "right": 1242,
+        "bottom": 541
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 352
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 32,
+          "Top": 65,
+          "Right": 128,
+          "Bottom": 228,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 171,
+          "Top": 178,
+          "Right": 267,
+          "Bottom": 326,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 166,
+          "Top": 6,
+          "Right": 262,
+          "Bottom": 139,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "TempiRecordEu",
+          "Alias": "",
+          "Left": 490,
+          "Top": 13,
+          "Right": 631,
+          "Bottom": 191,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

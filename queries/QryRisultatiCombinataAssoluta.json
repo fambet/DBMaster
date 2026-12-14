@@ -1,0 +1,83 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiCombinataAssoluta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 91,
+        "top": 41,
+        "right": 1273,
+        "bottom": 546
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1150,
+        "bottom": 257
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 37,
+          "Top": 12,
+          "Right": 133,
+          "Bottom": 115,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 197,
+          "Top": 28,
+          "Right": 293,
+          "Bottom": 236,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 563,
+          "Top": 145,
+          "Right": 670,
+          "Bottom": 263,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 377,
+          "Top": 13,
+          "Right": 495,
+          "Bottom": 161,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 36,
+          "Top": 135,
+          "Right": 132,
+          "Bottom": 268,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 568,
+          "Top": 6,
+          "Right": 664,
+          "Bottom": 109,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

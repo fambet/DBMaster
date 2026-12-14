@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAccoda"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 59,
+        "right": 1002,
+        "bottom": 383
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2703,
+      "Tables": [
+        {
+          "Name": "TempiRecordImp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 178,
+          "Bottom": 94,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

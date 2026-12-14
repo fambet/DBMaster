@@ -1,0 +1,119 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "Statistica3"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "RitiriDTxt": {
+        "ColumnWidth": 1290,
+        "AggregateType": -1
+      },
+      "RitiriuTxt": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "SqualificheDTxt": {
+        "ColumnWidth": 1530,
+        "Format": {
+          "Type": "dbText",
+          "Value": "0"
+        },
+        "AggregateType": -1
+      },
+      "SqualificheStaffTxt": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      },
+      "SqualificheUTxt": {
+        "ColumnWidth": 1530,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 27,
+        "top": 29,
+        "right": 964,
+        "bottom": 615
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 913,
+        "bottom": 389
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 29,
+          "Top": 81,
+          "Right": 125,
+          "Bottom": 274,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "RitiriDonne",
+          "Alias": "",
+          "Left": 343,
+          "Top": 3,
+          "Right": 477,
+          "Bottom": 89,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "RitiriUomini",
+          "Alias": "",
+          "Left": 341,
+          "Top": 97,
+          "Right": 474,
+          "Bottom": 183,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "SqualificheDonne",
+          "Alias": "",
+          "Left": 345,
+          "Top": 198,
+          "Right": 470,
+          "Bottom": 284,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "SqualificheUomini",
+          "Alias": "",
+          "Left": 343,
+          "Top": 292,
+          "Right": 472,
+          "Bottom": 378,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "SqualificheStaffette",
+          "Alias": "",
+          "Left": 515,
+          "Top": 6,
+          "Right": 650,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ProgrammaGare",
+          "Alias": "",
+          "Left": 161,
+          "Top": 85,
+          "Right": 280,
+          "Bottom": 254,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

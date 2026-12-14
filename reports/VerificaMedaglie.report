@@ -1,0 +1,470 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10650
+    ItemSuffix =57
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x53809f3a9e8be140
+    End
+    RecordSource ="VerificaTotaleMedaglie"
+    OnClose ="[Event Procedure]"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            ControlSource ="Desc"
+        End
+        Begin BreakLevel
+            ControlSource ="GaraNum"
+        End
+        Begin BreakLevel
+            ControlSource ="DescGara"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =1870
+            Name ="IntestazioneReport3"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo186"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo187"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9411
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine188"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="Immagine189"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    Left =1418
+                    Top =795
+                    Width =7770
+                    Height =375
+                    FontSize =12
+                    Name ="Etichetta190"
+                    Caption ="RIEPILOGO MEDAGLIERE"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1417
+                    Top =1246
+                    Width =7770
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo191"
+                    ControlSource ="DescLocalità"
+                End
+            End
+        End
+        Begin PageHeader
+            Height =510
+            Name ="IntestazionePagina0"
+            Begin
+                Begin Label
+                    TextFontFamily =66
+                    Left =113
+                    Top =55
+                    Width =3406
+                    Height =285
+                    Name ="Testo5"
+                    Caption ="GARA"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =3720
+                    Top =60
+                    Width =1665
+                    Height =300
+                    Name ="Testo7"
+                    Caption ="ORO"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5595
+                    Top =60
+                    Width =2235
+                    Height =300
+                    Name ="Testo12"
+                    Caption ="ARGENTO"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =7980
+                    Top =60
+                    Width =2055
+                    Height =300
+                    Name ="Testo17"
+                    Caption ="BRONZO"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Left =113
+                    Width =10294
+                    Name ="Linea42"
+                End
+                Begin Line
+                    Left =113
+                    Top =397
+                    Width =10294
+                    Name ="Linea43"
+                End
+                Begin Line
+                    Left =113
+                    Top =454
+                    Width =10294
+                    Name ="Linea44"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =510
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin TextBox
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =170
+                    Top =56
+                    Width =10380
+                    Height =396
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Desc"
+                    ControlSource ="Desc"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            Height =340
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =170
+                    Width =3406
+                    Height =285
+                    ColumnWidth =1185
+                    Name ="DescGara"
+                    ControlSource ="DescGara"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =3791
+                    Width =1650
+                    Height =285
+                    ColumnWidth =1230
+                    TabIndex =1
+                    Name ="Medaglie Oro"
+                    ControlSource ="Medaglie Oro"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Medaglie_Oro"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5674
+                    Width =2205
+                    Height =285
+                    ColumnWidth =1590
+                    TabIndex =2
+                    Name ="Medaglie Argento"
+                    ControlSource ="Medaglie Argento"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Medaglie_Argento"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =8055
+                    Width =2040
+                    Height =285
+                    ColumnWidth =1515
+                    TabIndex =3
+                    Name ="Medaglie Bronzo"
+                    ControlSource ="Medaglie Bronzo"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Medaglie_Bronzo"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =10091
+                    Width =450
+                    Height =285
+                    TabIndex =4
+                    Name ="GaraNum"
+                    ControlSource ="GaraNum"
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Left =226
+                    Top =340
+                    Width =10294
+                    Name ="Linea56"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            Height =453
+            Name ="PièPaginaGruppo0"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =3791
+                    Top =56
+                    Width =1650
+                    Height =285
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Campo52"
+                    ControlSource ="=Sum([Medaglie Oro])"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =5674
+                    Top =56
+                    Width =2205
+                    Height =285
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="Campo53"
+                    ControlSource ="=Sum([Medaglie Argento])"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =8055
+                    Top =56
+                    Width =2040
+                    Height =285
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="Campo54"
+                    ControlSource ="=Sum([Medaglie Bronzo])"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    TextFontFamily =66
+                    BackStyle =0
+                    Left =170
+                    Top =56
+                    Width =3405
+                    Height =285
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =12632256
+                    Name ="Campo55"
+                    ControlSource ="=\"Medaglie \" & [Desc]"
+                    FontName ="Comic Sans MS"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièPaginaPagina2"
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            Height =568
+            Name ="PièPaginaReport4"
+            Begin
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =3791
+                    Top =283
+                    Width =1650
+                    Height =285
+                    ColumnWidth =1230
+                    FontWeight =700
+                    Name ="Totale generale_Medaglie Oro"
+                    ControlSource ="=Sum([Medaglie Oro])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_Meda"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =5674
+                    Top =283
+                    Width =2205
+                    Height =285
+                    ColumnWidth =1590
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Totale generale_Medaglie Argento"
+                    ControlSource ="=Sum([Medaglie Argento])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_Med1"
+                End
+                Begin TextBox
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =8055
+                    Top =283
+                    Width =2040
+                    Height =285
+                    ColumnWidth =1515
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Totale generale_Medaglie Bronzo"
+                    ControlSource ="=Sum([Medaglie Bronzo])"
+                    FontName ="Comic Sans MS"
+                    EventProcPrefix ="Totale_generale_Med2"
+                End
+                Begin TextBox
+                    TextFontFamily =66
+                    Left =170
+                    Top =283
+                    Width =3405
+                    Height =285
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="Campo30"
+                    ControlSource ="=\"TOTALE MEDAGLIE\""
+                    FontName ="Comic Sans MS"
+                End
+                Begin Line
+                    Left =3791
+                    Top =113
+                    Width =1650
+                    Name ="Linea45"
+                End
+                Begin Line
+                    Left =3791
+                    Top =170
+                    Width =1650
+                    Name ="Linea46"
+                End
+                Begin Line
+                    Left =5674
+                    Top =113
+                    Width =2205
+                    Name ="Linea47"
+                End
+                Begin Line
+                    Left =5674
+                    Top =170
+                    Width =2205
+                    Name ="Linea48"
+                End
+                Begin Line
+                    Left =8055
+                    Top =113
+                    Width =2040
+                    Name ="Linea49"
+                End
+                Begin Line
+                    Left =8055
+                    Top =170
+                    Width =2040
+                    Name ="Linea50"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "VerificaMedaglie.cls"

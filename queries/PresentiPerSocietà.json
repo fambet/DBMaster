@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "PresentiPerSocietà"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 87,
+        "top": 137,
+        "right": 803,
+        "bottom": 443
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 709,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryRisultati",
+          "Alias": "",
+          "Left": 121,
+          "Top": 4,
+          "Right": 217,
+          "Bottom": 103,
+          "ScrollTop": 15
+        }
+      ]
+    }
+  }
+}

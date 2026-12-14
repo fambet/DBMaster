@@ -1,0 +1,193 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaPrimatiStaffettePerLocalità"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 4620,
+        "AggregateType": -1
+      },
+      "Categoria": {
+        "ColumnWidth": 1305,
+        "AggregateType": -1
+      },
+      "Categorie.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "CentG1": {
+        "ColumnWidth": 840,
+        "AggregateType": -1
+      },
+      "DescPrimatoTxt": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdVasca": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "MeetingStaffette.Sesso": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "MinG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "MinPrec": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OreG1": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "OrePrec": {
+        "ColumnWidth": 930,
+        "AggregateType": -1
+      },
+      "SecG1": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "SecPrec": {
+        "ColumnWidth": 765,
+        "AggregateType": -1
+      },
+      "Sesso": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "SessoGara": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "SessoTxt": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 3840,
+        "AggregateType": -1
+      },
+      "TempoGaraTxt": {
+        "ColumnWidth": 1575,
+        "AggregateType": -1
+      },
+      "TipoPrimati.IdPrimato": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 41,
+        "top": 26,
+        "right": 1237,
+        "bottom": 564
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1181,
+        "bottom": 358
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 21,
+          "Top": 6,
+          "Right": 117,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 22,
+          "Top": 118,
+          "Right": 153,
+          "Bottom": 206,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 783,
+          "Top": 7,
+          "Right": 901,
+          "Bottom": 185,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 779,
+          "Top": 236,
+          "Right": 902,
+          "Bottom": 324,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 551,
+          "Top": 12,
+          "Right": 673,
+          "Bottom": 115,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 21,
+          "Top": 225,
+          "Right": 117,
+          "Bottom": 313,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 263,
+          "Top": 12,
+          "Right": 399,
+          "Bottom": 295,
+          "ScrollTop": 31
+        },
+        {
+          "Name": "MeetingStaffette_rido",
+          "Alias": "",
+          "Left": 551,
+          "Top": 153,
+          "Right": 696,
+          "Bottom": 316,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

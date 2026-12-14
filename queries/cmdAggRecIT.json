@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggRecIT"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 106,
+        "top": 100,
+        "right": 1344,
+        "bottom": 468
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1223,
+        "bottom": 187
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 201,
+          "Top": 12,
+          "Right": 297,
+          "Bottom": 131,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 43,
+          "Top": 13,
+          "Right": 139,
+          "Bottom": 132,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaRisultati",
+          "Alias": "",
+          "Left": 387,
+          "Top": 12,
+          "Right": 509,
+          "Bottom": 86,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

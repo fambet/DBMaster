@@ -1,0 +1,198 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingStaffetteRisultatiF"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "Columns": {
+      "GaraTxtRisultati": {
+        "ColumnWidth": 3750,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 31,
+        "top": 31,
+        "right": 976,
+        "bottom": 498
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 938,
+        "bottom": 306
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 17,
+          "Top": 12,
+          "Right": 113,
+          "Bottom": 81,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 564,
+          "Top": 202,
+          "Right": 660,
+          "Bottom": 271,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 134,
+          "Top": 7,
+          "Right": 246,
+          "Bottom": 106,
+          "ScrollTop": 11
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 167,
+          "Top": 122,
+          "Right": 263,
+          "Bottom": 221,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 17,
+          "Top": 92,
+          "Right": 113,
+          "Bottom": 161,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 559,
+          "Top": 115,
+          "Right": 655,
+          "Bottom": 184,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 288,
+          "Top": 77,
+          "Right": 384,
+          "Bottom": 206,
+          "ScrollTop": 3
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 14,
+          "Top": 190,
+          "Right": 110,
+          "Bottom": 274,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 561,
+          "Top": 4,
+          "Right": 657,
+          "Bottom": 103,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 959,
+          "Top": 127,
+          "Right": 1063,
+          "Bottom": 226,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 682,
+          "Top": 118,
+          "Right": 792,
+          "Bottom": 217,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 929,
+          "Top": 5,
+          "Right": 1039,
+          "Bottom": 104,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 675,
+          "Top": 4,
+          "Right": 771,
+          "Bottom": 103,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 402,
+          "Top": 4,
+          "Right": 527,
+          "Bottom": 253,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 806,
+          "Top": 10,
+          "Right": 902,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_1",
+          "Alias": "",
+          "Left": 1071,
+          "Top": 7,
+          "Right": 1167,
+          "Bottom": 106,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_2",
+          "Alias": "",
+          "Left": 822,
+          "Top": 123,
+          "Right": 918,
+          "Bottom": 222,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie_3",
+          "Alias": "",
+          "Left": 1089,
+          "Top": 128,
+          "Right": 1185,
+          "Bottom": 227,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

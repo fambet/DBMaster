@@ -1,0 +1,103 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCreaTabellaPunteggiValidiLimiteTot"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "LimiteClassifica": {
+        "ColumnWidth": 1545,
+        "AggregateType": -1
+      },
+      "LimitePosizione": {
+        "ColumnWidth": 1560,
+        "AggregateType": -1
+      },
+      "NumPartecipanti": {
+        "ColumnWidth": 1620,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 68,
+        "right": 1258,
+        "bottom": 562
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 314
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 315,
+          "Top": 4,
+          "Right": 411,
+          "Bottom": 107,
+          "ScrollTop": 25
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 495,
+          "Top": 150,
+          "Right": 591,
+          "Bottom": 253,
+          "ScrollTop": 9
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 669,
+          "Top": 4,
+          "Right": 765,
+          "Bottom": 107,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 498,
+          "Top": 4,
+          "Right": 594,
+          "Bottom": 107,
+          "ScrollTop": 15
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 647,
+          "Top": 153,
+          "Right": 835,
+          "Bottom": 256,
+          "ScrollTop": 62
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 169,
+          "Top": 162,
+          "Right": 265,
+          "Bottom": 265,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

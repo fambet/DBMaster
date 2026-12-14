@@ -1,0 +1,8 @@
+﻿INSERT INTO TempiProgressiviCronologicoBatterie
+SELECT
+  TempiProgressiviCronologicoBatterieTemp.*
+FROM
+  TempiProgressiviCronologicoBatterieTemp
+ORDER BY
+  TempiProgressiviCronologicoBatterieTemp.Turno,
+  TempiProgressiviCronologicoBatterieTemp.SerieCrono;

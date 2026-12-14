@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryNumRicevutaTempMin"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 25,
+        "top": 118,
+        "right": 892,
+        "bottom": 440
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 852,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "NumRicevutaTemp",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 227,
+          "Bottom": 107,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

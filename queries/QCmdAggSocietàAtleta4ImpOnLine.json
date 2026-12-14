@@ -1,0 +1,67 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggSocietàAtleta4ImpOnLine"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "MeetingAtleti.CodSocietà": {
+        "ColumnWidth": 2070,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 74,
+        "top": 128,
+        "right": 948,
+        "bottom": 554
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 859,
+        "bottom": 246
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 343,
+          "Top": 8,
+          "Right": 547,
+          "Bottom": 171,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 585,
+          "Top": 6,
+          "Right": 721,
+          "Bottom": 169,
+          "ScrollTop": 15
+        }
+      ]
+    }
+  }
+}

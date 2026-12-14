@@ -1,0 +1,70 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QGareLocalità2"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "DescGara": {
+        "ColumnWidth": 2415,
+        "AggregateType": -1
+      },
+      "Distanze.Staffetta": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "GaraTxt": {
+        "ColumnWidth": 2415,
+        "AggregateType": -1
+      },
+      "GareLocalità.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "Mistaffetta": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 142,
+        "top": 79,
+        "right": 1170,
+        "bottom": 520
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 996,
+        "bottom": 246
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 44,
+          "Top": 4,
+          "Right": 140,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 273,
+          "Top": 17,
+          "Right": 381,
+          "Bottom": 178,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

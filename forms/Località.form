@@ -1,0 +1,1292 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    Cycle =1
+    GridX =5
+    GridY =5
+    Width =10770
+    ItemSuffix =257
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x8ae18719f02de240
+    End
+    RecordSource ="Località"
+    Caption ="Gestione Dati Località"
+    OnCurrent ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =805
+            Height =300
+            LabelX =-1701
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin Tab
+            Width =5100
+            Height =3420
+        End
+        Begin Page
+            Width =1701
+            Height =1701
+        End
+        Begin FormHeader
+            Height =1133
+            BackColor =8421504
+            Name ="IntestazioneScheda0"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =150
+                    Width =6300
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Inserimento dati Località di svolgimento gare"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =120
+                    Width =6300
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Inserimento dati Località di svolgimento gare"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =9865
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Pulsante32"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =8957
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Cancella"
+                    Caption ="Pulsante76"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadad0000000dadaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adadda00000000000adaad0fffffffff0daddad000000000dada ,
+                        0xadadad000dadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =233
+                    Top =680
+                    Width =2250
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="Testo80"
+                    Caption ="Cerca Località"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    OverlapFlags =85
+                    TextAlign =1
+                    ColumnCount =2
+                    ListWidth =1440
+                    Left =2607
+                    Top =680
+                    Width =3760
+                    ColumnOrder =0
+                    FontSize =9
+                    TabIndex =2
+                    BackColor =12632256
+                    Name ="CercaLocalità"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Località].[IdLocalità], [Località] & \"_\" & Format([DataManifestazione]"
+                        ",\"dd_mm_yy\") AS LocalitàTxt FROM Località ORDER BY [Località].[DataManifestazi"
+                        "one]; "
+                    ColumnWidths ="0;1440"
+                    OnClick ="[Event Procedure]"
+                    Format =">"
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =7256
+            BackColor =9868950
+            Name ="Detail0"
+            Begin
+                Begin Tab
+                    OverlapFlags =85
+                    Top =120
+                    Width =10800
+                    Height =7080
+                    FontSize =9
+                    FontWeight =600
+                    TabIndex =2
+                    TabFixedHeight =397
+                    Name ="TabCtl0"
+                    FontName ="Comic Sans MS"
+                    OnChange ="[Event Procedure]"
+                    Begin
+                        Begin Page
+                            OverlapFlags =87
+                            Left =113
+                            Top =645
+                            Width =10522
+                            Height =6390
+                            Name ="Dati Generali"
+                            EventProcPrefix ="Dati_Generali"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =221
+                                    Top =1133
+                                    Width =9870
+                                    Height =5895
+                                    Name ="LocalitàDatiG"
+                                    SourceObject ="Form.LocalitàDatiG"
+                                    LinkChildFields ="IdLocalità;IdLocalità"
+                                    LinkMasterFields ="IdLocalità;IdLocalità"
+                                End
+                                Begin TextBox
+                                    Visible = NotDefault
+                                    OverlapFlags =223
+                                    Left =113
+                                    Top =1360
+                                    Width =681
+                                    TabIndex =1
+                                    Name ="IdVasca"
+                                    ControlSource ="IdVasca"
+                                End
+                                Begin TextBox
+                                    Visible = NotDefault
+                                    OverlapFlags =223
+                                    Left =113
+                                    Top =1700
+                                    Width =696
+                                    TabIndex =2
+                                    Name ="TipoCampionato"
+                                    ControlSource ="TipoCampionato"
+                                End
+                                Begin TextBox
+                                    Visible = NotDefault
+                                    OverlapFlags =223
+                                    Left =113
+                                    Top =2154
+                                    Width =696
+                                    TabIndex =3
+                                    Name ="Comitato"
+                                    ControlSource ="Comitato"
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10500
+                            Height =6390
+                            Name ="Turni Gare"
+                            EventProcPrefix ="Turni_Gare"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =223
+                                    Top =1247
+                                    Width =10320
+                                    Height =4200
+                                    Name ="LocalitàTurni"
+                                    SourceObject ="Form.LocalitàTurni"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10500
+                            Height =6390
+                            Name ="Programma gare"
+                            EventProcPrefix ="Programma_gare"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =225
+                                    Top =1133
+                                    Width =10095
+                                    Height =5790
+                                    Name ="LocalitàGare"
+                                    SourceObject ="Form.LocalitàGare"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10500
+                            Height =6390
+                            Name ="Punti Master"
+                            EventProcPrefix ="Punti_Master"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    Left =256
+                                    Top =1703
+                                    Width =3060
+                                    Height =3180
+                                    Name ="LocalitàPuntiGara"
+                                    SourceObject ="Form.LocalitàPuntiGara"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                    OnEnter ="[Event Procedure]"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =226
+                                    Top =1247
+                                    Width =3120
+                                    Height =345
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta130"
+                                    Caption ="Punteggio Gare"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    Left =3665
+                                    Top =1703
+                                    Width =3060
+                                    Height =3180
+                                    TabIndex =1
+                                    Name ="LocalitàPuntiStaffette"
+                                    SourceObject ="Form.LocalitàPuntiStaffette"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =3628
+                                    Top =1247
+                                    Width =3120
+                                    Height =345
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta135"
+                                    Caption ="Punteggio Staffette"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6917
+                                    Top =1247
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta148"
+                                    Caption ="Punt. Minimo Gare"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6917
+                                    Top =1814
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta149"
+                                    Caption ="Punt. Minimo Staff"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9086
+                                    Top =1266
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =2
+                                    Name ="PunteggioMinimoGare"
+                                    ControlSource ="PunteggioMinimoGare"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9113
+                                    Top =1833
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =3
+                                    Name ="PunteggioMinimoStaffette"
+                                    ControlSource ="PunteggioMinimoStaffette"
+                                    ValidationRule ="Is Not Null"
+                                    DefaultValue ="0"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9086
+                                    Top =2400
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =4
+                                    Name ="ValoreCoefficiente"
+                                    ControlSource ="ValoreCoefficiente"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =340
+                                    Top =5218
+                                    Width =2115
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta178"
+                                    Caption ="Descriz. Classifica"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9086
+                                    Top =2967
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =5
+                                    Name ="DivisoreCoefficiente"
+                                    ControlSource ="DivisoreCoefficiente"
+                                    OnKeyDown ="[Event Procedure]"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =345
+                                    Top =5790
+                                    Width =2130
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta180"
+                                    Caption ="Desc.Class. P.Tab."
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6916
+                                    Top =2952
+                                    Width =2085
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta231"
+                                    Caption ="Coeffic. Num. Atleti"
+                                End
+                                Begin TextBox
+                                    DecimalPlaces =0
+                                    SpecialEffect =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    TextFontFamily =66
+                                    Left =2606
+                                    Top =5215
+                                    Width =7380
+                                    Height =360
+                                    FontSize =12
+                                    FontWeight =700
+                                    TabIndex =6
+                                    BackColor =12632256
+                                    Name ="DescClassificaPunti"
+                                    ControlSource ="DescClassificaPunti"
+                                    Format =">"
+                                    DefaultValue ="\"A Punti\""
+                                    FontName ="Comic Sans MS"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6917
+                                    Top =2381
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta233"
+                                    Caption ="Coefficiente Punti"
+                                End
+                                Begin TextBox
+                                    DecimalPlaces =0
+                                    SpecialEffect =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    TextFontFamily =66
+                                    Left =2606
+                                    Top =5782
+                                    Width =7380
+                                    Height =360
+                                    FontSize =12
+                                    FontWeight =700
+                                    TabIndex =7
+                                    BackColor =12632256
+                                    Name ="DescClassificaPuntiTabellari"
+                                    ControlSource ="DescClassificaPuntiTabellari"
+                                    Format =">"
+                                    DefaultValue ="\"Punteggio Tabellare\""
+                                    FontName ="Comic Sans MS"
+                                End
+                                Begin CheckBox
+                                    OverlapFlags =247
+                                    Left =7143
+                                    Top =3771
+                                    TabIndex =8
+                                    Name ="CLSocietaWeb"
+                                    ControlSource ="ClSocietaWeb"
+                                    AfterUpdate ="[Event Procedure]"
+                                    Begin
+                                        Begin Label
+                                            SpecialEffect =4
+                                            BackStyle =1
+                                            OldBorderStyle =1
+                                            BorderWidth =3
+                                            OverlapFlags =247
+                                            TextAlign =1
+                                            Left =7373
+                                            Top =3741
+                                            Width =1935
+                                            Height =330
+                                            FontSize =10
+                                            FontWeight =700
+                                            BackColor =9868950
+                                            ForeColor =16777215
+                                            Name ="lblCLSocietaWeb"
+                                            Caption ="Cl.Societa su web"
+                                        End
+                                    End
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10500
+                            Height =6390
+                            Name ="Punti Agon."
+                            EventProcPrefix ="Punti_Agon_"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    Left =256
+                                    Top =1703
+                                    Width =3060
+                                    Height =3180
+                                    Name ="LocalitàPuntiGara2"
+                                    SourceObject ="Form.LocalitàPuntiGara2"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =226
+                                    Top =1247
+                                    Width =3120
+                                    Height =345
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta182"
+                                    Caption ="Punteggio Gare"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    Left =3665
+                                    Top =1703
+                                    Width =3060
+                                    Height =3180
+                                    TabIndex =1
+                                    Name ="LocalitàPuntiStaffette2"
+                                    SourceObject ="Form.LocalitàPuntiStaffette2"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =3628
+                                    Top =1247
+                                    Width =3120
+                                    Height =345
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta184"
+                                    Caption ="Punteggio Staffette"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9085
+                                    Top =1266
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =2
+                                    Name ="PunteggioMinimoGare2"
+                                    ControlSource ="PunteggioMinimoGare2"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =340
+                                    Top =5332
+                                    Width =2115
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta230"
+                                    Caption ="Descriz. Classifica"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6916
+                                    Top =1247
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta235"
+                                    Caption ="Punt. Minimo Gare"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6916
+                                    Top =1814
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta236"
+                                    Caption ="Punt. Minimo Staff"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9112
+                                    Top =1833
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =3
+                                    Name ="PunteggioMinimoStaffette2"
+                                    ControlSource ="PunteggioMinimoStaffette2"
+                                    ValidationRule ="Is Not Null"
+                                    DefaultValue ="0"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9085
+                                    Top =2400
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =4
+                                    Name ="ValoreCoefficiente2"
+                                    ControlSource ="ValoreCoefficiente2"
+                                    DefaultValue ="0"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6915
+                                    Top =2955
+                                    Width =2085
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta239"
+                                    Caption ="Coeffic. Num. Atleti"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =9085
+                                    Top =2967
+                                    Width =907
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =5
+                                    Name ="DivisoreCoefficiente2"
+                                    ControlSource ="DivisoreCoefficiente2"
+                                    OnKeyDown ="[Event Procedure]"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =6916
+                                    Top =2381
+                                    Width =2055
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta241"
+                                    Caption ="Coefficiente Punti"
+                                End
+                                Begin TextBox
+                                    DecimalPlaces =0
+                                    SpecialEffect =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    TextFontFamily =66
+                                    Left =2606
+                                    Top =5329
+                                    Width =7380
+                                    Height =360
+                                    FontSize =12
+                                    FontWeight =700
+                                    TabIndex =6
+                                    BackColor =12632256
+                                    Name ="DescClassificaPunti2"
+                                    ControlSource ="DescClassificaPunti2"
+                                    Format =">"
+                                    DefaultValue ="\"AGONISTI\""
+                                    FontName ="Comic Sans MS"
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10500
+                            Height =6390
+                            Name ="Quote Iscriz."
+                            EventProcPrefix ="Quote_Iscriz_"
+                            Begin
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =1133
+                                    Top =1591
+                                    Width =2835
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta151"
+                                    Caption ="Importi per Gara"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =4863
+                                    Top =1587
+                                    Width =2865
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta153"
+                                    Caption ="Importi per Staffetta"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =2381
+                                    Top =5442
+                                    Width =2490
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta154"
+                                    Caption ="Quote Iscrizioni Fisse"
+                                End
+                                Begin ComboBox
+                                    RowSourceTypeInt =1
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextFontFamily =34
+                                    Left =4989
+                                    Top =5442
+                                    Width =910
+                                    Height =330
+                                    FontSize =10
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="QuoteIscrizioniFisse"
+                                    ControlSource ="QuoteIscrizioniFisse"
+                                    RowSourceType ="Value List"
+                                    RowSource ="Sì;No"
+                                    FontName ="MS Sans Serif"
+                                    OnKeyDown ="[Event Procedure]"
+                                    Format ="Yes/No"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =1133
+                                    Top =2154
+                                    Width =2835
+                                    Height =2835
+                                    Name ="QuotePerGara"
+                                    SourceObject ="Form.QuotePerGara"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                    OnEnter ="[Event Procedure]"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =4875
+                                    Top =2154
+                                    Width =2835
+                                    Height =2835
+                                    Name ="QuotePerStaffetta"
+                                    SourceObject ="Form.QuotePerStaffetta"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                    OnEnter ="[Event Procedure]"
+                                End
+                            End
+                        End
+                        Begin Page
+                            OverlapFlags =247
+                            Left =135
+                            Top =645
+                            Width =10507
+                            Height =6390
+                            Name ="Combinata"
+                            Begin
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =453
+                                    Top =1133
+                                    Width =8055
+                                    Height =1470
+                                    Name ="DescIdCombinata"
+                                    SourceObject ="Form.DescIdCombinata"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =5556
+                                    Top =2834
+                                    Width =3090
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta164"
+                                    Caption ="Punteggio Combinata"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =5556
+                                    Top =6463
+                                    Width =2310
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta165"
+                                    Caption ="P. Minimo Combinata"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    Left =453
+                                    Top =3282
+                                    Width =4425
+                                    Height =3075
+                                    TabIndex =1
+                                    Name ="CombinataDef"
+                                    SourceObject ="Form.CombinataDef"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Subform
+                                    OverlapFlags =247
+                                    SpecialEffect =4
+                                    BorderWidth =3
+                                    Left =5556
+                                    Top =3282
+                                    Width =3060
+                                    Height =3075
+                                    TabIndex =2
+                                    Name ="LocalitàPuntiCombinata"
+                                    SourceObject ="Form.LocalitàPuntiCombinata"
+                                    LinkChildFields ="IdLocalità"
+                                    LinkMasterFields ="IdLocalità"
+                                End
+                                Begin Label
+                                    SpecialEffect =4
+                                    BackStyle =1
+                                    OldBorderStyle =1
+                                    BorderWidth =3
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =453
+                                    Top =2834
+                                    Width =4425
+                                    Height =330
+                                    FontSize =10
+                                    FontWeight =700
+                                    BackColor =9868950
+                                    ForeColor =16777215
+                                    Name ="Etichetta168"
+                                    Caption ="Definizione Combinata"
+                                End
+                                Begin TextBox
+                                    SpecialEffect =1
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    Left =7916
+                                    Top =6488
+                                    Width =712
+                                    Height =300
+                                    FontSize =10
+                                    FontWeight =700
+                                    TabIndex =3
+                                    Name ="PunteggioMinimoCombinata"
+                                    ControlSource ="PunteggioMinimoCombinata"
+                                    OnKeyDown ="[Event Procedure]"
+                                End
+                                Begin CommandButton
+                                    TabStop = NotDefault
+                                    OverlapFlags =247
+                                    Left =453
+                                    Top =6462
+                                    Width =2382
+                                    Height =341
+                                    TabIndex =4
+                                    Name ="AiutoGruppi"
+                                    Caption ="Cosa Sono i Gruppi?"
+                                    OnClick ="[Event Procedure]"
+                                End
+                                Begin CommandButton
+                                    TabStop = NotDefault
+                                    OverlapFlags =247
+                                    Left =2947
+                                    Top =6462
+                                    Width =2044
+                                    Height =341
+                                    TabIndex =5
+                                    Name ="CopiaPuntiGara"
+                                    Caption ="Copia P.ti gara"
+                                    OnClick ="[Event Procedure]"
+                                End
+                                Begin CheckBox
+                                    OverlapFlags =247
+                                    Left =9524
+                                    Top =1587
+                                    TabIndex =6
+                                    Name ="PuntiCombinataComePunti"
+                                    ControlSource ="PuntiCombinataComePunti"
+                                    DefaultValue ="True"
+                                    Begin
+                                        Begin Label
+                                            SpecialEffect =4
+                                            BackStyle =1
+                                            OldBorderStyle =1
+                                            BorderWidth =3
+                                            OverlapFlags =247
+                                            TextAlign =1
+                                            Left =8610
+                                            Top =1140
+                                            Width =2025
+                                            Height =330
+                                            FontSize =10
+                                            FontWeight =700
+                                            BackColor =9868950
+                                            ForeColor =16777215
+                                            Name ="Etichetta243"
+                                            Caption ="Punti come gare"
+                                        End
+                                    End
+                                End
+                                Begin TextBox
+                                    Visible = NotDefault
+                                    OverlapFlags =247
+                                    TextAlign =2
+                                    IMESentenceMode =3
+                                    Left =9070
+                                    Top =3288
+                                    Width =1134
+                                    Height =345
+                                    FontSize =12
+                                    FontWeight =600
+                                    TabIndex =7
+                                    Name ="PenalitaSqualifica"
+                                    ControlSource ="PenalitaSqualifica"
+                                    Begin
+                                        Begin Label
+                                            Visible = NotDefault
+                                            SpecialEffect =4
+                                            BackStyle =1
+                                            OldBorderStyle =1
+                                            BorderWidth =3
+                                            OverlapFlags =247
+                                            TextAlign =1
+                                            Left =8730
+                                            Top =2834
+                                            Width =1905
+                                            Height =330
+                                            FontSize =10
+                                            FontWeight =700
+                                            BackColor =9868950
+                                            ForeColor =16777215
+                                            Name ="lblPenalitaSqualifica"
+                                            Caption ="Penalità Squalif."
+                                        End
+                                    End
+                                End
+                                Begin CheckBox
+                                    OverlapFlags =247
+                                    Left =9524
+                                    Top =2487
+                                    TabIndex =8
+                                    Name ="SqualificaCombinata"
+                                    ControlSource ="SqualificaCombinata"
+                                    AfterUpdate ="[Event Procedure]"
+                                    DefaultValue ="False"
+                                    Begin
+                                        Begin Label
+                                            SpecialEffect =4
+                                            BackStyle =1
+                                            OldBorderStyle =1
+                                            BorderWidth =3
+                                            OverlapFlags =247
+                                            TextAlign =1
+                                            Left =8617
+                                            Top =2040
+                                            Width =2025
+                                            Height =330
+                                            FontSize =10
+                                            FontWeight =700
+                                            BackColor =9868950
+                                            ForeColor =16777215
+                                            Name ="lblValiditaSqualifica"
+                                            Caption ="Validità Squalifica"
+                                        End
+                                    End
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    BorderWidth =3
+                    OverlapFlags =255
+                    TextAlign =2
+                    TextFontFamily =66
+                    Left =226
+                    Top =680
+                    Width =10095
+                    Height =360
+                    ColumnWidth =1530
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Località"
+                    ControlSource ="Località"
+                    Format =">"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Comic Sans MS"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3175
+                    Top =680
+                    Width =450
+                    Height =285
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =12632256
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =10130742
+            Name ="PièPaginaScheda1"
+        End
+    End
+End
+CodeBehindForm
+' See "Località.cls"

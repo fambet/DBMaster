@@ -1,0 +1,224 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultati_maschera"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "[MeetingIscrizioni].[CentG]": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[MinG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[OreG]": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "[MeetingIscrizioni].[SecG]": {
+        "ColumnWidth": 660,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 4620,
+        "AggregateType": -1
+      },
+      "Località.IdLocalità": {
+        "ColumnWidth": 1230,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 1830,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Cent": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Min": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Sec": {
+        "ColumnWidth": 510,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -31,
+        "top": 19,
+        "right": 942,
+        "bottom": 616
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 941,
+        "bottom": 402
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Vasca",
+          "Alias": "",
+          "Left": 769,
+          "Top": 177,
+          "Right": 866,
+          "Bottom": 263,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 8,
+          "Top": 92,
+          "Right": 104,
+          "Bottom": 178,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 776,
+          "Top": 276,
+          "Right": 872,
+          "Bottom": 362,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 515,
+          "Top": 236,
+          "Right": 652,
+          "Bottom": 322,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 361,
+          "Top": 231,
+          "Right": 457,
+          "Bottom": 317,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 123,
+          "Top": 16,
+          "Right": 265,
+          "Bottom": 207,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 361,
+          "Top": 138,
+          "Right": 457,
+          "Bottom": 224,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 491,
+          "Top": 123,
+          "Right": 587,
+          "Bottom": 209,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 762,
+          "Top": 97,
+          "Right": 858,
+          "Bottom": 183,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 322,
+          "Top": 21,
+          "Right": 418,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DefGruppiPerLocalità",
+          "Alias": "",
+          "Left": 764,
+          "Top": 4,
+          "Right": 860,
+          "Bottom": 90,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescrizioneValidità",
+          "Alias": "",
+          "Left": 616,
+          "Top": 10,
+          "Right": 712,
+          "Bottom": 96,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 628,
+          "Top": 111,
+          "Right": 724,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 463,
+          "Top": 8,
+          "Right": 579,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TipoPrimati",
+          "Alias": "",
+          "Left": 220,
+          "Top": 251,
+          "Right": 316,
+          "Bottom": 337,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 114,
+          "Top": 244,
+          "Right": 210,
+          "Bottom": 330,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso_1",
+          "Alias": "",
+          "Left": 360,
+          "Top": 292,
+          "Right": 456,
+          "Bottom": 378,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

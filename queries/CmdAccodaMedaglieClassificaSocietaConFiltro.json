@@ -1,0 +1,58 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdAccodaMedaglieClassificaSocietaConFiltro"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Argento": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "Bronzo": {
+        "ColumnWidth": 795,
+        "AggregateType": -1
+      },
+      "Oro": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 154,
+        "top": 98,
+        "right": 1197,
+        "bottom": 496
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1028,
+        "bottom": 218
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "ClassificaSocietaTemp",
+          "Alias": "",
+          "Left": 439,
+          "Top": 6,
+          "Right": 619,
+          "Bottom": 154,
+          "ScrollTop": 2
+        }
+      ]
+    }
+  }
+}

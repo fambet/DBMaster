@@ -1,0 +1,49 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CompilaSqualificheStaffette"
+  },
+  "Items": {
+    "QueryType": 80,
+    "OptionFlag": 8,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 189,
+        "top": 81,
+        "right": 959,
+        "bottom": 437
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 755,
+        "bottom": 151
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 222,
+          "Top": 6,
+          "Right": 356,
+          "Bottom": 124,
+          "ScrollTop": 12
+        }
+      ]
+    }
+  }
+}

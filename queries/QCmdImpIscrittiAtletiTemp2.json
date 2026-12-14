@@ -1,0 +1,81 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdImpIscrittiAtletiTemp2"
+  },
+  "Items": {
+    "QueryType": 64,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "IdLocalità": {
+        "ColumnWidth": 2985,
+        "AggregateType": -1
+      },
+      "ImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2985,
+        "AggregateType": -1
+      },
+      "QryImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2985,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 205,
+        "top": 158,
+        "right": 1116,
+        "bottom": 482
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 896,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 78,
+          "Top": 4,
+          "Right": 174,
+          "Bottom": 92,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 246,
+          "Top": 5,
+          "Right": 371,
+          "Bottom": 93,
+          "ScrollTop": 28
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 409,
+          "Top": 6,
+          "Right": 505,
+          "Bottom": 94,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

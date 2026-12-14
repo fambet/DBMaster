@@ -1,0 +1,488 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowFilters = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =7313
+    DatasheetFontHeight =10
+    ItemSuffix =22
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x2f4ccdc8d768e240
+    End
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin FormHeader
+            Height =793
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =86
+                    Top =86
+                    Width =3090
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Classifica Individuale"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =60
+                    Top =60
+                    Width =3090
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Classifica Individuale"
+                    FontName ="MS Sans Serif"
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3231
+                    Top =113
+                    Width =1077
+                    Height =572
+                    FontWeight =700
+                    Name ="Comando0"
+                    Caption ="Modifica Classifica"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4422
+                    Top =113
+                    Width =972
+                    Height =576
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="ClassificaSintesi"
+                    Caption ="Classifica Categoria"
+                    OnClick ="[Event Procedure]"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6633
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =2
+                    Name ="Esci"
+                    Caption ="Comando11"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =5555
+                    Top =113
+                    Width =972
+                    Height =576
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="ClassificaDettaglio"
+                    Caption ="Classifica Assoluta"
+                    OnClick ="[Event Procedure]"
+                End
+            End
+        End
+        Begin Section
+            Height =2834
+            BackColor =8421376
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =510
+                    Top =680
+                    Width =3064
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="TipoCampionato"
+                    RowSourceType ="Table/Query"
+                    RowSource ="TipoCampionato"
+                    ColumnWidths ="0;1701"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =510
+                    Top =283
+                    Width =3090
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo9"
+                    Caption ="Tipo Campionato"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3778
+                    Top =287
+                    Width =3120
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta3"
+                    Caption ="Stagione (aaaa)"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3798
+                    Top =680
+                    Width =3120
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="Stagione"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1322
+                    Top =1528
+                    Width =1770
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="InClassifica"
+                    DefaultValue ="5"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1322
+                    Top =1133
+                    Width =1770
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta7"
+                    Caption ="Atleti in Classifica"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2777
+                    Top =56
+                    Width =690
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="UltimaData"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5896
+                    Top =56
+                    Width =1305
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    BackColor =16776960
+                    Name ="UltimaManifestazione"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3798
+                    Top =56
+                    Width =690
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =16776960
+                    Name ="AggiornaClassifica"
+                    DefaultValue ="=True"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4441
+                    Top =1528
+                    Width =1770
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =6
+                    BackColor =16776960
+                    Name ="NumGare"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="5"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4441
+                    Top =1140
+                    Width =1770
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta16"
+                    Caption ="Gare Diverse"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6406
+                    Top =1077
+                    Width =690
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =7
+                    BackColor =16776960
+                    Name ="Assoluta"
+                    DefaultValue ="0"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1322
+                    Top =2383
+                    Width =1770
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =8
+                    BackColor =16776960
+                    Name ="FiltroNumGare"
+                    DefaultValue ="5"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1322
+                    Top =1984
+                    Width =1770
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta19"
+                    Caption ="Numero Gare"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4422
+                    Top =2383
+                    Width =1770
+                    Height =285
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =9
+                    BackColor =16776960
+                    Name ="NumGareObbligatorie"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3630
+                    Top =1980
+                    Width =3360
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta21"
+                    Caption ="Prove  obbligatorie (classifica assoluta)"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificheStagionali.cls"

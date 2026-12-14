@@ -1,0 +1,55 @@
+﻿{
+  "Info": {
+    "Class": "clsDbImexSpec",
+    "Description": "Import/Export Specification from MSysIMEXSpecs"
+  },
+  "Items": {
+    "SpecID": 2,
+    "DateDelim": "/",
+    "DateFourDigitYear": false,
+    "DateLeadingZeros": false,
+    "DateOrder": 0,
+    "DecimalPoint": ",",
+    "FieldSeparator": ";",
+    "FileType": 0,
+    "SpecName": "EsportaClassificaSocietà",
+    "SpecType": 2,
+    "StartRow": 0,
+    "TextDelim": null,
+    "TimeDelim": ".",
+    "Columns": {
+      "Località": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 1,
+        "Width": 20
+      },
+      "Piazzamento": {
+        "Attributes": 0,
+        "DataType": 4,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 21,
+        "Width": 3
+      },
+      "Punteggio": {
+        "Attributes": 0,
+        "DataType": 7,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 54,
+        "Width": 6
+      },
+      "Società": {
+        "Attributes": 0,
+        "DataType": 10,
+        "IndexType": 0,
+        "SkipColumn": false,
+        "Start": 24,
+        "Width": 30
+      }
+    }
+  }
+}

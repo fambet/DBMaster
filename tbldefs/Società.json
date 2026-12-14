@@ -1,0 +1,45 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Società",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Società",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[CodSocietà]",
+    "FieldProperties": {
+      "Società": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 4185
+        }
+      },
+      "IntestazioneRicevute": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3495
+        }
+      },
+      "CodRegSocietà": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1530
+        }
+      },
+      "DescRicevuta": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3495
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggioTabellareCombinata"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Espr1": {
+        "ColumnWidth": 1785,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 175,
+        "top": 9,
+        "right": 1137,
+        "bottom": 539
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 352
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "TempoBase",
+          "Alias": "",
+          "Left": 495,
+          "Top": 9,
+          "Right": 591,
+          "Bottom": 170,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 203,
+          "Top": 180,
+          "Right": 299,
+          "Bottom": 326,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 641,
+          "Top": 195,
+          "Right": 737,
+          "Bottom": 296,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Combinata",
+          "Alias": "",
+          "Left": 16,
+          "Top": 42,
+          "Right": 148,
+          "Bottom": 203,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescIdCombinata",
+          "Alias": "",
+          "Left": 274,
+          "Top": 12,
+          "Right": 394,
+          "Bottom": 158,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

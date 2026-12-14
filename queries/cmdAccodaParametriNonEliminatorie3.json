@@ -1,0 +1,71 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaParametriNonEliminatorie3"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -270,
+        "top": 48,
+        "right": 993,
+        "bottom": 462
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1231,
+        "bottom": 151
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 10,
+          "Top": 2,
+          "Right": 106,
+          "Bottom": 88,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 141,
+          "Top": 3,
+          "Right": 270,
+          "Bottom": 188,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 386,
+          "Top": 69,
+          "Right": 482,
+          "Bottom": 140,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 617,
+          "Top": 6,
+          "Right": 713,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

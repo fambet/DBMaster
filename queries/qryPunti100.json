@@ -1,0 +1,83 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryPunti100"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Gara": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "Scarto": {
+        "ColumnWidth": 750,
+        "Format": {
+          "Type": "dbText",
+          "Value": "Fixed"
+        },
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 3345,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 41,
+        "right": 1258,
+        "bottom": 363
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1221,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 440,
+          "Top": 6,
+          "Right": 536,
+          "Bottom": 122,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

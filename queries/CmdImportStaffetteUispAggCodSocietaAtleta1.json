@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "CmdImportStaffetteUispAggCodSocietaAtleta1"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1031,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 999,
+        "bottom": 398
+      },
+      "GridLeft": 96,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "StaffetteNomi",
+          "Alias": "",
+          "Left": 489,
+          "Top": 20,
+          "Right": 633,
+          "Bottom": 283,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 236,
+          "Top": 28,
+          "Right": 380,
+          "Bottom": 251,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 39,
+          "Top": 37,
+          "Right": 183,
+          "Bottom": 302,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStartList"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Atleta": {
+        "ColumnWidth": 1815,
+        "AggregateType": -1
+      },
+      "DescGara": {
+        "ColumnWidth": 1500,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma.GaraNum": {
+        "ColumnWidth": 1050,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "QryStampaProgramma.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "TempoIscrizione": {
+        "ColumnWidth": 1725,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -4,
+        "top": 24,
+        "right": 1137,
+        "bottom": 450
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1109,
+        "bottom": 212
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryStampaProgramma",
+          "Alias": "",
+          "Left": 34,
+          "Top": 13,
+          "Right": 190,
+          "Bottom": 206,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

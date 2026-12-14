@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPunteggioTabellareStaffette"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 48,
+        "top": 133,
+        "right": 1010,
+        "bottom": 561
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 234
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "TempoBaseStaffette",
+          "Alias": "",
+          "Left": 103,
+          "Top": 10,
+          "Right": 235,
+          "Bottom": 204,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryGareLocalità_report"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "Columns": {
+      "GaraTxt": {
+        "ColumnWidth": 2415,
+        "AggregateType": -1
+      },
+      "ProgrammaGare.GaraNum": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "ProgrammaGare.Turno": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 142,
+        "top": 79,
+        "right": 1170,
+        "bottom": 523
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1013,
+        "bottom": 263
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "ProgrammaGare",
+          "Alias": "",
+          "Left": 419,
+          "Top": 6,
+          "Right": 572,
+          "Bottom": 170,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

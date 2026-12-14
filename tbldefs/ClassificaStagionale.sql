@@ -1,0 +1,20 @@
+﻿CREATE TABLE [ClassificaStagionale] (
+  [DescCampionato] VARCHAR (255),
+  [Codsocietà] VARCHAR (20) CONSTRAINT [Codsocietà] UNIQUE,
+  [Società] VARCHAR (50),
+  [Punteggio] SINGLE,
+  [Piazzamento] LONG,
+  [Oro] SHORT,
+  [Argento] SHORT,
+  [Bronzo] SHORT,
+  [IdFascia] LONG,
+  [DescFascia] VARCHAR (50),
+  [PunteggioGare] DOUBLE,
+  [NumAtleti] SHORT,
+  [NumGare] SHORT,
+  [Media] LONG,
+  [NumProve] SHORT,
+  [ProveBonus] SHORT,
+  [MaggiorazionePercentoBonus] SHORT,
+  [PunteggioBonus] SINGLE
+)

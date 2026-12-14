@@ -1,0 +1,65 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryMeetingIscrittiPresentiFin_old2"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 150,
+        "top": 124,
+        "right": 1261,
+        "bottom": 491
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1096,
+        "bottom": 189
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 418,
+          "Top": 9,
+          "Right": 548,
+          "Bottom": 125,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 593,
+          "Top": 17,
+          "Right": 736,
+          "Bottom": 133,
+          "ScrollTop": 16
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 212,
+          "Top": 8,
+          "Right": 308,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 137,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiSocietàUPerformance"
+  },
+  "Items": {
+    "QueryType": 128,
+    "OptionFlag": 1,
+    "Columns": {
+      "QryRisultati.Categoria": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "QryRisultati.CodSocietà": {
+        "ColumnWidth": 1245,
+        "AggregateType": -1
+      },
+      "QryRisultati.IdLocalità": {
+        "ColumnWidth": 1095,
+        "AggregateType": -1
+      },
+      "QryRisultati.Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 79,
+        "top": 13,
+        "right": 1041,
+        "bottom": 337
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2058,
+      "Tables": [
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryMiglioriPunteggiOriSpeed"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "MeetingAtleti.Atleta": {
+        "ColumnWidth": 2040,
+        "AggregateType": -1
+      },
+      "Ori": {
+        "ColumnWidth": 435,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 78,
+        "top": 266,
+        "right": 996,
+        "bottom": 590
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 903,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 480,
+          "Top": 1,
+          "Right": 609,
+          "Bottom": 119,
+          "ScrollTop": 7
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 306,
+          "Top": 6,
+          "Right": 402,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 716,
+          "Top": 4,
+          "Right": 848,
+          "Bottom": 122,
+          "ScrollTop": 7
+        }
+      ]
+    }
+  }
+}

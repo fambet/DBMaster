@@ -1,0 +1,9 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggRegioneAtletiTemp"
+  },
+  "Items": {
+    "QueryType": 48
+  }
+}

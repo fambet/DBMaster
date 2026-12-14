@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryStampaPassaggi"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "Passaggio": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 84,
+        "top": 66,
+        "right": 1002,
+        "bottom": 390
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 899,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 304,
+          "Top": 8,
+          "Right": 400,
+          "Bottom": 111,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "DescPassaggiAustraliana",
+          "Alias": "",
+          "Left": 477,
+          "Top": 1,
+          "Right": 573,
+          "Bottom": 119,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

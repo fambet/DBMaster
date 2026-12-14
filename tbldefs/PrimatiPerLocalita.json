@@ -1,0 +1,26 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "PrimatiPerLocalita",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "PrimatiPerLocalita",
+    "Attributes": 1073741824,
+    "FieldProperties": {
+      "Atleta": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1815
+        }
+      },
+      "DescPrimatoTxt": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1785
+        }
+      }
+    }
+  }
+}

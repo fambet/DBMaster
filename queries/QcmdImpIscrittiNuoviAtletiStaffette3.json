@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrittiNuoviAtletiStaffette3"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 1258,
+        "bottom": 504
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1105,
+        "bottom": 205
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 166,
+          "Bottom": 167,
+          "ScrollTop": 47
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 299,
+          "Top": 10,
+          "Right": 395,
+          "Bottom": 141,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

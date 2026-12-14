@@ -1,0 +1,60 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryConteggioAtletiMasterAgonisti"
+  },
+  "Items": {
+    "QueryType": 16,
+    "Columns": {
+      "Agonisti": {
+        "ColumnOrder": 2,
+        "ColumnWidth": 885,
+        "AggregateType": -1
+      },
+      "Master": {
+        "ColumnOrder": 3,
+        "ColumnWidth": 780,
+        "AggregateType": -1
+      },
+      "QryRisultati3_Bis.Società": {
+        "ColumnOrder": 1,
+        "ColumnWidth": 3975,
+        "AggregateType": -1
+      },
+      "TotaleAtleti": {
+        "ColumnOrder": 4,
+        "ColumnWidth": 1155,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 61,
+        "top": 69,
+        "right": 1029,
+        "bottom": 393
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 953,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 559,
+      "Tables": [
+        {
+          "Name": "QryRisultati3_Bis",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 395,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

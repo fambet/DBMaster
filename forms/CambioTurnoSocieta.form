@@ -1,0 +1,275 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowFilters = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    ViewsAllowed =1
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =8900
+    DatasheetFontHeight =10
+    ItemSuffix =2
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x7b4f3429b756e240
+    End
+    Caption ="Cambio Turno"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin FormHeader
+            Height =793
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =150
+                    Width =3210
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Cambio Turno Società"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =120
+                    Width =3300
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Cambio Turno Società "
+                    FontName ="MS Sans Serif"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    FELineBreak = NotDefault
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3458
+                    Top =170
+                    Width =3625
+                    Height =330
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =8220
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Esci"
+                    Caption ="Comando0"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =7253
+                    Top =113
+                    Width =846
+                    Height =576
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="CambioTurno"
+                    Caption ="Sposta"
+                    OnClick ="[Event Procedure]"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Esegui Cambio Turno"
+                End
+            End
+        End
+        Begin Section
+            Height =1303
+            BackColor =8421440
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =396
+                    Width =1185
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo79"
+                    Caption ="Società"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =1520
+                    Top =396
+                    Width =4015
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="ImpostaSocietà"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT [Società].[CodSocietà], [Società].[Società] FROM (Società INNER "
+                        "JOIN MeetingAtleti ON [Società].[CodSocietà]=[MeetingAtleti].[CodSocietà]) INNER"
+                        " JOIN MeetingIscritti ON [MeetingAtleti].[CodiceAtleta]=[MeetingIscritti].[Codic"
+                        "eAtleta] WHERE ((([MeetingIscritti].[IdLocalità])=[Forms]![ImpostaLocalitàmeetin"
+                        "g]![CercaLocalità])) ORDER BY [Società].[Società]; "
+                    ColumnWidths ="0;3969"
+                    FontName ="Times New Roman"
+                    OnNotInList ="[Event Procedure]"
+                    ControlTipText ="Societa da spostare"
+                    Format =">"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5999
+                    Top =396
+                    Width =1170
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta57"
+                    Caption ="Turno"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =7313
+                    Top =397
+                    Width =1135
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="Turno"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [LocalitàTurni].[Turno] FROM LocalitàTurni WHERE ((([LocalitàTurni].[IdLo"
+                        "calità])=[Forms]![ImpostaLocalitàMeeting]![CercaLocalità])); "
+                    ColumnWidths ="567"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                    ControlTipText ="Turno di destinazione"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "CambioTurnoSocieta.cls"

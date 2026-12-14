@@ -1,0 +1,65 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySelezioneTopTenTabellare_tute"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -311,
+        "top": 75,
+        "right": 889,
+        "bottom": 451
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1168,
+        "bottom": 181
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 171,
+          "Top": 9,
+          "Right": 292,
+          "Bottom": 140,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 17,
+          "Top": 8,
+          "Right": 113,
+          "Bottom": 139,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 330,
+          "Top": 6,
+          "Right": 473,
+          "Bottom": 122,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 530,
+          "Top": 7,
+          "Right": 626,
+          "Bottom": 123,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

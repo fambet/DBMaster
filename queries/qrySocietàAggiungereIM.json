@@ -1,0 +1,43 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qrySocietàAggiungereIM"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "[Società].[Società]": {
+        "ColumnWidth": 1860,
+        "AggregateType": -1
+      },
+      "Società.Società": {
+        "ColumnWidth": 2520,
+        "AggregateType": -1
+      },
+      "Società_Da_Imp": {
+        "ColumnWidth": 2520,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 22,
+        "right": 1002,
+        "bottom": 344
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 2587,
+      "Tables": [
+      ]
+    }
+  }
+}

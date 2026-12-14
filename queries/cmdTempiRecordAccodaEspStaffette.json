@@ -1,0 +1,127 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAccodaEspStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "AnnoRif": {
+        "ColumnWidth": 900,
+        "AggregateType": -1
+      },
+      "Atleta": {
+        "ColumnWidth": 6120,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 4,
+        "top": 18,
+        "right": 1123,
+        "bottom": 593
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1087,
+        "bottom": 378
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 15,
+          "Top": 11,
+          "Right": 111,
+          "Bottom": 99,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 429,
+          "Top": 5,
+          "Right": 566,
+          "Bottom": 93,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 270,
+          "Top": 6,
+          "Right": 399,
+          "Bottom": 349,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 11,
+          "Top": 131,
+          "Right": 107,
+          "Bottom": 249,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 429,
+          "Top": 89,
+          "Right": 565,
+          "Bottom": 177,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 432,
+          "Top": 171,
+          "Right": 567,
+          "Bottom": 259,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 432,
+          "Top": 251,
+          "Right": 570,
+          "Bottom": 339,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 611,
+          "Top": 267,
+          "Right": 707,
+          "Bottom": 385,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "LocalitàTurni",
+          "Alias": "",
+          "Left": 138,
+          "Top": 269,
+          "Right": 234,
+          "Bottom": 387,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

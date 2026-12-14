@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaGareCombinataAtleta"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 102,
+        "top": 32,
+        "right": 1313,
+        "bottom": 466
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1179,
+        "bottom": 205
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 445,
+          "Top": 6,
+          "Right": 608,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 661,
+          "Top": 4,
+          "Right": 757,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "CodiciAtletaDaCancTemp",
+          "Alias": "",
+          "Left": 656,
+          "Top": 119,
+          "Right": 865,
+          "Bottom": 190,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 282,
+          "Top": 4,
+          "Right": 395,
+          "Bottom": 148,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 48,
+          "Top": 12,
+          "Right": 192,
+          "Bottom": 156,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

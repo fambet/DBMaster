@@ -1,0 +1,109 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ViewsAllowed =1
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =5669
+    DatasheetFontHeight =10
+    ItemSuffix =5
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xb472a52a5d02e440
+    End
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =3
+                    ListWidth =2835
+                    Left =1417
+                    Top =226
+                    Width =3051
+                    Height =300
+                    FontSize =10
+                    Name ="CasellaCombinata0"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT GareLocalità.IdGaraLocalità, GareLocalità.IdGara, GareLocalità.Sesso FROM"
+                        " GareLocalità WHERE (((GareLocalità.IdLocalità)=[forms]![ImpostaLocalitàMeeting]"
+                        "![CercaLocalità])) ORDER BY GareLocalità.GaraNum;"
+                    ColumnWidths ="0;1441;1441"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =850
+                            Top =226
+                            Width =480
+                            Height =285
+                            FontSize =10
+                            Name ="Gara_Etichetta"
+                            Caption ="Gara"
+                        End
+                    End
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =1133
+                    Top =793
+                    Width =1361
+                    Height =340
+                    TabIndex =1
+                    Name ="DGara"
+                    Caption ="Dividi Gara"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2721
+                    Top =793
+                    Width =1361
+                    Height =340
+                    TabIndex =2
+                    Name ="UGara"
+                    Caption ="Unione Gara"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "UnisciDividiGara.cls"

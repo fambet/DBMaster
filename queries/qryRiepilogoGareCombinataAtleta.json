@@ -1,0 +1,38 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryRiepilogoGareCombinataAtleta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 47,
+        "top": 29,
+        "right": 1104,
+        "bottom": 370
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1050,
+        "bottom": 154
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 40,
+          "Top": 2,
+          "Right": 192,
+          "Bottom": 116,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

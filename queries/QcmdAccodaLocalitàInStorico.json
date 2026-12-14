@@ -1,0 +1,106 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdAccodaLocalitàInStorico"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Cent": {
+        "ColumnWidth": 585,
+        "AggregateType": -1
+      },
+      "Gara": {
+        "ColumnWidth": 645,
+        "AggregateType": -1
+      },
+      "Località.Località": {
+        "ColumnWidth": 1350,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Età": {
+        "ColumnWidth": 450,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Piazzamento": {
+        "ColumnWidth": 1395,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "MeetingIscrizioni.TempoGara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "Min": {
+        "ColumnWidth": 495,
+        "AggregateType": -1
+      },
+      "Sec": {
+        "ColumnWidth": 510,
+        "AggregateType": -1
+      },
+      "Società": {
+        "ColumnWidth": 2880,
+        "AggregateType": -1
+      },
+      "Stagione": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      },
+      "TempoGara": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "TempoGaraTxt": {
+        "ColumnWidth": 1275,
+        "AggregateType": -1
+      },
+      "Vasca.Vasca": {
+        "ColumnWidth": 720,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 37,
+        "top": 41,
+        "right": 901,
+        "bottom": 390
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 857,
+        "bottom": 187
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 124,
+          "Top": 10,
+          "Right": 243,
+          "Bottom": 132,
+          "ScrollTop": 14
+        }
+      ]
+    }
+  }
+}

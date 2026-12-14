@@ -1,0 +1,44 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaGruppiCategorie"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 0,
+        "top": 40,
+        "right": 1039,
+        "bottom": 472
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1024,
+        "bottom": 254
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "GruppiCategoriaDef",
+          "Alias": "",
+          "Left": 58,
+          "Top": 15,
+          "Right": 205,
+          "Bottom": 145,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

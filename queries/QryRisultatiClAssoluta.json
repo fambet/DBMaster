@@ -1,0 +1,110 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryRisultatiClAssoluta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 102,
+        "top": 24,
+        "right": 928,
+        "bottom": 529
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 811,
+        "bottom": 325
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 6,
+          "Top": 84,
+          "Right": 102,
+          "Bottom": 172,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "DescSesso",
+          "Alias": "",
+          "Left": 9,
+          "Top": 3,
+          "Right": 105,
+          "Bottom": 91,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 7,
+          "Top": 176,
+          "Right": 103,
+          "Bottom": 296,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 163,
+          "Top": 15,
+          "Right": 259,
+          "Bottom": 256,
+          "ScrollTop": 7
+        },
+        {
+          "Name": "Distanze",
+          "Alias": "",
+          "Left": 693,
+          "Top": 19,
+          "Right": 789,
+          "Bottom": 107,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 295,
+          "Top": 119,
+          "Right": 391,
+          "Bottom": 207,
+          "ScrollTop": 4
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 432,
+          "Top": 191,
+          "Right": 528,
+          "Bottom": 279,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 564,
+          "Top": 113,
+          "Right": 660,
+          "Bottom": 201,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 433,
+          "Top": 13,
+          "Right": 529,
+          "Bottom": 131,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Ricevute",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Ricevute",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Id]",
+    "FieldProperties": {
+      "DescLocalità": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 5145
+        }
+      },
+      "Società": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3300
+        }
+      },
+      "DescRicevuta": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3330
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

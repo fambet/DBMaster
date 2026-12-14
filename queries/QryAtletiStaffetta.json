@@ -1,0 +1,45 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryAtletiStaffetta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 2,
+    "QueryProperties": {
+      "ODBCTimeout": {
+        "Type": 3,
+        "Value": 0
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 52,
+        "top": 109,
+        "right": 970,
+        "bottom": 414
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 911,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 110,
+          "Top": 1,
+          "Right": 206,
+          "Bottom": 108,
+          "ScrollTop": 3
+        }
+      ]
+    }
+  }
+}

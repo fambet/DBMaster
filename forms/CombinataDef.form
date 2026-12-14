@@ -1,0 +1,152 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    ShortcutMenu = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =3458
+    DatasheetFontHeight =10
+    ItemSuffix =5
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x36347882eb3fe340
+    End
+    RecordSource ="DefCombinata"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =1701
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    Visible = NotDefault
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1303
+                    Top =113
+                    ColumnWidth =0
+                    ColumnOrder =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =113
+                            Width =810
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="IdLocalità:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1303
+                    Top =453
+                    ColumnWidth =1035
+                    ColumnOrder =2
+                    TabIndex =1
+                    Name ="Gruppo"
+                    ControlSource ="IdCombinata"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =453
+                            Width =945
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Gruppo"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    OldBorderStyle =0
+                    OverlapFlags =85
+                    Left =1303
+                    Top =793
+                    ColumnWidth =1455
+                    ColumnOrder =1
+                    TabIndex =2
+                    Name ="IdGara"
+                    ControlSource ="IdGara"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT GareLocalità.IdGara FROM Distanze INNER JOIN GareLocalità ON Distanze.IdG"
+                        "ara = GareLocalità.IdGara WHERE (((Distanze.Staffetta)=False) AND ((GareLocalità"
+                        ".IdLocalità)=[forms]![Località]![IdLocalità])) GROUP BY GareLocalità.IdGara, Dis"
+                        "tanze.Ordinamento ORDER BY Distanze.Ordinamento;"
+                    ColumnWidths ="567"
+                    FontName ="MS Sans Serif"
+                    OnNotInList ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =793
+                            Width =840
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Gara"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1303
+                    Top =1190
+                    TabIndex =3
+                    Name ="Penalita"
+                    ControlSource ="Penalita"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =283
+                            Top =1190
+                            Width =945
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Penalita(sec.)"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "CombinataDef.cls"

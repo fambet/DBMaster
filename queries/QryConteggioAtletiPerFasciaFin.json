@@ -1,0 +1,56 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryConteggioAtletiPerFasciaFin"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 198,
+        "top": 117,
+        "right": 1216,
+        "bottom": 452
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1003,
+        "bottom": 157
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 92,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 177,
+          "Top": 11,
+          "Right": 273,
+          "Bottom": 97,
+          "ScrollTop": 17
+        },
+        {
+          "Name": "qryMeetingIscrittiPresentiFin",
+          "Alias": "",
+          "Left": 342,
+          "Top": 16,
+          "Right": 542,
+          "Bottom": 87,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

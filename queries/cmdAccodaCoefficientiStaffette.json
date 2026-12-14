@@ -1,0 +1,79 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaCoefficientiStaffette"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "Coefficiente": {
+        "ColumnWidth": 1185,
+        "AggregateType": -1
+      },
+      "GareLocalità.IdGara": {
+        "ColumnWidth": 870,
+        "AggregateType": -1
+      },
+      "GareLocalità.Sesso": {
+        "ColumnWidth": 735,
+        "AggregateType": -1
+      },
+      "Numero": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      },
+      "Numero_": {
+        "ColumnWidth": 855,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 25,
+        "right": 1258,
+        "bottom": 438
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1225,
+        "bottom": 235
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 182,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 196,
+          "Top": 10,
+          "Right": 328,
+          "Bottom": 171,
+          "ScrollTop": 30
+        }
+      ]
+    }
+  }
+}

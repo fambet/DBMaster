@@ -1,0 +1,65 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryEsportarisultatiTxt"
+  },
+  "Items": {
+    "QueryType": 0,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 44,
+        "right": 1247,
+        "bottom": 366
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1170,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "QryEsportaRisultati",
+          "Alias": "",
+          "Left": 412,
+          "Top": 3,
+          "Right": 572,
+          "Bottom": 101,
+          "ScrollTop": 19
+        },
+        {
+          "Name": "DescCategorie",
+          "Alias": "",
+          "Left": 670,
+          "Top": 15,
+          "Right": 766,
+          "Bottom": 101,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 258,
+          "Top": 10,
+          "Right": 354,
+          "Bottom": 96,
+          "ScrollTop": 17
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 79,
+          "Top": 6,
+          "Right": 175,
+          "Bottom": 107,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggPrimatoInGare"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "Categorie.Categoria": {
+        "ColumnWidth": 540,
+        "AggregateType": -1
+      },
+      "MeetingAtleti.Sesso": {
+        "ColumnWidth": 480,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 62,
+        "top": 58,
+        "right": 1002,
+        "bottom": 480
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 925,
+        "bottom": 183
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 209,
+          "Top": 5,
+          "Right": 346,
+          "Bottom": 93,
+          "ScrollTop": 31
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 402,
+          "Top": 6,
+          "Right": 498,
+          "Bottom": 94,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 536,
+          "Top": 6,
+          "Right": 632,
+          "Bottom": 124,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 670,
+          "Top": 6,
+          "Right": 766,
+          "Bottom": 124,
+          "ScrollTop": 1
+        }
+      ]
+    }
+  }
+}

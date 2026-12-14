@@ -1,0 +1,14 @@
+﻿CREATE TABLE [MiglioriPunteggiGara] (
+  [CodiceAtleta] VARCHAR (10),
+  [Atleta] VARCHAR (30),
+  [100DO] VARCHAR (255),
+  [100MI] VARCHAR (255),
+  [100RA] VARCHAR (255),
+  [100SL] VARCHAR (255),
+  [200SL] VARCHAR (255),
+  [400SL] VARCHAR (255),
+  [50DO] VARCHAR (255),
+  [50FA] VARCHAR (255),
+  [50RA] VARCHAR (255),
+  [50SL] VARCHAR (255)
+)

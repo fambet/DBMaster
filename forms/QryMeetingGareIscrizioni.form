@@ -1,0 +1,710 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    Modal = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    ScrollBars =0
+    ViewsAllowed =1
+    BorderStyle =1
+    PictureAlignment =5
+    PictureSizeMode =1
+    DatasheetCellsEffect =1
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =11395
+    DatasheetFontHeight =10
+    ItemSuffix =44
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    PaintPalette = Begin
+        0x000301008db9b90000000000
+    End
+    Filter ="[CodiceAtleta]= 'TOS004241'"
+    RecSrcDt = Begin
+        0xb92bba800bbae140
+    End
+    RecordSource ="QryMeetingGareIscrizioni"
+    Caption ="QryMeetingGareIscrizioni"
+    BeforeUpdate ="[Event Procedure]"
+    AfterUpdate ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontSize =12
+            ForeColor =8388608
+            FontName ="Haettenschweiler"
+        End
+        Begin Rectangle
+            BackStyle =0
+            BorderWidth =1
+            BorderLineStyle =0
+            Width =850
+            Height =850
+            BorderColor =8388608
+        End
+        Begin Line
+            BorderWidth =1
+            BorderLineStyle =0
+            Width =1701
+            BorderColor =8388608
+        End
+        Begin Image
+            SpecialEffect =4
+            BackStyle =0
+            BorderWidth =3
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+            BorderColor =8421440
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =12
+            FontWeight =400
+            ForeColor =8388608
+            FontName ="Haettenschweiler"
+        End
+        Begin OptionButton
+            SpecialEffect =3
+            BorderWidth =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =8421440
+        End
+        Begin CheckBox
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =8421440
+        End
+        Begin OptionGroup
+            SpecialEffect =4
+            BackStyle =1
+            BorderWidth =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+            BackColor =12632256
+            BorderColor =8421440
+        End
+        Begin BoundObjectFrame
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            BackStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+            BorderColor =8421440
+        End
+        Begin TextBox
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =12632256
+            BorderColor =8421440
+            FontName ="Arial"
+        End
+        Begin ListBox
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            BackColor =12632256
+            BorderColor =8421440
+            FontName ="Arial"
+        End
+        Begin ComboBox
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =12632256
+            BorderColor =8421440
+            FontName ="Arial"
+        End
+        Begin Subform
+            SpecialEffect =4
+            BorderWidth =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+            BorderColor =8421440
+        End
+        Begin UnboundObjectFrame
+            SpecialEffect =4
+            BackStyle =0
+            OldBorderStyle =1
+            BorderWidth =3
+            Width =4536
+            Height =2835
+            BorderColor =8421440
+        End
+        Begin ToggleButton
+            Width =283
+            Height =283
+            FontSize =12
+            FontWeight =400
+            ForeColor =8388608
+            FontName ="Haettenschweiler"
+        End
+        Begin Tab
+            BackStyle =0
+            Width =5100
+            Height =3420
+            FontSize =12
+            FontName ="Haettenschweiler"
+        End
+        Begin FormHeader
+            Height =396
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Width =1365
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta10"
+                    Caption ="Gara"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =2255
+                    Width =2145
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta11"
+                    Caption ="Tempo iscrizione"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4481
+                    Width =705
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta24"
+                    Caption ="Valida"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6235
+                    Width =780
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta23"
+                    Caption ="Batteria"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =5328
+                    Width =765
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta26"
+                    Caption ="Punti"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =9354
+                    Width =660
+                    Height =345
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta28"
+                    Caption ="On-Line"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =87
+                    TextAlign =2
+                    Left =1587
+                    Width =630
+                    Height =315
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta25"
+                    Caption ="Turno"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7155
+                    Width =555
+                    Height =345
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta31"
+                    Caption ="Liv"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =8503
+                    Width =675
+                    Height =345
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta45"
+                    Caption ="Variaz."
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7815
+                    Width =570
+                    Height =345
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta33"
+                    Caption ="Ass"
+                End
+                Begin Label
+                    SpecialEffect =4
+                    BackStyle =1
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =10148
+                    Width =1140
+                    Height =345
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Etichetta43"
+                    Caption ="Ass.On-Line"
+                End
+            End
+        End
+        Begin Section
+            Height =453
+            BackColor =12632256
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    AutoTab = NotDefault
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =2324
+                    Top =56
+                    Width =645
+                    Height =300
+                    ColumnWidth =645
+                    TabIndex =1
+                    BackColor =16777088
+                    Name ="Min"
+                    ControlSource ="Min"
+                    Format ="00"
+                    DefaultValue ="0"
+                    InputMask ="##"
+                    OnKeyPress ="[Event Procedure]"
+                End
+                Begin TextBox
+                    AutoTab = NotDefault
+                    OverlapFlags =87
+                    TextAlign =2
+                    Left =3004
+                    Top =56
+                    Width =645
+                    Height =300
+                    ColumnWidth =645
+                    TabIndex =2
+                    BackColor =16777088
+                    Name ="Sec"
+                    ControlSource ="Sec"
+                    Format ="00"
+                    DefaultValue ="0"
+                    InputMask ="##"
+                End
+                Begin TextBox
+                    AutoTab = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3709
+                    Top =56
+                    Width =645
+                    Height =300
+                    ColumnWidth =645
+                    TabIndex =3
+                    BackColor =16777088
+                    Name ="Cent"
+                    ControlSource ="Cent"
+                    Format ="00"
+                    DefaultValue ="0"
+                    InputMask ="##"
+                End
+                Begin ComboBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    ColumnCount =2
+                    Left =113
+                    Top =56
+                    Width =1365
+                    Height =300
+                    ColumnWidth =645
+                    BackColor =16777088
+                    Name ="IdGaraLocalità"
+                    ControlSource ="IdGaraLocalità"
+                    RowSourceType ="Table/Query"
+                    RowSource ="QrySceltaGaraIscrizioni_Cat"
+                    ColumnWidths ="0;1021"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    AutoTab = NotDefault
+                    SpecialEffect =0
+                    OldBorderStyle =0
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =5952
+                    Top =226
+                    Width =735
+                    Height =225
+                    TabIndex =4
+                    BackColor =16777088
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    AutoTab = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =6860
+                    Top =226
+                    Width =855
+                    Height =225
+                    TabIndex =5
+                    BackColor =16777088
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4466
+                    Top =56
+                    Width =720
+                    Height =300
+                    TabIndex =6
+                    BackColor =16777088
+                    Name ="GaraValida"
+                    ControlSource ="GaraValida"
+                    RowSourceType ="Value List"
+                    RowSource ="Sì;No"
+                    Format ="Yes/No"
+                End
+                Begin TextBox
+                    AutoTab = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =247
+                    TextAlign =2
+                    Left =6235
+                    Top =56
+                    Width =780
+                    Height =300
+                    TabIndex =7
+                    BackColor =16777088
+                    Name ="Batteria"
+                    ControlSource ="Batteria"
+                    DefaultValue ="0"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    Left =5328
+                    Top =56
+                    Width =765
+                    Height =300
+                    TabIndex =8
+                    BackColor =16777088
+                    Name ="FlagPunti"
+                    ControlSource ="FlagPunti"
+                    RowSourceType ="Value List"
+                    RowSource ="Sì;No"
+                    Format ="Yes/No"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =9581
+                    Top =113
+                    TabIndex =12
+                    Name ="OnLine"
+                    ControlSource ="OnLine"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    AutoTab = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1587
+                    Top =56
+                    Width =630
+                    Height =300
+                    TabIndex =9
+                    BackColor =16777088
+                    Name ="Turno"
+                    ControlSource ="Turno"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    AutoTab = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =247
+                    TextAlign =2
+                    Left =7155
+                    Top =56
+                    Width =555
+                    Height =300
+                    TabIndex =10
+                    BackColor =16777088
+                    Name ="Livello"
+                    ControlSource ="Livello"
+                End
+                Begin ComboBox
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =8503
+                    Top =56
+                    Width =720
+                    Height =300
+                    TabIndex =11
+                    BackColor =16777088
+                    Name ="GaraModificata"
+                    ControlSource ="GaraModificata"
+                    RowSourceType ="Value List"
+                    RowSource ="Sì;No"
+                    DefaultValue ="Yes"
+                    Format ="Yes/No"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =7993
+                    Top =113
+                    TabIndex =13
+                    Name ="GaraAssente"
+                    ControlSource ="GaraAssente"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =10544
+                    Top =113
+                    Height =285
+                    TabIndex =14
+                    Name ="chkAssenzaOnlineEditabile"
+                    ControlSource ="AssenzaOnLine"
+                    ControlTipText ="Assenza online della singola iscrizione"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =1190
+            BackColor =12632256
+            Name ="PièDiPaginaMaschera"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1190
+                    Top =737
+                    Width =3966
+                    Height =330
+                    ColumnWidth =2010
+                    FontSize =12
+                    FontWeight =700
+                    Name ="AtletaTxt"
+                    DefaultValue ="[forms]![MeetingIscrizioni]![Atleta]"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =1927
+                    Top =113
+                    Width =1140
+                    Height =336
+                    TabIndex =1
+                    Name ="StampaCartellino"
+                    Caption ="Comando17"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
+                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
+                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
+                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =680
+                    Top =113
+                    Width =1140
+                    Height =336
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Etichetta124"
+                    Caption ="St.Cartellino"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3231
+                    Top =118
+                    Width =1020
+                    Height =285
+                    FontSize =9
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Etichetta29"
+                    Caption ="Modulo FIN"
+                    FontName ="Arial"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =4308
+                    Top =118
+                    TabIndex =2
+                    Name ="ModuloFin"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4693
+                    Top =113
+                    Width =1050
+                    Height =285
+                    FontSize =9
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Etichetta40"
+                    Caption ="Anteprima"
+                    FontName ="Arial"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =5896
+                    Top =118
+                    TabIndex =3
+                    Name ="Anteprima"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="False"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "QryMeetingGareIscrizioni.cls"

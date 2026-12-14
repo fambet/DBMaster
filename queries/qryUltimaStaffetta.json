@@ -1,0 +1,48 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryUltimaStaffetta"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 16,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -288,
+        "top": 138,
+        "right": 952,
+        "bottom": 462
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1208,
+        "bottom": 110
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingStaffette",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 172,
+          "Top": 6,
+          "Right": 268,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

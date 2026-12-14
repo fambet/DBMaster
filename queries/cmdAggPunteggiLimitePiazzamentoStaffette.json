@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggPunteggiLimitePiazzamentoStaffette"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 138,
+        "top": 121,
+        "right": 871,
+        "bottom": 492
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 718,
+        "bottom": 193
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "LimiteClassificaPunteggiValidi",
+          "Alias": "",
+          "Left": 224,
+          "Top": 6,
+          "Right": 407,
+          "Bottom": 139,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 445,
+          "Top": 6,
+          "Right": 562,
+          "Bottom": 122,
+          "ScrollTop": 28
+        }
+      ]
+    }
+  }
+}

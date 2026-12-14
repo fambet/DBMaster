@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "MiglioriGareStoria",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "MiglioriGareStoria",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[Gara], [CodiceAtleta]"
+  }
+}

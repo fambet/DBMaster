@@ -1,0 +1,2982 @@
+﻿-------------------------------------
+Beginning Export of Source Files
+Master.mdb
+VCS Version 5.1.0
+Export Format: 5.1.0
+Full Path: C:\Master\Master.mdb
+Export Folder: C:\Master\Master.mdb.src\
+14/12/2026 21:16:00
+Performing Full Export
+Caching 2 back-end database connection(s)
+  C:\MASTER\MEETINGDATIFIN.MDB
+  C:\MASTER\TABELLETEMPIFIN.MDB
+-------------------------------------
+Scanning source files...
+No db connections found in this database.
+No vbe forms found in this database.
+No proj properties found in this database.
+No saved specs found in this database.
+No shared images found in this database.
+No themes found in this database.
+No table data found in this database.
+No table data macros found in this database.
+No relations found in this database.
+No hidden attributes found in this database.
+-------------------------------------
+Exporting project...            Master.mdb
+[1]
+-------------------------------------
+Exporting vb project...         Master
+[1]
+-------------------------------------
+Exporting vbe references...     stdole
+[3]
+-------------------------------------
+Exporting modules...            API
+  modReportToPDF
+  Utility
+  modDocumentazioneMenu
+  modDocumentazioneTabelle
+  modManutenzione
+  modGestioneMenuDaTabella
+  modApplicaMenuLegacyDaTabella
+  modLateBindingCompat
+  modVistaMenuApplicativo
+  modVisibilitaMenuApplicativo
+  modInserimentoMenuApplicativo
+  modCostantiApplicativo
+  modEsportazioneProgetto
+  modEsportaMenuLegacyConfig
+  modRiordinoMenuApplicativo
+  modImportIscrizioniUISP
+  modEsportaPrevisioneTempi
+  modPrevisioneTempi
+  modArchivioPrevisioneTempi
+  modClassificaDuePunteggi
+  Nuoto
+  modEsportazioneRisultatiUISP
+[23]
+-------------------------------------
+Exporting commandbars...        Barra menu DBNuoto
+  Barra menu DBNuoto_File
+  Barra menu DBNuoto_new
+  Chiudi
+  FoglioDati
+  NuotoInizio
+  Popup personalizzato2
+  Stampa
+  Vuota
+  BarraMaschere
+  Stampa&Filtra
+[11]
+-------------------------------------
+Exporting db properties...      Database Properties (DAO)
+[59]
+-------------------------------------
+Exporting imex specs...         ClassificaSocietàEsp
+  EsportaClassificaSocietà
+  EsportaFinCsvNew
+  EsportaFinCsvRisPerIscr
+  EsportazioneCsv - specifica di esportazione
+  ImportOnLineFinNew
+  ImportOnLineRisultatiNew
+[7]
+-------------------------------------
+Exporting tables...             AppoggioStampaRisultati
+    Sanitized in 0,022 seconds.
+  AppoggioStampaRisultati (SQL)
+  AssegnazioneCorsie
+  AssegnazioneCorsieDueAtleti
+  AssegnazioneCorsieDueAtletiIniziale
+    Sanitized in 0,004 seconds.
+  AssegnazioneCorsieDueAtletiIniziale (SQL)
+  AtletiFemmine
+    Sanitized in 0,001 seconds.
+  AtletiFemmine (SQL)
+  AtletiFemmineTot
+    Sanitized in 0,001 seconds.
+  AtletiFemmineTot (SQL)
+  AtletiFemmineTotAgonisti
+    Sanitized in 0,001 seconds.
+  AtletiFemmineTotAgonisti (SQL)
+  AtletiFemmineTotMaster
+    Sanitized in 0,001 seconds.
+  AtletiFemmineTotMaster (SQL)
+  AtletiIscrivibili
+    Sanitized in 0,001 seconds.
+  AtletiIscrivibili (SQL)
+  AtletiMaschi
+    Sanitized in 0,001 seconds.
+  AtletiMaschi (SQL)
+  AtletiMaschiTot
+    Sanitized in 0,001 seconds.
+  AtletiMaschiTot (SQL)
+  AtletiMaschiTotAgonisti
+    Sanitized in 0,001 seconds.
+  AtletiMaschiTotAgonisti (SQL)
+  AtletiMaschiTotMaster
+    Sanitized in 0,001 seconds.
+  AtletiMaschiTotMaster (SQL)
+  AtletiSocietàCoppaToscana
+    Sanitized in 0,001 seconds.
+  AtletiSocietàCoppaToscana (SQL)
+  AtletiSocietàCoppaToscanaAgonisti
+    Sanitized in 0,001 seconds.
+  AtletiSocietàCoppaToscanaAgonisti (SQL)
+  AtletiSoloStaffetta
+  AtletiTurnoGaraNo50sl
+    Sanitized in 0,003 seconds.
+  AtletiTurnoGaraNo50sl (SQL)
+  CategoriaFin
+    Sanitized in 0,002 seconds.
+  CategoriaFin (SQL)
+  Categorie
+  ClassificaIndividuale
+    Sanitized in 0,010 seconds.
+  ClassificaIndividuale (SQL)
+  ClassificaIndividuale_MiglioriPunteggi
+    Sanitized in 0,005 seconds.
+  ClassificaIndividuale_MiglioriPunteggi (SQL)
+  ClassificaIndividuale_MiglioriPunteggi_Finale
+    Sanitized in 0,009 seconds.
+  ClassificaIndividuale_MiglioriPunteggi_Finale (SQL)
+  ClassificaIndividualeFiltro
+    Sanitized in 0,004 seconds.
+  ClassificaIndividualeFiltro (SQL)
+  ClassificaSocietà
+  ClassificaSocietàEsp
+    Sanitized in 0,001 seconds.
+  ClassificaSocietàEsp (SQL)
+  ClassificaSocietaTemp
+    Sanitized in 0,007 seconds.
+  ClassificaSocietaTemp (SQL)
+  ClassificaSocietaTempFiltro
+    Sanitized in 0,004 seconds.
+  ClassificaSocietaTempFiltro (SQL)
+  ClassificaSocietaTempFiltroGaraCat
+    Sanitized in 0,004 seconds.
+  ClassificaSocietaTempFiltroGaraCat (SQL)
+  ClassificaSocietaTempFiltroMP
+    Sanitized in 0,004 seconds.
+  ClassificaSocietaTempFiltroMP (SQL)
+  ClassificaSocietàTot
+  ClassificaStagionale
+    Sanitized in 0,010 seconds.
+  ClassificaStagionale (SQL)
+  ClassificaStagionaleFiltro
+    Sanitized in 0,003 seconds.
+  ClassificaStagionaleFiltro (SQL)
+  ClSocietaAggiuntiva
+  ClSocietaAggiuntivaAgonisti
+    Sanitized in 0,002 seconds.
+  ClSocietaAggiuntivaAgonisti (SQL)
+  ClSocietaAggiuntivaMaster
+    Sanitized in 0,002 seconds.
+  ClSocietaAggiuntivaMaster (SQL)
+  CLSpeedMaster_Gare
+    Sanitized in 0,002 seconds.
+  CLSpeedMaster_Gare (SQL)
+  ClStagionaleSocietàSel
+    Sanitized in 0,003 seconds.
+  ClStagionaleSocietàSel (SQL)
+  CodiciAtletaDaCancTemp
+    Sanitized in 0,002 seconds.
+  CodiciAtletaDaCancTemp (SQL)
+  CodiciAtletiTemp
+    Sanitized in 0,002 seconds.
+  CodiciAtletiTemp (SQL)
+  Coefficienti
+    Sanitized in 0,004 seconds.
+  Coefficienti (SQL)
+  CoefficientiStaffette
+    Sanitized in 0,003 seconds.
+  CoefficientiStaffette (SQL)
+  ColonnePunteggiGara
+    Sanitized in 0,001 seconds.
+  ColonnePunteggiGara (SQL)
+  Combinata
+  CombinataDettaglio
+    Sanitized in 0,005 seconds.
+  CombinataDettaglio (SQL)
+  CombinataNumGare
+    Sanitized in 0,001 seconds.
+  CombinataNumGare (SQL)
+  CombinataPenalitaSqualifiche
+    Sanitized in 0,004 seconds.
+  CombinataPenalitaSqualifiche (SQL)
+  Configurazioni
+    Sanitized in 0,001 seconds.
+  Configurazioni (SQL)
+  DefClassificaSocietàPerLocalità
+    Sanitized in 0,001 seconds.
+  DefClassificaSocietàPerLocalità (SQL)
+  DefCombinata
+  DescCategorie
+  DescIdCombinata
+  DescPassaggiAustraliana
+  DescrizioneValidità
+    Sanitized in 0,002 seconds.
+  DescrizioneValidità (SQL)
+  DescSesso
+  DimCodici
+  Distanze
+  DistanzeAggCodiciFin
+    Sanitized in 0,002 seconds.
+  DistanzeAggCodiciFin (SQL)
+  ElencoQueryStatisticaTxt
+    Sanitized in 0,002 seconds.
+  ElencoQueryStatisticaTxt (SQL)
+  Errori di incollamento
+    Sanitized in 0,001 seconds.
+  Errori di incollamento (SQL)
+  Errori_Impiscrizioni
+    Sanitized in 0,005 seconds.
+  Errori_Impiscrizioni (SQL)
+  EsportazioneCsv
+    Sanitized in 0,013 seconds.
+  EsportazioneCsv (SQL)
+  Fasce
+    Sanitized in 0,002 seconds.
+  Fasce (SQL)
+  FasceFin
+    Sanitized in 0,003 seconds.
+  FasceFin (SQL)
+  FasceUisp
+    Sanitized in 0,002 seconds.
+  FasceUisp (SQL)
+  FasciaSocietà
+    Sanitized in 0,002 seconds.
+  FasciaSocietà (SQL)
+  Fascie_
+    Sanitized in 0,003 seconds.
+  Fascie_ (SQL)
+  GareDonne
+    Sanitized in 0,001 seconds.
+  GareDonne (SQL)
+  GareLocalità
+  GareUomini
+    Sanitized in 0,001 seconds.
+  GareUomini (SQL)
+  GruppiCategoriaDef
+    Sanitized in 0,003 seconds.
+  GruppiCategoriaDef (SQL)
+  GruppiCategoriaLocalità
+  IdGaraLocalità
+  IdGaraLocalitaCronologico
+    Sanitized in 0,003 seconds.
+  IdGaraLocalitaCronologico (SQL)
+  IdGaraLocalitaCronologicoTemp
+    Sanitized in 0,002 seconds.
+  IdGaraLocalitaCronologicoTemp (SQL)
+  IdRecordManifestazioneVerifica
+    Sanitized in 0,002 seconds.
+  IdRecordManifestazioneVerifica (SQL)
+  ImportaIscrizioni
+    Sanitized in 0,021 seconds.
+  ImportaIscrizioni (SQL)
+  ImportaIscrizioni2
+    Sanitized in 0,009 seconds.
+  ImportaIscrizioni2 (SQL)
+  ImportIscrizioniNomiCampo
+    Sanitized in 0,002 seconds.
+  ImportIscrizioniNomiCampo (SQL)
+  ImportIscrizioniNomiCampoFissi
+    Sanitized in 0,001 seconds.
+  ImportIscrizioniNomiCampoFissi (SQL)
+  ImportIscrizioniRigaCampi
+    Sanitized in 0,002 seconds.
+  ImportIscrizioniRigaCampi (SQL)
+  ImportOnlineNew
+    Sanitized in 0,028 seconds.
+  ImportOnlineNew (SQL)
+  IndiceGare
+    Sanitized in 0,005 seconds.
+  IndiceGare (SQL)
+  IscrittiAtletiTemp
+    Sanitized in 0,005 seconds.
+  IscrittiAtletiTemp (SQL)
+  IscrittiDonnePerGara
+    Sanitized in 0,001 seconds.
+  IscrittiDonnePerGara (SQL)
+  IscrittiDonnePerSocietà
+    Sanitized in 0,001 seconds.
+  IscrittiDonnePerSocietà (SQL)
+  IscrittiUominiPerGara
+    Sanitized in 0,001 seconds.
+  IscrittiUominiPerGara (SQL)
+  IscrittiUominiPerSocietà
+    Sanitized in 0,001 seconds.
+  IscrittiUominiPerSocietà (SQL)
+  Iscrizioni
+    Sanitized in 0,003 seconds.
+  Iscrizioni (SQL)
+  IscrizioniNew
+    Sanitized in 0,003 seconds.
+  IscrizioniNew (SQL)
+  IscrizioniNulle
+    Sanitized in 0,001 seconds.
+  IscrizioniNulle (SQL)
+  LimiteClassificaPunteggiValidi
+    Sanitized in 0,001 seconds.
+  LimiteClassificaPunteggiValidi (SQL)
+  LinkWebAggiuntivi
+  LivelloGara
+    Sanitized in 0,002 seconds.
+  LivelloGara (SQL)
+  Località
+  LocalitàTurni
+  MedaglieClassificaSocieta
+    Sanitized in 0,002 seconds.
+  MedaglieClassificaSocieta (SQL)
+  MeetingAtleti
+  MeetingIscritti
+  MeetingIscrizioni
+  MenuLegacyConfig_Barra_menu_DBNuoto_20261024_164053_ErroriImport
+    Sanitized in 0,001 seconds.
+  MenuLegacyConfig_Barra_menu_DBNuoto_20261024_164053_ErroriImport (SQL)
+  MiglioriGareStoria
+  MiglioriPunteggi
+    Sanitized in 0,004 seconds.
+  MiglioriPunteggi (SQL)
+  MiglioriPunteggiGara
+    Sanitized in 0,001 seconds.
+  MiglioriPunteggiGara (SQL)
+  MiglioriTempi
+    Sanitized in 0,001 seconds.
+  MiglioriTempi (SQL)
+  Ncomunicato
+  Numeri
+    Sanitized in 0,001 seconds.
+  Numeri (SQL)
+  NumGaraCombinata
+    Sanitized in 0,005 seconds.
+  NumGaraCombinata (SQL)
+  NumGarePerMedia
+    Sanitized in 0,003 seconds.
+  NumGarePerMedia (SQL)
+  NumProveStagionale
+    Sanitized in 0,001 seconds.
+  NumProveStagionale (SQL)
+  NumRicevutaTemp
+    Sanitized in 0,002 seconds.
+  NumRicevutaTemp (SQL)
+  NumRicevuteDisponibili
+    Sanitized in 0,001 seconds.
+  NumRicevuteDisponibili (SQL)
+  Parametri
+    Sanitized in 0,009 seconds.
+  Parametri (SQL)
+  ParametriLoc
+  ParametriSerie
+    Sanitized in 0,007 seconds.
+  ParametriSerie (SQL)
+  PartentiPerBatteria
+    Sanitized in 0,001 seconds.
+  PartentiPerBatteria (SQL)
+  Passaggi
+  PassaggiCollegati
+    Sanitized in 0,004 seconds.
+  PassaggiCollegati (SQL)
+  Periodo
+  PresentiDonnePerGara
+    Sanitized in 0,001 seconds.
+  PresentiDonnePerGara (SQL)
+  PresentiDonnePerSocietà
+    Sanitized in 0,001 seconds.
+  PresentiDonnePerSocietà (SQL)
+  PresentiUominiPerGara
+    Sanitized in 0,001 seconds.
+  PresentiUominiPerGara (SQL)
+  PresentiUominiPerSocietà
+    Sanitized in 0,001 seconds.
+  PresentiUominiPerSocietà (SQL)
+  PrimatiPerLocalita
+  PrimatiPerLocalitaTemp
+    Sanitized in 0,022 seconds.
+  PrimatiPerLocalitaTemp (SQL)
+  ProgrammaGare
+    Sanitized in 0,002 seconds.
+  ProgrammaGare (SQL)
+  ProgrammaIntegrato
+    Sanitized in 0,001 seconds.
+  ProgrammaIntegrato (SQL)
+  PTPosizioni
+  PTSequenza
+  Punteggi
+  PunteggioSocietàStaffette
+    Sanitized in 0,001 seconds.
+  PunteggioSocietàStaffette (SQL)
+  PunteggioStaffette
+    Sanitized in 0,001 seconds.
+  PunteggioStaffette (SQL)
+  PunteggiStaffette
+  PunteggiStandard
+    Sanitized in 0,001 seconds.
+  PunteggiStandard (SQL)
+  PunteggiStandardStaffette
+    Sanitized in 0,002 seconds.
+  PunteggiStandardStaffette (SQL)
+  PuntiBaseSocietà
+    Sanitized in 0,005 seconds.
+  PuntiBaseSocietà (SQL)
+  PuntiBaseSocietà_zero
+    Sanitized in 0,002 seconds.
+  PuntiBaseSocietà_zero (SQL)
+  PuntiFina
+    Sanitized in 0,003 seconds.
+  PuntiFina (SQL)
+  QuotaPerGara
+  RegGareAssenti
+    Sanitized in 0,001 seconds.
+  RegGareAssenti (SQL)
+  Regioni
+  RegioniAggiunte
+    Sanitized in 0,002 seconds.
+  RegioniAggiunte (SQL)
+  RegistrazioniStaffetteTemp
+    Sanitized in 0,001 seconds.
+  RegistrazioniStaffetteTemp (SQL)
+  Ricevute
+  RicevuteT1
+    Sanitized in 0,001 seconds.
+  RicevuteT1 (SQL)
+  RicevuteT2
+    Sanitized in 0,011 seconds.
+  RicevuteT2 (SQL)
+  RisultatiGen
+    Sanitized in 0,002 seconds.
+  RisultatiGen (SQL)
+  RisultatiPerfomanceSottolimite
+    Sanitized in 0,004 seconds.
+  RisultatiPerfomanceSottolimite (SQL)
+  RisultatiSocietaAppoggio
+    Sanitized in 0,006 seconds.
+  RisultatiSocietaAppoggio (SQL)
+  RitiriDonne
+    Sanitized in 0,001 seconds.
+  RitiriDonne (SQL)
+  RitiriUomini
+    Sanitized in 0,001 seconds.
+  RitiriUomini (SQL)
+  Scadenza
+    Sanitized in 0,001 seconds.
+  Scadenza (SQL)
+  ScartiEspFedernuoto
+    Sanitized in 0,003 seconds.
+  ScartiEspFedernuoto (SQL)
+  ScartiIM
+    Sanitized in 0,004 seconds.
+  ScartiIM (SQL)
+  SceltaColonnaCodice
+    Sanitized in 0,002 seconds.
+  SceltaColonnaCodice (SQL)
+  SceltaTipoPunteggio
+    Sanitized in 0,002 seconds.
+  SceltaTipoPunteggio (SQL)
+  SelezioneCodSocietaTemp
+    Sanitized in 0,001 seconds.
+  SelezioneCodSocietaTemp (SQL)
+  SerieCronoAllineamento
+    Sanitized in 0,001 seconds.
+  SerieCronoAllineamento (SQL)
+  Sesso
+  SessoGaraPfin
+    Sanitized in 0,001 seconds.
+  SessoGaraPfin (SQL)
+  Società
+  SocietaGabriella
+    Sanitized in 0,002 seconds.
+  SocietaGabriella (SQL)
+  SocietaIscritte
+    Sanitized in 0,002 seconds.
+  SocietaIscritte (SQL)
+  SocietaIscrivibili
+    Sanitized in 0,001 seconds.
+  SocietaIscrivibili (SQL)
+  SocietaPerLocalita
+    Sanitized in 0,003 seconds.
+  SocietaPerLocalita (SQL)
+  Squalifiche
+    Sanitized in 0,003 seconds.
+  Squalifiche (SQL)
+  SqualificheDonne
+    Sanitized in 0,001 seconds.
+  SqualificheDonne (SQL)
+  SqualificheStaffette
+    Sanitized in 0,001 seconds.
+  SqualificheStaffette (SQL)
+  SqualificheUomini
+    Sanitized in 0,001 seconds.
+  SqualificheUomini (SQL)
+  StaffettaAtletiIscritti
+  StaffettaVirtuale_PunteggioSocieta
+    Sanitized in 0,001 seconds.
+  StaffettaVirtuale_PunteggioSocieta (SQL)
+  StaffettaVirtualeClassifica
+    Sanitized in 0,006 seconds.
+  StaffettaVirtualeClassifica (SQL)
+  staffettaVirtualeNonValide
+    Sanitized in 0,003 seconds.
+  staffettaVirtualeNonValide (SQL)
+  StaffettaVirtualePuntiTab
+    Sanitized in 0,006 seconds.
+  StaffettaVirtualePuntiTab (SQL)
+  StaffettaVirtualePuntiTabTemp
+    Sanitized in 0,005 seconds.
+  StaffettaVirtualePuntiTabTemp (SQL)
+  StaffettaVirtualePuntiTabTempM
+    Sanitized in 0,005 seconds.
+  StaffettaVirtualePuntiTabTempM (SQL)
+  Staffette
+  Staffette_ClassificaSocieta_Appoggio
+    Sanitized in 0,003 seconds.
+  Staffette_ClassificaSocieta_Appoggio (SQL)
+  Staffette_ClassificaSocieta_Appoggio_SoloGara
+    Sanitized in 0,002 seconds.
+  Staffette_ClassificaSocieta_Appoggio_SoloGara (SQL)
+  Staffette_Duplicate
+    Sanitized in 0,001 seconds.
+  Staffette_Duplicate (SQL)
+  Staffette_Duplicate_AzzeraPunteggi
+    Sanitized in 0,004 seconds.
+  Staffette_Duplicate_AzzeraPunteggi (SQL)
+  Staffette_Duplicate_AzzeraPunteggi_new
+    Sanitized in 0,003 seconds.
+  Staffette_Duplicate_AzzeraPunteggi_new (SQL)
+  StaffetteCodiciPassaggi
+    Sanitized in 0,003 seconds.
+  StaffetteCodiciPassaggi (SQL)
+  StaffetteDescGara
+  StaffetteF
+    Sanitized in 0,001 seconds.
+  StaffetteF (SQL)
+  StaffetteIscritte
+    Sanitized in 0,001 seconds.
+  StaffetteIscritte (SQL)
+  StaffetteM
+    Sanitized in 0,001 seconds.
+  StaffetteM (SQL)
+  StaffetteNomi
+    Sanitized in 0,009 seconds.
+  StaffetteNomi (SQL)
+  StaffettePresenti
+    Sanitized in 0,001 seconds.
+  StaffettePresenti (SQL)
+  StaffetteResetRecordAnomali
+    Sanitized in 0,002 seconds.
+  StaffetteResetRecordAnomali (SQL)
+  StaffetteSocietàPremiate
+    Sanitized in 0,001 seconds.
+  StaffetteSocietàPremiate (SQL)
+  StaffetteZ
+    Sanitized in 0,001 seconds.
+  StaffetteZ (SQL)
+  Stagione
+  StampaCartelliniSelGara
+    Sanitized in 0,002 seconds.
+  StampaCartelliniSelGara (SQL)
+  StampaProgramma
+    Sanitized in 0,001 seconds.
+  StampaProgramma (SQL)
+  StampaProgramma_temp
+    Sanitized in 0,017 seconds.
+  StampaProgramma_temp (SQL)
+  StampaRisultati
+    Sanitized in 0,001 seconds.
+  StampaRisultati (SQL)
+  StatisticaTxt
+    Sanitized in 0,002 seconds.
+  StatisticaTxt (SQL)
+  TabCancIscrizioniOnLineEliminate
+    Sanitized in 0,002 seconds.
+  TabCancIscrizioniOnLineEliminate (SQL)
+  TabelleCollegateDati
+    Sanitized in 0,001 seconds.
+  TabelleCollegateDati (SQL)
+  TabelleCollegateStorico
+    Sanitized in 0,001 seconds.
+  TabelleCollegateStorico (SQL)
+  TabelleEsportaMeeting
+    Sanitized in 0,002 seconds.
+  TabelleEsportaMeeting (SQL)
+  TabelleImportaMeeting
+    Sanitized in 0,002 seconds.
+  TabelleImportaMeeting (SQL)
+  TabelleTemp
+    Sanitized in 0,001 seconds.
+  TabelleTemp (SQL)
+  TabMenuLegacyConfig
+    Sanitized in 0,020 seconds.
+  TabMenuLegacyConfig (SQL)
+  TempiLimite
+  TempiProgressiviCronologicoBatterie
+    Sanitized in 0,006 seconds.
+  TempiProgressiviCronologicoBatterie (SQL)
+  TempiProgressiviCronologicoBatterieTemp
+    Sanitized in 0,006 seconds.
+  TempiProgressiviCronologicoBatterieTemp (SQL)
+  TempiRecord
+  TempiRecordAtleti
+  TempiRecordEsp
+    Sanitized in 0,005 seconds.
+  TempiRecordEsp (SQL)
+  TempiRecordEu
+  TempiRecordEuropeiStaffette
+  TempiRecordImp
+    Sanitized in 0,005 seconds.
+  TempiRecordImp (SQL)
+  TempiRecordIt
+  TempiRecordItalianiStaffette
+  TempiRecordMondiali
+  TempiRecordMondialiStaffette
+  TempiRecordTemp
+    Sanitized in 0,002 seconds.
+  TempiRecordTemp (SQL)
+  TempoBase
+  TempoBaseStaffette
+  TipoAtleta
+  TipoCampionato
+  TipoPrimati
+    Sanitized in 0,002 seconds.
+  TipoPrimati (SQL)
+  TipoPunteggio
+    Sanitized in 0,001 seconds.
+  TipoPunteggio (SQL)
+  TopTen
+    Sanitized in 0,006 seconds.
+  TopTen (SQL)
+  TurniWeb
+    Sanitized in 0,001 seconds.
+  TurniWeb (SQL)
+  TurnoSeriCronoIdGaralocalita
+    Sanitized in 0,001 seconds.
+  TurnoSeriCronoIdGaralocalita (SQL)
+  UispIscrizioniCsv
+    Sanitized in 0,010 seconds.
+  UispIscrizioniCsv (SQL)
+  Vasca
+  Y_TempGaraLocalitàAtleta
+    Sanitized in 0,002 seconds.
+  Y_TempGaraLocalitàAtleta (SQL)
+  Y_TempSelGaraLocalitàAtleta
+    Sanitized in 0,001 seconds.
+  Y_TempSelGaraLocalitàAtleta (SQL)
+  z_Tesserati
+    Sanitized in 0,002 seconds.
+  z_Tesserati (SQL)
+[232]
+-------------------------------------
+Exporting queries...            01_cmdAgg50slT1T2
+  01_cmdAgg50slT1T2
+  02_cmdAgg50slT2T3
+  02_cmdAgg50slT2T3
+  03_cmdAgg50slT3T4
+  03_cmdAgg50slT3T4
+  AggNcomunicato
+  AggNcomunicato
+  cmdAccIscrizioniOnlineEliminate
+  cmdAccIscrizioniOnlineEliminate
+  cmdAccIscrizioniOnlineEliminate_senzaCodice
+  cmdAccIscrizioniOnlineEliminate_senzaCodice
+  cmdAccodaAtletiCombinataDaCancNoTutteGare
+  cmdAccodaAtletiCombinataDaCancNoTutteGare
+  cmdAccodaAtletiEsclusiCombinata0
+  cmdAccodaAtletiEsclusiCombinata0
+  cmdAccodaAtletiEsclusiCombinata1
+  cmdAccodaAtletiEsclusiCombinata1
+  cmdAccodaAtletiEsclusiCombinata1nosqualifiche
+  cmdAccodaAtletiEsclusiCombinata1nosqualifiche
+  cmdAccodaAtletiEsclusiCombinata2
+  cmdAccodaAtletiEsclusiCombinata2
+  cmdAccodaAtletiEsclusiCombinata2_old
+  cmdAccodaAtletiEsclusiCombinata2_old
+  cmdAccodaAtletiIscrivibiliDaAtleti
+  cmdAccodaAtletiIscrivibiliDaAtleti
+  cmdAccodaAtletiIscrivibiliDaAtletiSoloStaffetta
+  cmdAccodaAtletiIscrivibiliDaAtletiSoloStaffetta
+  cmdAccodaAtletiIscrivibiliDaIscritti
+  cmdAccodaAtletiIscrivibiliDaIscritti
+  cmdAccodaAtletiTurnoGaraNo50sl
+  cmdAccodaAtletiTurnoGaraNo50sl
+  cmdaccodaClassificaIndividuale_Finale
+  cmdaccodaClassificaIndividuale_Finale
+  cmdaccodaClassificaIndividuale_Finale_numGareObblig
+  cmdaccodaClassificaIndividuale_Finale_numGareObblig
+  cmdaccodaClassificaIndividuale_Finale_ProveObblig
+  cmdaccodaClassificaIndividuale_Finale_ProveObblig
+  CmdAccodaClassificaSocietaAggiuntivaAgonisti
+  CmdAccodaClassificaSocietaAggiuntivaAgonisti
+  CmdAccodaClassificaSocietaAggiuntivaMaster
+  CmdAccodaClassificaSocietaAggiuntivaMaster
+  cmdAccodaClassificaSocietaFiltroMP
+  cmdAccodaClassificaSocietaFiltroMP
+  cmdAccodaClSocietaAggiuntiva
+  cmdAccodaClSocietaAggiuntiva
+  cmdAccodaCodiciAtletiTemp
+  cmdAccodaCodiciAtletiTemp
+  cmdAccodaCodiciAtletiTempOnLine
+  cmdAccodaCodiciAtletiTempOnLine
+  cmdAccodaCoefficienti
+  cmdAccodaCoefficienti
+  cmdAccodaCoefficienti_combinata
+  cmdAccodaCoefficienti_combinata
+  cmdAccodaCoefficienti_combinataComePunti
+  cmdAccodaCoefficienti_combinataComePunti
+  cmdAccodaCoefficientiStaffette
+  cmdAccodaCoefficientiStaffette
+  cmdAccodaCombinataPenalitaSqualifiche
+  cmdAccodaCombinataPenalitaSqualifiche
+  cmdAccodaFasceFin
+  cmdAccodaFasceFin
+  cmdAccodaFasceUisp
+  cmdAccodaFasceUisp
+  cmdAccodaGareCombinataAtleta
+  cmdAccodaGareCombinataAtleta
+  cmdAccodaGruppiCategorie
+  cmdAccodaGruppiCategorie
+  cmdAccodaIdGaraLocalitàAtleta
+  cmdAccodaIdGaraLocalitàAtleta
+  cmdAccodaIdGaraLocalitàAtletaPerformance
+  cmdAccodaIdGaraLocalitàAtletaPerformance
+  cmdAccodaIdGaraLocalitàAtletaSel
+  cmdAccodaIdGaraLocalitàAtletaSel
+  cmdAccodaIdGaraLocalitaCronologico
+  cmdAccodaIdGaraLocalitaCronologico
+  cmdAccodaIdGaraLocalitaCronologicoTemp
+  cmdAccodaIdGaraLocalitaCronologicoTemp
+  cmdAccodaIdGaraLocalitaCronologicoTempStaffette
+  cmdAccodaIdGaraLocalitaCronologicoTempStaffette
+  cmdAccodaIdRecordPerVerifica
+  cmdAccodaIdRecordPerVerifica
+  cmdAccodaIdRecordPerVerificaTot
+  cmdAccodaIdRecordPerVerificaTot
+  cmdAccodaIscrizioniFinali
+  cmdAccodaIscrizioniFinali
+  cmdAccodaIscrizioniFinali_old
+  cmdAccodaIscrizioniFinali_old
+  cmdAccodaIscrizioniStaffette
+  cmdAccodaIscrizioniStaffette
+  cmdAccodaIscrizioniStaffetteOnLine
+  cmdAccodaIscrizioniStaffetteOnLine
+  cmdAccodaIscrizioniStaffetteUisp
+  cmdAccodaIscrizioniStaffetteUisp
+  CmdAccodaMedaglieClassificaSocieta
+  CmdAccodaMedaglieClassificaSocieta
+  CmdAccodaMedaglieClassificaSocietaConFiltro
+  CmdAccodaMedaglieClassificaSocietaConFiltro
+  cmdAccodaNumGareCombinata
+  cmdAccodaNumGareCombinata
+  cmdAccodaNumGarePerMedia
+  cmdAccodaNumGarePerMedia
+  cmdAccodaNumGarePerMedia_ori
+  cmdAccodaNumGarePerMedia_ori
+  cmdAccodaNumGarePerMediaConFiltro
+  cmdAccodaNumGarePerMediaConFiltro
+  cmdAccodaNumGarePerMediaStagione
+  cmdAccodaNumGarePerMediaStagione
+  cmdAccodaNumProveStagionale
+  cmdAccodaNumProveStagionale
+  cmdAccodaNumRicevutaDisponibile
+  cmdAccodaNumRicevutaDisponibile
+  cmdAccodaNumRicevutaTemp
+  cmdAccodaNumRicevutaTemp
+  cmdAccodaParametriNonEliminatorie1
+  cmdAccodaParametriNonEliminatorie1
+  cmdAccodaParametriNonEliminatorie3
+  cmdAccodaParametriNonEliminatorie3
+  cmdAccodaPartentiPerBatteria
+  cmdAccodaPartentiPerBatteria
+  cmdAccodaPassaggiCollegati
+  cmdAccodaPassaggiCollegati
+  cmdAccodaPrestazioneLimiteRif
+  cmdAccodaPrestazioneLimiteRif
+  cmdAccodaPrimatiPerLocalità
+  cmdAccodaPrimatiPerLocalità
+  cmdAccodaPrimatiStaffettePerLocalità
+  cmdAccodaPrimatiStaffettePerLocalità
+  cmdAccodaProgrammaGareCombinata
+  cmdAccodaProgrammaGareCombinata
+  cmdAccodaPuntiBaseAgonisti
+  cmdAccodaPuntiBaseAgonisti
+  cmdAccodaPuntiBaseInClassificaSocietà
+  cmdAccodaPuntiBaseInClassificaSocietà
+  cmdAccodaPuntiBaseMaster
+  cmdAccodaPuntiBaseMaster
+  cmdAccodaRecordEuXls
+  cmdAccodaRecordEuXls
+  cmdAccodaRecordItXls
+  cmdAccodaRecordItXls
+  cmdAccodaRecordMOXls
+  cmdAccodaRecordMOXls
+  cmdAccodaRegistrazioniStaffetteTemp
+  cmdAccodaRegistrazioniStaffetteTemp
+  cmdAccodaRisultatiCombinata
+  cmdAccodaRisultatiCombinata
+  cmdAccodaRisultatiPerformaceSottolimite
+  cmdAccodaRisultatiPerformaceSottolimite
+  cmdAccodaRisultatiPerformaceSottolimiteStagione
+  cmdAccodaRisultatiPerformaceSottolimiteStagione
+  cmdAccodaRisultatiPerformaceSottolimiteStagione_old
+  cmdAccodaRisultatiPerformaceSottolimiteStagione_old
+  cmdAccodaRisultatiSocietaAppoggio
+  cmdAccodaRisultatiSocietaAppoggio
+  cmdAccodaRisultatiSocietaAppoggioP2
+  cmdAccodaRisultatiSocietaAppoggioP2
+  cmdAccodaRisultatiSocietaAppoggioPerformance
+  cmdAccodaRisultatiSocietaAppoggioPerformance
+  cmdAccodaRisultatiSocietaAppoggioStagione
+  cmdAccodaRisultatiSocietaAppoggioStagione
+  cmdAccodaScartiIM
+  cmdAccodaScartiIM
+  cmdAccodaSessoGaraPFin
+  cmdAccodaSessoGaraPFin
+  cmdAccodaSocietaGabriella
+  cmdAccodaSocietaGabriella
+  cmdAccodaSocietaIscrivibili
+  cmdAccodaSocietaIscrivibili
+  cmdAccodaSocietaPerLocalita
+  cmdAccodaSocietaPerLocalita
+  cmdAccodaSocietaPerLocalitaAgonisti
+  cmdAccodaSocietaPerLocalitaAgonisti
+  cmdAccodaStaffettaVirtualeClassifica
+  cmdAccodaStaffettaVirtualeClassifica
+  cmdAccodaStaffettaVirtualeNonValida
+  cmdAccodaStaffettaVirtualeNonValida
+  cmdAccodaStaffettePrincipali
+  cmdAccodaStaffettePrincipali
+  cmdAccodaStaffettePrincipaliClSocieta
+  cmdAccodaStaffettePrincipaliClSocieta
+  cmdAccodaStaffettePrincipaliClSocietaFiltro
+  cmdAccodaStaffettePrincipaliClSocietaFiltro
+  cmdAccodaStaffettePrincipaliClSocietaFiltroSoloGara
+  cmdAccodaStaffettePrincipaliClSocietaFiltroSoloGara
+  cmdAccodaStaffettePrincipaliClSocietaSoloGara
+  cmdAccodaStaffettePrincipaliClSocietaSoloGara
+  cmdAccodaStaffetteVirtuali
+  cmdAccodaStaffetteVirtuali
+  cmdAccodaStaffetteVirtualiM
+  cmdAccodaStaffetteVirtualiM
+  cmdAccodaStaffetteVirtualiTemp
+  cmdAccodaStaffetteVirtualiTemp
+  cmdAccodaStaffetteVirtualiTempM
+  cmdAccodaStaffetteVirtualiTempM
+  cmdAccodaStampaProgramaGare
+  cmdAccodaStampaProgramaGare
+  cmdAccodaStampaProgramaStaffette
+  cmdAccodaStampaProgramaStaffette
+  cmdAccodaTabRisultatiAgonisti
+  cmdAccodaTabRisultatiAgonisti
+  cmdAccodaTempiProgressiviCronologicoBatterie
+  cmdAccodaTempiProgressiviCronologicoBatterie
+  cmdAccodaTempiProgressiviCronologicoBatterie_old
+  cmdAccodaTempiProgressiviCronologicoBatterie_old
+  cmdAccodaTempiProgressiviCronologicoBatterie_ori
+  cmdAccodaTempiProgressiviCronologicoBatterie_ori
+  cmdAccodaTempiProgressiviCronologicoBatterieOrdinata
+  cmdAccodaTempiProgressiviCronologicoBatterieOrdinata
+  cmdAccodaTempiProgressiviCronologicoBatterieStaffette
+  cmdAccodaTempiProgressiviCronologicoBatterieStaffette
+  cmdAccodaTurnoSerieCronoIdGaraLocalitaStaffette
+  cmdAccodaTurnoSerieCronoIdGaraLocalitaStaffette
+  cmdAgg50slT3T2_recuperoT2
+  cmdAgg50slT3T2_recuperoT2
+  cmdAgg50slT4T2
+  cmdAgg50slT4T2
+  cmdAggBattNonEliminatorie1
+  cmdAggBattNonEliminatorie1
+  cmdAggBattNonEliminatorie1DuePerCorsia
+  cmdAggBattNonEliminatorie1DuePerCorsia
+  cmdAggBattNonEliminatorie1DuePerCorsia_temp
+  cmdAggBattNonEliminatorie1DuePerCorsia_temp
+  cmdAggBattNonEliminatorie1Staff
+  cmdAggBattNonEliminatorie1Staff
+  cmdAggBattNonEliminatorie2
+  cmdAggBattNonEliminatorie2
+  cmdAggBattNonEliminatorie2Staff
+  cmdAggBattNonEliminatorie2Staff
+  cmdAggCatStaffetta
+  cmdAggCatStaffetta
+  cmdAggCatStaffetteNomi
+  cmdAggCatStaffetteNomi
+  cmdAggCatStaffetteNomiNulli
+  cmdAggCatStaffetteNomiNulli
+  cmdAggClassificaStagionale
+  cmdAggClassificaStagionale
+  cmdAggCodiceRegione
+  cmdAggCodiceRegione
+  cmdAggCodiciAtletaOldIM
+  cmdAggCodiciAtletaOldIM
+  cmdAggCodSocietàFittizioAtletiIM
+  cmdAggCodSocietàFittizioAtletiIM
+  cmdAggCombinataDettaglioSqualifiche
+  cmdAggCombinataDettaglioSqualifiche
+  cmdAggFasciaSocietà
+  cmdAggFasciaSocietà
+  cmdAggFlagPuntiValidiClSocietà
+  cmdAggFlagPuntiValidiClSocietà
+  cmdAggFlagPuntiValidiClSocietàPerformance
+  cmdAggFlagPuntiValidiClSocietàPerformance
+  cmdAggFlagPuntiValidiClSocietàPerformanceRipristino
+  cmdAggFlagPuntiValidiClSocietàPerformanceRipristino
+  cmdAggFlagPuntiValidiClSocietàRipristino
+  cmdAggFlagPuntiValidiClSocietàRipristino
+  cmdAggFormatoNomi
+  cmdAggFormatoNomi
+  cmdAggFormatoSocieta
+  cmdAggFormatoSocieta
+  cmdAggFuoriGara
+  cmdAggFuoriGara
+  cmdAggFuoriGaraRegionali
+  cmdAggFuoriGaraRegionali
+  cmdAggFuoriGaraRegionaliReset
+  cmdAggFuoriGaraRegionaliReset
+  cmdAggFuoriGaraReset
+  cmdAggFuoriGaraReset
+  cmdAggGareLocalitàIM
+  cmdAggGareLocalitàIM
+  cmdAggGruppoCategoriaAtleti
+  cmdAggGruppoCategoriaAtleti
+  cmdAggIdCombinataMeetingiscrizioni
+  cmdAggIdCombinataMeetingiscrizioni
+  cmdAggIdFasciaAgonisti
+  cmdAggIdFasciaAgonisti
+  cmdAggIdGaraDestFinali
+  cmdAggIdGaraDestFinali
+  cmdAggIdGaraLocalitaTempiProgressiviCronologicoBatterie
+  cmdAggIdGaraLocalitaTempiProgressiviCronologicoBatterie
+  cmdAggIdGaraMeetingIscrizioni
+  cmdAggIdGaraMeetingIscrizioni
+  cmdAggIntervalloGareLocalità
+  cmdAggIntervalloGareLocalità
+  CmdAggiornaAssenzeGaraDaFile
+  CmdAggiornaAssenzeGaraDaFile
+  CmdAggiornaAssenzeGaraDaFileRipristino
+  CmdAggiornaAssenzeGaraDaFileRipristino
+  cmdAggiornaAtletiOnLine
+  cmdAggiornaAtletiOnLine
+  cmdAggiornaAtletiOnLine2
+  cmdAggiornaAtletiOnLine2
+  cmdAggiornaCombinataUltimaGara
+  cmdAggiornaCombinataUltimaGara
+  cmdAggiornaGareLocalitàSerieCrono
+  cmdAggiornaGareLocalitàSerieCrono
+  cmdAggiornaIdGaraLocalitaCronologicoTempPrimoCrono
+  cmdAggiornaIdGaraLocalitaCronologicoTempPrimoCrono
+  CmdAggiornaRecordEudaXls
+  CmdAggiornaRecordEudaXls
+  CmdAggiornaRecordItdaXls
+  CmdAggiornaRecordItdaXls
+  CmdAggiornaRecordModaXls
+  CmdAggiornaRecordModaXls
+  cmdAggiornaStaffettistiNulliPerFedernuoto
+  cmdAggiornaStaffettistiNulliPerFedernuoto
+  cmdAggiornaStaffettistiPerFedernuoto
+  cmdAggiornaStaffettistiPerFedernuoto
+  CmdAggiornaTempoBasedaXls
+  CmdAggiornaTempoBasedaXls
+  CmdAggiornaTempoBaseStaffettedaXls
+  CmdAggiornaTempoBaseStaffettedaXls
+  CmdAggiornaTempoBaseStaffettedaXls_new
+  CmdAggiornaTempoBaseStaffettedaXls_new
+  cmdAggiornaTurnoGara50sl
+  cmdAggiornaTurnoGara50sl
+  cmdAggLocalitàEsistentiIM
+  cmdAggLocalitàEsistentiIM
+  cmdAggMaiuscoleImportaIscrizioni
+  cmdAggMaiuscoleImportaIscrizioni
+  cmdAggMaiuscoleTabAtleti
+  cmdAggMaiuscoleTabAtleti
+  cmdAggMedaglieClassificaSocieta
+  cmdAggMedaglieClassificaSocieta
+  cmdAggMeetingIscrizioniSessoGaraPFin
+  cmdAggMeetingIscrizioniSessoGaraPFin
+  cmdAggMeetingIscrizioniTipoCronometraggio
+  cmdAggMeetingIscrizioniTipoCronometraggio
+  cmdAggNumeriConOffsetRicevute
+  cmdAggNumeriConOffsetRicevute
+  cmdAggNumgarePerMedia
+  cmdAggNumgarePerMedia
+  cmdAggNumgarePerMediaP2
+  cmdAggNumgarePerMediaP2
+  cmdAggNumgarePerMediaStagione
+  cmdAggNumgarePerMediaStagione
+  cmdAggNumProveStagionale
+  cmdAggNumProveStagionale
+  cmdAggNumRicevutaTemp
+  cmdAggNumRicevutaTemp
+  cmdAggPassaggioPost
+  cmdAggPassaggioPost
+  cmdAggPassaggioPostTempoParziale
+  cmdAggPassaggioPostTempoParziale
+  cmdAggPenalitaCombinata
+  cmdAggPenalitaCombinata
+  cmdAggPiazzEsportazioneCSVNonValidi
+  cmdAggPiazzEsportazioneCSVNonValidi
+  cmdAggPosizioneTempo1Staff
+  cmdAggPosizioneTempo1Staff
+  cmdAggPosizioneTempoIscrizione
+  cmdAggPosizioneTempoIscrizione
+  cmdAggPosizioneTempoIscrizione_temp
+  cmdAggPosizioneTempoIscrizione_temp
+  cmdAggPrimatoCat
+  cmdAggPrimatoCat
+  cmdAggPrimatoCat_old
+  cmdAggPrimatoCat_old
+  cmdAggPrimatoCatS
+  cmdAggPrimatoCatS
+  cmdAggPrimatoCatS_old
+  cmdAggPrimatoCatS_old
+  cmdAggPunteggiLimitePiazzamento
+  cmdAggPunteggiLimitePiazzamento
+  cmdAggPunteggiLimitePiazzamentoLimiteFisso
+  cmdAggPunteggiLimitePiazzamentoLimiteFisso
+  cmdAggPunteggiLimitePiazzamentoLimiteFissoTot
+  cmdAggPunteggiLimitePiazzamentoLimiteFissoTot
+  cmdAggPunteggiLimitePiazzamentoStaffette
+  cmdAggPunteggiLimitePiazzamentoStaffette
+  cmdAggPunteggio2StaffettaTipoAtleta
+  cmdAggPunteggio2StaffettaTipoAtleta
+  cmdAggPunteggio2TipoAtleta_old
+  cmdAggPunteggio2TipoAtleta_old
+  cmdAggPunteggioLimitePerformance
+  cmdAggPunteggioLimitePerformance
+  cmdAggPunteggioStaffettaTipoAtleta
+  cmdAggPunteggioStaffettaTipoAtleta
+  cmdAggPunteggioTabellare
+  cmdAggPunteggioTabellare
+  cmdAggPunteggioTabellareCombinata
+  cmdAggPunteggioTabellareCombinata
+  cmdAggPunteggioTabellareFG
+  cmdAggPunteggioTabellareFG
+  cmdAggPunteggioTabellareGareSenzaPunti
+  cmdAggPunteggioTabellareGareSenzaPunti
+  cmdAggPunteggioTabellareNoFin
+  cmdAggPunteggioTabellareNoFin
+  cmdAggPunteggioTabellareSceltaGare
+  cmdAggPunteggioTabellareSceltaGare
+  cmdAggPunteggioTabellareSceltaGareNoFin
+  cmdAggPunteggioTabellareSceltaGareNoFin
+  cmdAggPunteggioTabellareStaffette
+  cmdAggPunteggioTabellareStaffette
+  cmdAggPunteggioTabellareStaffetteFG
+  cmdAggPunteggioTabellareStaffetteFG
+  cmdAggPunteggioTabellareStaffetteSceltaGare
+  cmdAggPunteggioTabellareStaffetteSceltaGare
+  cmdAggPunteggioTipoAtleta_old
+  cmdAggPunteggioTipoAtleta_old
+  cmdAggPuntiBaseClassificaSocietà
+  cmdAggPuntiBaseClassificaSocietà
+  cmdAggPuntiSocietaConStaffettaVirtuale
+  cmdAggPuntiSocietaConStaffettaVirtuale
+  cmdAggRecEU
+  cmdAggRecEU
+  cmdAggRecEuNulli
+  cmdAggRecEuNulli
+  cmdAggRecIT
+  cmdAggRecIT
+  cmdAggRecItNulli
+  cmdAggRecItNulli
+  cmdAggRecMo
+  cmdAggRecMo
+  cmdAggRecMONulli
+  cmdAggRecMONulli
+  cmdAggRecordEUIscrizioni
+  cmdAggRecordEUIscrizioni
+  cmdAggRecordEUIscrizioni_old
+  cmdAggRecordEUIscrizioni_old
+  cmdAggRecordEUIscrizioniS
+  cmdAggRecordEUIscrizioniS
+  cmdAggRecordEUIscrizioniS_old
+  cmdAggRecordEUIscrizioniS_old
+  cmdAggRecordITIscrizioni
+  cmdAggRecordITIscrizioni
+  cmdAggRecordITIscrizioni_old
+  cmdAggRecordITIscrizioni_old
+  cmdAggRecordITIscrizioniS
+  cmdAggRecordITIscrizioniS
+  cmdAggRecordITIscrizioniS_old
+  cmdAggRecordITIscrizioniS_old
+  cmdAggRecordMOIscrizioni
+  cmdAggRecordMOIscrizioni
+  cmdAggRecordMOIscrizioni_old
+  cmdAggRecordMOIscrizioni_old
+  cmdAggRecordMOIscrizioniS
+  cmdAggRecordMOIscrizioniS
+  cmdAggRecordMOIscrizioniS_old
+  cmdAggRecordMOIscrizioniS_old
+  cmdAggRegCodiceAtleta
+  cmdAggRegCodiceAtleta
+  cmdAggRegioneAtletiTemp
+  cmdAggRegioneAtletiTemp
+  cmdAggRicevuteDescLocalita
+  cmdAggRicevuteDescLocalita
+  cmdAggRicevuteDescSocieta
+  cmdAggRicevuteDescSocieta
+  cmdAggRicevuteOrganizzazione
+  cmdAggRicevuteOrganizzazione
+  cmdAggSenzaCodice
+  cmdAggSenzaCodice
+  cmdAggSerieCronoMeetingIscrizioni
+  cmdAggSerieCronoMeetingIscrizioni
+  cmdAggSerieCronoStaffette
+  cmdAggSerieCronoStaffette
+  cmdAggSpaziIscrizioniOnlineAtleta
+  cmdAggSpaziIscrizioniOnlineAtleta
+  cmdAggSqualifichePassaggi
+  cmdAggSqualifichePassaggi
+  cmdAggStaffettaVirtualeDescrizione
+  cmdAggStaffettaVirtualeDescrizione
+  cmdAggStaffetteEsportabili
+  cmdAggStaffetteEsportabili
+  cmdAggStaffetteEsportabiliTutte
+  cmdAggStaffetteEsportabiliTutte
+  cmdAggStaffetteImportaIscrizioni
+  cmdAggStaffetteImportaIscrizioni
+  cmdAggStaffetteImportaIscrizioni_Agonisti
+  cmdAggStaffetteImportaIscrizioni_Agonisti
+  cmdAggStaffetteNonEsportabili
+  cmdAggStaffetteNonEsportabili
+  cmdAggStaffetteRigaAtleti
+  cmdAggStaffetteRigaAtleti
+  cmdAggStampaProgrammaOraMinFineCronologico
+  cmdAggStampaProgrammaOraMinFineCronologico
+  cmdAggTempiCronologicoTuttiSenzaTempo
+  cmdAggTempiCronologicoTuttiSenzaTempo
+  cmdAggTempiFineBatterie
+  cmdAggTempiFineBatterie
+  cmdAggTempiFineBatterie_ori
+  cmdAggTempiFineBatterie_ori
+  cmdAggTempiFinePrimaBatteria
+  cmdAggTempiFinePrimaBatteria
+  cmdAggTempiFinePrimaBatteria_ori
+  cmdAggTempiFinePrimaBatteria_ori
+  cmdAggTempiInizioGareDaGareLocalità
+  cmdAggTempiInizioGareDaGareLocalità
+  cmdAggTempiRecordAtleti
+  cmdAggTempiRecordAtleti
+  cmdAggTempoBaseNulli1
+  cmdAggTempoBaseNulli1
+  cmdAggTempoBaseNulli2
+  cmdAggTempoBaseNulli2
+  cmdAggTempoGaraConTempoiscrizione
+  cmdAggTempoGaraConTempoiscrizione
+  cmdAggTempoPassaggio_Parziale_Atleta
+  cmdAggTempoPassaggio_Parziale_Atleta
+  cmdAggTempoPassaggio_Parziale1_Atleta
+  cmdAggTempoPassaggio_Parziale1_Atleta
+  cmdAggTempoUltimoPassaggio
+  cmdAggTempoUltimoPassaggio
+  cmdAggTempoUltimoPassaggio_Parziale
+  cmdAggTempoUltimoPassaggio_Parziale
+  cmdAggTempoUltimoPassaggio_Parziale_Atleta
+  cmdAggTempoUltimoPassaggio_Parziale_Atleta
+  cmdAggTempoUltimoPassaggio_Parziale_Staffetta
+  cmdAggTempoUltimoPassaggio_Parziale_Staffetta
+  cmdAggTipoAtletaDaImportaIscrizioni
+  cmdAggTipoAtletaDaImportaIscrizioni
+  cmdAggTipoAtletaIncongruente
+  cmdAggTipoAtletaIncongruente
+  cmdAggTipoCrono
+  cmdAggTipoCrono
+  cmdAggUltimoPassaggio
+  cmdAggUltimoPassaggio
+  cmdAggUltimoPassaggio_Atleta
+  cmdAggUltimoPassaggio_Atleta
+  cmdAggUltimoPassaggioReset
+  cmdAggUltimoPassaggioReset
+  cmdAnnullaFineOrarioBatterie
+  cmdAnnullaFineOrarioBatterie
+  cmdAssentiUnaGara
+  cmdAssentiUnaGara
+  cmdAssenzaGare
+  cmdAssenzaGare
+  cmdAtleta1SessoStaffette
+  cmdAtleta1SessoStaffette
+  cmdAtleta2SessoStaffette
+  cmdAtleta2SessoStaffette
+  cmdAtleta3SessoStaffette
+  cmdAtleta3SessoStaffette
+  cmdAtleta4SessoStaffette
+  cmdAtleta4SessoStaffette
+  cmdAtletiAssenti
+  cmdAtletiAssenti
+  cmdAtletiIscritti
+  cmdAtletiIscritti
+  cmdAtletiOnLineNew
+  cmdAtletiOnLineNew
+  cmdAtletiOnLinenewStaffette1
+  cmdAtletiOnLinenewStaffette1
+  cmdAtletiOnLineNewStaffette2
+  cmdAtletiOnLineNewStaffette2
+  cmdAtletiOnLineNewStaffette3
+  cmdAtletiOnLineNewStaffette3
+  cmdAtletiOnLineNewStaffette4
+  cmdAtletiOnLineNewStaffette4
+  cmdAtletiPresenti
+  cmdAtletiPresenti
+  cmdAtletiSocietàCoppaToscana
+  cmdAtletiSocietàCoppaToscana
+  cmdAtletiSocietàCoppaToscanaAgonisti
+  cmdAtletiSocietàCoppaToscanaAgonisti
+  cmdAtletiSocietaRegionaliFin
+  cmdAtletiSocietaRegionaliFin
+  cmdAtletiStaffette1
+  cmdAtletiStaffette1
+  cmdAtletiStaffette2
+  cmdAtletiStaffette2
+  cmdAtletiStaffette3
+  cmdAtletiStaffette3
+  cmdAtletiStaffette4
+  cmdAtletiStaffette4
+  cmdAzzeraCronoCorsia
+  cmdAzzeraCronoCorsia
+  cmdAzzeraCronoCorsiaStaffette
+  cmdAzzeraCronoCorsiaStaffette
+  cmdAzzerraPassaggiAnomali
+  cmdAzzerraPassaggiAnomali
+  cmdCancAtletiAgonistiNoTrofeoIlarioPontieri
+  cmdCancAtletiAgonistiNoTrofeoIlarioPontieri
+  cmdCancAtletiCategoriaIncongruente
+  cmdCancAtletiCategoriaIncongruente
+  cmdCancAtletiConLimitePenalitaCombinata
+  cmdCancAtletiConLimitePenalitaCombinata
+  cmdCancAtletiDoppi_SocietaFittizia
+  cmdCancAtletiDoppi_SocietaFittizia
+  cmdCancAtletiMasterNoCoppaItalia
+  cmdCancAtletiMasterNoCoppaItalia
+  cmdCancCodiciIncongruenti
+  cmdCancCodiciIncongruenti
+  cmdCancCodiciIncongruentiOnLine
+  cmdCancCodiciIncongruentiOnLine
+  cmdCancellaIscrizione50slNoTurno2
+  cmdCancellaIscrizione50slNoTurno2
+  cmdCancGiaIscritti
+  cmdCancGiaIscritti
+  cmdCancIscrittiCategoriaIncongruente
+  cmdCancIscrittiCategoriaIncongruente
+  CmdCancIscrittiGaraSocieta
+  CmdCancIscrittiGaraSocieta
+  cmdCancIscrittiPerSocietà
+  cmdCancIscrittiPerSocietà
+  cmdCancIscrizioniFinale
+  cmdCancIscrizioniFinale
+  cmdCancMeetingiscrizioniOnLine
+  cmdCancMeetingiscrizioniOnLine
+  cmdCancPassaggiAssenti
+  cmdCancPassaggiAssenti
+  cmdCancStaffettaVirtualeNonValida
+  cmdCancStaffettaVirtualeNonValida
+  cmdCancStaffetteAgonistiTrofeoIlarioPontieri
+  cmdCancStaffetteAgonistiTrofeoIlarioPontieri
+  cmdCancStaffetteIscritte
+  cmdCancStaffetteIscritte
+  cmdCancStaffetteMasterNoCoppaItalia
+  cmdCancStaffetteMasterNoCoppaItalia
+  cmdCancStaffetteOnLine
+  cmdCancStaffetteOnLine
+  cmdCancStaffettePerSocietà
+  cmdCancStaffettePerSocietà
+  CmdCancStaffetteSocieta
+  CmdCancStaffetteSocieta
+  cmdClassificaAssoluta_filtro
+  cmdClassificaAssoluta_filtro
+  cmdClassificaIndividuale_100
+  cmdClassificaIndividuale_100
+  cmdClassificaIndividuale_200
+  cmdClassificaIndividuale_200
+  cmdClassificaIndividuale_400
+  cmdClassificaIndividuale_400
+  cmdClassificaIndividuale_50
+  cmdClassificaIndividuale_50
+  cmdClassificaIndividuale_filtro
+  cmdClassificaIndividuale_filtro
+  cmdClassificaIndividuale_filtro_GareAggiuntive
+  cmdClassificaIndividuale_filtro_GareAggiuntive
+  cmdClassificaIndividuale_filtro_speed
+  cmdClassificaIndividuale_filtro_speed
+  cmdClassificaIndividuale_MiglioriPunteggi
+  cmdClassificaIndividuale_MiglioriPunteggi
+  cmdClassificaIndividuale_MiglioriPunteggi_GareAggiuntive
+  cmdClassificaIndividuale_MiglioriPunteggi_GareAggiuntive
+  cmdClassificaIndividualePunti
+  cmdClassificaIndividualePunti
+  cmdClassificaIndividualePunti_old
+  cmdClassificaIndividualePunti_old
+  cmdClassificaIndividualePuntiSpeed
+  cmdClassificaIndividualePuntiSpeed
+  CmdClassificaSpeedMaster
+  CmdClassificaSpeedMaster
+  cmdCorreggiNomiCampo
+  cmdCorreggiNomiCampo
+  cmdCreaSerieCronoAppoggio
+  cmdCreaSerieCronoAppoggio
+  cmdCreaSocietaTemp
+  cmdCreaSocietaTemp
+  cmdCreaStaffettaVirtuale_PunteggioSocieta
+  cmdCreaStaffettaVirtuale_PunteggioSocieta
+  cmdCreaStaffette_Duplicate
+  cmdCreaStaffette_Duplicate
+  cmdCreaStaffette_Duplicate_old
+  cmdCreaStaffette_Duplicate_old
+  cmdCreaStaffetteResetRecordAnomali
+  cmdCreaStaffetteResetRecordAnomali
+  cmdCreaStaffetteRigaAtleti
+  cmdCreaStaffetteRigaAtleti
+  cmdCreaStaffetteRigaAtleti_old
+  cmdCreaStaffetteRigaAtleti_old
+  cmdCreaTabellaPunteggiValidi
+  cmdCreaTabellaPunteggiValidi
+  cmdCreaTabellaPunteggiValidiLimiteTot
+  cmdCreaTabellaPunteggiValidiLimiteTot
+  cmdCreaTabellaPunteggiValidiStaffette
+  cmdCreaTabellaPunteggiValidiStaffette
+  cmdCreaTabellaPunteggiValidiStaffetteTot
+  cmdCreaTabellaPunteggiValidiStaffetteTot
+  cmdCreaTabellaPunteggiValidiTot
+  cmdCreaTabellaPunteggiValidiTot
+  cmdCreaTurnoSerieCronoIdGaraLocalita
+  cmdCreaTurnoSerieCronoIdGaraLocalita
+  cmdEsportaPerFedernuoto
+  cmdEsportaPerFedernuoto
+  cmdEsportaPerFedernuoto_old
+  cmdEsportaPerFedernuoto_old
+  cmdEsportaPerFedernuoto_old2
+  cmdEsportaPerFedernuoto_old2
+  cmdEsportaPerFedernuoto2020
+  cmdEsportaPerFedernuoto2020
+  cmdEsportaPerFedernuotoAggIscrittiOnLine
+  cmdEsportaPerFedernuotoAggIscrittiOnLine
+  cmdEsportaPerFedernuotoCT
+  cmdEsportaPerFedernuotoCT
+  cmdEsportaPerFedernuotoCT_sessogaradaportale
+  cmdEsportaPerFedernuotoCT_sessogaradaportale
+  cmdEsportaPerFedernuotoPassaggi
+  cmdEsportaPerFedernuotoPassaggi
+  cmdEsportaPerFedernuotoPassaggi_old_sessogaradaportale
+  cmdEsportaPerFedernuotoPassaggi_old_sessogaradaportale
+  cmdEsportaPerFedernuotoRisultatiPerIscrizioni
+  cmdEsportaPerFedernuotoRisultatiPerIscrizioni
+  cmdEsportaStaffettePerFedernuoto
+  cmdEsportaStaffettePerFedernuoto
+  cmdEsportaStaffettePerFedernuoto_old
+  cmdEsportaStaffettePerFedernuoto_old
+  cmdEsportaStaffettePerFedernuotoRisultatiPeriscrizioni
+  cmdEsportaStaffettePerFedernuotoRisultatiPeriscrizioni
+  cmdGareNonDisputatePercento
+  cmdGareNonDisputatePercento
+  cmdImpGareLocalitàIM
+  cmdImpGareLocalitàIM
+  CmdImpIscrizioniStaffetteAnomale
+  CmdImpIscrizioniStaffetteAnomale
+  cmdImportaAtletiIM
+  cmdImportaAtletiIM
+  cmdImportaIscrizioniOnLineFinCambiaAccento
+  cmdImportaIscrizioniOnLineFinCambiaAccento
+  cmdImportaLocalità
+  cmdImportaLocalità
+  cmdImportaRecordXls
+  cmdImportaRecordXls
+  cmdImportOnline1new2018
+  cmdImportOnline1new2018
+  cmdImportOnline2csvrisultati2018
+  cmdImportOnline2csvrisultati2018
+  cmdImportOnline6_2018
+  cmdImportOnline6_2018
+  cmdImportOnlineCancIscrizioni
+  cmdImportOnlineCancIscrizioni
+  cmdImportOnlineCancIscrizioniEsistenti
+  cmdImportOnlineCancIscrizioniEsistenti
+  cmdImportOnlineFin1
+  cmdImportOnlineFin1
+  cmdImportOnlineFin2
+  cmdImportOnlineFin2
+  cmdImportOnlineFin2_1
+  cmdImportOnlineFin2_1
+  cmdImportOnlineFin2_1_ori
+  cmdImportOnlineFin2_1_ori
+  cmdImportOnlineFin3
+  cmdImportOnlineFin3
+  cmdImportOnlineFin3_1
+  cmdImportOnlineFin3_1
+  cmdImportOnlineFin3_2
+  cmdImportOnlineFin3_2
+  cmdImportOnlineFin4
+  cmdImportOnlineFin4
+  cmdImportOnlineFin4_1
+  cmdImportOnlineFin4_1
+  cmdImportOnlineFin4_2
+  cmdImportOnlineFin4_2
+  cmdImportOnlineFin4_3
+  cmdImportOnlineFin4_3
+  cmdImportOnlineFin4_4
+  cmdImportOnlineFin4_4
+  cmdImportOnlineFin5
+  cmdImportOnlineFin5
+  cmdImportOnlineFin6
+  cmdImportOnlineFin6
+  cmdImportOnlineFin6_2
+  cmdImportOnlineFin6_2
+  cmdImportOnlineFin6_3
+  cmdImportOnlineFin6_3
+  cmdImportOnlineFin7_1
+  cmdImportOnlineFin7_1
+  cmdImportOnlineFin7_2
+  cmdImportOnlineFin7_2
+  cmdImportOnlineFin7_3
+  cmdImportOnlineFin7_3
+  cmdImportOnlineFin7_4
+  cmdImportOnlineFin7_4
+  CmdImportStaffetteUispAggCodSocieta
+  CmdImportStaffetteUispAggCodSocieta
+  CmdImportStaffetteUispAggCodSocieta_temp
+  CmdImportStaffetteUispAggCodSocieta_temp
+  CmdImportStaffetteUispAggCodSocieta1
+  CmdImportStaffetteUispAggCodSocieta1
+  CmdImportStaffetteUispAggCodSocietaAtleta1
+  CmdImportStaffetteUispAggCodSocietaAtleta1
+  CmdImportStaffetteUispAggCodSocietaAtleta2
+  CmdImportStaffetteUispAggCodSocietaAtleta2
+  CmdImportStaffetteUispAggCodSocietaAtleta3
+  CmdImportStaffetteUispAggCodSocietaAtleta3
+  CmdImportStaffetteUispAggCodSocietaAtleta4
+  CmdImportStaffetteUispAggCodSocietaAtleta4
+  cmdIndiceGare_01
+  cmdIndiceGare_01
+  cmdIndiceGare_02
+  cmdIndiceGare_02
+  cmdIndiceGare_03
+  cmdIndiceGare_03
+  cmdNumGareDisputate
+  cmdNumGareDisputate
+  cmdNumIscrizioniGare
+  cmdNumIscrizioniGare
+  cmdPercentoAtletiAssenti
+  cmdPercentoAtletiAssenti
+  cmdResetBatteriaCorsia
+  cmdResetBatteriaCorsia
+  cmdResetFasciaClassificaSocietà
+  cmdResetFasciaClassificaSocietà
+  cmdResetIdGaraDest
+  cmdResetIdGaraDest
+  cmdResetPenalitàMeetingIscrizioni
+  cmdResetPenalitàMeetingIscrizioni
+  cmdResetPrimatiAnomaliGare
+  cmdResetPrimatiAnomaliGare
+  cmdResetPrimatiAnomaliStaffette_1
+  cmdResetPrimatiAnomaliStaffette_1
+  cmdResetPrimatiAnomaliStaffette_2
+  cmdResetPrimatiAnomaliStaffette_2
+  cmdResetPunteggi
+  cmdResetPunteggi
+  cmdResetPunteggioTabellare
+  cmdResetPunteggioTabellare
+  cmdResetPunteggioTabellareStaffette
+  cmdResetPunteggioTabellareStaffette
+  cmdResetPuntiTabAgonisti
+  cmdResetPuntiTabAgonisti
+  cmdResetPuntiTabAgonistiSingolaGara
+  cmdResetPuntiTabAgonistiSingolaGara
+  CmdResetStaffetteAssenti
+  CmdResetStaffetteAssenti
+  cmdRitiri
+  cmdRitiri
+  cmdScartiEspFedernuoto
+  cmdScartiEspFedernuoto
+  cmdScartiEspFedernuoto_provvisori
+  cmdScartiEspFedernuoto_provvisori
+  cmdSocietàIscritte
+  cmdSocietàIscritte
+  cmdSocietàPresenti
+  cmdSocietàPresenti
+  cmdSocietOnLineNew
+  cmdSocietOnLineNew
+  cmdSqualifiche
+  cmdSqualifiche
+  cmdStaffettaVirtualeCalcolaPunteggio
+  cmdStaffettaVirtualeCalcolaPunteggio
+  cmdStaffette
+  cmdStaffette
+  cmdStaffetteDuplicateAzzeraPunteggi
+  cmdStaffetteDuplicateAzzeraPunteggi
+  cmdStaffetteDuplicateAzzeraPunteggi_old
+  cmdStaffetteDuplicateAzzeraPunteggi_old
+  cmdStaffetteDuplicateAzzeraPunteggi_old_verificare
+  cmdStaffetteDuplicateAzzeraPunteggi_old_verificare
+  cmdTempiRecordAccoda
+  cmdTempiRecordAccoda
+  cmdTempiRecordAccodaAtleti
+  cmdTempiRecordAccodaAtleti
+  cmdTempiRecordAccodaEsp
+  cmdTempiRecordAccodaEsp
+  cmdTempiRecordAccodaEspEguagliati
+  cmdTempiRecordAccodaEspEguagliati
+  cmdTempiRecordAccodaEspNonMigliorati
+  cmdTempiRecordAccodaEspNonMigliorati
+  cmdTempiRecordAccodaEspStaffette
+  cmdTempiRecordAccodaEspStaffette
+  cmdTempiRecordAccodaPrimatoInGareTemp
+  cmdTempiRecordAccodaPrimatoInGareTemp
+  cmdTempiRecordAggIdRecord
+  cmdTempiRecordAggIdRecord
+  cmdTempiRecordAggIdRecordInGare
+  cmdTempiRecordAggIdRecordInGare
+  cmdTempiRecordAggIdRecordInStaffette
+  cmdTempiRecordAggIdRecordInStaffette
+  cmdTempiRecordAggPrimatoInGare
+  cmdTempiRecordAggPrimatoInGare
+  cmdTempiRecordAggPrimatoInGareNuovi
+  cmdTempiRecordAggPrimatoInGareNuovi
+  cmdTempiRecordAggPrimatoInGareNuovi_oldsolomaster
+  cmdTempiRecordAggPrimatoInGareNuovi_oldsolomaster
+  cmdTempiRecordAggPrimatoInGareTot
+  cmdTempiRecordAggPrimatoInGareTot
+  cmdTempiRecordAggPrimatoInStaffette
+  cmdTempiRecordAggPrimatoInStaffette
+  cmdTempiRecordAggPrimatoInStaffetteNuovi
+  cmdTempiRecordAggPrimatoInStaffetteNuovi
+  cmdTempiRecordResetIdRecordInGare
+  cmdTempiRecordResetIdRecordInGare
+  cmdTempiRecordResetIdRecordInStaffette
+  cmdTempiRecordResetIdRecordInStaffette
+  cmdTempiRecordResetPrimatoInGare
+  cmdTempiRecordResetPrimatoInGare
+  cmdTempiRecordResetPrimatoInGareTot
+  cmdTempiRecordResetPrimatoInGareTot
+  cmdTempiRecordResetPrimatoInStaffette
+  cmdTempiRecordResetPrimatoInStaffette
+  CompilaClassificaSocietà
+  CompilaClassificaSocietà
+  CompilaIscrittiDonnePerGara
+  CompilaIscrittiDonnePerGara
+  CompilaIscrittiUominiPerGara
+  CompilaIscrittiUominiPerGara
+  CompilaPresentiDonnePerGara
+  CompilaPresentiDonnePerGara
+  CompilaPresentiDonnePerSocietà
+  CompilaPresentiDonnePerSocietà
+  CompilaPresentiUominiPerGara
+  CompilaPresentiUominiPerGara
+  CompilaPresentiUominiPerSocietà
+  CompilaPresentiUominiPerSocietà
+  CompilaRitiriDonne
+  CompilaRitiriDonne
+  CompilaRitiriUomini
+  CompilaRitiriUomini
+  CompilaSqualificheDonne
+  CompilaSqualificheDonne
+  CompilaSqualificheStaffette
+  CompilaSqualificheStaffette
+  CompilaSqualificheUomini
+  CompilaSqualificheUomini
+  CompilaStaffetteIscritte
+  CompilaStaffetteIscritte
+  CompilaStaffettePresenti
+  CompilaStaffettePresenti
+  ConteggioStaffetteF
+  ConteggioStaffetteF
+  ConteggioStaffetteM
+  ConteggioStaffetteM
+  ConteggioStaffetteZ
+  ConteggioStaffetteZ
+  Copia di cmdAccodaClSocietaAggiuntiva
+  Copia di cmdAccodaClSocietaAggiuntiva
+  Copia di cmdAggBattNonEliminatorie1Staff_ori
+  Copia di cmdAggBattNonEliminatorie1Staff_ori
+  Copia di QCmdClassificaStagionaleAgonisti
+  Copia di QCmdClassificaStagionaleAgonisti
+  Copia di qryStampaProgrammaTiming_daverificare
+  Copia di qryStampaProgrammaTiming_daverificare
+  Copia di QryUltimaGaraEffettuataNew
+  Copia di QryUltimaGaraEffettuataNew
+  Copia di TopTenM_Ok
+  Copia di TopTenM_Ok
+  EsportazionePerFederNuoto
+  EsportazionePerFederNuoto
+  Estratto_Gare_UISP
+  Estratto_Gare_UISP
+  GareLocalitàQ
+  GareLocalitàQ
+  ImpostaNcomunicato
+  ImpostaNcomunicato
+  LocalitàQ
+  LocalitàQ
+  MeetingAtletiCanc
+  MeetingAtletiCanc
+  MeetingConteggioAtletiFemmine
+  MeetingConteggioAtletiFemmine
+  MeetingConteggioAtletiFemmineTot
+  MeetingConteggioAtletiFemmineTot
+  MeetingConteggioAtletiFemmineTotAgonisti
+  MeetingConteggioAtletiFemmineTotAgonisti
+  MeetingConteggioAtletiFemmineTotMaster
+  MeetingConteggioAtletiFemmineTotMaster
+  MeetingConteggioAtletiMaschi
+  MeetingConteggioAtletiMaschi
+  MeetingConteggioAtletiMaschiTot
+  MeetingConteggioAtletiMaschiTot
+  MeetingConteggioAtletiMaschiTotAgonisti
+  MeetingConteggioAtletiMaschiTotAgonisti
+  MeetingConteggioAtletiMaschiTotMaster
+  MeetingConteggioAtletiMaschiTotMaster
+  MeetingConteggioAtletiPerSocietà
+  MeetingConteggioAtletiPerSocietà
+  MeetingConteggioGareFemmine
+  MeetingConteggioGareFemmine
+  MeetingConteggioGareMaschi
+  MeetingConteggioGareMaschi
+  MeetingConteggioGarePerSocietà
+  MeetingConteggioGarePerSocietà
+  MeetingConteggioStaffettePerSocietà
+  MeetingConteggioStaffettePerSocietà
+  MeetingOrdinePartenze
+  MeetingOrdinePartenze
+  MeetingRiepilogoStatistico
+  MeetingRiepilogoStatistico
+  MeetingRiepilogoStatistico_solo_iscritti
+  MeetingRiepilogoStatistico_solo_iscritti
+  MeetingRiepilogoStatisticonew
+  MeetingRiepilogoStatisticonew
+  MeetingRiepilogoStatisticoTot
+  MeetingRiepilogoStatisticoTot
+  MeetingRiepilogoStatisticoTot_new
+  MeetingRiepilogoStatisticoTot_new
+  MeetingRiepilogoStatisticoTot_solo_iscritti
+  MeetingRiepilogoStatisticoTot_solo_iscritti
+  MeetingRiepilogoStatisticoTot2
+  MeetingRiepilogoStatisticoTot2
+  MeetingSocietà
+  MeetingSocietà
+  MeetingStaffette
+  MeetingStaffette
+  MeetingStaffette_Duplicati
+  MeetingStaffette_Duplicati
+  MeetingStaffette_ori
+  MeetingStaffette_ori
+  MeetingStaffette_rido
+  MeetingStaffette_rido
+  MeetingStaffetteRisultatiF
+  MeetingStaffetteRisultatiF
+  MeetingStaffetteStampaRisultatiGlobali
+  MeetingStaffetteStampaRisultatiGlobali
+  PresentiPerSocietà
+  PresentiPerSocietà
+  QAggCodSocietàDaImp
+  QAggCodSocietàDaImp
+  QAggFlagStampato
+  QAggFlagStampato
+  QCategorie
+  QCategorie
+  QCmdAccodaImpIscrizioni
+  QCmdAccodaImpIscrizioni
+  QCmdAccodaImpIscrizioni_old
+  QCmdAccodaImpIscrizioni_old
+  QCmdAccodaImpIscrizioniOnLine
+  QCmdAccodaImpIscrizioniOnLine
+  QcmdAccodaInStorico
+  QcmdAccodaInStorico
+  QCmdAccodaIscrizioniNulle
+  QCmdAccodaIscrizioniNulle
+  QcmdAccodaLocalitàInStorico
+  QcmdAccodaLocalitàInStorico
+  QcmdAccodaMiglioriPunteggi
+  QcmdAccodaMiglioriPunteggi
+  QCmdAccodaRicevuteTipo2
+  QCmdAccodaRicevuteTipo2
+  QCmdAccodaStaffette
+  QCmdAccodaStaffette
+  QCmdAccodaStampaCartellini
+  QCmdAccodaStampaCartellini
+  QcmdAggAnno
+  QcmdAggAnno
+  QcmdAggCent
+  QcmdAggCent
+  QcmdAggCodFiscale2
+  QcmdAggCodFiscale2
+  QCmdAggCodiceAtleta
+  QCmdAggCodiceAtleta
+  QcmdAggDataNascita1
+  QcmdAggDataNascita1
+  QcmdAggDataNascita2
+  QcmdAggDataNascita2
+  QCmdAggIdGareComuni
+  QCmdAggIdGareComuni
+  QCmdAggiornaCorsia
+  QCmdAggiornaCorsia
+  QCmdAggiornaCorsiaDueAtletiCorsia
+  QCmdAggiornaCorsiaDueAtletiCorsia
+  QCmdAggiornaCorsiaOld
+  QCmdAggiornaCorsiaOld
+  QCmdAggiornaCorsiaStaffette
+  QCmdAggiornaCorsiaStaffette
+  QCmdAggiornaIdGaraLocalità
+  QCmdAggiornaIdGaraLocalità
+  QcmdAggIscrizioni
+  QcmdAggIscrizioni
+  QcmdAggIscrizioniBatterieMiste
+  QcmdAggIscrizioniBatterieMiste
+  QcmdAggIscrizioniBatterieMisteConCategoria
+  QcmdAggIscrizioniBatterieMisteConCategoria
+  QcmdAggIscrizioniConCategoria
+  QcmdAggIscrizioniConCategoria
+  QCmdAggIscrizioniImp
+  QCmdAggIscrizioniImp
+  QcmdAggMin
+  QcmdAggMin
+  QCmdAggOriMPunteggi
+  QCmdAggOriMPunteggi
+  QCmdAggPiazzamento
+  QCmdAggPiazzamento
+  QcmdAggPuntiPariMerito
+  QcmdAggPuntiPariMerito
+  QcmdAggPuntiPariMeritoCombinata
+  QcmdAggPuntiPariMeritoCombinata
+  QcmdAggPuntiPariMeritoStaff
+  QcmdAggPuntiPariMeritoStaff
+  QCmdAggRicevuteTipo1
+  QCmdAggRicevuteTipo1
+  QCmdAggRicevuteTipo2
+  QCmdAggRicevuteTipo2
+  QCmdAggRicevuteTipo2_ori
+  QCmdAggRicevuteTipo2_ori
+  QcmdAggSec
+  QcmdAggSec
+  QCmdAggSessoStaffette
+  QCmdAggSessoStaffette
+  QCmdAggSocietàAtleta1ImpOnLine
+  QCmdAggSocietàAtleta1ImpOnLine
+  QCmdAggSocietàAtleta2ImpOnLine
+  QCmdAggSocietàAtleta2ImpOnLine
+  QCmdAggSocietàAtleta3ImpOnLine
+  QCmdAggSocietàAtleta3ImpOnLine
+  QCmdAggSocietàAtleta4ImpOnLine
+  QCmdAggSocietàAtleta4ImpOnLine
+  QCmdAggSocietàAtleti
+  QCmdAggSocietàAtleti
+  QCmdAggSocietàAtleti2
+  QCmdAggSocietàAtleti2
+  QCmdAggStoricoCatGara
+  QCmdAggStoricoCatGara
+  QCmdCancIscrizioniNulle
+  QCmdCancIscrizioniNulle
+  QCmdCancRicevuteTipo2
+  QCmdCancRicevuteTipo2
+  QCmdCancStaffetteSocietàPremiate
+  QCmdCancStaffetteSocietàPremiate
+  QCmdCaricaPunteggi
+  QCmdCaricaPunteggi
+  QCmdCaricaPunteggiStaffette
+  QCmdCaricaPunteggiStaffette
+  QCmdClassificaSocietà
+  QCmdClassificaSocietà
+  QCmdClassificaSocietàSenzaStaffette
+  QCmdClassificaSocietàSenzaStaffette
+  QCmdClassificaSocietàStagione
+  QCmdClassificaSocietàStagione
+  QCmdClassificaStagionale
+  QCmdClassificaStagionale
+  QCmdClassificaStagionaleAgonisti
+  QCmdClassificaStagionaleAgonisti
+  QCmdClassificaStagionaleFiltro
+  QCmdClassificaStagionaleFiltro
+  QCmdClassificaStagionaleNumManifestazioni
+  QCmdClassificaStagionaleNumManifestazioni
+  QCmdClStagionaleSel
+  QCmdClStagionaleSel
+  QcmdCompilaNComunicato
+  QcmdCompilaNComunicato
+  QcmdCorreggiTempiGara1
+  QcmdCorreggiTempiGara1
+  QcmdCorreggiTempiGara2
+  QcmdCorreggiTempiGara2
+  QcmdCreaMiglioriPuntiGara
+  QcmdCreaMiglioriPuntiGara
+  QCmdCreaRicevuteTipo1
+  QCmdCreaRicevuteTipo1
+  QCmdCreaRicevuteTipo2
+  QCmdCreaRicevuteTipo2
+  QCmdEsportaClassificaSocietà
+  QCmdEsportaClassificaSocietà
+  QcmdImpIscritti
+  QcmdImpIscritti
+  QCmdImpIscrittiAtletiTemp
+  QCmdImpIscrittiAtletiTemp
+  QCmdImpIscrittiAtletiTemp2
+  QCmdImpIscrittiAtletiTemp2
+  QCmdImpIscrittiAtletiTempOnLine
+  QCmdImpIscrittiAtletiTempOnLine
+  QcmdImpIscrittiNuoviAtleti
+  QcmdImpIscrittiNuoviAtleti
+  QcmdImpIscrittiNuoviAtleti2
+  QcmdImpIscrittiNuoviAtleti2
+  QcmdImpIscrittiNuoviAtletiStaffette1
+  QcmdImpIscrittiNuoviAtletiStaffette1
+  QcmdImpIscrittiNuoviAtletiStaffette2
+  QcmdImpIscrittiNuoviAtletiStaffette2
+  QcmdImpIscrittiNuoviAtletiStaffette3
+  QcmdImpIscrittiNuoviAtletiStaffette3
+  QcmdImpIscrittiNuoviAtletiStaffette4
+  QcmdImpIscrittiNuoviAtletiStaffette4
+  QcmdImpIscrittiOnLine
+  QcmdImpIscrittiOnLine
+  QcmdImpIscrittiOnLineAgg
+  QcmdImpIscrittiOnLineAgg
+  QcmdImpIscrizioni
+  QcmdImpIscrizioni
+  QcmdImpIscrizioni_old
+  QcmdImpIscrizioni_old
+  QcmdImpIscrizioniBatterieMiste
+  QcmdImpIscrizioniBatterieMiste
+  QcmdImpIscrizioniBatterieMiste_old
+  QcmdImpIscrizioniBatterieMiste_old
+  QcmdImpIscrizioniBatterieMisteConCategoria
+  QcmdImpIscrizioniBatterieMisteConCategoria
+  QcmdImpIscrizioniConCategoria
+  QcmdImpIscrizioniConCategoria
+  QcmdImpIscrizioniErroreGareScartate
+  QcmdImpIscrizioniErroreGareScartate
+  QcmdImpIscrizioniErroreStaffetteScartate
+  QcmdImpIscrizioniErroreStaffetteScartate
+  QcmdImpIscrizioniErroreStaffetteScartate_old
+  QcmdImpIscrizioniErroreStaffetteScartate_old
+  QCmdImpTempiGara
+  QCmdImpTempiGara
+  QCmdMiglioriGareStoria
+  QCmdMiglioriGareStoria
+  QcmdResetBatterie
+  QcmdResetBatterie
+  QCmdResetCorsie
+  QCmdResetCorsie
+  QcmdResetImpTempiGara
+  QcmdResetImpTempiGara
+  QCmdResetRistampa
+  QCmdResetRistampa
+  QCmdResetStaffette
+  QCmdResetStaffette
+  QCmdResetVeterani
+  QCmdResetVeterani
+  QCmdRicevuteTipo1
+  QCmdRicevuteTipo1
+  QCmdRicevuteTipo2
+  QCmdRicevuteTipo2
+  QCmdRisultatiGen
+  QCmdRisultatiGen
+  QGare
+  QGare
+  QGareLocalità
+  QGareLocalità
+  QGareLocalità2
+  QGareLocalità2
+  QGareLocalità2Staffette
+  QGareLocalità2Staffette
+  QGareLocalitàNoStaffette
+  QGareLocalitàNoStaffette
+  QGarePerLocalità
+  QGarePerLocalità
+  QGarePerLocalità_old
+  QGarePerLocalità_old
+  QGareStaffettaPerTurno
+  QGareStaffettaPerTurno
+  QIscrizioniDaImp
+  QIscrizioniDaImp
+  QNComunicato
+  QNComunicato
+  qriStampaIscrittiPerSocietà
+  qriStampaIscrittiPerSocietà
+  qryAggProgStaffFedernuto
+  qryAggProgStaffFedernuto
+  QryAssegnazioneCorsie
+  QryAssegnazioneCorsie
+  QryAssegnazioneCorsieStaffette
+  QryAssegnazioneCorsieStaffette
+  QryAtletiDoppi
+  QryAtletiDoppi
+  QryAtletiDoppi_old
+  QryAtletiDoppi_old
+  QryAtletiDoppiGen
+  QryAtletiDoppiGen
+  QryAtletiDoppiGen_new
+  QryAtletiDoppiGen_new
+  qryAtletiDoppiSelezione
+  qryAtletiDoppiSelezione
+  qryAtletiGaraTurni
+  qryAtletiGaraTurni
+  QryAtletiLocalità
+  QryAtletiLocalità
+  qryAtletiLocalitaExcel
+  qryAtletiLocalitaExcel
+  qryAtletiOnLineNew
+  qryAtletiOnLineNew
+  qryAtletiOnLineNewStaffette1
+  qryAtletiOnLineNewStaffette1
+  qryAtletiOnLineNewStaffette2
+  qryAtletiOnLineNewStaffette2
+  qryAtletiOnLineNewStaffette3
+  qryAtletiOnLineNewStaffette3
+  qryAtletiOnLineNewStaffette4
+  qryAtletiOnLineNewStaffette4
+  QryAtletiSenzaCodice
+  QryAtletiSenzaCodice
+  QryAtletiStaffetta
+  QryAtletiStaffetta
+  QryCalcolaPunteggio
+  QryCalcolaPunteggio
+  QryCalcolaPunteggio2
+  QryCalcolaPunteggio2
+  QryCalcolaPunteggio2_2
+  QryCalcolaPunteggio2_2
+  QryCalcolaPunteggio2Combinata
+  QryCalcolaPunteggio2Combinata
+  QryCalcolaPunteggioCoefficienti_combinata
+  QryCalcolaPunteggioCoefficienti_combinata
+  QryCalcolaPunteggioCoefficienti_combinataAgonisti
+  QryCalcolaPunteggioCoefficienti_combinataAgonisti
+  QryCalcolaPunteggioCoefficienti_combinataMaster
+  QryCalcolaPunteggioCoefficienti_combinataMaster
+  QryCalcolaPunteggioCoefficienti_ori
+  QryCalcolaPunteggioCoefficienti_ori
+  QryCalcolaPunteggioCoefficientiAgonisti
+  QryCalcolaPunteggioCoefficientiAgonisti
+  QryCalcolaPunteggioCoefficientiMaster
+  QryCalcolaPunteggioCoefficientiMaster
+  QryCalcolaPunteggioCoefficientiMasterZ
+  QryCalcolaPunteggioCoefficientiMasterZ
+  QryCalcolaPunteggioCombinata
+  QryCalcolaPunteggioCombinata
+  QryCalcolaPunteggioJolly
+  QryCalcolaPunteggioJolly
+  QryCalcolaPunteggioStaffette
+  QryCalcolaPunteggioStaffette
+  QryCalcolaPunteggioStaffette2
+  QryCalcolaPunteggioStaffette2
+  QryCalcolaPunteggioStaffetteCoefficientiAgonisti
+  QryCalcolaPunteggioStaffetteCoefficientiAgonisti
+  QryCalcolaPunteggioStaffetteCoefficientiMaster
+  QryCalcolaPunteggioStaffetteCoefficientiMaster
+  QryCalcolaPunteggioStaffetteJolly
+  QryCalcolaPunteggioStaffetteJolly
+  qryCalcoloTempiPerGara
+  qryCalcoloTempiPerGara
+  qryCalcoloTempiPerGara_old
+  qryCalcoloTempiPerGara_old
+  qryCalcoloTempiPerGaraTMedio
+  qryCalcoloTempiPerGaraTMedio
+  qryCalcoloTempiPerGaraTMedio_old
+  qryCalcoloTempiPerGaraTMedio_old
+  qryCat
+  qryCat
+  QryCategorie
+  QryCategorie
+  QryCercaAtleti
+  QryCercaAtleti
+  qryClassificaIndividuale
+  qryClassificaIndividuale
+  qryClassificaIndividuale_TotaleGare
+  qryClassificaIndividuale_TotaleGare
+  qryClassificaIndividualeAssoluta
+  qryClassificaIndividualeAssoluta
+  qryClassificaIndividualeX
+  qryClassificaIndividualeX
+  qryClassificaIndividualeX_ori
+  qryClassificaIndividualeX_ori
+  QryClassificaSocietà
+  QryClassificaSocietà
+  QryClassificaSocietà2
+  QryClassificaSocietà2
+  QryClassificaSocietà2Stagione
+  QryClassificaSocietà2Stagione
+  qryClassificaSocietàAggiuntivaAgonisti
+  qryClassificaSocietàAggiuntivaAgonisti
+  QryClassificaSocietaPerformance
+  QryClassificaSocietaPerformance
+  QryClassificaSocietàStampa
+  QryClassificaSocietàStampa
+  QryClassificaSocietàStampa_new
+  QryClassificaSocietàStampa_new
+  QryClassificaSocietàTxt
+  QryClassificaSocietàTxt
+  QryClassificaStagionale
+  QryClassificaStagionale
+  QryClassificaStagionaleAgonisti
+  QryClassificaStagionaleAgonisti
+  QryClassificaStagionaleStampa
+  QryClassificaStagionaleStampa
+  qryClassificheIndividuale_FiltroGareDiverse
+  qryClassificheIndividuale_FiltroGareDiverse
+  qryClassificheIndividuale_FiltroIntegraGare
+  qryClassificheIndividuale_FiltroIntegraGare
+  qryClassificheIndividuale_FiltroIntegraGare_old
+  qryClassificheIndividuale_FiltroIntegraGare_old
+  qryClassificheIndividuale_FiltroLocalitàDiverse
+  qryClassificheIndividuale_FiltroLocalitàDiverse
+  qryClassificheIndividuale_FiltroLocalitàDiverse_PP
+  qryClassificheIndividuale_FiltroLocalitàDiverse_PP
+  qryCognomeNullo
+  qryCognomeNullo
+  qryConteggioAtletiMasterAgonisti
+  qryConteggioAtletiMasterAgonisti
+  QryConteggioAtletiPerFascia
+  QryConteggioAtletiPerFascia
+  QryConteggioAtletiPerFascia_old
+  QryConteggioAtletiPerFascia_old
+  QryConteggioAtletiPerFasciaAgonisti
+  QryConteggioAtletiPerFasciaAgonisti
+  QryConteggioAtletiPerFasciaFin
+  QryConteggioAtletiPerFasciaFin
+  QryConteggioAtletiPerFasciaFin_old
+  QryConteggioAtletiPerFasciaFin_old
+  qryConteggioAtletiStaffetteMasterAgonisti
+  qryConteggioAtletiStaffetteMasterAgonisti
+  QryConteggioIscrizioniPerAtleta
+  QryConteggioIscrizioniPerAtleta
+  QryConteggioPresenzePerAtleta
+  QryConteggioPresenzePerAtleta
+  qryConteggioStaffetteMasterAgonisti
+  qryConteggioStaffetteMasterAgonisti
+  qryControlloStaffette
+  qryControlloStaffette
+  QryDataILocalità
+  QryDataILocalità
+  qryDescPassaggiAustraliana
+  qryDescPassaggiAustraliana
+  QryDistanze
+  QryDistanze
+  qryDuplicatiAtletiStaffetta
+  qryDuplicatiAtletiStaffetta
+  qryDuplicatiStaffettaAtletiIscritti
+  qryDuplicatiStaffettaAtletiIscritti
+  QryErroriImpIscrizioniScartate
+  QryErroriImpIscrizioniScartate
+  QryEspIscrizioniXls
+  QryEspIscrizioniXls
+  qryEsportaClassificaSocieta
+  qryEsportaClassificaSocieta
+  qryEsportaCombinata
+  qryEsportaCombinata
+  QryEsportaRisultati
+  QryEsportaRisultati
+  QryEsportaRisultati_forseagonisti
+  QryEsportaRisultati_forseagonisti
+  QryEsportaRisultati_old
+  QryEsportaRisultati_old
+  QryEsportaRisultati_old2
+  QryEsportaRisultati_old2
+  QryEsportaRisultatiFin
+  QryEsportaRisultatiFin
+  QryEsportaRisultatiFin_old
+  QryEsportaRisultatiFin_old
+  QryEsportaRisultatiGare
+  QryEsportaRisultatiGare
+  QryEsportaRisultatiStaffette
+  QryEsportaRisultatiStaffette
+  QryEsportarisultatiTxt
+  QryEsportarisultatiTxt
+  QryEsportaRisultatiW
+  QryEsportaRisultatiW
+  QryEsportarisultatiWeb
+  QryEsportarisultatiWeb
+  QryEsportaRisultatiXls
+  QryEsportaRisultatiXls
+  QryEsportaRisultatiXls2
+  QryEsportaRisultatiXls2
+  qryEsportaStaffettePerFedernuoto
+  qryEsportaStaffettePerFedernuoto
+  qryFormRis1
+  qryFormRis1
+  qryFormRisultati
+  qryFormRisultati
+  qryGaraInDueTurni
+  qryGaraInDueTurni
+  qryGareAtleta
+  qryGareAtleta
+  qryGareDonneTot
+  qryGareDonneTot
+  QryGareLocalità
+  QryGareLocalità
+  qryGareLocalità_report
+  qryGareLocalità_report
+  QryGarePerSocietà
+  QryGarePerSocietà
+  qryGareStaffette
+  qryGareStaffette
+  qryGareUominiTot
+  qryGareUominiTot
+  qryGruppiCategorie
+  qryGruppiCategorie
+  QryIdGaraPerComunicatoStaffette
+  QryIdGaraPerComunicatoStaffette
+  QryImpIscrittiNuoviAtleti
+  QryImpIscrittiNuoviAtleti
+  QryImpIscrittiNuoviAtleti2
+  QryImpIscrittiNuoviAtleti2
+  QryImpIscrittiNuoviAtletiOnLineProvvisori
+  QryImpIscrittiNuoviAtletiOnLineProvvisori
+  QryImpIscrizioni
+  QryImpIscrizioni
+  QryImpIscrizioniBatterieMiste
+  QryImpIscrizioniBatterieMiste
+  QryImpIscrizioniBatterieMisteConCategoria
+  QryImpIscrizioniBatterieMisteConCategoria
+  QryImpIscrizioniConCategoria
+  QryImpIscrizioniConCategoria
+  qryImportIscrizioniRigaCampi
+  qryImportIscrizioniRigaCampi
+  qryImportIscrizioniRigaCampiGara
+  qryImportIscrizioniRigaCampiGara
+  qryIndiceGare
+  qryIndiceGare
+  qryIscrittiPerSocieta
+  qryIscrittiPerSocieta
+  qryIscrittiSocietàPerMedia
+  qryIscrittiSocietàPerMedia
+  qryIscrizioniExcel
+  qryIscrizioniExcel
+  qryIscrizioniOnLineAtleta
+  qryIscrizioniOnLineAtleta
+  qryLinkWebAggiuntivi
+  qryLinkWebAggiuntivi
+  QryMediaPerSocietà
+  QryMediaPerSocietà
+  QryMeetingAtleti
+  QryMeetingAtleti
+  QryMeetingAtletiPerImpIscrizioni
+  QryMeetingAtletiPerImpIscrizioni
+  QryMeetingGareIscrizioni
+  QryMeetingGareIscrizioni
+  qryMeetingIscrittiPresenti
+  qryMeetingIscrittiPresenti
+  qryMeetingIscrittiPresenti_old
+  qryMeetingIscrittiPresenti_old
+  qryMeetingIscrittiPresentiFin
+  qryMeetingIscrittiPresentiFin
+  qryMeetingIscrittiPresentiFin_old2
+  qryMeetingIscrittiPresentiFin_old2
+  QryMeetingIscrizioni
+  QryMeetingIscrizioni
+  qryMeetingIscrizioniAggBattStaff
+  qryMeetingIscrizioniAggBattStaff
+  QryMiglioriPunteggi
+  QryMiglioriPunteggi
+  QryMiglioriPunteggiOri
+  QryMiglioriPunteggiOri
+  QryMiglioriPunteggiOriSpeed
+  QryMiglioriPunteggiOriSpeed
+  QryMiglioriPunteggiPerStile
+  QryMiglioriPunteggiPerStile
+  QryMiglioriPuntiPerGara
+  QryMiglioriPuntiPerGara
+  qryNumGaraCombinata
+  qryNumGaraCombinata
+  qryNumRicevutaTempMin
+  qryNumRicevutaTempMin
+  qryNumRicevuteDisponibili
+  qryNumRicevuteDisponibili
+  qryNumVeterani
+  qryNumVeterani
+  QryNuotoMaster_Gare
+  QryNuotoMaster_Gare
+  qryNuotoMaster_Staffette
+  qryNuotoMaster_Staffette
+  qryNuotoMaster_Staffette_new
+  qryNuotoMaster_Staffette_new
+  qryOrdinamentoStaffette
+  qryOrdinamentoStaffette
+  qryParametri
+  qryParametri
+  QryPariMerito
+  QryPariMerito
+  QryPariMerito_old
+  QryPariMerito_old
+  QryPariMeritoCombinata
+  QryPariMeritoCombinata
+  QryPariMeritoStaff
+  QryPariMeritoStaff
+  QryPassaggi
+  QryPassaggi
+  QryPassaggio
+  QryPassaggio
+  QryPerAggStaffette
+  QryPerAggStaffette
+  qryPersonalizzaColonneReportRisultati
+  qryPersonalizzaColonneReportRisultati
+  qryPresenti
+  qryPresenti
+  qryPrestazioneLimite
+  qryPrestazioneLimite
+  qryPrestazioneLimiteRif
+  qryPrestazioneLimiteRif
+  qryPrestazioneLimiteTutte
+  qryPrestazioneLimiteTutte
+  qryPrestazioniLimiteRif
+  qryPrestazioniLimiteRif
+  QryPrimatiPerLocalità
+  QryPrimatiPerLocalità
+  QryPrimatiPerLocalità_temp
+  QryPrimatiPerLocalità_temp
+  qryPTDatiStampaSerie
+  qryPTDatiStampaSerie
+  qryPTFonteSerie
+  qryPTFonteSerie
+  qryPTInizioGara
+  qryPTInizioGara
+  qryPTOrariSerie
+  qryPTOrariSerie
+  qryPTStampaOrariGara
+  qryPTStampaOrariGara
+  QryPunteggioFina
+  QryPunteggioFina
+  QryPunteggioFinaSingolaGara
+  QryPunteggioFinaSingolaGara
+  QryPunteggioFinaStaffette
+  QryPunteggioFinaStaffette
+  QryPunteggioTabellare
+  QryPunteggioTabellare
+  QryPunteggioTabellareStaffette
+  QryPunteggioTabellareStaffette
+  qryPunti100
+  qryPunti100
+  qryPuntiBase
+  qryPuntiBase
+  qryPuntiBaseOld
+  qryPuntiBaseOld
+  QryQuoteIscrizioni
+  QryQuoteIscrizioni
+  QryQuoteIscrizioniSocietà
+  QryQuoteIscrizioniSocietà
+  qryRicevuteLocalita
+  qryRicevuteLocalita
+  QryRicevutePagate
+  QryRicevutePagate
+  qryRiepilogoGareCombinataAtleta
+  qryRiepilogoGareCombinataAtleta
+  QryRisultati
+  QryRisultati
+  QryRisultati_maschera
+  QryRisultati_maschera
+  QryRisultati_Stagione
+  QryRisultati_Stagione
+  QryRisultati2
+  QryRisultati2
+  QryRisultati2_Corsie
+  QryRisultati2_Corsie
+  QryRisultati2_originaleConGruppi
+  QryRisultati2_originaleConGruppi
+  QryRisultati3
+  QryRisultati3
+  QryRisultati3_Bis
+  QryRisultati3_Bis
+  QryRisultati3_Bis_solopresenti
+  QryRisultati3_Bis_solopresenti
+  QryRisultatiClAssoluta
+  QryRisultatiClAssoluta
+  QryRisultatiClAssolutaPunti
+  QryRisultatiClAssolutaPunti
+  QryRisultatiClGruppiCategorie
+  QryRisultatiClGruppiCategorie
+  QryRisultatiCombinata
+  QryRisultatiCombinata
+  QryRisultatiCombinataAssoluta
+  QryRisultatiCombinataAssoluta
+  QryRisultatiGen
+  QryRisultatiGen
+  QryRisultatiGenPerOrari
+  QryRisultatiGenPerOrari
+  QryRisultatiGenRicevute
+  QryRisultatiGenRicevute
+  QryRisultatiGlobale
+  QryRisultatiGlobale
+  QryRisultatiGlobaleOld
+  QryRisultatiGlobaleOld
+  QryRisultatiInseriti
+  QryRisultatiInseriti
+  qryRisultatiInStampa
+  qryRisultatiInStampa
+  QryRisultatiPerProgrammaSocieta
+  QryRisultatiPerProgrammaSocieta
+  QryRisultatiPresenti
+  QryRisultatiPresenti
+  QryRisultatiSocietà
+  QryRisultatiSocietà
+  QryRisultatiSocietàSenzaStaffette
+  QryRisultatiSocietàSenzaStaffette
+  QryRisultatiSocietàU
+  QryRisultatiSocietàU
+  QryRisultatiSocietàUP2
+  QryRisultatiSocietàUP2
+  QryRisultatiSocietàUPerformance
+  QryRisultatiSocietàUPerformance
+  QryRisultatiSoloRegione
+  QryRisultatiSoloRegione
+  qryScadenza
+  qryScadenza
+  QrySceltaGaraIscrizioni_Cat
+  QrySceltaGaraIscrizioni_Cat
+  qrySelClSocieta
+  qrySelClSocieta
+  qrySelClSocietaGaraCat
+  qrySelClSocietaGaraCat
+  qrySelClSocietaGaraCat_new
+  qrySelClSocietaGaraCat_new
+  qrySelClSocietaMaschile
+  qrySelClSocietaMaschile
+  qrySelClSocietaMP
+  qrySelClSocietaMP
+  qrySelClSocietaMPStaffette
+  qrySelClSocietaMPStaffette
+  qrySelClSocietaStaffette
+  qrySelClSocietaStaffette
+  qrySelezioneTopTenTabellare
+  qrySelezioneTopTenTabellare
+  qrySelezioneTopTenTabellare_tute
+  qrySelezioneTopTenTabellare_tute
+  qrySelezioneTopTenTabellareX
+  qrySelezioneTopTenTabellareX
+  QrySocietà
+  QrySocietà
+  QrySocietà_old
+  QrySocietà_old
+  QrySocietà_ori
+  QrySocietà_ori
+  qrySocietàAggiungereIM
+  qrySocietàAggiungereIM
+  qrySocietàDiverseIM
+  qrySocietàDiverseIM
+  qrySocietaOnLineNew
+  qrySocietaOnLineNew
+  qrySocietaPartecipanti
+  qrySocietaPartecipanti
+  qryStaffettaVirtualeClassifica
+  qryStaffettaVirtualeClassifica
+  qryStaffettaVirtualeConteggio
+  qryStaffettaVirtualeConteggio
+  qryStaffettaVirtualeConteggioM
+  qryStaffettaVirtualeConteggioM
+  qryStaffette_pg
+  qryStaffette_pg
+  qryStaffetteAtletiNonDefiniti
+  qryStaffetteAtletiNonDefiniti
+  qryStaffetteLocalità
+  qryStaffetteLocalità
+  qryStaffetteRigaAtleti
+  qryStaffetteRigaAtleti
+  qryStaffetteSocietà
+  qryStaffetteSocietà
+  qryStampaCombinata
+  qryStampaCombinata
+  qryStampaCombinata_old
+  qryStampaCombinata_old
+  qryStampaCombinata_ori
+  qryStampaCombinata_ori
+  qryStampaIscrittiPerSocietà
+  qryStampaIscrittiPerSocietà
+  QryStampaPassaggi
+  QryStampaPassaggi
+  QryStampaPremiazioni
+  QryStampaPremiazioni
+  QryStampaPremiazioni_old
+  QryStampaPremiazioni_old
+  QryStampaProgramma
+  QryStampaProgramma
+  QryStampaProgramma_ori
+  QryStampaProgramma_ori
+  QryStampaProgramma_ori2
+  QryStampaProgramma_ori2
+  QryStampaProgramma_percartellini
+  QryStampaProgramma_percartellini
+  QryStampaProgramma2
+  QryStampaProgramma2
+  QryStampaProgramma2_Batterie
+  QryStampaProgramma2_Batterie
+  QryStampaProgramma2_old
+  QryStampaProgramma2_old
+  QryStampaProgramma2_singolabatteria
+  QryStampaProgramma2_singolabatteria
+  QryStampaProgramma2_singolabatteriaprecedenteversione
+  QryStampaProgramma2_singolabatteriaprecedenteversione
+  qryStampaProgrammaTiming
+  qryStampaProgrammaTiming
+  qryStampaProgrammaTiming_ori
+  qryStampaProgrammaTiming_ori
+  qryStampaRicevute
+  qryStampaRicevute
+  QryStampaRisultati
+  QryStampaRisultati
+  QryStampaRisultatiClAssoluta
+  QryStampaRisultatiClAssoluta
+  QryStampaRisultatiClAssoluta_old
+  QryStampaRisultatiClAssoluta_old
+  QryStampaRisultatiClAssolutaGare
+  QryStampaRisultatiClAssolutaGare
+  QryStampaRisultatiClAssolutaStaffette
+  QryStampaRisultatiClAssolutaStaffette
+  QryStampaRisultatiClGruppiCat
+  QryStampaRisultatiClGruppiCat
+  QryStampaRisultatiFin
+  QryStampaRisultatiFin
+  QryStampaRisultatiFin_flag_esportabile
+  QryStampaRisultatiFin_flag_esportabile
+  QryStampaRisultatiGlobali
+  QryStampaRisultatiGlobali
+  qryStampaRisultatiPP
+  qryStampaRisultatiPP
+  qryStampaRisultatiPP_old
+  qryStampaRisultatiPP_old
+  qryStampaRisultatiPP_old2
+  qryStampaRisultatiPP_old2
+  QryStampaRisultatiPP_ori
+  QryStampaRisultatiPP_ori
+  QryStampaRisultatiPP_soloindividuali
+  QryStampaRisultatiPP_soloindividuali
+  qryStampaRisultatiStaffette
+  qryStampaRisultatiStaffette
+  qryStampaRisultatiStaffette_new2
+  qryStampaRisultatiStaffette_new2
+  qryStampaRisultatiStaffettenew
+  qryStampaRisultatiStaffettenew
+  qryStampaRisultatiStaffettePP
+  qryStampaRisultatiStaffettePP
+  qryStampaRisultatiStaffettePP_old
+  qryStampaRisultatiStaffettePP_old
+  qryStampaRisultatiWeb
+  qryStampaRisultatiWeb
+  QryStartList
+  QryStartList
+  QryStartList_ori
+  QryStartList_ori
+  QryStatisticaGare
+  QryStatisticaGare
+  QryStatisticaGare2
+  QryStatisticaGare2
+  qryStatisticaIscrittiSocietaPresenti
+  qryStatisticaIscrittiSocietaPresenti
+  qryTempiRecordEsp
+  qryTempiRecordEsp
+  qryTempiRecordEsp_old
+  qryTempiRecordEsp_old
+  qryTempiRecordEsp_old2
+  qryTempiRecordEsp_old2
+  QryTipiGare
+  QryTipiGare
+  QryTipiGareS25A
+  QryTipiGareS25A
+  QryTipiGareS25M
+  QryTipiGareS25M
+  QryTipiGareS50A
+  QryTipiGareS50A
+  QryTipiGareS50M
+  QryTipiGareS50M
+  QryTopTen
+  QryTopTen
+  QryTopTen_Stagionale
+  QryTopTen_Stagionale
+  QryTrasferimentoGare
+  QryTrasferimentoGare
+  QryTrasferimentoLocalità
+  QryTrasferimentoLocalità
+  qryTrovaTabellaInQuery
+  qryTrovaTabellaInQuery
+  qryTurniPerLocalità
+  qryTurniPerLocalità
+  QryTurniPerLocalità_old
+  QryTurniPerLocalità_old
+  qryTurniPerLocalitàOld
+  qryTurniPerLocalitàOld
+  qryUltimaBatteria
+  qryUltimaBatteria
+  QryUltimaGaraEffettuata
+  QryUltimaGaraEffettuata
+  QryUltimaGaraEffettuataOld
+  QryUltimaGaraEffettuataOld
+  QryUltimaGaraStagione
+  QryUltimaGaraStagione
+  QryUltimaGaraTxt
+  QryUltimaGaraTxt
+  qryUltimaRegGara
+  qryUltimaRegGara
+  qryUltimaRegStaffetta
+  qryUltimaRegStaffetta
+  qryUltimaStaffetta
+  qryUltimaStaffetta
+  qryUPerSerieCrono
+  qryUPerSerieCrono
+  qryUSocietaTurno
+  qryUSocietaTurno
+  qryVerificaPiazzamento
+  qryVerificaPiazzamento
+  QryVeterani
+  QryVeterani
+  QryVeterani2
+  QryVeterani2
+  qryVeteraniIscritti
+  qryVeteraniIscritti
+  qryVistaGerarchicaMenu
+  qryVistaGerarchicaMenu
+  QSocietàDaImportare
+  QSocietàDaImportare
+  QStaffette
+  QStaffette
+  QStaffetteAssoluta
+  QStaffetteAssoluta
+  QStaffetteAssolutaPunti
+  QStaffetteAssolutaPunti
+  ResetStatisticaMeetingBatterie
+  ResetStatisticaMeetingBatterie
+  RipristinoLocalità
+  RipristinoLocalità
+  SelezioneCombinata
+  SelezioneCombinata
+  SelLocalità
+  SelLocalità
+  StampaCartellini
+  StampaCartellini
+  StampaCartelliniStaff
+  StampaCartelliniStaff
+  Statistica
+  Statistica
+  Statistica2
+  Statistica2
+  Statistica2-ori
+  Statistica2-ori
+  Statistica3
+  Statistica3
+  Statistica3_ori
+  Statistica3_ori
+  StatisticaMeetingBatterieQ
+  StatisticaMeetingBatterieQ
+  StatisticaMeetingPartecipanti
+  StatisticaMeetingPartecipanti
+  TopTenF
+  TopTenF
+  TopTenF_Agonisti
+  TopTenF_Agonisti
+  TopTenF_Agonisti_Ok
+  TopTenF_Agonisti_Ok
+  TopTenF_ok
+  TopTenF_ok
+  TopTenM
+  TopTenM
+  TopTenM_Agonisti
+  TopTenM_Agonisti
+  TopTenM_Agonisti_OK
+  TopTenM_Agonisti_OK
+  TopTenMtot
+  TopTenMtot
+  TopTenMtot_OK
+  TopTenMtot_OK
+  TopTenTabAgonistiF
+  TopTenTabAgonistiF
+  TopTenTabAgonistiM
+  TopTenTabAgonistiM
+  TopTenTabMasterF
+  TopTenTabMasterF
+  TopTenTabMasterM
+  TopTenTabMasterM
+  Trova duplicati per MeetingAtleti
+  Trova duplicati per MeetingAtleti
+  Trova duplicati per MeetingAtleti_2
+  Trova duplicati per MeetingAtleti_2
+  Trova duplicati per MeetingIscrizioni
+  Trova duplicati per MeetingIscrizioni
+  Trova duplicati per MeetingStaffette
+  Trova duplicati per MeetingStaffette
+  Trova duplicati per Staffette
+  Trova duplicati per Staffette
+  VerificaMedagliereQ
+  VerificaMedagliereQ
+  VerificaTotaleMedaglie
+  VerificaTotaleMedaglie
+  z_aggtempiduedecimi
+  z_aggtempiduedecimi
+  z_aggtipocronometraggio
+  z_aggtipocronometraggio
+  z_AtletiStaffette1
+  z_AtletiStaffette1
+  z_AtletiStaffette2
+  z_AtletiStaffette2
+  z_AtletiStaffette3
+  z_AtletiStaffette3
+  z_AtletiStaffette4
+  z_AtletiStaffette4
+  z_cancPassaggi
+  z_cancPassaggi
+  z_cmdAccodaIscrizioniStaffetteOnLine
+  z_cmdAccodaIscrizioniStaffetteOnLine
+  z_CmdAggFasciaFin
+  z_CmdAggFasciaFin
+  z_cmdAggPassaggiAnomali
+  z_cmdAggPassaggiAnomali
+  z_cmdAggPuntiTabsqualificati
+  z_cmdAggPuntiTabsqualificati
+  z_cmdAggTempoPassaggio_Parziale1_Atleta
+  z_cmdAggTempoPassaggio_Parziale1_Atleta
+  z_cmdAggTempoUltimoPassaggio_Parziale
+  z_cmdAggTempoUltimoPassaggio_Parziale
+  z_formatotempo
+  z_formatotempo
+  z_QCmdClassificaStagionale
+  z_QCmdClassificaStagionale
+  z_qryPassaggiAnomali
+  z_qryPassaggiAnomali
+  z_qryStampaCombinata
+  z_qryStampaCombinata
+  ZQryRisultati2
+  ZQryRisultati2
+  zz_cmdAccodaIscrizioniStaffetteOnLine
+  zz_cmdAccodaIscrizioniStaffetteOnLine
+  zz_cmdAccodaTempiProgressiviCronologicoBatterie
+  zz_cmdAccodaTempiProgressiviCronologicoBatterie
+  zzz_cmdAccodaIscrizioniStaffetteUisp
+  zzz_cmdAccodaIscrizioniStaffetteUisp
+  zzzqryStampaCombinata
+  zzzqryStampaCombinata
+  zzzzzzqry3
+  zzzzzzqry3
+  zzzzzzzzzzzzzzzQuery1
+  zzzzzzzzzzzzzzzQuery1
+[983]
+-------------------------------------
+Exporting forms...              Inizio
+    Sanitized in 0,018 seconds.
+  ImportaMeetingMaster
+    Sanitized in 0,016 seconds.
+  LocalitàPuntiGara2
+    Sanitized in 0,002 seconds.
+  PersonalizzaColonneReportRisultati
+    Sanitized in 0,003 seconds.
+  SocietàDaImportareIM
+    Sanitized in 0,003 seconds.
+  SceltaSocietàIM
+    Sanitized in 0,005 seconds.
+  UnioneCodiciAtleti
+    Sanitized in 0,018 seconds.
+  LocalitàDati
+    Sanitized in 0,001 seconds.
+  Società_ori
+    Sanitized in 0,017 seconds.
+  StampaRisultati
+    Sanitized in 0,026 seconds.
+  StampaRiepilogoRisultati
+    Sanitized in 0,015 seconds.
+  StaffetteRisultati
+    Sanitized in 0,037 seconds.
+  LinkWebAggiuntivi
+    Sanitized in 0,005 seconds.
+  MeetingIscritti
+    Sanitized in 0,001 seconds.
+  MeetingAtleti
+    Sanitized in 0,026 seconds.
+  MeetingIscrizioni
+    Sanitized in 0,018 seconds.
+  ClassificheStagionali
+    Sanitized in 0,013 seconds.
+  Parametri
+    Sanitized in 0,001 seconds.
+  LocalitàGare
+    Sanitized in 0,014 seconds.
+  CollegaTabelle
+    Sanitized in 0,007 seconds.
+  RisultatiConRegistrazione
+    Sanitized in 0,039 seconds.
+  AnagraficaGare
+    Sanitized in 0,006 seconds.
+  RipristinoLocalitàMeeting
+    Sanitized in 0,005 seconds.
+  RimborsoSocOrg
+    Sanitized in 0,010 seconds.
+  ImportaClSocieta
+    Sanitized in 0,006 seconds.
+  DescPassaggiAustraliana
+    Sanitized in 0,003 seconds.
+  DescCampionatoLegaRegionale
+    Sanitized in 0,003 seconds.
+  LocalitàDatiG
+    Sanitized in 0,032 seconds.
+  frmGruppiCategorie
+    Sanitized in 0,009 seconds.
+  ClassificaStagionale
+    Sanitized in 0,007 seconds.
+  Categorie
+    Sanitized in 0,003 seconds.
+  Località
+    Sanitized in 0,035 seconds.
+  GareLocalità
+    Sanitized in 0,010 seconds.
+  CombinataDef
+    Sanitized in 0,003 seconds.
+  MeetingGareIscrizioni_old
+    Sanitized in 0,012 seconds.
+  ClassificaIndividuale_Mod
+    Sanitized in 0,004 seconds.
+  CancIscrizioniGareSoc
+    Sanitized in 0,006 seconds.
+  Società
+    Sanitized in 0,014 seconds.
+  TrasferisciDatiSuStorico
+    Sanitized in 0,020 seconds.
+  LocalitàPuntiStaffette2
+    Sanitized in 0,003 seconds.
+  StaffetteIscrizioni
+    Sanitized in 0,030 seconds.
+  StampaCartellini
+    Sanitized in 0,016 seconds.
+  NumVeterani
+    Sanitized in 0,002 seconds.
+  ElencoAtleti
+    Sanitized in 0,010 seconds.
+  AtletiDoppi
+    Sanitized in 0,006 seconds.
+  QryMeetingGareIscrizioni
+    Sanitized in 0,019 seconds.
+  Punteggi
+    Sanitized in 0,007 seconds.
+  ProgrammaGareMeeting
+    Sanitized in 0,033 seconds.
+  MeetingGareIscrizioni
+    Sanitized in 0,014 seconds.
+  ImportaAssenti
+    Sanitized in 0,009 seconds.
+  LocalitàTurni
+    Sanitized in 0,009 seconds.
+  frmUispEsitoImportazione
+    Sanitized in 0,004 seconds.
+  ImportaIscrizioni
+    Sanitized in 0,018 seconds.
+  ClassificaStagionale_FiltroNumManifestazioni
+    Sanitized in 0,010 seconds.
+  StampaBatterie
+    Sanitized in 0,006 seconds.
+  ImpostazioneRegione
+    Sanitized in 0,002 seconds.
+  ImpostaStagione
+    Sanitized in 0,005 seconds.
+  ImpostaLocalitàMeeting
+    Sanitized in 0,022 seconds.
+  Passaggi
+    Sanitized in 0,009 seconds.
+  Ricevute
+    Sanitized in 0,013 seconds.
+  Fascie
+    Sanitized in 0,002 seconds.
+  AssegnazioneCorsie
+    Sanitized in 0,003 seconds.
+  UnisciDividiGara
+    Sanitized in 0,003 seconds.
+  LocalitàPuntiGara
+    Sanitized in 0,002 seconds.
+  ControlloStaffette
+    Sanitized in 0,010 seconds.
+  PuntiBase
+    Sanitized in 0,004 seconds.
+  PunteggiStaffette
+    Sanitized in 0,003 seconds.
+  LocalitàPuntiStaffette
+    Sanitized in 0,002 seconds.
+  ImportaRecord
+    Sanitized in 0,006 seconds.
+  LocalitàPuntiCombinata
+    Sanitized in 0,003 seconds.
+  DescIdCombinata
+    Sanitized in 0,005 seconds.
+  CambioTurnoSocieta
+    Sanitized in 0,009 seconds.
+  QuotePerGara
+    Sanitized in 0,003 seconds.
+  ClassificaSocietà
+    Sanitized in 0,006 seconds.
+  SceltaSocietà
+    Sanitized in 0,005 seconds.
+  QuotePerStaffetta
+    Sanitized in 0,004 seconds.
+  GestioneMenuApplicativo
+    Sanitized in 0,023 seconds.
+  frmPrevisioneTempi
+    Sanitized in 0,011 seconds.
+[78]
+-------------------------------------
+Exporting macros...             stampaReportInExcel
+    Sanitized in 0,001 seconds.
+[1]
+-------------------------------------
+Exporting reports...            ReportStaffette
+    Sanitized in 0,016 seconds.
+  ReportRisultatiCombinata
+    Sanitized in 0,013 seconds.
+  AtletiSenzaCodice
+    Sanitized in 0,010 seconds.
+  ClassificaIndividuale
+    Sanitized in 0,012 seconds.
+  Ricevute
+    Sanitized in 0,018 seconds.
+  SrptClassificaindividuale
+    Sanitized in 0,006 seconds.
+  Passaggi
+    Sanitized in 0,002 seconds.
+  StampaCartelliniStaff
+    Sanitized in 0,027 seconds.
+  cartellinoStaff
+    Sanitized in 0,059 seconds.
+  StampaCartellini
+    Sanitized in 0,037 seconds.
+  ElencoAtleti
+    Sanitized in 0,010 seconds.
+  TopTen
+    Sanitized in 0,012 seconds.
+  StampaCartelliniFIN
+    Sanitized in 0,044 seconds.
+  RisultatiVeterani
+    Sanitized in 0,010 seconds.
+  ScartiIM
+    Sanitized in 0,011 seconds.
+  ClassificaIndividualeAss
+    Sanitized in 0,011 seconds.
+  ReportRisultatiGruppiCat
+    Sanitized in 0,015 seconds.
+  cartellino
+    Sanitized in 0,070 seconds.
+  RisultatiVeteraniTot
+    Sanitized in 0,011 seconds.
+  SocietàIscritteTot
+    Sanitized in 0,017 seconds.
+  IscrizioniPerSocietà
+    Sanitized in 0,014 seconds.
+  SocietàQuoteIscrizioniPerGara
+    Sanitized in 0,012 seconds.
+  ReportRisultatiClAssoluta
+    Sanitized in 0,011 seconds.
+  MeetingStampaProgramma2_prechiamata
+    Sanitized in 0,013 seconds.
+  VerificaMedaglie
+    Sanitized in 0,011 seconds.
+  PrimatiPerLocalità
+    Sanitized in 0,011 seconds.
+  MeetingStampaProgramma2_singola
+    Sanitized in 0,014 seconds.
+  MeetingStampaProgramma
+    Sanitized in 0,022 seconds.
+  GareLocalità
+    Sanitized in 0,004 seconds.
+  StampaCartellini_fincatura
+    Sanitized in 0,030 seconds.
+  SocietàIscritte
+    Sanitized in 0,020 seconds.
+  ClassificaStagionale
+    Sanitized in 0,019 seconds.
+  ReportRisultatiGlobale
+    Sanitized in 0,021 seconds.
+  ReportStaffetteRisultati
+    Sanitized in 0,034 seconds.
+  ReportRisultati
+    Sanitized in 0,041 seconds.
+  SocietàIscritteTot_solo_iscritti
+    Sanitized in 0,043 seconds.
+  ReportRisultatiFin
+    Sanitized in 0,039 seconds.
+  MeetingStampaProgramma2
+    Sanitized in 0,026 seconds.
+  IscrizionePerSocietaRiepilogo
+    Sanitized in 0,029 seconds.
+  ClassificaSocietà
+    Sanitized in 0,025 seconds.
+[40]
+-------------------------------------
+Exporting doc properties...     Database Documents
+[4]
+-------------------------------------
+Exporting nav pane groups...    Groups
+[2]
+-------------------------------------
+Done. (108,25 seconds)
+--------------------------------------------------
+                PERFORMANCE REPORTS
+--------------------------------------------------
+Category                      Count     Seconds
+--------------------------------------------------
+Queries                       983       73,70
+Tables                        232       13,08
+Forms                         78        7,54
+Reports                       40        5,80
+CommandBars                   11        3,94
+Modules                       23        1,93
+Table Data Macros             0         0,40
+DB Connections                0         0,38
+IMEX Specs                    7         0,34
+DB Properties                 59        0,10
+Macros                        1         0,09
+Nav Pane Groups               2         0,08
+Doc Properties                4         0,07
+VBE References                3         0,07
+VB Project                    1         0,07
+Relations                     0         0,05
+Project                       1         0,04
+Table Data                    0         0,01
+Themes                        0         0,00
+Shared Images                 0         0,00
+VBE Forms                     0         0,00
+Saved Specs                   0         0,00
+Proj Properties               0         0,00
+Hidden Attributes             0         0,00
+--------------------------------------------------
+TOTALS:                       1445      107,67
+--------------------------------------------------
+
+--------------------------------------------------
+Operations                    Count     Seconds
+--------------------------------------------------
+Read File Bytes               4070      28,70
+Format SQL                    983       23,48
+Convert to JSON               1327      12,54
+Reconstruct SQL               983       3,37
+App.SaveAsText()              119       2,83
+Write File                    2682      2,76
+Parse LvProp                  983       2,36
+Read MSysObjects              983       2,15
+App.ExportXML()               175       1,86
+Save CommandBar Images        4         1,71
+Sanitize File                 119       1,68
+Read MSysQueries              983       1,49
+Get File Property Hash        1381      1,48
+Verify Path                   4052      1,45
+Read File                     405       1,25
+Get Modified Date             5077      1,23
+Get File Content Hash         1381      1,09
+Scan DB Objects               1         1,06
+Compare File                  2770      0,88
+Compute SHA256                8611      0,67
+GUI Console Update            24        0,51
+Sanitize XML                  175       0,40
+Cache Back-End Connections    1         0,37
+Save Table SQL                175       0,32
+Write JSON                    983       0,30
+Meta: Read Description        1357      0,29
+Get @Folder Annotation        282       0,28
+Export VBE Module             23        0,27
+Parse LvExtra                 977       0,26
+Export Linked Props           57        0,19
+Delete File                   318       0,18
+Write SQL                     983       0,16
+Parse JSON                    88        0,14
+Format XML                    169       0,13
+Get VBA Hash                  141       0,13
+Query JSON Layout             983       0,12
+Read File DevMode             118       0,12
+Query JSON Metadata           983       0,08
+Sanitize VBA Code             122       0,08
+Meta: Hidden Attribute        1357      0,05
+Query JSON Option Flag        983       0,03
+Increment Progress            6         0,03
+Format XML (alt)              6         0,02
+Canonicalize Form Geometry    7         0,02
+Close Open Objects            1         0,01
+Quick Count Objects           1         0,01
+modFileAccess.GetUncPath      115       0,01
+Scan Folder Contents (API)    3         0,01
+File Pattern Exists (API)     18        0,00
+Build Table Type Cache        1         0,00
+Console Updates               24        0,00
+Clear Files by Ext            14        0,00
+Decode Conditional Formatting 1         0,00
+--------------------------------------------------
+Other Operations                        9,67
+TOTAL RUNTIME:                          108,25
+--------------------------------------------------
+
+

@@ -1,0 +1,893 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowEditing = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DataEntry = NotDefault
+    DefaultView =0
+    AllowUpdating =2
+    ScrollBars =0
+    BorderStyle =1
+    PictureSizeMode =1
+    GridX =5
+    GridY =5
+    Width =6803
+    ItemSuffix =128
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xfb07562b958be140
+    End
+    Caption ="Scelta Località"
+    OnClose ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin FormHeader
+            Height =793
+            BackColor =8421504
+            Name ="IntestazioneScheda0"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =30
+                    Top =143
+                    Width =3285
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Impostazione Località"
+                    FontName ="MS Sans Serif"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =2
+                    Top =113
+                    Width =3285
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Impostazione Località"
+                    FontName ="MS Sans Serif"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =18
+                    Left =5782
+                    Top =113
+                    Width =786
+                    Height =576
+                    FontSize =8
+                    Name ="Apri"
+                    Caption ="ENTER"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin CommandButton
+                    Enabled = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4195
+                    Top =113
+                    Width =1020
+                    Height =585
+                    TabIndex =1
+                    Name ="AggRecord"
+                    Caption ="Aggiorna Primati"
+                End
+            End
+        End
+        Begin Section
+            Height =4535
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =3
+                    ListWidth =1165
+                    Left =113
+                    Top =567
+                    Width =3520
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="CercaLocalità"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Località.IdLocalità, [Località] & \"_\" & Format([DataManifestazione],\"d"
+                        "d_mm_yy\") AS LocalitàTxt, Località.Organizzazione FROM Località ORDER BY Locali"
+                        "tà.DataManifestazione DESC;"
+                    ColumnWidths ="0;915;0"
+                    ValidationRule ="<>\"\" And Not Is Null"
+                    ValidationText ="E' obbligatorio Compilare il campo Cerca località"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =226
+                    Width =3520
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo40"
+                    Caption ="Località"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =3
+                    ListWidth =1165
+                    Left =113
+                    Top =1473
+                    Width =3520
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="Organizzazione"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Società.CodSocietà, Società.Società AS Denominazione, Società.Intestazion"
+                        "eRicevute FROM Società ORDER BY Società.Società;"
+                    ColumnWidths ="0;915;0"
+                    StatusBarText ="Società organizzatrice che apparirà nei piè di pagina report (campo non obbligat"
+                        "orio)"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =1133
+                    Width =3520
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelOrganizzazione"
+                    Caption ="Società Organizzatrice"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3741
+                    Top =1473
+                    Width =2841
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="Comitato"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3741
+                    Top =1133
+                    Width =2845
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelComitato"
+                    Caption ="Comitato Regionale"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ListWidth =1165
+                    Left =3855
+                    Top =567
+                    Width =1105
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =16776960
+                    Name ="Turno"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT DISTINCT [GareLocalità].[Turno] FROM GareLocalità WHERE ((([GareLocalità]"
+                        ".[IdLocalità])=[forms]![ImpostaLocalitàMeeting]![CercaLocalità])); "
+                    ColumnWidths ="1134"
+                    ValidationRule ="<>\"\" And Not Is Null"
+                    ValidationText ="E' obbligatorio Compilare il campo Cerca località"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3840
+                    Top =225
+                    Width =1140
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelturnoGare"
+                    Caption ="Turno Gare"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1814
+                    Top =1814
+                    Width =675
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    BackColor =16776960
+                    Name ="PunteggioMinimoGare"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1020
+                    Top =1814
+                    Width =675
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =16776960
+                    Name ="PunteggioMinimoStaffette"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =6
+                    BackColor =16776960
+                    Name ="Registrazione"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3741
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =7
+                    BackColor =16776960
+                    Name ="NumCorsie"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =793
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =8
+                    BackColor =16776960
+                    Name ="StCartellinoPartenza"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1473
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =9
+                    BackColor =16776960
+                    Name ="StCartellinoFine"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2153
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =10
+                    BackColor =16776960
+                    Name ="TipoStampaCartellini"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2834
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =11
+                    BackColor =16776960
+                    Name ="SelezioneGara"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4422
+                    Top =113
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =12
+                    BackColor =16776960
+                    Name ="TurnoClSocietà"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =113
+                    Top =1700
+                    Width =675
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =15
+                    BackColor =16776960
+                    Name ="OrdinamentoTempi"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3288
+                    Top =1700
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =16
+                    BackColor =16776960
+                    Name ="QuoteFisse"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =215
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2040
+                    Top =907
+                    Width =675
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =17
+                    BackColor =16776960
+                    Name ="SenzaStaffette"
+                    DefaultValue ="0"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3968
+                    Top =1700
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =18
+                    BackColor =16776960
+                    Name ="Riepilogo"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5215
+                    Top =566
+                    Width =1146
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =19
+                    BackColor =16776960
+                    Name ="Testo108"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5215
+                    Top =225
+                    Width =1150
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta109"
+                    Caption ="Anno F.Gara"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =3514
+                    Top =2154
+                    Width =1830
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelIntervallo"
+                    Caption ="Tempi tra batt. (sec)"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5434
+                    Top =2154
+                    Width =915
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =14
+                    BackColor =16776960
+                    Name ="Intervallo"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =113
+                    Top =2154
+                    Width =2835
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelGestioneRecord"
+                    Caption ="Gestione Record Manifestazione"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3061
+                    Top =2154
+                    TabIndex =13
+                    Name ="GestioneRecord"
+                    DefaultValue ="No"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =113
+                    Top =3513
+                    Width =2835
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelClassificaVeterani"
+                    Caption ="Stampa Classifica Veterani"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3061
+                    Top =3514
+                    TabIndex =20
+                    Name ="ClassificaVeterani"
+                    DefaultValue ="No"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4650
+                    Top =1665
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =21
+                    BackColor =16776960
+                    Name ="StampaIntestazione"
+                    DefaultValue ="True"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5329
+                    Top =1700
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =22
+                    BackColor =16776960
+                    Name ="SaltoPaginaSesso"
+                    DefaultValue ="False"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =247
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6009
+                    Top =1700
+                    Width =570
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =23
+                    BackColor =16776960
+                    Name ="NumPremiazioni"
+                    DefaultValue ="3"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =3514
+                    Top =2607
+                    Width =2265
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="labelCoefficientePunti"
+                    Caption ="Coefficente Punti"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =5895
+                    Top =2607
+                    TabIndex =24
+                    Name ="CoefficientePunti"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="False"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    Left =113
+                    Top =2617
+                    Width =2835
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelClassificafasce"
+                    Caption ="Classifica Società per fasce"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3061
+                    Top =2607
+                    TabIndex =25
+                    Name ="PunteggioFasce"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="No"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5895
+                    Top =3061
+                    Width =795
+                    Height =270
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =26
+                    BackColor =16776960
+                    Name ="OffsetRicevute"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="1"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            Visible = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =3514
+                            Top =3061
+                            Width =2280
+                            Height =270
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421440
+                            ForeColor =16777215
+                            Name ="LabelOffsetRicevute"
+                            Caption ="Numeraz. Iniziale Ricevute"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin CommandButton
+                    Visible = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =34
+                    Left =2040
+                    Top =3968
+                    Width =2706
+                    Height =471
+                    FontSize =8
+                    TabIndex =27
+                    Name ="RisultatiOnline"
+                    Caption ="Predisponi  Risultati On Line"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Tahoma"
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =3061
+                    Top =3080
+                    TabIndex =28
+                    Name ="StaffettaVirtuale"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="No"
+                    Begin
+                        Begin Label
+                            Visible = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =1
+                            TextFontFamily =18
+                            Left =113
+                            Top =3080
+                            Width =2835
+                            Height =270
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421440
+                            ForeColor =16777215
+                            Name ="LabelStaffettaVirtuale"
+                            Caption ="Staffetta Virtuale"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =5896
+                    Top =3514
+                    TabIndex =29
+                    Name ="StaffettePuntiTabDoppi"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            Visible = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =3514
+                            Top =3513
+                            Width =2280
+                            Height =270
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421440
+                            ForeColor =16777215
+                            Name ="LabelStaffettePuntiTabDoppi"
+                            Caption ="Punti Tab. Staffette Doppi"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =10130742
+            Name ="PièPaginaScheda1"
+        End
+    End
+End
+CodeBehindForm
+' See "ImpostaLocalitàMeeting.cls"

@@ -1,0 +1,98 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Staffette",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Staffette",
+    "Attributes": 1073741824,
+    "FieldProperties": {
+      "Sesso": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 735
+        }
+      },
+      "Min": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 495
+        }
+      },
+      "Sec": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 525
+        }
+      },
+      "Cent": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 585
+        }
+      },
+      "MinG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 645
+        }
+      },
+      "SecG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 675
+        }
+      },
+      "CentG": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 735
+        }
+      },
+      "Piazzamento": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1605
+        }
+      },
+      "OrdineTempoIscrizione": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2595
+        }
+      },
+      "Piazzamento2": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1710
+        }
+      },
+      "PiazzamentoFinalisti": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2340
+        }
+      },
+      "ProgressivoSocietà": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2175
+        }
+      },
+      "OrdinePartenza": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1740
+        }
+      }
+    },
+    "TableProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,556 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6973
+    DatasheetFontHeight =10
+    ItemSuffix =37
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0xa1c5c95e9931e240
+    End
+    Caption ="Caricamento iscrizioni da File"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            ForeColor =-2147483630
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin TextBox
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin ComboBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            TextAlign =2
+            TextFontFamily =18
+            BorderLineStyle =0
+            Width =4135
+            Height =300
+            LabelX =-1701
+            FontSize =10
+            FontWeight =700
+            BackColor =16776960
+            FontName ="Times New Roman"
+        End
+        Begin FormHeader
+            Height =1077
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =195
+                    Top =90
+                    Width =3210
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Importazione Iscrizioni"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =165
+                    Top =60
+                    Width =3210
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Importazione Iscrizioni"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =6179
+                    Top =113
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =0
+                    Name ="Esci"
+                    Caption ="Pulsante32"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Esci"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5442
+                    Top =113
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="ImportaDati"
+                    Caption ="Importa Dati"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaad000000000000add0330880000330da ,
+                        0xa0330880000330add0330880000330daa0330000000330add0333333333330da ,
+                        0xa0330000000330add030fffffff030daa030fffcfff030add030ffcccff030da ,
+                        0xa030fffcccfdadadd030ffffcccacadaa000000daccccdaddadadadadacccada ,
+                        0xadadadadaccccdad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Avvio Importazione"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =170
+                    Top =566
+                    Width =3865
+                    Height =330
+                    ColumnOrder =0
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =4190
+                    Top =113
+                    Width =1082
+                    Height =576
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="btnUltimoCaricoUisp"
+                    Caption ="Ultimo carico"
+                    OnClick ="=ApriUltimoCaricoCsv()"
+                    ControlTipText ="Mostra il carico CSV più recente per settore e manifestazione."
+                End
+            End
+        End
+        Begin Section
+            Height =3628
+            BackColor =8421440
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1019
+                    Top =2048
+                    Width =5785
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="LabelCodSocietà"
+                    Caption ="Società"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =2
+                    Left =1019
+                    Top =2388
+                    Width =5785
+                    FontSize =9
+                    TabIndex =3
+                    Name ="CodSocietà"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [Società].[CodSocietà], [Società].[Società], [Società].[Regione] FROM Soc"
+                        "ietà ORDER BY [Società].[Società]; "
+                    ColumnWidths ="0;3402;0"
+                    AfterUpdate ="[Event Procedure]"
+                    OnEnter ="[Event Procedure]"
+                    OnNotInList ="[Event Procedure]"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =85
+                    Left =1870
+                    Width =735
+                    Height =286
+                    TabIndex =6
+                    Name ="ImpostaRegione"
+                    DefaultValue ="=DLookUp(\"regione\",\"parametriloc\")"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6179
+                    Top =3005
+                    Width =609
+                    Height =300
+                    FontWeight =700
+                    TabIndex =5
+                    Name ="btnFile"
+                    Caption ="..."
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadadadadadadadad00000000000adada ,
+                        0x003333333330adad0b03333333330ada0fb03333333330ad0bfb03333333330a ,
+                        0x0fbfb000000000000bfbfbfbfb0adada0fbfbfbfbf0dadad0bfb0000000adada ,
+                        0xa000adadadad000ddadadadadadad00aadadadad0dad0d0ddadadadad000dada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="Tahoma"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    SpecialEffect =1
+                    OldBorderStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =1018
+                    Top =3012
+                    Width =5042
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    BackColor =16776960
+                    Name ="NomeFile"
+                    FontName ="Times New Roman"
+                    Begin
+                        Begin Label
+                            FontItalic = NotDefault
+                            SpecialEffect =1
+                            BackStyle =1
+                            OverlapFlags =85
+                            TextAlign =2
+                            TextFontFamily =18
+                            Left =226
+                            Top =3012
+                            Width =730
+                            Height =300
+                            FontSize =10
+                            FontWeight =700
+                            BackColor =8421440
+                            ForeColor =16777215
+                            Name ="Etichetta143"
+                            Caption ="File"
+                            FontName ="Times New Roman"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    ListWidth =1440
+                    Left =226
+                    Top =2388
+                    Width =730
+                    TabIndex =2
+                    Name ="Turno"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT LocalitàTurni.Turno FROM LocalitàTurni; UNION SELECT \"\" AS Turno From L"
+                        "ocalitàTurni;"
+                    ColumnWidths ="1440"
+                    OnEnter ="[Event Procedure]"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    BackStyle =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =2048
+                    Width =730
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta10"
+                    Caption ="Turno"
+                    FontName ="Times New Roman"
+                End
+                Begin OptionGroup
+                    OverlapFlags =85
+                    Left =3061
+                    Top =347
+                    Width =3707
+                    Height =1303
+                    TabIndex =1
+                    Name ="Tipo"
+                    DefaultValue ="1"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =215
+                            Left =3181
+                            Top =227
+                            Width =1290
+                            Height =240
+                            BackColor =8421440
+                            Name ="Etichetta12"
+                            Caption ="TipoImportazione"
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =3247
+                            Top =585
+                            OptionValue =1
+                            Name ="Opzione14"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3477
+                                    Top =585
+                                    Width =1260
+                                    Height =240
+                                    Name ="Etichetta15"
+                                    Caption ="Solo nuovi iscritti"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =3247
+                            Top =915
+                            OptionValue =2
+                            Name ="Opzione16"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3477
+                                    Top =915
+                                    Width =2940
+                                    Height =240
+                                    Name ="Etichetta17"
+                                    Caption ="Nuovi iscritti ed aggiornamento già iscritti"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =3247
+                            Top =1275
+                            OptionValue =3
+                            Name ="Opzione18"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =3479
+                                    Top =1275
+                                    Width =2700
+                                    Height =240
+                                    Name ="Etichetta19"
+                                    Caption ="Cancella e sostituisci tutte le iscrizioni"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin OptionGroup
+                    OverlapFlags =85
+                    Left =226
+                    Top =347
+                    Width =2616
+                    Height =1303
+                    Name ="OrigineDati"
+                    DefaultValue ="3"
+                    Begin
+                        Begin Label
+                            BackStyle =1
+                            OverlapFlags =215
+                            Left =345
+                            Top =170
+                            Width =1260
+                            Height =240
+                            BackColor =8421440
+                            Name ="Etichetta21"
+                            Caption ="Tipo Origine Dati"
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =566
+                            Top =585
+                            OptionValue =3
+                            Name ="Opzione31"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =796
+                                    Top =585
+                                    Width =1410
+                                    Height =240
+                                    Name ="Etichetta33"
+                                    Caption ="Iscrizioni On Line"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =566
+                            Top =915
+                            OptionValue =2
+                            Name ="Opzione25"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =796
+                                    Top =915
+                                    Width =795
+                                    Height =240
+                                    Name ="Etichetta26"
+                                    Caption ="Tab Excel"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            OverlapFlags =87
+                            Left =566
+                            Top =1275
+                            OptionValue =5
+                            Name ="Opzione23"
+                            Begin
+                                Begin Label
+                                    OverlapFlags =247
+                                    Left =795
+                                    Top =1275
+                                    Width =1380
+                                    Height =240
+                                    Name ="Etichetta24"
+                                    Caption ="Staffette con Atleti"
+                                End
+                            End
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Visible = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4818
+                    Top =1782
+                    TabIndex =7
+                    Name ="ImportaAgonisti"
+                    DefaultValue ="False"
+                    Begin
+                        Begin Label
+                            Visible = NotDefault
+                            FontUnderline = NotDefault
+                            OverlapFlags =247
+                            Left =5042
+                            Top =1757
+                            Width =1035
+                            Height =240
+                            FontSize =9
+                            FontWeight =700
+                            ForeColor =16777215
+                            Name ="Etichetta35"
+                            Caption ="Agonisti"
+                            FontName ="Tahoma"
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "ImportaIscrizioni.cls"

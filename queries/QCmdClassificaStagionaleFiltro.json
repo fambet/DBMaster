@@ -1,0 +1,63 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdClassificaStagionaleFiltro"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Punteggio": {
+        "ColumnWidth": 1125,
+        "AggregateType": -1
+      },
+      "QryClassificaStagionale.Società": {
+        "ColumnWidth": 2790,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 1,
+      "Window": {
+        "left": 480,
+        "top": 663,
+        "right": 640,
+        "bottom": 691
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 930,
+        "bottom": 159
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "QryClassificaStagionale",
+          "Alias": "",
+          "Left": 42,
+          "Top": 8,
+          "Right": 325,
+          "Bottom": 111,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ClStagionaleSocietàSel",
+          "Alias": "",
+          "Left": 405,
+          "Top": 5,
+          "Right": 615,
+          "Bottom": 108,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,785 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    CloseButton = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    Cycle =1
+    GridX =5
+    GridY =5
+    Width =13719
+    ItemSuffix =63
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x02d4fb38fcf8e240
+    End
+    RecordSource ="QryMeetingIscrizioni"
+    Caption ="Iscrizione Atleti"
+    OnCurrent ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    Begin
+        Begin Label
+            SpecialEffect =1
+            TextAlign =3
+            FontWeight =700
+            BackColor =10130742
+        End
+        Begin Rectangle
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin OptionButton
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin CheckBox
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            SpecialEffect =1
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1369
+            Height =255
+            LabelX =-236
+            BackColor =16776960
+        End
+        Begin ListBox
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-236
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1701
+            Height =255
+            LabelX =-236
+        End
+        Begin Subform
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin FormHeader
+            Height =793
+            BackColor =9868950
+            Name ="IntestazioneScheda1"
+            Begin
+                Begin Label
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =143
+                    Top =143
+                    Width =2370
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    Name ="Testo12"
+                    Caption ="Iscrizione Atleti"
+                End
+                Begin Label
+                    SpecialEffect =0
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =113
+                    Top =113
+                    Width =2370
+                    Height =405
+                    FontSize =14
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Iscrizione Atleti"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =13038
+                    Top =113
+                    Width =576
+                    Height =576
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =11451
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =1
+                    Name ="Cancella"
+                    Caption ="Comando31"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadadadadadadadaadad0000000dadaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adaddad0f0f0f0f0dadaada0f0f0f0f0adaddad0f0f0f0f0dada ,
+                        0xada0f0f0f0f0adadda00000000000adaad0fffffffff0daddad000000000dada ,
+                        0xadadad000dadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x000000000000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Elimina record"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    SpecialEffect =2
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2721
+                    Top =113
+                    Width =5785
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =8421504
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                    Format =">"
+                    FontName ="Times New Roman"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =12245
+                    Top =113
+                    Width =576
+                    Height =576
+                    TabIndex =3
+                    Name ="IscrizioniExcel"
+                    Caption ="Esporta Iscrizioni in Excel"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff002727272727272727727272727272727227ffffffffffff27 ,
+                        0x72fffffff727277227f2727272f2722772f727272f272f7227f27272f2727f27 ,
+                        0x72ff272f27272f7227fff2f2727fff2772ff2f272727ff7227f2f27272727f27 ,
+                        0x72f72727f7272f7227f2727fff727f2772ffffffffffff722727272727272727 ,
+                        0x7272727272727272
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Esporta Iscrizioni della società visibile in formato Excel"
+                End
+            End
+        End
+        Begin Section
+            CanGrow = NotDefault
+            Height =3401
+            BackColor =8421440
+            Name ="Detail0"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2021
+                    Top =113
+                    Width =3405
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo8"
+                    Caption ="Atleta"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5756
+                    Top =113
+                    Width =670
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo59"
+                    Caption ="Sesso"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    SpecialEffect =1
+                    OverlapFlags =93
+                    TextAlign =2
+                    TextFontFamily =18
+                    ListWidth =1134
+                    Left =5765
+                    Top =473
+                    Width =670
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    RowSourceType ="Value List"
+                    RowSource ="F;M"
+                    ColumnWidths ="1134"
+                    FontName ="Times New Roman"
+                    Format =">"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =9066
+                    Top =113
+                    Width =1365
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo58"
+                    Caption ="Categoria"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =8016
+                    Top =120
+                    Width =720
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo64"
+                    Caption ="Anno"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =8034
+                    Top =473
+                    Width =700
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =236
+                    Top =1133
+                    Width =3855
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Testo79"
+                    Caption ="Società"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =9071
+                    Top =473
+                    Width =1360
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="DescCategoria"
+                    ControlSource ="DescCategoria"
+                    Format ="Fixed"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =2
+                    Left =226
+                    Top =1500
+                    Width =3865
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =5
+                    BackColor =16776960
+                    Name ="SocietàTxt"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Società.CodSocietà, Format([Società]![Società],\">\") AS Società FROM Soc"
+                        "ietà GROUP BY Società.CodSocietà, Format([Società]![Società],\">\") ORDER BY For"
+                        "mat([Società]![Società],\">\");  UNION SELECT  \"\" As CodSocieta, \"\" As Socie"
+                        "tà From Società\015\012ORDER BY Società;\015\012"
+                    ColumnWidths ="0;3969"
+                    OnEnter ="[Event Procedure]"
+                    OnExit ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                    OnNotInList ="[Event Procedure]"
+                    Format =">"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    Left =5216
+                    Top =793
+                    Width =454
+                    Height =150
+                    ColumnWidth =1110
+                    TabIndex =6
+                    Name ="CodSocietà"
+                    ControlSource ="CodSocietà"
+                End
+                Begin Subform
+                    OverlapFlags =85
+                    Left =4308
+                    Top =1133
+                    Width =9300
+                    Height =1920
+                    TabIndex =7
+                    Name ="GareLocalità"
+                    SourceObject ="Form.MeetingGareIscrizioni"
+                    LinkChildFields ="CodiceAtleta;IdLocalità"
+                    LinkMasterFields ="CodiceAtleta;IdLocalità"
+                    OnEnter ="[Event Procedure]"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =95
+                    TextAlign =2
+                    TextFontFamily =18
+                    ColumnCount =4
+                    ListWidth =4536
+                    Left =2028
+                    Top =473
+                    Width =3400
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="AtletatXT"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [MeetingAtleti].[Atleta], [MeetingAtleti].[CodiceAtleta], [MeetingAtleti]"
+                        ".[AnnoNascita], [MeetingAtleti].[DataNascita] FROM MeetingAtleti WHERE ((([Meeti"
+                        "ngAtleti].[CodiceAtleta])<>DLookUp(\"CodiceFittizio\",\"DimCodici\")) And (([Mee"
+                        "tingAtleti].[CodSocietà])=IIf([Forms]![MeetingIscrizioni]![ImpostaSocietà] Is Nu"
+                        "ll,[CodSocietà],[ImpostaSocietà]) Or ([MeetingAtleti].[CodSocietà])=DLookUp(\"Co"
+                        "diceFittizio\",\"DimCodici\"))) ORDER BY [MeetingAtleti].[Atleta];"
+                    ColumnWidths ="2552;0;567;1134"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                    OnNotInList ="[Event Procedure]"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =95
+                    Left =6122
+                    Top =793
+                    Width =919
+                    Height =225
+                    TabIndex =8
+                    Name ="CategoriaTxt"
+                    ControlSource ="Categoria"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =87
+                    Left =2721
+                    Top =793
+                    Width =1474
+                    Height =150
+                    TabIndex =9
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =113
+                    Width =1465
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta47"
+                    Caption ="Codice Atleta"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    OverlapFlags =93
+                    Left =7256
+                    Top =793
+                    Width =454
+                    Height =150
+                    TabIndex =10
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =473
+                    Width =1465
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    Name ="CodiceAtletaTxt"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =2494
+                    Width =1740
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta50"
+                    Caption ="Fuori Gara"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =2040
+                    Top =2494
+                    TabIndex =11
+                    Name ="FuoriGara"
+                    ControlSource ="FuoriGara"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =226
+                    Top =2947
+                    Width =1740
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta55"
+                    Caption ="Cerca Miglior Tempo"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =2040
+                    Top =2947
+                    TabIndex =12
+                    Name ="MigliorTempo"
+                    DefaultValue ="Yes"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6756
+                    Top =120
+                    Width =930
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta59"
+                    Caption ="Data"
+                    FontName ="Times New Roman"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =87
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =6772
+                    Top =473
+                    Width =925
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =13
+                    Name ="DataNascita"
+                    ControlSource ="DataNascita"
+                    Format ="Short Date"
+                    FontName ="Times New Roman"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =210
+                    Top =2040
+                    Width =1770
+                    Height =255
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="Etichetta61"
+                    Caption ="Assente"
+                    FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =2040
+                    Top =2040
+                    TabIndex =14
+                    Name ="Assente"
+                    ControlSource ="Assente"
+                    AfterUpdate ="[Event Procedure]"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =907
+            BackColor =9868950
+            Name ="PièPaginaScheda2"
+            Begin
+                Begin Label
+                    FontItalic = NotDefault
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =210
+                    Top =113
+                    Width =4215
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta32"
+                    Caption ="Imposta Società"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =1
+                    TextFontFamily =18
+                    ColumnCount =3
+                    Left =226
+                    Top =453
+                    Width =4195
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    BoundColumn =1
+                    BackColor =16776960
+                    Name ="ImpostaSocietà"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT Società.Società, Società.CodSocietà, Società.Regione FROM Società ORDER B"
+                        "Y Società.Società; UNION SELECT \"\" As SocietàTxt, \"\" As CodSocieta, \"\" As "
+                        "Regione  From Società ORDER BY Società.Società;"
+                    ColumnWidths ="3631;0;0"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                    OnKeyDown ="[Event Procedure]"
+                    OnNotInList ="[Event Procedure]"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =5975
+                    Top =113
+                    Width =1345
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta53"
+                    Caption ="Filtro F.G.ara"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    ListRows =2
+                    Left =5984
+                    Top =453
+                    Width =1345
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =1
+                    BackColor =16776960
+                    Name ="CercaFuorigara"
+                    RowSourceType ="Value List"
+                    RowSource ="sì;no"
+                    ColumnWidths ="567"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="No"
+                    FontName ="Times New Roman"
+                    Format ="Yes/No"
+                End
+                Begin Label
+                    Visible = NotDefault
+                    FontItalic = NotDefault
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4648
+                    Top =120
+                    Width =1140
+                    Height =255
+                    FontSize =10
+                    BackColor =8421376
+                    ForeColor =16777215
+                    Name ="Etichetta57"
+                    Caption ="Imp. Turno"
+                    FontName ="Times New Roman"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Visible = NotDefault
+                    TabStop = NotDefault
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =4653
+                    Top =453
+                    Width =1135
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =2
+                    BackColor =16776960
+                    Name ="ImpostaTurno"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT LocalitàTurni.Turno FROM LocalitàTurni WHERE (((LocalitàTurni.IdLocalità)"
+                        "=[Forms]![ImpostaLocalitàMeeting]![CercaLocalità])); UNION SELECT \"\" AS Turno "
+                        "FROM LocalitàTurni;"
+                    ColumnWidths ="567"
+                    AfterUpdate ="[Event Procedure]"
+                    FontName ="Times New Roman"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "MeetingIscrizioni.cls"

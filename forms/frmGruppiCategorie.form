@@ -1,0 +1,315 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDesignChanges = NotDefault
+    ScrollBars =2
+    TabularFamily =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =6292
+    DatasheetFontHeight =10
+    ItemSuffix =12
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x344d9da591bae540
+    End
+    RecordSource ="qryGruppiCategorie"
+    Caption ="Gruppi Categorie"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            BackColor =-2147483633
+            ForeColor =-2147483630
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =0
+            BackStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ListBox
+            SpecialEffect =2
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin Subform
+            SpecialEffect =2
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =1
+            Width =4536
+            Height =2835
+        End
+        Begin ToggleButton
+            Width =283
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin Tab
+            BackStyle =0
+            Width =5100
+            Height =3420
+        End
+        Begin FormHeader
+            Height =1020
+            BackColor =12632256
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =150
+                    Width =2535
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =0
+                    Name ="Testo12"
+                    Caption ="Gruppi Categoria"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =120
+                    Width =2535
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =12632256
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Gruppi Categoria"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =5555
+                    Top =56
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
+                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
+                        0xffffff0000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =741
+                    Width =1568
+                    Height =255
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="GruppoCategoria_Etichetta"
+                    Caption ="Gruppo Categoria"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1790
+                    Top =741
+                    Width =1410
+                    Height =255
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="LimiteMin_Etichetta"
+                    Caption ="Limite Min (età)"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3309
+                    Top =737
+                    Width =1455
+                    Height =255
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="LimiteMax_Etichetta"
+                    Caption ="Limite Max (età)"
+                End
+                Begin Label
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4873
+                    Top =745
+                    Width =1275
+                    Height =255
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="DescGruppo_Etichetta"
+                    Caption ="Desc. Gruppo"
+                End
+            End
+        End
+        Begin Section
+            Height =396
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =113
+                    Top =60
+                    Width =1568
+                    Height =285
+                    ColumnWidth =1635
+                    FontSize =10
+                    Name ="GruppoCategoria"
+                    ControlSource ="GruppoCategoria"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =1790
+                    Top =60
+                    Width =1410
+                    Height =285
+                    ColumnWidth =600
+                    FontSize =10
+                    TabIndex =1
+                    Name ="LimiteMin"
+                    ControlSource ="LimiteMin"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =3309
+                    Top =56
+                    Width =1455
+                    Height =285
+                    ColumnWidth =600
+                    FontSize =10
+                    TabIndex =2
+                    Name ="LimiteMax"
+                    ControlSource ="LimiteMax"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =4873
+                    Top =60
+                    Width =1275
+                    Height =285
+                    ColumnWidth =1260
+                    FontSize =10
+                    TabIndex =3
+                    Name ="DescGruppo"
+                    ControlSource ="DescGruppo"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =907
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "frmGruppiCategorie.cls"

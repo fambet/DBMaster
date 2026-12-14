@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "MeetingStaffette_rido"
+  },
+  "Items": {
+    "QueryType": 0,
+    "OptionFlag": 8,
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 120,
+        "top": 66,
+        "right": 1242,
+        "bottom": 599
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1107,
+        "bottom": 353
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "MeetingAtleti_3",
+          "Alias": "",
+          "Left": 575,
+          "Top": 178,
+          "Right": 679,
+          "Bottom": 296,
+          "ScrollTop": 14
+        },
+        {
+          "Name": "MeetingAtleti_2",
+          "Alias": "",
+          "Left": 398,
+          "Top": 210,
+          "Right": 508,
+          "Bottom": 298,
+          "ScrollTop": 17
+        },
+        {
+          "Name": "MeetingAtleti_1",
+          "Alias": "",
+          "Left": 587,
+          "Top": 29,
+          "Right": 697,
+          "Bottom": 117,
+          "ScrollTop": 17
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 399,
+          "Top": 24,
+          "Right": 495,
+          "Bottom": 103,
+          "ScrollTop": 17
+        },
+        {
+          "Name": "Staffette",
+          "Alias": "",
+          "Left": 183,
+          "Top": 11,
+          "Right": 308,
+          "Bottom": 311,
+          "ScrollTop": 33
+        }
+      ]
+    }
+  }
+}

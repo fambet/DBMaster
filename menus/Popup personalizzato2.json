@@ -1,0 +1,25 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "Popup personalizzato2",
+    "Position": 5,
+    "Protection": 22,
+    "Type": 2,
+    "Controls": [
+      {
+        "ControlIdName": "Exit",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 752
+      }
+    ]
+  }
+}

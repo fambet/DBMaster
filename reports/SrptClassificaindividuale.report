@@ -1,0 +1,275 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    TabularFamily =255
+    DateGrouping =1
+    GrpKeepTogether =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =10204
+    DatasheetFontHeight =10
+    ItemSuffix =25
+    Left =735
+    Top =675
+    DatasheetGridlinesColor =12632256
+    RecSrcDt = Begin
+        0x3421e7f2976ae240
+    End
+    RecordSource ="MiglioriPunteggiGara"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =2
+            FontName ="Arial"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =2
+            Width =1701
+            LabelX =-1701
+            FontName ="Arial"
+        End
+        Begin FormHeader
+            KeepTogether = NotDefault
+            Height =240
+            Name ="IntestazioneReport"
+            Begin
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =283
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna1"
+                    Caption ="100DO"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1247
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna2"
+                    Caption ="100MI"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =2211
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna3"
+                    Caption ="100RA"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =3175
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna4"
+                    Caption ="100SL"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4139
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna5"
+                    Caption ="200SL"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5103
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna6"
+                    Caption ="400SL"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6067
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna7"
+                    Caption ="50DO"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7031
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna8"
+                    Caption ="50FA"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7995
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna9"
+                    Caption ="50RA"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =8959
+                    Width =741
+                    Height =240
+                    FontWeight =700
+                    Name ="Colonna10"
+                    Caption ="50SL"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =240
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =283
+                    Width =741
+                    ColumnWidth =1290
+                    Name ="Campo1"
+                    ControlSource ="100DO"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1247
+                    Width =741
+                    ColumnWidth =1185
+                    TabIndex =1
+                    Name ="Campo2"
+                    ControlSource ="100MI"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =2211
+                    Width =741
+                    ColumnWidth =1290
+                    TabIndex =2
+                    Name ="Campo3"
+                    ControlSource ="100RA"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =3174
+                    Width =741
+                    ColumnWidth =1290
+                    TabIndex =3
+                    Name ="Campo4"
+                    ControlSource ="100SL"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =4138
+                    Width =741
+                    ColumnWidth =1290
+                    TabIndex =4
+                    Name ="Campo5"
+                    ControlSource ="200SL"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5102
+                    Width =741
+                    ColumnWidth =1290
+                    TabIndex =5
+                    Name ="Campo6"
+                    ControlSource ="400SL"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =6066
+                    Width =741
+                    ColumnWidth =1290
+                    TabIndex =6
+                    Name ="Campo7"
+                    ControlSource ="50DO"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7030
+                    Width =741
+                    TabIndex =7
+                    Name ="Campo8"
+                    ControlSource ="50FA"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =7993
+                    Width =741
+                    TabIndex =8
+                    Name ="Campo9"
+                    ControlSource ="50RA"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =8957
+                    Width =741
+                    TabIndex =9
+                    Name ="Campo10"
+                    ControlSource ="50SL"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =113
+                    Width =276
+                    TabIndex =10
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                End
+            End
+        End
+        Begin FormFooter
+            KeepTogether = NotDefault
+            Height =0
+            Name ="PièDiPaginaReport"
+        End
+    End
+End

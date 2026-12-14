@@ -1,0 +1,65 @@
+﻿{
+  "Info": {
+    "Class": "clsDbCommandBar",
+    "Description": "CommandBar"
+  },
+  "Items": {
+    "AdaptiveMenu": false,
+    "Context": "",
+    "Enabled": true,
+    "NameLocal": "BarraMaschere",
+    "Position": 1,
+    "Protection": 4,
+    "Type": 0,
+    "Controls": [
+      {
+        "ControlIdName": "Form View",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": false,
+        "Id": 502
+      },
+      {
+        "ControlIdName": "View Datasheet",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": false,
+        "Id": 498
+      },
+      {
+        "ControlIdName": "Filter By Form",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 628
+      },
+      {
+        "ControlIdName": "Toggle Filter",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 601
+      },
+      {
+        "ControlIdName": "Filter By Selection",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 640
+      },
+      {
+        "ControlIdName": "Find",
+        "BeginGroup": false,
+        "BuiltIn": true,
+        "Type": 1,
+        "Visible": true,
+        "Id": 141
+      }
+    ]
+  }
+}

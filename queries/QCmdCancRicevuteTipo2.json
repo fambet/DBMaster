@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdCancRicevuteTipo2"
+  },
+  "Items": {
+    "QueryType": 32,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 40,
+        "top": 29,
+        "right": 1002,
+        "bottom": 517
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 947,
+        "bottom": 308
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 771,
+      "Tables": [
+        {
+          "Name": "RicevuteT2",
+          "Alias": "",
+          "Left": 518,
+          "Top": 2,
+          "Right": 614,
+          "Bottom": 255,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 225,
+          "Top": 2,
+          "Right": 403,
+          "Bottom": 255,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

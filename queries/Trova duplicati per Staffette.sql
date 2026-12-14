@@ -1,0 +1,86 @@
+﻿SELECT
+  Staffette.[Registrazione],
+  Staffette.[IdGaraLocalità],
+  Staffette.[CodSocietà],
+  Staffette.[CategoriaStaffetta],
+  Staffette.[Sesso],
+  Staffette.[Stagione],
+  Staffette.[Min],
+  Staffette.[Sec],
+  Staffette.[Cent],
+  Staffette.[TempoStaffetta],
+  Staffette.[MinG],
+  Staffette.[SecG],
+  Staffette.[CentG],
+  Staffette.[CodiceAtleta1],
+  Staffette.[CodiceAtleta2],
+  Staffette.[CodiceAtleta3],
+  Staffette.[CodiceAtleta4],
+  Staffette.[MinG1],
+  Staffette.[MinG2],
+  Staffette.[MinG3],
+  Staffette.[MinG4],
+  Staffette.[SecG1],
+  Staffette.[SecG2],
+  Staffette.[SecG3],
+  Staffette.[SecG4],
+  Staffette.[CentG1],
+  Staffette.[CentG2],
+  Staffette.[CentG3],
+  Staffette.[CentG4],
+  Staffette.[EsitoGara],
+  Staffette.[Piazzamento],
+  Staffette.[Passaggio1],
+  Staffette.[Passaggio2],
+  Staffette.[Passaggio3],
+  Staffette.[Punteggio],
+  Staffette.[Valida],
+  Staffette.[Piazzamento2],
+  Staffette.[IdLocalità],
+  Staffette.[PiazzamentoFinalisti],
+  Staffette.[PuntiTab],
+  Staffette.[DescStaffettone],
+  Staffette.[PrimatoPrec],
+  Staffette.[PrimatoCat],
+  Staffette.[Primato],
+  Staffette.[IdRecord],
+  Staffette.[Punteggio2],
+  Staffette.[OrdineTempoIscrizione],
+  Staffette.[Corsia],
+  Staffette.[Serie],
+  Staffette.[SerieCrono],
+  Staffette.[RecordValido],
+  Staffette.[OnLine],
+  Staffette.[AssegnaCorsia],
+  Staffette.[GaraAssente],
+  Staffette.[Esportabile],
+  Staffette.[CodiceSqualifica],
+  Staffette.[SqualificaAtleta1],
+  Staffette.[SqualificaAtleta2],
+  Staffette.[SqualificaAtleta3],
+  Staffette.[SqualificaAtleta4],
+  Staffette.[ProgressivoSocietà],
+  Staffette.[DescRido],
+  Staffette.[OrdinePartenza],
+  Staffette.[Batteria],
+  Staffette.[PuntiJolly],
+  Staffette.[PiazzAss]
+FROM
+  Staffette
+WHERE
+  (
+    (
+      (Staffette.[Registrazione]) In (
+        SELECT
+          [Registrazione]
+        FROM
+          [Staffette] As Tmp
+        GROUP BY
+          [Registrazione]
+        HAVING
+          Count(*) > 1
+      )
+    )
+  )
+ORDER BY
+  Staffette.[Registrazione];

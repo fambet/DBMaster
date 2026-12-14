@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "PTSequenza",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "PTSequenza",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdManifestazione], [Turno], [Ordine]"
+  }
+}

@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdCreaSerieCronoAppoggio"
+  },
+  "Items": {
+    "QueryType": 80,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -203,
+        "top": -9,
+        "right": 997,
+        "bottom": 400
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1168,
+        "bottom": 212
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "qryUPerSerieCrono",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 186,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 399,
+          "Top": 12,
+          "Right": 495,
+          "Bottom": 115,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 260,
+          "Top": 100,
+          "Right": 403,
+          "Bottom": 185,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

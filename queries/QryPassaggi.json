@@ -1,0 +1,57 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QryPassaggi"
+  },
+  "Items": {
+    "QueryType": 0,
+    "Columns": {
+      "[Passaggi].[Id]": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      },
+      "Passaggi.Id": {
+        "ColumnWidth": 750,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 35,
+        "top": 22,
+        "right": 1002,
+        "bottom": 347
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 952,
+        "bottom": 144
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 95,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Passaggi",
+          "Alias": "",
+          "Left": 230,
+          "Top": 6,
+          "Right": 326,
+          "Bottom": 95,
+          "ScrollTop": 9
+        }
+      ]
+    }
+  }
+}

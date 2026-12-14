@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdAggiornaCorsia"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 5,
+        "top": 78,
+        "right": 923,
+        "bottom": 527
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 894,
+        "bottom": 237
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 486,
+          "Top": 26,
+          "Right": 704,
+          "Bottom": 230,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "AssegnazioneCorsie",
+          "Alias": "",
+          "Left": 252,
+          "Top": 97,
+          "Right": 431,
+          "Bottom": 215,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 41,
+          "Top": 8,
+          "Right": 200,
+          "Bottom": 230,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "StampaProgramma",
+          "Alias": "",
+          "Left": 749,
+          "Top": 130,
+          "Right": 878,
+          "Bottom": 224,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

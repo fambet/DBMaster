@@ -1,0 +1,230 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =9524
+    DatasheetFontHeight =10
+    ItemSuffix =12
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    Tag ="ChiudiNo"
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x889ad480b44de240
+    End
+    RecordSource ="QryAtletiDoppiGen"
+    Caption ="AtletiDoppi"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            BackColor =-2147483633
+            ForeColor =-2147483630
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            SpecialEffect =3
+            Width =1701
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            BackStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ListBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin Subform
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =1
+            Width =4536
+            Height =2835
+        End
+        Begin ToggleButton
+            Width =283
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin Tab
+            BackStyle =0
+            Width =5100
+            Height =3420
+        End
+        Begin FormHeader
+            Height =0
+            BackColor =-2147483633
+            Name ="IntestazioneMaschera"
+        End
+        Begin Section
+            Height =2193
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =114
+                    Width =2310
+                    Height =255
+                    ColumnWidth =2775
+                    TabIndex =1
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =456
+                    Width =825
+                    Height =255
+                    ColumnWidth =1335
+                    TabIndex =3
+                    Name ="Data Nascita"
+                    ControlSource ="DataNascita"
+                    Format ="Short Date"
+                    EventProcPrefix ="Data_Nascita"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =798
+                    Width =225
+                    Height =255
+                    ColumnWidth =705
+                    TabIndex =2
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =1140
+                    Width =600
+                    Height =255
+                    ColumnWidth =600
+                    TabIndex =4
+                    Name ="Anno Nascita"
+                    ControlSource ="AnnoNascita"
+                    EventProcPrefix ="Anno_Nascita"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =1482
+                    Width =960
+                    Height =255
+                    ColumnWidth =1365
+                    Name ="Codice Atleta"
+                    ControlSource ="CodiceAtleta"
+                    EventProcPrefix ="Codice_Atleta"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    Left =1677
+                    Top =1824
+                    Width =4560
+                    Height =255
+                    ColumnWidth =3615
+                    TabIndex =5
+                    Name ="Società"
+                    ControlSource ="Società"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "AtletiDoppi.cls"

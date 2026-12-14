@@ -1,0 +1,75 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "Località",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "Località",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdLocalità]",
+    "FieldProperties": {
+      "Località": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 3165
+        }
+      },
+      "TipoCampionato": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1575
+        }
+      },
+      "DataManifestazione": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1890
+        }
+      },
+      "ProgressivoStaffette": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1905
+        }
+      },
+      "PunteggioMinimoGare": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2100
+        }
+      },
+      "PunteggioMinimoStaffette": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2400
+        }
+      },
+      "PunteggioMinimoCombinata": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2610
+        }
+      },
+      "coefficientePunti": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1605
+        }
+      },
+      "Percentualepunteggi": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1950
+        }
+      },
+      "PercentualepunteggiStaff": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 2340
+        }
+      }
+    }
+  }
+}

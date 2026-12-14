@@ -1,0 +1,425 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    FilterOn = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10722
+    ItemSuffix =124
+    Left =435
+    Top =210
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0xec8c3e28f77be340
+    End
+    RecordSource ="qryStampaRicevute"
+    OnOpen ="[Event Procedure]"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            Width =1701
+            Height =1701
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Straniera"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="DescNazione"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            ControlSource ="Regione"
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            GroupFooter = NotDefault
+            KeepTogether =1
+            ControlSource ="Società"
+        End
+        Begin BreakLevel
+            ControlSource ="DescIscrizione"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =0
+            Name ="IntestazioneGruppo1"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =0
+            BreakLevel =1
+            Name ="IntestazioneGruppo2"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            Height =0
+            BreakLevel =2
+            Name ="IntestazioneGruppo3"
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            ForceNewPage =1
+            Height =4081
+            BreakLevel =3
+            OnFormat ="[Event Procedure]"
+            Name ="IntestazioneGruppo0"
+            Begin
+                Begin Label
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =226
+                    Top =2381
+                    Width =1756
+                    Height =375
+                    FontSize =12
+                    FontWeight =400
+                    Name ="Etichetta109"
+                    Caption ="Spett.le Società"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    HideDuplicates = NotDefault
+                    TextFontFamily =34
+                    Left =226
+                    Top =2834
+                    Width =6237
+                    Height =375
+                    FontSize =14
+                    FontWeight =700
+                    Name ="DescRicevuta"
+                    ControlSource ="DescRicevuta"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =4875
+                    Top =3453
+                    Width =645
+                    Height =600
+                    FontSize =12
+                    FontWeight =400
+                    Name ="Etichetta112"
+                    Caption ="\015\012Num."
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =5895
+                    Top =3453
+                    Width =912
+                    Height =570
+                    FontSize =12
+                    FontWeight =400
+                    Name ="Etichetta113"
+                    Caption ="Costo\015\012unitario"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7200
+                    Top =3408
+                    Width =885
+                    Height =600
+                    FontSize =12
+                    FontWeight =400
+                    Name ="Etichetta114"
+                    Caption ="Importo\015\012Totale"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Left =56
+                    Top =4081
+                    Width =10606
+                    Name ="Linea115"
+                End
+                Begin Label
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =2910
+                    Top =1590
+                    Width =4965
+                    Height =375
+                    FontSize =14
+                    Name ="Testo38"
+                    Caption ="RICEVUTA PAGAMENTO ISCRIZIONI"
+                    FontName ="Arial"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9467
+                    Top =566
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaDs"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =566
+                    Width =1095
+                    Height =1065
+                    Name ="LogoStampaSn"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =1352
+                    Top =793
+                    Width =8056
+                    Height =576
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Testo50"
+                    ControlSource ="DescLocalità"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Top =340
+                    Width =10651
+                    Name ="Linea53"
+                End
+                Begin Line
+                    Left =56
+                    Top =2154
+                    Width =10606
+                    Name ="Linea48"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Width =10710
+                    Height =240
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="IntestazioneRicevuta"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            Height =510
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    TextAlign =1
+                    TextFontFamily =34
+                    Left =1479
+                    Top =56
+                    Width =3162
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    Name ="DescIscrizione"
+                    ControlSource ="DescIscrizione"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =0
+                    TextFontFamily =34
+                    Left =4891
+                    Top =56
+                    Width =645
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Numero"
+                    ControlSource ="Numero"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextFontFamily =34
+                    Left =5896
+                    Top =56
+                    Width =912
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="QuotaPerGara"
+                    ControlSource ="QuotaPerGara"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    DecimalPlaces =2
+                    TextFontFamily =34
+                    Left =7200
+                    Top =56
+                    Width =912
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="ImportoTot"
+                    ControlSource ="ImportoTot"
+                    Format ="Standard"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    DecimalPlaces =2
+                    Left =8220
+                    Top =56
+                    Width =681
+                    TabIndex =4
+                    Name ="ImportoVersato"
+                    ControlSource ="ImportoVersato"
+                    Format ="Standard"
+                End
+            End
+        End
+        Begin BreakFooter
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =2551
+            BreakLevel =3
+            OnFormat ="[Event Procedure]"
+            Name ="PièDiPaginaGruppo1"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =7035
+                    Top =113
+                    Width =1077
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    Name ="TotQuota"
+                    ControlSource ="=Sum([ImportoTot])"
+                    Format ="€ #,##0.00;-€ #,##0.00"
+                    FontName ="Arial"
+                End
+                Begin Label
+                    TextAlign =3
+                    TextFontFamily =34
+                    Left =4592
+                    Top =113
+                    Width =2265
+                    Height =285
+                    FontSize =12
+                    FontWeight =400
+                    Name ="Etichetta108"
+                    Caption ="Totale"
+                    FontName ="Arial"
+                End
+                Begin Line
+                    Width =10606
+                    Name ="Linea116"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextFontFamily =34
+                    Left =283
+                    Top =737
+                    Width =9921
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Note"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    TextFontFamily =34
+                    Left =5723
+                    Top =1476
+                    Width =4471
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Testo121"
+                    ControlSource ="=[Forms]![ImpostaLocalitàMeeting]![Organizzazione].[column](1)"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    FontUnderline = NotDefault
+                    TextFontFamily =34
+                    Left =283
+                    Top =2042
+                    Width =3291
+                    TabIndex =3
+                    Name ="NumRicevuta"
+                    FontName ="Arial"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =2380
+                    Top =113
+                    TabIndex =4
+                    Name ="DataManifestazione"
+                    ControlSource ="DataManifestazione"
+                    Format ="Short Date"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    IMESentenceMode =3
+                    Left =1303
+                    Top =113
+                    TabIndex =5
+                    Name ="Progressivo"
+                    ControlSource ="Progressivo"
+                End
+                Begin Label
+                    Left =5730
+                    Top =2123
+                    Width =4485
+                    Height =255
+                    Name ="Etichetta123"
+                    Caption ="__________________________________________"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "Ricevute.cls"

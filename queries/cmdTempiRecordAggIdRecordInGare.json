@@ -1,0 +1,84 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdTempiRecordAggIdRecordInGare"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 42,
+        "top": 23,
+        "right": 989,
+        "bottom": 534
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 915,
+        "bottom": 314
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 561,
+          "Top": 13,
+          "Right": 657,
+          "Bottom": 242,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "TempiRecord",
+          "Alias": "",
+          "Left": 384,
+          "Top": 105,
+          "Right": 480,
+          "Bottom": 283,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 187,
+          "Top": 14,
+          "Right": 321,
+          "Bottom": 137,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingAtleti",
+          "Alias": "",
+          "Left": 16,
+          "Top": 57,
+          "Right": 112,
+          "Bottom": 268,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Categorie",
+          "Alias": "",
+          "Left": 168,
+          "Top": 177,
+          "Right": 264,
+          "Bottom": 280,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

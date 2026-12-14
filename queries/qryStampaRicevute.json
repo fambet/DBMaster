@@ -1,0 +1,89 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryStampaRicevute"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "ODBCTimeout": {
+        "Type": 3,
+        "Value": 0
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 94,
+        "right": 1258,
+        "bottom": 418
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1176,
+        "bottom": 110
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 539,
+      "Tables": [
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 374,
+          "Top": 12,
+          "Right": 470,
+          "Bottom": 115,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 502,
+          "Top": 6,
+          "Right": 598,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Regioni",
+          "Alias": "",
+          "Left": 627,
+          "Top": 6,
+          "Right": 723,
+          "Bottom": 109,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 219,
+          "Top": 3,
+          "Right": 331,
+          "Bottom": 121,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Società_1",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 124,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "Configurazioni",
+          "Alias": "",
+          "Left": 761,
+          "Top": 6,
+          "Right": 857,
+          "Bottom": 79,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

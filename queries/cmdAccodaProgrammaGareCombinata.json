@@ -1,0 +1,59 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaProgrammaGareCombinata"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "NumGaraCombinata": {
+        "ColumnWidth": 1935,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": -200,
+        "top": 42,
+        "right": 857,
+        "bottom": 376
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1033,
+        "bottom": 137
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 655,
+      "Tables": [
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 40,
+          "Top": 2,
+          "Right": 192,
+          "Bottom": 105,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 230,
+          "Top": 6,
+          "Right": 326,
+          "Bottom": 124,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

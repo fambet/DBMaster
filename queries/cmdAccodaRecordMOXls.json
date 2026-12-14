@@ -1,0 +1,53 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAccodaRecordMOXls"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 20,
+        "top": 50,
+        "right": 960,
+        "bottom": 421
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 933,
+        "bottom": 169
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "TempiRecordMondiali",
+          "Alias": "",
+          "Left": 92,
+          "Top": 5,
+          "Right": 253,
+          "Bottom": 119,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Rec_MondialiXls",
+          "Alias": "",
+          "Left": 385,
+          "Top": 5,
+          "Right": 481,
+          "Bottom": 119,
+          "ScrollTop": 9
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdImportOnlineFin7_2"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      }
+    },
+    "Columns": {
+      "Anno": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "AnnoGaraAtleti": {
+        "ColumnWidth": 1500,
+        "AggregateType": -1
+      },
+      "ImportOnlineNew.Cognome": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      },
+      "ImportOnlineNew.CognomeAtleta1": {
+        "ColumnWidth": 1035,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 18,
+        "top": 42,
+        "right": 898,
+        "bottom": 443
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 865,
+        "bottom": 223
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "ImportOnlineNew",
+          "Alias": "",
+          "Left": 50,
+          "Top": 8,
+          "Right": 182,
+          "Bottom": 169,
+          "ScrollTop": 35
+        }
+      ]
+    }
+  }
+}

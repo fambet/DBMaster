@@ -1,0 +1,96 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "qryAtletiLocalitaExcel"
+  },
+  "Items": {
+    "QueryType": 0,
+    "QueryProperties": {
+      "OrderByOn": {
+        "Type": 1,
+        "Value": true
+      }
+    },
+    "Columns": {
+      "Anno": {
+        "ColumnWidth": 630,
+        "AggregateType": -1
+      },
+      "Categoria": {
+        "ColumnWidth": 1005,
+        "AggregateType": -1
+      },
+      "CodFiscale Societa": {
+        "ColumnWidth": 2325,
+        "AggregateType": -1
+      },
+      "DescLocalità": {
+        "ColumnWidth": 2715,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Atleta": {
+        "ColumnWidth": 2265,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Regione": {
+        "ColumnWidth": 885,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Sesso": {
+        "ColumnWidth": 705,
+        "AggregateType": -1
+      },
+      "QryMeetingAtleti.Società": {
+        "ColumnWidth": 3090,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 6,
+        "top": 31,
+        "right": 1235,
+        "bottom": 537
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1214,
+        "bottom": 328
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 543,
+      "Tables": [
+        {
+          "Name": "Località",
+          "Alias": "",
+          "Left": 92,
+          "Top": 18,
+          "Right": 216,
+          "Bottom": 179,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscritti",
+          "Alias": "",
+          "Left": 287,
+          "Top": 21,
+          "Right": 433,
+          "Bottom": 167,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "QryMeetingAtleti",
+          "Alias": "",
+          "Left": 496,
+          "Top": 17,
+          "Right": 617,
+          "Bottom": 223,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

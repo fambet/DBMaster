@@ -1,0 +1,76 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QcmdImpIscrizioniErroreGareScartate"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "QryImpIscrizioniSelezione.Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      },
+      "QryImportaIscrizioni.Atleta": {
+        "ColumnWidth": 2160,
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 184,
+        "top": 66,
+        "right": 983,
+        "bottom": 544
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 788,
+        "bottom": 307
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "Società",
+          "Alias": "",
+          "Left": 57,
+          "Top": 18,
+          "Right": 153,
+          "Bottom": 177,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "ImportaIscrizioni",
+          "Alias": "",
+          "Left": 242,
+          "Top": 11,
+          "Right": 393,
+          "Bottom": 230,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "QryMeetingGareIscrizioni",
+          "Alias": "",
+          "Left": 501,
+          "Top": 4,
+          "Right": 679,
+          "Bottom": 268,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

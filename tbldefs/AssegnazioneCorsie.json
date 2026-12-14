@@ -1,0 +1,33 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "AssegnazioneCorsie",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "AssegnazioneCorsie",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[NumCorsie], [Ordine]",
+    "FieldProperties": {
+      "NumCorsie": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1455
+        }
+      },
+      "Ordine": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 1065
+        }
+      },
+      "Corsia": {
+        "ColumnWidth": {
+          "Type": 3,
+          "Value": 990
+        }
+      }
+    }
+  }
+}

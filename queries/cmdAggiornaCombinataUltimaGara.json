@@ -1,0 +1,66 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "cmdAggiornaCombinataUltimaGara"
+  },
+  "Items": {
+    "QueryType": 48,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "FailOnError": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 58,
+        "top": 67,
+        "right": 1258,
+        "bottom": 526
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 1185,
+        "bottom": 281
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 579,
+      "Tables": [
+        {
+          "Name": "CombinataDettaglio",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 192,
+          "Bottom": 137,
+          "ScrollTop": 0
+        },
+        {
+          "Name": "MeetingIscrizioni",
+          "Alias": "",
+          "Left": 456,
+          "Top": 1,
+          "Right": 693,
+          "Bottom": 117,
+          "ScrollTop": 1
+        },
+        {
+          "Name": "GareLocalità",
+          "Alias": "",
+          "Left": 313,
+          "Top": 125,
+          "Right": 409,
+          "Bottom": 256,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

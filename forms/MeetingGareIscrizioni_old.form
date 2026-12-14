@@ -1,0 +1,543 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AllowFilters = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =2
+    ScrollBars =0
+    BorderStyle =0
+    DatasheetCellsEffect =1
+    DatasheetGridlinesBehavior =3
+    GridX =5
+    GridY =5
+    Width =8730
+    RowHeight =255
+    ItemSuffix =67
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetBackColor =16776960
+    RecSrcDt = Begin
+        0x292ca3141eb8e140
+    End
+    RecordSource ="QryMeetingGareIscrizioni"
+    Caption ="GareLocalità"
+    Begin
+        Begin Label
+            TextAlign =3
+            FontWeight =700
+            BackColor =12632256
+        End
+        Begin Rectangle
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin OptionButton
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin CheckBox
+            AddColon = NotDefault
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =187
+            Height =187
+            LabelX =-236
+        End
+        Begin TextBox
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1701
+            Height =255
+            LabelX =-236
+        End
+        Begin ListBox
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-236
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            LabelAlign =3
+            BorderLineStyle =0
+            Width =1701
+            Height =255
+            LabelX =-236
+        End
+        Begin FormHeader
+            Height =558
+            BackColor =12632256
+            Name ="IntestazioneScheda1"
+            Begin
+                Begin Label
+                    BackStyle =0
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =488
+                    Top =153
+                    Width =1830
+                    Height =405
+                    FontSize =14
+                    ForeColor =8355711
+                    Name ="Testo12"
+                    Caption ="GareLocalità"
+                End
+                Begin Label
+                    BackStyle =0
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =452
+                    Top =113
+                    Width =1830
+                    Height =405
+                    FontSize =14
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="GareLocalità"
+                End
+            End
+        End
+        Begin Section
+            Height =4762
+            BackColor =12632256
+            Name ="Detail0"
+            Begin
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1741
+                    Top =113
+                    Width =2280
+                    ColumnWidth =0
+                    ColumnOrder =0
+                    Name ="IdLocalità"
+                    ControlSource ="IdLocalità"
+                    DefaultValue ="[Forms]![ImpostaLocalitàMeeting]![CercaLocalità]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =724
+                            Top =113
+                            Width =904
+                            Height =240
+                            Name ="Testo15"
+                            Caption ="Località"
+                        End
+                    End
+                End
+                Begin TextBox
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =1587
+                    Top =1133
+                    ColumnWidth =0
+                    ColumnOrder =1
+                    TabIndex =1
+                    Name ="IdAtleta"
+                    ControlSource ="IdAtleta"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =541
+                            Top =1133
+                            Width =810
+                            Height =240
+                            Name ="Etichetta25"
+                            Caption ="IdAtleta:"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    AutoTab = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1813
+                    Top =1474
+                    ColumnWidth =510
+                    ColumnOrder =4
+                    TabIndex =2
+                    Name ="Min"
+                    ControlSource ="Min"
+                    Format ="00"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =1247
+                            Top =1474
+                            Width =450
+                            Height =240
+                            Name ="Etichetta26"
+                            Caption ="Min"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    AutoTab = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =1587
+                    Top =1814
+                    ColumnWidth =525
+                    ColumnOrder =5
+                    TabIndex =3
+                    Name ="Sec"
+                    ControlSource ="Sec"
+                    Format ="00"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =907
+                            Top =1814
+                            Width =480
+                            Height =240
+                            Name ="Etichetta27"
+                            Caption ="Sec"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    AutoTab = NotDefault
+                    OverlapFlags =93
+                    TextAlign =2
+                    Left =1246
+                    Top =2154
+                    ColumnWidth =540
+                    ColumnOrder =6
+                    TabIndex =4
+                    Name ="Cent"
+                    ControlSource ="Cent"
+                    Format ="00"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =680
+                            Top =2154
+                            Width =540
+                            Height =240
+                            Name ="Etichetta28"
+                            Caption ="Cent"
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    ColumnHidden = NotDefault
+                    OverlapFlags =223
+                    Left =1359
+                    Top =2607
+                    ColumnWidth =0
+                    ColumnOrder =7
+                    TabIndex =5
+                    Name ="TempoIscrizione"
+                    ControlSource ="TempoIscrizione"
+                    Begin
+                        Begin Label
+                            OverlapFlags =93
+                            Left =566
+                            Top =2607
+                            Width =1530
+                            Height =240
+                            Name ="Etichetta29"
+                            Caption ="TempoIscrizione:"
+                        End
+                    End
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    ColumnCount =2
+                    ListWidth =1045
+                    Left =1927
+                    Top =453
+                    Width =790
+                    ColumnWidth =930
+                    ColumnOrder =2
+                    TabIndex =6
+                    Name ="Gara"
+                    ControlSource ="IdGaraLocalità"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT [GareLocalità].[IdGaraLocalità], [Distanze].[IdGara] FROM Distanze INNER "
+                        "JOIN GareLocalità ON [Distanze].[IdGara]=[GareLocalità].[IdGara] ORDER BY [Dista"
+                        "nze].[Ordinamento]; "
+                    ColumnWidths ="0;567"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3401
+                    Top =2381
+                    ColumnWidth =645
+                    ColumnOrder =8
+                    TabIndex =7
+                    Name ="Registrazione"
+                    ControlSource ="Registrazione"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =1860
+                            Top =2381
+                            Width =1305
+                            Height =240
+                            Name ="Etichetta31"
+                            Caption ="Reg."
+                        End
+                    End
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    ColumnHidden = NotDefault
+                    OverlapFlags =85
+                    Left =2599
+                    Top =793
+                    ColumnWidth =0
+                    ColumnOrder =9
+                    TabIndex =8
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1133
+                            Top =793
+                            Width =1230
+                            Height =240
+                            Name ="Etichetta32"
+                            Caption ="CodiceAtleta:"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =3968
+                    Top =1587
+                    ColumnWidth =675
+                    ColumnOrder =12
+                    TabIndex =9
+                    Name ="GaraValida"
+                    ControlSource ="GaraValida"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =4308
+                            Top =1587
+                            Width =1080
+                            Height =240
+                            Name ="Etichetta35"
+                            Caption ="Valida"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =4447
+                    Top =453
+                    ColumnWidth =585
+                    ColumnOrder =10
+                    TabIndex =10
+                    Name ="Batteria"
+                    ControlSource ="Batteria"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            TextAlign =2
+                            Left =3401
+                            Top =453
+                            Width =810
+                            Height =240
+                            Name ="Etichetta36"
+                            Caption ="Serie"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =4988
+                    Top =1247
+                    ColumnWidth =585
+                    ColumnOrder =11
+                    TabIndex =12
+                    Name ="FlagPunti"
+                    ControlSource ="FlagPunti"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =3807
+                            Top =1247
+                            Width =945
+                            Height =240
+                            Name ="Etichetta42"
+                            Caption ="Punti"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    IMESentenceMode =3
+                    Left =3741
+                    Top =2834
+                    ColumnWidth =570
+                    ColumnOrder =3
+                    TabIndex =13
+                    Name ="Turno"
+                    ControlSource ="Turno"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            Left =2860
+                            Top =2834
+                            Width =645
+                            Height =240
+                            Name ="Etichetta53"
+                            Caption ="Turno"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2355
+                    Top =3255
+                    ColumnWidth =390
+                    TabIndex =14
+                    Name ="Livello"
+                    ControlSource ="Livello"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =1414
+                            Top =3255
+                            Width =705
+                            Height =240
+                            Name ="Etichetta54"
+                            Caption ="Liv"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =1587
+                    Top =3628
+                    ColumnWidth =690
+                    TabIndex =15
+                    Name ="OnLine"
+                    ControlSource ="OnLine"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =601
+                            Top =3628
+                            Width =750
+                            Height =240
+                            Name ="Etichetta56"
+                            Caption ="OnLine"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =2868
+                    Top =3968
+                    ColumnWidth =660
+                    TabIndex =16
+                    Name ="GaraModificata"
+                    ControlSource ="GaraModificata"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =907
+                            Top =3968
+                            Width =1725
+                            Height =240
+                            Name ="Etichetta60"
+                            Caption ="Variaz"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =4047
+                    Top =3968
+                    ColumnWidth =480
+                    TabIndex =17
+                    Name ="PuntiJolly"
+                    ControlSource ="PuntiJolly"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =3514
+                            Top =3968
+                            Width =454
+                            Height =240
+                            Name ="lblJolly"
+                            Caption ="Jolly"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =5068
+                    Top =3988
+                    ColumnWidth =660
+                    TabIndex =11
+                    Name ="Assente"
+                    ControlSource ="GaraAssente"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =4535
+                            Top =3968
+                            Width =454
+                            Height =240
+                            Name ="Etichetta66"
+                            Caption ="Ass."
+                        End
+                    End
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =12632256
+            Name ="PièPaginaScheda2"
+        End
+    End
+End
+CodeBehindForm
+' See "MeetingGareIscrizioni_old.cls"

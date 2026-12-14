@@ -1,0 +1,311 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    TabularFamily =48
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =8050
+    DatasheetFontHeight =10
+    ItemSuffix =12
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =12632256
+    Toolbar ="Stampa"
+    RecSrcDt = Begin
+        0x9b4c79e32062e540
+    End
+    RecordSource ="qryControlloStaffette"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            OldBorderStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin Section
+            Height =4435
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =453
+                    ColumnWidth =660
+                    ColumnOrder =0
+                    Name ="Turno"
+                    ControlSource ="Turno"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =453
+                            Width =555
+                            Height =240
+                            Name ="Etichetta0"
+                            Caption ="Turno"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =793
+                    ColumnWidth =525
+                    ColumnOrder =1
+                    TabIndex =1
+                    Name ="Reg"
+                    ControlSource ="Reg"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =793
+                            Width =420
+                            Height =240
+                            Name ="Etichetta1"
+                            Caption ="Reg"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =1133
+                    ColumnWidth =2460
+                    ColumnOrder =2
+                    TabIndex =2
+                    Name ="DescStaffetta"
+                    ControlSource ="DescStaffetta"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =1133
+                            Width =1140
+                            Height =240
+                            Name ="Etichetta2"
+                            Caption ="Gara"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =1474
+                    ColumnWidth =735
+                    ColumnOrder =3
+                    TabIndex =3
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =1474
+                            Width =555
+                            Height =240
+                            Name ="Etichetta3"
+                            Caption ="Sesso"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =1814
+                    ColumnWidth =3000
+                    ColumnOrder =4
+                    TabIndex =4
+                    Name ="Società"
+                    ControlSource ="Società"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =1814
+                            Width =660
+                            Height =240
+                            Name ="Etichetta4"
+                            Caption ="Società"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =2154
+                    ColumnWidth =870
+                    ColumnOrder =6
+                    TabIndex =5
+                    Name ="CatCalc"
+                    ControlSource ="CatCalc"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =2154
+                            Width =690
+                            Height =240
+                            Name ="Etichetta5"
+                            Caption ="CatCalc"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =2494
+                    ColumnWidth =870
+                    ColumnOrder =5
+                    TabIndex =6
+                    Name ="CatStaff"
+                    ControlSource ="CatStaff"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =2494
+                            Width =750
+                            Height =240
+                            Name ="Etichetta6"
+                            Caption ="CatStaff"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =2834
+                    ColumnWidth =585
+                    TabIndex =7
+                    Name ="Cat1"
+                    ControlSource ="Cat1"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =2834
+                            Width =480
+                            Height =240
+                            Name ="Etichetta7"
+                            Caption ="Cat1"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =3174
+                    ColumnWidth =585
+                    TabIndex =8
+                    Name ="Cat2"
+                    ControlSource ="Cat2"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =3174
+                            Width =480
+                            Height =240
+                            Name ="Etichetta8"
+                            Caption ="Cat2"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =3514
+                    ColumnWidth =585
+                    TabIndex =9
+                    Name ="Cat3"
+                    ControlSource ="Cat3"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =3514
+                            Width =480
+                            Height =240
+                            Name ="Etichetta9"
+                            Caption ="Cat3"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =3855
+                    ColumnWidth =585
+                    TabIndex =10
+                    Name ="Cat4"
+                    ControlSource ="Cat4"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =3855
+                            Width =480
+                            Height =240
+                            Name ="Etichetta10"
+                            Caption ="Cat4"
+                        End
+                    End
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =2664
+                    Top =4195
+                    ColumnWidth =930
+                    TabIndex =11
+                    Name ="TempoGaraTxt"
+                    ControlSource ="TempoGaraTxt"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =963
+                            Top =4195
+                            Width =1200
+                            Height =240
+                            Name ="Etichetta11"
+                            Caption ="Tempo"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "ControlloStaffette.cls"

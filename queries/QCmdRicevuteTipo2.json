@@ -1,0 +1,106 @@
+﻿{
+  "Info": {
+    "Class": "clsDbQuery",
+    "Description": "QCmdRicevuteTipo2"
+  },
+  "Items": {
+    "QueryType": 64,
+    "QueryProperties": {
+      "RecordLocks": {
+        "Type": 2,
+        "Value": 2
+      },
+      "UseTransaction": {
+        "Type": 1,
+        "Value": false
+      }
+    },
+    "Columns": {
+      "DescIscrizione": {
+        "ColumnWidth": 2295,
+        "AggregateType": -1
+      },
+      "GruppoGare": {
+        "ColumnWidth": 1320,
+        "AggregateType": -1
+      },
+      "ImportoTot": {
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "IscrittiPerGruppoGare": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "Numero": {
+        "ColumnWidth": 1080,
+        "AggregateType": -1
+      },
+      "QryGarePerSocietà.Società": {
+        "ColumnWidth": 2130,
+        "AggregateType": -1
+      },
+      "QryRicevuteTipo2.Società": {
+        "ColumnWidth": 2130,
+        "AggregateType": -1
+      },
+      "QuotaPerGara": {
+        "ColumnWidth": 885,
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      },
+      "QuotaPerGara.Importo": {
+        "ColumnWidth": 885,
+        "Format": {
+          "Type": "dbText",
+          "Value": "Standard"
+        },
+        "AggregateType": -1
+      }
+    },
+    "DesignLayout": {
+      "State": 0,
+      "Window": {
+        "left": 95,
+        "top": 13,
+        "right": 1029,
+        "bottom": 508
+      },
+      "DesignerPane": {
+        "left": -1,
+        "top": -1,
+        "right": 919,
+        "bottom": 315
+      },
+      "GridLeft": 0,
+      "GridTop": 0,
+      "ColumnsShown": 651,
+      "Tables": [
+        {
+          "Name": "RicevuteT2",
+          "Alias": "",
+          "Left": 38,
+          "Top": 6,
+          "Right": 134,
+          "Bottom": 229,
+          "ScrollTop": 2
+        },
+        {
+          "Name": "Ricevute",
+          "Alias": "",
+          "Left": 222,
+          "Top": 6,
+          "Right": 397,
+          "Bottom": 259,
+          "ScrollTop": 0
+        }
+      ]
+    }
+  }
+}

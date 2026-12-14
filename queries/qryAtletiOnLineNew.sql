@@ -1,0 +1,20 @@
+﻿SELECT
+  ImportaIscrizioni.CodiceAtleta,
+  ImportaIscrizioni.Atleta,
+  ImportaIscrizioni.Sesso,
+  ImportaIscrizioni.Anno,
+  ImportaIscrizioni.CodSocietà,
+  ImportaIscrizioni.Cognome,
+  ImportaIscrizioni.Nome,
+  ImportaIscrizioni.CodiceRegione
+FROM
+  ImportaIscrizioni
+GROUP BY
+  ImportaIscrizioni.CodiceAtleta,
+  ImportaIscrizioni.Atleta,
+  ImportaIscrizioni.Sesso,
+  ImportaIscrizioni.Anno,
+  ImportaIscrizioni.CodSocietà,
+  ImportaIscrizioni.Cognome,
+  ImportaIscrizioni.Nome,
+  ImportaIscrizioni.CodiceRegione;
