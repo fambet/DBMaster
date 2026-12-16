@@ -98,7 +98,8 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         Dim pwd As String
         pwd = InputBox("Modalità manutenzione - inserisci chiave:", "Manutenzione")
 
-        If pwd = "***RIMOSSA***" Then
+        ' La chiave sta in modSegretoLocale.ChiaveManutenzione (escluso da git)
+        If pwd = ChiaveManutenzione() Then
 
             Call AttivaModalitaManutenzione
 
