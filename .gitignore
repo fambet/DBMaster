@@ -27,3 +27,5 @@ vcs-index.*
 logs/
 test-results/
 *.log
+# Frase di cifratura delle credenziali FTP: resta solo in locale
+modSegretoLocale.bas
