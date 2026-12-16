@@ -7,7 +7,8 @@ Option Explicit
 Dim fb As OPENFILENAME
 Sub AccodaRecord()
 On Error GoTo err_Accodarecord
-    Dim rcsTempiRecordImp As New ADODB.Recordset
+    Dim rcsTempiRecordImp As Object
+    Set rcsTempiRecordImp = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim Stringa As String
     Dim Distanza As Integer
     Dim Min As Integer
@@ -52,7 +53,8 @@ On Error GoTo err_VerificaImportRecordXls
     Dim Testata As String
     Dim TestataOri As String
     Dim campo As Variant
-    Dim rcsRecord As New ADODB.Recordset
+    Dim rcsRecord As Object
+    Set rcsRecord = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim Resto As Single
     Dim verifica As Boolean
 

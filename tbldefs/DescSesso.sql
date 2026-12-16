@@ -1,0 +1,5 @@
+﻿CREATE TABLE [DescSesso] (
+  [Sesso] VARCHAR (1) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [Desc] VARCHAR (10),
+  [DescSessoEng] VARCHAR (10)
+)

@@ -15,7 +15,6 @@ Begin Form
     Width =8050
     DatasheetFontHeight =10
     ItemSuffix =12
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -36,6 +35,7 @@ Begin Form
             FELineBreak = NotDefault
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"

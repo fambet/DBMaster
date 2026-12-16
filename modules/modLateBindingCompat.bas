@@ -72,6 +72,13 @@ Public Const adStateOpen As Long = 1
 Public Const adUseServer As Long = 2
 Public Const adUseClient As Long = 3
 
+'--- Costanti di Scripting.FileSystemObject (metodo OpenTextFile)
+'    Servono dopo la rimozione del riferimento "Windows Script Host Object Model":
+'    prima arrivavano dalla libreria, ora sono definite qui.
+Public Const ForReading As Long = 1     ' apertura in sola lettura
+Public Const ForWriting As Long = 2     ' apertura in scrittura (sovrascrive)
+Public Const ForAppending As Long = 8   ' apertura in aggiunta in fondo al file
+
 '--- Costanti Office CommandBar di uso ricorrente
 Public Const msoControlButton As Long = 1
 Public Const msoControlPopup As Long = 10

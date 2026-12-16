@@ -161,7 +161,8 @@ Private Sub Form_AfterUpdate()
     'DoCmd.SetWarnings True
     If Me.OpenArgs = "MeetingIscrizioni" Then
         If Forms!MeetingIscrizioni!AtletatXT = "" Then
-            Dim RcsIscritti As New ADODB.Recordset
+            Dim RcsIscritti As Object
+            Set RcsIscritti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
             RcsIscritti.Open "MeetingIscritti", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
             RcsIscritti.AddNew
             RcsIscritti!IdLocalità = Forms!ImpostaLocalitàMeeting!CercaLocalità

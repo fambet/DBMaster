@@ -1,0 +1,5 @@
+﻿CREATE TABLE [Vasca] (
+  [IdVasca] SHORT CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [Vasca] VARCHAR (20),
+  [VascaEng] VARCHAR (20)
+)

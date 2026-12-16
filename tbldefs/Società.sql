@@ -1,0 +1,20 @@
+﻿CREATE TABLE [Società] (
+  [CodSocietà] VARCHAR (16) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [IdSocietà] AUTOINCREMENT,
+  [Società] VARCHAR (70),
+  [Indirizzo] VARCHAR (50),
+  [Telefono1] VARCHAR (20),
+  [Telefono2] VARCHAR (20),
+  [Fax] VARCHAR (20),
+  [Email] VARCHAR (30),
+  [Cap] VARCHAR (50),
+  [Città] VARCHAR (50),
+  [Regione] VARCHAR (3),
+  [IdFascia] LONG,
+  [IntestazioneRicevute] VARCHAR (150),
+  [CodRegSocietà] VARCHAR (3),
+  [CodProgrSocietà] LONG,
+  [CodSocietàOld] VARCHAR (16),
+  [DescRicevuta] VARCHAR (50),
+  [CodFiscale] VARCHAR (30)
+)

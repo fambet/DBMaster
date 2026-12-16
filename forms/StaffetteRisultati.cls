@@ -715,7 +715,8 @@ On Error GoTo Err_Stampa_Click
     Dim risposta As Integer
     Dim Registrazione As Integer
     Dim Messaggio As String
-    Dim rcsSelgare As New ADODB.Recordset
+    Dim rcsSelgare As Object
+    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim DocName As String
     DocName = "ReportStaffetteRisultati"
 

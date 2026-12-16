@@ -16,7 +16,6 @@ Begin Form
     GridY =5
     Width =9751
     ItemSuffix =47
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -43,6 +42,7 @@ Begin Form
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin CommandButton
@@ -55,6 +55,7 @@ Begin Form
             SpecialEffect =1
             TextAlign =2
             TextFontFamily =18
+            BorderLineStyle =0
             Width =2275
             Height =285
             LabelX =-1701
@@ -64,6 +65,7 @@ Begin Form
             FontName ="Times New Roman"
         End
         Begin ComboBox
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
         End
@@ -148,9 +150,7 @@ Begin Form
                         0x000000000000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Chiude la maschera"
                 End
@@ -184,9 +184,7 @@ Begin Form
                         0x000000000000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Cancella record corrente"
                 End
@@ -264,9 +262,7 @@ Begin Form
                         0xadadadadadadadad
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Stampa elenco società selezionate"
                 End
@@ -300,9 +296,7 @@ Begin Form
                         0x0000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Aggiungi record"
                 End

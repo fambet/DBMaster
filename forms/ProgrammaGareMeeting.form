@@ -15,7 +15,6 @@ Begin Form
     GridY =5
     Width =7937
     ItemSuffix =209
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000

@@ -23,7 +23,7 @@ Private Const xlVerticale As Long = 1
 Private Const MostraFinestraNormale As Long = 1
 
 Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
-        ByVal idManifestazione As Long, ByVal localita As String) As Boolean
+        ByVal IdManifestazione As Long, ByVal localita As String) As Boolean
     Dim fs As Object, excel As Object, libro As Object, foglio As Object
     Dim db As Object, turni As Object, serie As Object, gare As Object, turniElaborati As Object
     Dim modello As String, destinazione As String, temporaneo As String, backup As String, appoggio As String
@@ -36,17 +36,17 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
 
     On Error GoTo Fallita
     fase = "Verifica della manifestazione e del modello"
-    If idManifestazione <= 0 Then Err.Raise vbObjectError + 670, , "Selezionare la manifestazione."
+    If IdManifestazione <= 0 Then Err.Raise vbObjectError + 670, , "Selezionare la manifestazione."
     Set fs = CreateObject("Scripting.FileSystemObject")
     Set db = CurrentDb
     Set turni = db.OpenRecordset("SELECT [Turno], [DataI], [InizioGare], [AperturaVasca] FROM [LocalitàTurni] WHERE " & _
-        "[IdLocalità]=" & idManifestazione & " AND [Turno] Is Not Null ORDER BY [Turno]", SnapshotDAO)
+        "[IdLocalità]=" & IdManifestazione & " AND [Turno] Is Not Null ORDER BY [Turno]", SnapshotDAO)
     If turni.EOF Then Err.Raise vbObjectError + 672, , "La manifestazione non ha turni da esportare."
 
     fase = "Individuazione dei turni con serie elaborate"
     Set turniElaborati = CreateObject("Scripting.Dictionary")
     Set serie = db.OpenRecordset("SELECT DISTINCT [Turno] FROM [qryPTFonteSerie] WHERE " & _
-        "[IdManifestazione]=" & idManifestazione & " AND [Turno] Is Not Null", SnapshotDAO)
+        "[IdManifestazione]=" & IdManifestazione & " AND [Turno] Is Not Null", SnapshotDAO)
     Do Until serie.EOF
         turniElaborati.Add CLng(serie.Fields("Turno").Value), True
         serie.MoveNext
@@ -60,7 +60,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
             "No - Excel modificabile, con ricalcolo degli orari" & vbCrLf & _
             "Annulla - Esci dall'esportazione", _
             vbQuestion Or vbYesNoCancel, "Previsione tempi gara")
-        If formato = vbCancel Then GoTo Uscita
+        If formato = vbCancel Then GoTo uscita
     End If
 
     fase = "Preparazione del file"
@@ -79,7 +79,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
         modello = fs.BuildPath(fs.BuildPath(cartella, "modelli"), "TempiGara.xls")
         If Not fs.FileExists(modello) Then Err.Raise vbObjectError + 671, , "Modello assente: " & modello
     End If
-    nomeBase = NomePrevisioneFile(localita, idManifestazione) & suffisso
+    nomeBase = NomePrevisioneFile(localita, IdManifestazione) & suffisso
     destinazione = fs.BuildPath(appoggio, nomeBase & estensione)
     If formato = vbNo Then
         copia = 1
@@ -127,8 +127,8 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
             If Not IsNull(inizioTurno) And Not IsNull(giorno) Then _
                 inizioTurno = CDate(DateValue(giorno) + TimeValue(inizioTurno))
             If turniElaborati.Exists(Turno) Then
-                PTAggiornaPrevisione idManifestazione, Turno
-                ScriviTimingTurno foglio, db, idManifestazione, Turno, localita, giorno, inizioTurno, AperturaVasca, _
+                PTAggiornaPrevisione IdManifestazione, Turno
+                ScriviTimingTurno foglio, db, IdManifestazione, Turno, localita, giorno, inizioTurno, AperturaVasca, _
                     mancanti, (formato = vbNo), primaRiga, ultimaRiga
             ElseIf formato = vbYes Then
                 ScriviTestataTurnoPDF foglio, primaRiga, Turno, giorno, AperturaVasca
@@ -169,7 +169,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
         Do Until turni.EOF
             Turno = CLng(turni.Fields("Turno").Value)
             fase = "Stima storica del turno " & Turno
-            Set gare = DatiTurnoStimato(db, idManifestazione, Turno)
+            Set gare = DatiTurnoStimato(db, IdManifestazione, Turno)
             Set foglio = libro.Worksheets("T" & Turno)
             ScriviTurnoStimato foglio, gare
             Set foglio = Nothing
@@ -196,14 +196,14 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
     esito = "Previsione tempi esportata in:" & vbCrLf & destinazione
     If mancanti > 0 Then esito = esito & vbCrLf & vbCrLf & _
         "Gare senza orario di fine previsto nei turni elaborati: " & mancanti & "."
-    GoTo Uscita
+    GoTo uscita
 
 Fallita:
     Numero = Err.Number
     dettaglio = Err.Description
     esito = fase & vbCrLf & Numero & " - " & dettaglio
 
-Uscita:
+uscita:
     On Error Resume Next
     Set foglio = Nothing
     If Not gare Is Nothing Then gare.Close
@@ -256,7 +256,7 @@ Private Sub ApriFileEsportato(ByVal Percorso As String)
     Call ApriConWindows(0, 0, StrPtr(explorer), StrPtr(argomenti), 0, MostraFinestraNormale)
 End Sub
 
-Private Function DatiTurnoStimato(ByVal db As Object, ByVal idManifestazione As Long, _
+Private Function DatiTurnoStimato(ByVal db As Object, ByVal IdManifestazione As Long, _
         ByVal Turno As Long) As Object
     Dim qry As Object, par As Object
     Set qry = db.CreateQueryDef("", _
@@ -267,7 +267,7 @@ Private Function DatiTurnoStimato(ByVal db As Object, ByVal idManifestazione As 
             Case "turnoimp"
                 par.Value = Turno
             Case "forms!impostalocalitàmeeting!cercalocalità"
-                par.Value = idManifestazione
+                par.Value = IdManifestazione
             Case Else
                 Err.Raise vbObjectError + 674, , "Parametro inatteso nella stima storica: " & par.Name
         End Select
@@ -318,7 +318,7 @@ Private Sub ScriviTurnoStimato(ByVal foglio As Object, ByVal righe As Object)
     foglio.Calculate
 End Sub
 
-Private Function NomePrevisioneFile(ByVal localita As String, ByVal idManifestazione As Long) As String
+Private Function NomePrevisioneFile(ByVal localita As String, ByVal IdManifestazione As Long) As String
     Dim carattere As Variant
     For Each carattere In Array(".", "'", " ", """")
         localita = Replace(localita, CStr(carattere), "")
@@ -326,11 +326,11 @@ Private Function NomePrevisioneFile(ByVal localita As String, ByVal idManifestaz
     For Each carattere In Array("/", "\", ":", "*", "?", "<", ">", "|")
         localita = Replace(localita, CStr(carattere), "-")
     Next carattere
-    If Len(localita) = 0 Then localita = "Manifestazione" & idManifestazione
+    If Len(localita) = 0 Then localita = "Manifestazione" & IdManifestazione
     NomePrevisioneFile = UCase$(localita)
 End Function
 
-Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal idManifestazione As Long, _
+Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal IdManifestazione As Long, _
         ByVal Turno As Long, ByVal localita As String, ByVal giorno As Variant, _
         ByVal inizioTurno As Variant, ByVal AperturaVasca As Variant, _
         ByRef mancanti As Long, ByVal modificabile As Boolean, ByVal primaRiga As Long, ByRef ultimaRiga As Long)
@@ -357,7 +357,7 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
         altezzaRiga = 14
         ultimaColonna = "G"
     End If
-    filtro = "[IdManifestazione]=" & idManifestazione & " AND [Turno]=" & Turno
+    filtro = "[IdManifestazione]=" & IdManifestazione & " AND [Turno]=" & Turno
     If modificabile Then Set progressiviSerie = CreateObject("Scripting.Dictionary")
     Set rs = db.OpenRecordset("SELECT [Tipo], [SerieCrono], [FinePrevista] FROM [PTSequenza] WHERE " & _
         filtro & " ORDER BY [Ordine]", SnapshotDAO)
@@ -379,7 +379,7 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
     rs.Close
 
     If modificabile Then Set ultimaSerieGara = UltimeSerieTiming(db, filtro)
-    Set rs = db.OpenRecordset(SqlGareTiming(idManifestazione, Turno), SnapshotDAO)
+    Set rs = db.OpenRecordset(SqlGareTiming(IdManifestazione, Turno), SnapshotDAO)
     ScriviRigaTiming foglio, rigaIntestazione, "N.", "Gara", "Sesso", "Categoria", "Serie", "Inizio prev.", "Fine prev."
     If modificabile Then PreparaOrariExcel foglio, inizioTurno
     StileIntestazione foglio, rigaIntestazione, ultimaColonna, altezzaIntestazione
@@ -616,7 +616,7 @@ Private Sub ScriviProgressivoBatterie(ByVal foglio As Object, ByVal riga As Long
         ",IF(ISNUMBER(L" & riga & "),L" & riga & "," & precedente & "))"
 End Sub
 
-Private Function SqlGareTiming(ByVal idManifestazione As Long, ByVal Turno As Long) As String
+Private Function SqlGareTiming(ByVal IdManifestazione As Long, ByVal Turno As Long) As String
     SqlGareTiming = "SELECT G.GaraNum, Nz(D.Descrizione,G.IdGara) AS Disciplina, G.Sesso, G.Categoria, " & _
         "N.NumeroSerie, G.[IdGaraLocalità], O.InizioPrevisto, O.FinePrevista " & _
         "FROM (([GareLocalità] AS G LEFT JOIN qryPTStampaOrariGara AS O ON " & _
@@ -624,7 +624,7 @@ Private Function SqlGareTiming(ByVal idManifestazione As Long, ByVal Turno As Lo
         "LEFT JOIN qryPTInizioGara AS N ON (G.[IdLocalità]=N.IdManifestazione) AND " & _
         "(G.Turno=N.Turno) AND (G.[IdGaraLocalità]=N.IdGara)) " & _
         "LEFT JOIN Distanze AS D ON G.IdGara=D.IdGara " & _
-        "WHERE G.[IdLocalità]=" & idManifestazione & " AND G.Turno=" & Turno & _
+        "WHERE G.[IdLocalità]=" & IdManifestazione & " AND G.Turno=" & Turno & _
         " AND G.Livello IN ('B','D','S','F') ORDER BY G.GaraNum, G.[IdGaraLocalità];"
 End Function
 

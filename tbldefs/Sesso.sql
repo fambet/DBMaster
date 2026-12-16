@@ -1,0 +1,6 @@
+﻿CREATE TABLE [Sesso] (
+  [s_GUID] GUID CONSTRAINT [s_GUID] UNIQUE,
+  [Sesso] VARCHAR (1) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [DescSesso] VARCHAR (50),
+  [DescSessoEng] VARCHAR (15)
+)

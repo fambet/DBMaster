@@ -92,7 +92,7 @@ Private Sub EseguiConfigurazioneMenuLegacy( _
         MsgBox "Non risultano modifiche da applicare.", _
                vbInformation
 
-        GoTo Uscita
+        GoTo uscita
 
     End If
 
@@ -241,7 +241,7 @@ ProssimaVerifica:
                "Nessuna modifica applicata.", _
                vbInformation
 
-        GoTo Uscita
+        GoTo uscita
 
     End If
 
@@ -406,7 +406,7 @@ ProssimaApplicazione:
            "Flag DaGestire azzerati.", _
            vbInformation
 
-Uscita:
+uscita:
 
     On Error Resume Next
 

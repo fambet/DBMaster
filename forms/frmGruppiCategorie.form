@@ -16,7 +16,6 @@ Begin Form
     Width =6292
     DatasheetFontHeight =10
     ItemSuffix =12
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -37,15 +36,18 @@ Begin Form
         Begin Rectangle
             SpecialEffect =3
             BackStyle =0
+            BorderLineStyle =0
             Width =850
             Height =850
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             BackStyle =0
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -59,22 +61,26 @@ Begin Form
         End
         Begin OptionButton
             SpecialEffect =2
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin CheckBox
             SpecialEffect =2
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin OptionGroup
             SpecialEffect =3
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
         Begin BoundObjectFrame
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             BackStyle =0
             Width =4536
             Height =2835
@@ -83,6 +89,7 @@ Begin Form
         Begin TextBox
             FELineBreak = NotDefault
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
             BackColor =-2147483643
@@ -90,6 +97,7 @@ Begin Form
         End
         Begin ListBox
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             Height =1417
             LabelX =-1701
@@ -98,6 +106,7 @@ Begin Form
         End
         Begin ComboBox
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
             BackColor =-2147483643
@@ -105,6 +114,7 @@ Begin Form
         End
         Begin Subform
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -183,9 +193,7 @@ Begin Form
                     End
                     FontName ="System"
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
                 End

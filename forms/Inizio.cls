@@ -16,7 +16,7 @@ Sub RegistraDllCompressione()
     End If
 End Sub
 Sub CopiaImmagini()
-    Dim fs As FileSystemObject
+    Dim fs As Object
     Dim PathImmagini As String
     If Me.Comitato = "FIN" Then
         PathImmagini = "Immagini\FIN\*.*"
@@ -98,7 +98,6 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         Dim pwd As String
         pwd = InputBox("Modalità manutenzione - inserisci chiave:", "Manutenzione")
 
-        ' La chiave sta in modSegretoLocale.ChiaveManutenzione (escluso da git)
         If pwd = ChiaveManutenzione() Then
 
             Call AttivaModalitaManutenzione
@@ -162,13 +161,14 @@ Private Sub Form_Open(Cancel As Integer)
 On Error GoTo Err_Form_Open
     Dim posizione As Integer
     Dim FileAggiornamento As String
-    Dim rcsTabelle As New ADODB.Recordset
+    Dim rcsTabelle As Object
+    Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim NomeFileDati As String
     Dim NomeFileStorico As String
     Dim PercorsoFileDati As String
     Dim PercorsoFileStoria As String
     Dim risposta As Integer
-    Dim fs As FileSystemObject
+    Dim fs As Object
     Dim strShortcut As String
     Dim NomeFileShortcut As String
     Dim PercorsoSalvataggio As String

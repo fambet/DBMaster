@@ -14,7 +14,8 @@ On Error GoTo Err_AbilitaModifiche_Click
         Dim SqlAggStaffette As String
         Dim SqlAggSocietaDest As String
         Dim SqlIscrizioniAnomale As String
-        Dim rs As New ADODB.Recordset
+        Dim rs As Object
+        Set rs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
 
         SqlAggIscritti = "UPDATE MeetingIscritti SET MeetingIscritti.CodiceAtleta = """ & [Forms]![UnioneCodiciAtleti]![AtletaDest] & """"
         SqlAggIscritti = SqlAggIscritti & " WHERE MeetingIscritti.CodiceAtleta = """ & [Forms]![UnioneCodiciAtleti]![AtletaOrig] & """;"

@@ -282,7 +282,7 @@ Function Importaiscrizioni()
 End Function
 Function CorreggiInizialiMaiuscole()
     Dim db As Object
-    Dim tabella As Object
+    Dim TABELLA As Object
     Dim lunghezza As Integer
     Dim valore As String
     Dim ValoreFinale As String
@@ -290,9 +290,9 @@ Function CorreggiInizialiMaiuscole()
     Dim Controllo As String
 
     Set db = CurrentDb
-    Set tabella = db.OpenRecordset("MeetingAtleti")
-    Do Until tabella.EOF
-        Controllo = tabella!Atleta
+    Set TABELLA = db.OpenRecordset("MeetingAtleti")
+    Do Until TABELLA.EOF
+        Controllo = TABELLA!Atleta
         If Not IsNull(Controllo) Then
             lunghezza = Len(Controllo)
             valore = UCase(Mid$(Controllo, 1, 1))
@@ -354,12 +354,12 @@ Function CorreggiInizialiMaiuscole()
                     Loop
                 End If
             Next i
-            tabella.Edit
-            tabella!Atleta = ValoreFinale
-            tabella.Update
+            TABELLA.Edit
+            TABELLA!Atleta = ValoreFinale
+            TABELLA.Update
             ValoreFinale = ""
         End If
-        tabella.MoveNext
+        TABELLA.MoveNext
     Loop
 
 End Function
@@ -1687,8 +1687,10 @@ Sub CancIscrizioniNulle()
     DoCmd.OpenQuery ("QCmdCancIscrizioniNulle")
 End Sub
 Sub AggiornaIdGareComuni(ByVal IdLocalità As Long)
-    Dim CancIdGare As New ADODB.Command
-    Dim AccodaIdGare As New ADODB.Command
+    Dim CancIdGare As Object
+    Set CancIdGare = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim AccodaIdGare As Object
+    Set AccodaIdGare = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
     Dim CancIdGareTxt As String
     Dim AccodaIdGareTxt As String
 
@@ -1874,7 +1876,7 @@ Function StartListTxt()
     Dim DescLocalità1 As String
     Dim DescLocalità2 As String
     Dim DescLocalità3 As String
-    Dim RcsSocietà As ADODB.Recordset
+    Dim RcsSocietà As Object
 
     Dim TotSoc As Integer
     Dim TotIsF As Integer
@@ -1929,7 +1931,7 @@ On Error GoTo Error_StartList
     Print #1, "Reg Societa                         NrF    NrM    TotI   GrF    GrM    TotG"
     Print #1, "---------------------------------------------------------------------------"
     Print #1, ""
-    Set RcsSocietà = New ADODB.Recordset
+    Set RcsSocietà = CreateObject("ADODB.Recordset")
     CurrentProject.Connection.MeetingRiepilogoStatisticoTot Forms!ImpostaLocalitàMeeting!CercaLocalità, RcsSocietà
     'RcsSocietà.Open "MeetingRiepilogoStatisticoTot", CurrentProject.Connection, , , adCmdTableDirect
     If Not RcsSocietà.EOF Then
@@ -2121,8 +2123,10 @@ On Error GoTo Err_Risultatitxt
     Dim tempfascia As Integer
     Dim valore
     Dim StampaPassaggiTxt As Boolean
-    Dim cmdPassaggio As New ADODB.Command
-    Dim RcsPassaggio As New ADODB.Recordset
+    Dim cmdPassaggio As Object
+    Set cmdPassaggio = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim RcsPassaggio As Object
+    Set RcsPassaggio = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim colonnaPunti2 As String
     Dim ColonnaCodiceAtleta As String
     Dim i As Integer
@@ -2231,6 +2235,9 @@ On Error GoTo Err_Risultatitxt
                 Print #1, RecordGara
                 RecordGara = Null
                 If StampaPassaggiTxt Then
+                    ' Late binding: il comando viene ricreato per ogni atleta, perché a fine giro
+                    ' viene azzerato con Set cmdPassaggio = Nothing (prima lo ricreava 'As New' in automatico)
+                    Set cmdPassaggio = CreateObject("ADODB.Command")
                     cmdPassaggio.CommandText = "qryPassaggio"
                     cmdPassaggio.ActiveConnection = CurrentProject.Connection
                     cmdPassaggio.CommandType = adCmdTable
@@ -2317,6 +2324,9 @@ On Error GoTo Err_Risultatitxt
                         Print #1, RecordGara
                         RecordGara = Null
                         If StampaPassaggiTxt Then
+                            ' Late binding: il comando viene ricreato per ogni atleta, perché a fine giro
+                            ' viene azzerato con Set cmdPassaggio = Nothing (prima lo ricreava 'As New' in automatico)
+                            Set cmdPassaggio = CreateObject("ADODB.Command")
                             cmdPassaggio.CommandText = "qryPassaggio"
                             cmdPassaggio.ActiveConnection = CurrentProject.Connection
                             cmdPassaggio.CommandType = adCmdTable
@@ -3161,8 +3171,9 @@ Err_DisabilitaShift:
 End Function
 Function ImportaIscrizionixls()
 On Error GoTo err_ImportaIscrizioniXls
-    Dim rcsIscrizionixls As New ADODB.Recordset
-    Dim rcsElencoCampi As ADODB.Recordset
+    Dim rcsIscrizionixls As Object
+    Set rcsIscrizionixls = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+    Dim rcsElencoCampi As Object
     Dim rcsIscrizioni As Object
     Dim IndiceCampo As Variant
     Dim IndiceInizio As Integer
@@ -3250,7 +3261,7 @@ On Error GoTo err_ImportaIscrizioniXls
             Call ControlloCampi(riga, separatore)
             rcsIscrizionixls.MoveNext
             Do Until rcsIscrizionixls.EOF
-                Set rcsElencoCampi = New ADODB.Recordset
+                Set rcsElencoCampi = CreateObject("ADODB.Recordset")
                 rcsElencoCampi.Open "qryImportIscrizioniRigaCampi", CurrentProject.Connection
                 ContaTempo = 0
                 ContaGare = 0
@@ -3480,14 +3491,14 @@ Function ControlloCampoGara(ValoreCampo As String)
     ValoreCampo = Replace(ValoreCampo, "STL", "SL")
     ControlloCampoGara = ValoreCampo
 End Function
-Function ScriviIscrizioneTipo1(rcsIscrizioni As Object, rcsIscrizionixls As ADODB.Recordset, CodiceAtleta As String, Cognome As String, Nome As String, Atleta As String, DataNascita As String, Sesso As String, anno As String, TipoAtleta As String, Staffetta As Boolean, Societa As String, CodFiscale As String)
-    Dim rcsElencoCampiGara As ADODB.Recordset
+Function ScriviIscrizioneTipo1(rcsIscrizioni As Object, rcsIscrizionixls As Object, CodiceAtleta As String, Cognome As String, Nome As String, Atleta As String, DataNascita As String, Sesso As String, anno As String, TipoAtleta As String, Staffetta As Boolean, Societa As String, CodFiscale As String)
+    Dim rcsElencoCampiGara As Object
     Dim Gara As String
     Dim strIndice As String
     Dim ContatoreIscrizioni As Integer
     Dim Tempo As String
 
-    Set rcsElencoCampiGara = New ADODB.Recordset
+    Set rcsElencoCampiGara = CreateObject("ADODB.Recordset")
     rcsElencoCampiGara.Open "qryImportIscrizioniRigaCampiGara", CurrentProject.Connection
     Do Until rcsElencoCampiGara.EOF
         strIndice = rcsElencoCampiGara!indice
@@ -3828,7 +3839,8 @@ Function VerificaTestataIscrizioniXls(riga As String)
 End Function
 Sub ControlloCampi(RigaCampi, separatore As String)
     Dim elencoCampi() As String
-    Dim rcsCampi As New ADODB.Recordset
+    Dim rcsCampi As Object
+    Set rcsCampi = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim i As Integer
     Const sqlCampiValidi As String = "UPDATE ImportIscrizioniRigaCampi " & _
     "INNER JOIN ImportIscrizioniNomiCampo ON ImportIscrizioniRigaCampi.NomeCampo " & _
@@ -3868,7 +3880,8 @@ Sub ControlloCampi(RigaCampi, separatore As String)
     Set rcsCampi = Nothing
 End Sub
 Sub ScartoColonneImpIscrizioni()
-    Dim rcsScarti As New ADODB.Recordset
+    Dim rcsScarti As Object
+    Set rcsScarti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim NomeFileScarti As String
     Dim PercorsoSalvataggio As String
     Dim risposta As Integer
@@ -3908,7 +3921,8 @@ Sub ScartoColonneImpIscrizioni()
     End If
 End Sub
 Function VerificaCodiceAtleta(SiglaRegione As String)
-    Dim rcsIscrizioni As New ADODB.Recordset
+    Dim rcsIscrizioni As Object
+    Set rcsIscrizioni = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim TestRegione As String
     Dim Codicetemp As String
     Dim Differenza As Integer
@@ -4055,12 +4069,12 @@ Public Sub CreateDesktopShortcut(strShortcutTitle As String, Optional strTargetP
                                 As String = "", Optional strArgomenti As String = "")
 On Error Resume Next
 
-    Dim oShell As IWshShell_Class
-    Dim oShortcut As IWshShortcut_Class
+    Dim oShell As Object
+    Dim oShortcut As Object
     Dim vItem As Variant
     Dim vType As Variant
 
-    Set oShell = New IWshShell_Class
+    Set oShell = CreateObject("WScript.Shell")
 
     If strTargetPath = "" Then
         strTargetPath = CurrentDb.Name
@@ -4393,7 +4407,8 @@ End Function
 Sub SeparaCognomeNome(ByVal NomeRcs As String)
 On Error GoTo Error_SeparaCognomeNome
     Dim sqlTxt As String
-    Dim rcsIscrizioni As New ADODB.Recordset
+    Dim rcsIscrizioni As Object
+    Set rcsIscrizioni = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim Nome As String
     Dim Cognome As String
     Dim Test As Integer
@@ -4843,7 +4858,8 @@ Function StampaAtletiSenzaCodice()
     DoCmd.OpenReport "AtletiSenzaCodice", acViewPreview
 End Function
 Function EstrazioneAtleti()
-    Dim RcsIscritti As New ADODB.Recordset
+    Dim RcsIscritti As Object
+    Set RcsIscritti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim AtletiSelezionati As Integer
     Dim k As Integer
     Dim NomeFileEsportato As String
@@ -4881,7 +4897,8 @@ On Error GoTo Err_Cerca_Click
     Dim NomeFile As String
     Dim NomeFileZip As String
     Dim NomeFileModello As String
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim VarTabella As Variant
     Dim sqlTxt As String
     Dim risposta As String
@@ -4989,7 +5006,8 @@ Err_Cerca_Click:
 
 End Function
 Sub CollegaTabelleEsportaMeeting(NomeFileDati As String)
-    Dim rcsTabelle As New ADODB.Recordset
+    Dim rcsTabelle As Object
+    Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
 
     rcsTabelle.Open "TabelleEsportaMeeting", CurrentProject.Connection
     Do Until rcsTabelle.EOF
@@ -5002,7 +5020,8 @@ Sub CollegaTabelleEsportaMeeting(NomeFileDati As String)
     Loop
 End Sub
 Sub SCollegaTabelleEsportaMeeting(NomeFileDati As String)
-    Dim rcsTabelle As New ADODB.Recordset
+    Dim rcsTabelle As Object
+    Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     rcsTabelle.Open "TabelleEsportaMeeting", CurrentProject.Connection
     Do Until rcsTabelle.EOF
         On Error Resume Next
@@ -5078,7 +5097,8 @@ Function RielaboraRegistrazione(Optional modo As Integer = 0)
     End If
 End Function
 Function RielaboraProgressivoGare() As Boolean
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim sqlTxt As String
     Dim i As Integer
 
@@ -5109,7 +5129,8 @@ err_RielaboraProgressivoGare:
     Resume exit_RielaboraProgressivoGare
 End Function
 Function RielaboraProgressivoStaffette() As Boolean
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim sqlTxt As String
     Dim i As Integer
 
@@ -5141,14 +5162,14 @@ err_RielaboraProgressivoStaffette:
     MsgBox Err.Description
     Resume exit_RielaboraProgressivoStaffette
 End Function
-Function AggAccentoAtleti(Optional tabella As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ò"",""o'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ù"",""u'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""à"",""a'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""è"",""e'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""é"",""e'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ì"",""i'"")"
-    If tabella = "MeetingAtleti" Then
+Function AggAccentoAtleti(Optional TABELLA As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ò"",""o'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ù"",""u'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""à"",""a'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""è"",""e'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""é"",""e'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ì"",""i'"")"
+    If TABELLA = "MeetingAtleti" Then
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.Atleta = strconv([Atleta],3)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.cognome = strconv([cognome],1)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.nome = strconv([nome],1)"
@@ -5189,12 +5210,16 @@ Function PrevisioneTempi_old()
     Dim NomeFileModello As String
     Dim Percorso As String
     Dim NomeTab As String
-    Dim rcsTurni As New ADODB.Recordset
+    Dim rcsTurni As Object
+    Set rcsTurni = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim sqlTxt As String
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim progressivo As Single
-    Dim cmd As New ADODB.Command
-    Dim conn As New ADODB.Connection
+    Dim cmd As Object
+    Set cmd = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim conn As Object
+    Set conn = CreateObject("ADODB.Connection")   ' late binding (era: As New ADODB.Connection)
 
     Set conn = CurrentProject.Connection
     DoCmd.SetWarnings False
@@ -5244,10 +5269,10 @@ err_PrevisioneTempi_fileAperto:
     Resume exit_PrevisioneTempi
 End Function
 Public Function PrevisioneTempi() As Boolean
-    Dim idManifestazione As Long
+    Dim IdManifestazione As Long
     On Error GoTo Fallita
-    idManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
-    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, idManifestazione, _
+    IdManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
+    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, IdManifestazione, _
         Nz(Forms!LocalitàDati!Località, ""))
     Exit Function
 
@@ -5895,7 +5920,8 @@ Sub prova()
     CurrentDb.Execute (sqlAggCampoGaraErrato4)
 End Sub
 Function ResetTabTemp()
-    Dim RcsTab As New ADODB.Recordset
+    Dim RcsTab As Object
+    Set RcsTab = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
 
     RcsTab.Open "TabelleTemp", CurrentProject.Connection
 
@@ -6063,7 +6089,8 @@ Sub AggFasceUisp()
     CurrentDb.Execute "delete * from fasce"
     DoCmd.OpenQuery "cmdAccodaFasceUisp"
     DoCmd.OpenQuery "cmdAtletiSocietàCoppaToscana"
-    Dim Fasce As New ADODB.Recordset
+    Dim Fasce As Object
+    Set Fasce = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Fasce.Open "SELECT Fasce.IdFascia, Fasce.NumeroAtleti FROM Fasce ORDER BY Fasce.NumeroAtleti DESC", CurrentProject.Connection
     Do Until Fasce.EOF
         CurrentProject.Connection.cmdAggFasciaSocietà Fasce!IdFascia, Fasce!NumeroAtleti
@@ -6076,7 +6103,8 @@ Sub AggFasceFIN()
     CurrentDb.Execute "delete * from fasce"
     DoCmd.OpenQuery "cmdAccodaFasceFin"
     'DoCmd.OpenQuery "cmdAtletiSocietaRegionaliFin"
-    Dim Fasce As New ADODB.Recordset
+    Dim Fasce As Object
+    Set Fasce = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Fasce.Open "SELECT Fasce.IdFascia, Fasce.NumeroAtleti FROM Fasce ORDER BY Fasce.NumeroAtleti DESC", CurrentProject.Connection
     Do Until Fasce.EOF
         CurrentProject.Connection.cmdAggFasciaSocietà Fasce!IdFascia, Fasce!NumeroAtleti
@@ -6089,8 +6117,8 @@ Function AggFasceFINTabellaRif()
     DoCmd.SetWarnings False
     DoCmd.OpenQuery "cmdAtletiSocietaRegionaliFin"
 End Function
-Function ControlloDuplicati(filtro As String, tabella As String)
-    ControlloDuplicati = DCount("*", tabella, filtro)
+Function ControlloDuplicati(filtro As String, TABELLA As String)
+    ControlloDuplicati = DCount("*", TABELLA, filtro)
 End Function
 Function RiepilogoAtletiStaffette()
 On Error GoTo err_RiepilogoAtletiStaffette
@@ -6232,8 +6260,10 @@ End Function
 Sub RegistrazioniAutomatiche()
     Dim SqlTxt1 As String
     Dim SqlTxt2 As String
-    Dim RcsNuoveIscrizioni As New ADODB.Recordset
-    Dim rcsLocalità As New ADODB.Recordset
+    Dim RcsNuoveIscrizioni As Object
+    Set RcsNuoveIscrizioni = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+    Dim rcsLocalità As Object
+    Set rcsLocalità = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
 
     SqlTxt1 = "SELECT MeetingIscrizioni.Registrazione"
     SqlTxt1 = SqlTxt1 & " FROM MeetingIscrizioni"
@@ -6442,7 +6472,8 @@ End Function
 Function CompilaProgrammaGare()
     Dim cmd As Object
     Dim RcsGareLocalità As Object
-    Dim RcsProgrammaG As New ADODB.Recordset
+    Dim RcsProgrammaG As Object
+    Set RcsProgrammaG = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim i As Integer
     Dim GaraNum As Integer
     Dim Gara As String
@@ -6507,7 +6538,8 @@ End Function
 Function CompilaProgrammaGareOld()
     Dim cmd As Object
     Dim RcsGareLocalità As Object
-    Dim RcsProgrammaG As New ADODB.Recordset
+    Dim RcsProgrammaG As Object
+    Set RcsProgrammaG = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim i As Integer
     Dim GaraNum As Integer
     Dim Gara As String
@@ -6563,7 +6595,7 @@ Function ApriTabStaffette()
     DoCmd.OpenTable "staffette", acViewNormal, acReadOnly
 End Function
 Sub CollegaSingolaTabella(nomeTabella As String)
-    Dim fs As FileSystemObject
+    Dim fs As Object
     Dim TestDatabase As String
 
     Set fs = CreateObject("scripting.filesystemobject")
@@ -6747,10 +6779,13 @@ Function EsportaFedernuoto(Optional ByVal Tipo As Integer = 1, Optional ByVal No
     Dim nomeBase As String
     Dim NomeFileScarti As String
     Dim Percorso As String
-    Dim cmdAggProgressivo As ADODB.Command
-    Dim rcsProgressivo As New ADODB.Recordset
-    Dim cmdScarti As New ADODB.Command
-    Dim rcsScarti As New ADODB.Recordset
+    Dim cmdAggProgressivo As Object
+    Dim rcsProgressivo As Object
+    Set rcsProgressivo = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+    Dim cmdScarti As Object
+    Set cmdScarti = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim rcsScarti As Object
+    Set rcsScarti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim recordScarti As String
     Dim TestoMessaggio As String
     Dim lunghezza As Integer
@@ -6778,7 +6813,7 @@ On Error GoTo err_EsportaFedernuoto
     DoCmd.OpenQuery "cmdAggTipoCrono"
     EnsureEsportazioneCsvCampiUisp
     CurrentDb.Execute "delete * from EsportazioneCsv"
-    Set cmdAggProgressivo = New ADODB.Command
+    Set cmdAggProgressivo = CreateObject("ADODB.Command")
     cmdAggProgressivo.CommandText = "qryAggProgStaffFedernuto"
     cmdAggProgressivo.ActiveConnection = CurrentProject.Connection
     cmdAggProgressivo.CommandType = adCmdTable
@@ -7094,7 +7129,8 @@ Err_IndiceGareHtml:
     Resume Exit_IndiceGareHtml
 End Sub
 Sub IndiceGareHtml_old(Optional ByVal NomeFile As String = "")
-    Dim rcsRisultati As New ADODB.Recordset
+    Dim rcsRisultati As Object
+    Set rcsRisultati = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim Percorso As String
     Dim turnoTemp As String
 
@@ -7150,11 +7186,14 @@ Err_IndiceGareHtml:
     Resume Exit_IndiceGareHtml
 End Sub
 Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integer = 0)
-    Dim cmdRisultati As New ADODB.Command
-    Dim rcsRisultati As New ADODB.Recordset
+    Dim cmdRisultati As Object
+    Set cmdRisultati = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim rcsRisultati As Object
+    Set rcsRisultati = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim cmdClSocietà As Object
     Dim rcsClsocietà As Object
-    Dim rcsGare As New ADODB.Recordset
+    Dim rcsGare As Object
+    Set rcsGare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim RecordGara
     Dim lunghezza As Integer
     Dim Differenza As Integer
@@ -7169,11 +7208,14 @@ Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integ
     Dim DescLocalità3 As String
     Dim Riga1DescLocalità As Integer
     Dim Riga2DescLocalità As Integer
-    Dim CmdDettaglio As New ADODB.Command
+    Dim CmdDettaglio As Object
+    Set CmdDettaglio = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
     Dim rcsDettaglio As Object
     Dim StampaPassaggiTxt As Boolean
-    Dim cmdPassaggio As New ADODB.Command
-    Dim RcsPassaggio As New ADODB.Recordset
+    Dim cmdPassaggio As Object
+    Set cmdPassaggio = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim RcsPassaggio As Object
+    Set RcsPassaggio = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim turnoTemp As Integer
     Dim qdfDettaglio As Object
     Dim a As String
@@ -7336,6 +7378,9 @@ Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integ
                 RecordGara = Null
                 If StampaPassaggiTxt Then
                     If rcsRisultati!Staffetta = False Then
+                        ' Late binding: il comando viene ricreato per ogni atleta, perché a fine giro
+                        ' viene azzerato con Set cmdPassaggio = Nothing (prima lo ricreava 'As New' in automatico)
+                        Set cmdPassaggio = CreateObject("ADODB.Command")
                         cmdPassaggio.CommandText = "qryPassaggio"
                         cmdPassaggio.ActiveConnection = CurrentProject.Connection
                         cmdPassaggio.CommandType = adCmdTable
@@ -7459,8 +7504,10 @@ On Error GoTo Err_Risultatitxt
     Dim tempfascia As Integer
     Dim valore
     Dim StampaPassaggiTxt As Boolean
-    Dim cmdPassaggio As New ADODB.Command
-    Dim RcsPassaggio As New ADODB.Recordset
+    Dim cmdPassaggio As Object
+    Set cmdPassaggio = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
+    Dim RcsPassaggio As Object
+    Set RcsPassaggio = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim colonnaPunti2 As String
     Dim ColonnaCodiceAtleta As String
     Dim i As Integer
@@ -7567,6 +7614,9 @@ On Error GoTo Err_Risultatitxt
                 Print #1, RecordGara
                 RecordGara = Null
                 If StampaPassaggiTxt Then
+                    ' Late binding: il comando viene ricreato per ogni atleta, perché a fine giro
+                    ' viene azzerato con Set cmdPassaggio = Nothing (prima lo ricreava 'As New' in automatico)
+                    Set cmdPassaggio = CreateObject("ADODB.Command")
                     cmdPassaggio.CommandText = "qryPassaggio"
                     cmdPassaggio.ActiveConnection = CurrentProject.Connection
                     cmdPassaggio.CommandType = adCmdTable
@@ -7653,6 +7703,9 @@ On Error GoTo Err_Risultatitxt
                         Print #1, RecordGara
                         RecordGara = Null
                         If StampaPassaggiTxt Then
+                            ' Late binding: il comando viene ricreato per ogni atleta, perché a fine giro
+                            ' viene azzerato con Set cmdPassaggio = Nothing (prima lo ricreava 'As New' in automatico)
+                            Set cmdPassaggio = CreateObject("ADODB.Command")
                             cmdPassaggio.CommandText = "qryPassaggio"
                             cmdPassaggio.ActiveConnection = CurrentProject.Connection
                             cmdPassaggio.CommandType = adCmdTable
@@ -8293,8 +8346,9 @@ err_ElencoAtletiToExcel_fileAperto:
 End Function
 Function ImportaIscrizioniStaffetteXls()
 On Error GoTo err_ImportaIscrizioniStaffetteXls
-    Dim rcsIscrizionixls As New ADODB.Recordset
-    Dim rcsElencoCampi As ADODB.Recordset
+    Dim rcsIscrizionixls As Object
+    Set rcsIscrizionixls = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+    Dim rcsElencoCampi As Object
     Dim rcsIscrizioni As Object
     Dim IndiceCampo As Variant
     Dim IndiceInizio As Integer
@@ -8373,7 +8427,7 @@ On Error GoTo err_ImportaIscrizioniStaffetteXls
             Call ControlloCampi(riga, separatore)
             rcsIscrizionixls.MoveNext
             Do Until rcsIscrizionixls.EOF
-                Set rcsElencoCampi = New ADODB.Recordset
+                Set rcsElencoCampi = CreateObject("ADODB.Recordset")
                 rcsElencoCampi.Open "qryImportIscrizioniRigaCampi", CurrentProject.Connection
                 Do Until rcsElencoCampi.EOF
                     strIndice = rcsElencoCampi!indice
@@ -8838,7 +8892,8 @@ Public Sub AggTempiFineBatterie()
     Call PTAggiornaPrevisione(CLng(Forms!LocalitàDati!IdLocalità))
 End Sub
 Function AssegnazioneCorsie()
-    Dim Risultati As New ADODB.Recordset
+    Dim Risultati As Object
+    Set Risultati = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim i As Integer
     Dim IdGaraTemp As Integer
     Dim GruppoEtaTemp As Integer
@@ -8881,7 +8936,8 @@ End Function
 Sub SerieCrono(NomeQryCrono As String)
 On Error GoTo error_SerieCrono
     Dim qdfCrono As Object
-    Dim rcsCrono As New ADODB.Recordset
+    Dim rcsCrono As Object
+    Set rcsCrono = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim turnoTemp As Integer
     Dim GaraTemp As Integer
     Dim GruppoEtaTemp As Integer
@@ -9343,7 +9399,8 @@ Function ClassificaGruppiCatPunti(ByRef Id As Long)
     DoCmd.Echo True
 End Function
 Function AssegnazioneCorsieStaffette()
-    Dim Risultati As New ADODB.Recordset
+    Dim Risultati As Object
+    Set Risultati = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim i As Integer
     Dim IdGaraTemp As Integer
     Dim BatteriaTemp As Integer

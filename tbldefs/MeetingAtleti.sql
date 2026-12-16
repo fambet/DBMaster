@@ -1,0 +1,20 @@
+﻿CREATE TABLE [MeetingAtleti] (
+  [CodiceAtleta] VARCHAR (16) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [IdAtleta] AUTOINCREMENT CONSTRAINT [IdAtleta] UNIQUE,
+  [Atleta] VARCHAR (50),
+  [Sesso] VARCHAR (1) CONSTRAINT [DescSessoMeetAtleti] REFERENCES [DescSesso] ([Sesso]) ON UPDATE CASCADE ,
+  [AnnoNascita] SHORT,
+  [CodSocietà] VARCHAR (16),
+  [DataNascita] DATETIME,
+  [DataVisita] DATETIME,
+  [Aggiornato] BIT,
+  [CodFiscale] VARCHAR (20),
+  [Veterano] BIT,
+  [Cognome] VARCHAR (40),
+  [Nome] VARCHAR (40),
+  [CodiceAtletaOld] VARCHAR (16),
+  [CodiceRegione] VARCHAR (3),
+  [CodiceIncongruente] VARCHAR (9),
+  [TipoAtleta] VARCHAR (1),
+  [GruppoCategoria] SHORT
+)

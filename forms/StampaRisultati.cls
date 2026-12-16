@@ -8,7 +8,8 @@ Option Explicit
 Private Sub Cerca_Click()
 On Error GoTo Err_Cerca_Click
     DoCmd.SetWarnings False
-    Dim rcsSelgare As New ADODB.Recordset
+    Dim rcsSelgare As Object
+    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim VarTabella As Variant
     Dim risposta As Integer
     Dim DocName As String

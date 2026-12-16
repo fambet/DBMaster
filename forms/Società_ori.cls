@@ -3,6 +3,7 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Compare Database   'Utilizza il tipo di ordinamento del database per i confronti fra stringhe
+Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/2026)
 Private Sub Cancella_Click()
 On Error GoTo Err_Cancella_Click
     Dim risposta As Integer
@@ -24,7 +25,7 @@ Private Sub CercaCodSocietà_AfterUpdate()
     Dim PrefissoCodice As String
     Dim IdProvvisorio As String
     Dim Differenza As Integer
-    Response = acDataErrContinue
+    'Response = acDataErrContinue
     DoCmd.OpenForm "SceltaSocietà", , , "CodSocietà Like '*" & Me.CercaCodSocietà & "'", , acDialog, Me.Name & ";" & "CercaSocietà"
 On Error GoTo err_CercaCodSocietà_AfterUpdate
     Me.CercaSocietà = Forms!SceltaSocietà!CodSocietà
@@ -126,6 +127,8 @@ Private Sub Form_Current()
 End Sub
 
 Private Sub Form_Error(DataErr As Integer, Response As Integer)
+    Dim NuovaRiga As String
+    Dim msg As String
     NuovaRiga = Chr$(13) & Chr$(10)
     Beep
     If DataErr = 3022 Then
@@ -164,7 +167,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
             'Call AnnullaFiltro_Click
         Case vbKeyQ
             If Shift And acCtrlMask > 0 Then
-                ChiusuraTastiera = True
+                'ChiusuraTastiera = True   ' disattivata come in Società: variabile mai letta
                 Call Esci_Click
             End If
     End Select

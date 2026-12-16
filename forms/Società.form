@@ -16,7 +16,7 @@ Begin Form
     GridY =5
     Width =9070
     ItemSuffix =52
-    Left =1000
+    Top =1000
     Right =50000
     Bottom =50000
     RecSrcDt = Begin

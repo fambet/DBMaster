@@ -10,7 +10,7 @@ Function ImportaIscrizioniOnline(NomeFile As String, TipoImpOnline As Integer)
     Dim NomeSpecifica As String
     Dim nomeTabella As String
     Dim risposta As Integer
-    Dim fs As FileSystemObject
+    Dim fs As Object
     Dim Tipo As Integer
 
     Tipo = 1 '1 file iscrizioni completo - 2 file iscrizioni crono - 3 file csv risultati
@@ -91,9 +91,9 @@ End Function
 Function ImportaIscrizioniOnLineCreaFile(NomeFile As String, Tipo As Integer)
 On Error GoTo error_ImportaIscrizioniOnLineCreaFile
     Dim risposta As Integer
-    Dim fs As FileSystemObject
-    Dim ftextInput As TextStream
-    Dim ftextOutput As TextStream
+    Dim fs As Object
+    Dim ftextInput As Object
+    Dim ftextOutput As Object
     Dim riga As String
     Dim TipoFile As String
     Dim Controllo As Integer
@@ -158,9 +158,9 @@ End Function
 
 Private Function ImportaOnline()
 On Error GoTo Err_ImportaOnline
-    Dim fs As FileSystemObject
-    Dim f As TextStream
-    Dim rcsImport As ADODB.Recordset
+    Dim fs As Object
+    Dim f As Object
+    Dim rcsImport As Object
     Dim RigaFile As String
     Dim TestoMessaggio As String
     Dim i As Integer
@@ -176,7 +176,7 @@ On Error GoTo Err_ImportaOnline
     RigaFile = ""
     On Error GoTo Err_ImportaOnline
     If Not f.AtEndOfStream Then
-        Set rcsImport = New ADODB.Recordset
+        Set rcsImport = CreateObject("ADODB.Recordset")
         rcsImport.Open "ImportaIscrizioni", CurrentProject.Connection, adOpenForwardOnly, adLockOptimistic
         Do Until f.AtEndOfStream
             RigaFile = f.ReadLine
@@ -253,9 +253,9 @@ Err_ImportaOnline:
 End Function
 Private Function ImportaOnlineStaffette()
 On Error GoTo Err_ImportaOnline
-    Dim fs As FileSystemObject
-    Dim f As TextStream
-    Dim rcsImport As ADODB.Recordset
+    Dim fs As Object
+    Dim f As Object
+    Dim rcsImport As Object
     Dim RigaFile As String
     Dim TestoMessaggio As String
     Dim i As Integer
@@ -282,7 +282,7 @@ On Error GoTo Err_ImportaOnline
     RigaFile = ""
     On Error GoTo Err_ImportaOnline
     If Not f.AtEndOfStream Then
-        Set rcsImport = New ADODB.Recordset
+        Set rcsImport = CreateObject("ADODB.Recordset")
         rcsImport.Open "ImportaIscrizioni", CurrentProject.Connection, adOpenForwardOnly, adLockOptimistic
         Do Until f.AtEndOfStream
             RigaFile = f.ReadLine
@@ -379,7 +379,8 @@ Err_ImportaOnline:
     Resume Exit_ImportaOnline
 End Function
 Function VerificaErrori()
-    Dim rcsScarti As New ADODB.Recordset
+    Dim rcsScarti As Object
+    Set rcsScarti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim NomeFileScarti As String
     Dim PercorsoSalvataggio As String
     Dim risposta As Integer
@@ -473,7 +474,7 @@ Function VerificaErrori()
         StringaComando = "Notepad.exe " & NomeFileScarti
         risposta = Shell(StringaComando, vbNormalFocus)
     Else
-        Dim fs As FileSystemObject
+        Dim fs As Object
         Set fs = CreateObject("scripting.FileSystemObject")
         NomeFileScarti = PercorsoDatabase & "AppoggioFile\ScartiColonneIscrizioni.txt"
         If fs.FileExists(NomeFileScarti) Then
@@ -606,9 +607,11 @@ On Error GoTo Err_ImportaDati_Click
     Dim ImportazioneOK As String
     Dim ImportazioneConErrori As String
     Dim NuoviAtleti As Integer
-    Dim RcsNuoveIscrizioni As New ADODB.Recordset
-    Dim rcsNuoveStaffette As ADODB.Recordset
-    Dim rcsLocalità As New ADODB.Recordset
+    Dim RcsNuoveIscrizioni As Object
+    Set RcsNuoveIscrizioni = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+    Dim rcsNuoveStaffette As Object
+    Dim rcsLocalità As Object
+    Set rcsLocalità = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim SqlTxt1 As String
     Dim SqlTxt2 As String
     Dim SqlTxt3 As String
@@ -744,7 +747,7 @@ On Error GoTo Err_ImportaDati_Click
             DoCmd.OpenQuery "cmdCancStaffetteOnLine"
             DoCmd.OpenQuery ("cmdAccodaIscrizioniStaffetteOnLine")                  'Aggiunge icrizioni staffette
             DoCmd.OpenQuery ("QcmdImpIscrizioniErroreStaffetteScartate")
-            Set rcsNuoveStaffette = New ADODB.Recordset
+            Set rcsNuoveStaffette = CreateObject("ADODB.Recordset")
             rcsNuoveStaffette.Open SqlTxt3, CurrentProject.Connection, adOpenKeyset, adLockOptimistic
             Do Until rcsNuoveStaffette.EOF
                 rcsLocalità!ProgressivoStaffette = rcsLocalità!ProgressivoStaffette + 1
@@ -860,7 +863,7 @@ On Error GoTo Err_ImportaDati_Click
         RcsNuoveIscrizioni.Update
         RcsNuoveIscrizioni.MoveNext
     Loop
-    Set rcsNuoveStaffette = New ADODB.Recordset
+    Set rcsNuoveStaffette = CreateObject("ADODB.Recordset")
     rcsNuoveStaffette.Open SqlTxt3, CurrentProject.Connection, adOpenKeyset, adLockOptimistic
     Do Until rcsNuoveStaffette.EOF
         rcsLocalità!ProgressivoStaffette = rcsLocalità!ProgressivoStaffette + 1

@@ -14,7 +14,6 @@ Begin Form
     Width =9184
     DatasheetFontHeight =10
     ItemSuffix =22
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000

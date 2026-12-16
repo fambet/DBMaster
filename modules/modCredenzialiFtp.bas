@@ -145,13 +145,13 @@ Public Sub ImpostaCredenzialiFtp(ByVal profilo As String)
 
     CreaTabellaConfig
     Set db = CurrentDb
-    db.Execute "DELETE FROM [" & TABELLA & "] WHERE [Profilo]='" & Replace(profilo, "'", "''") & "'", dbFailOnError
+    db.Execute "DELETE FROM [" & TABELLA & "] WHERE [Profilo]='" & Replace(profilo, "'", "''") & "'", DbFailOnError
     With db.OpenRecordset(TABELLA, dbOpenDynaset)
         .AddNew
         !profilo = profilo
         !server = server
         !utente = utente
-        !PasswordCifrata = Cifra(password)
+        !PasswordCifrata = cifra(password)
         !cartellaRemota = cartella
         .Update
         .Close
@@ -275,15 +275,15 @@ Private Sub CreaTabellaConfig()
     CurrentDb.Execute "CREATE TABLE [" & TABELLA & "] (" & _
         "[Profilo] TEXT(20) CONSTRAINT PK_ConfigFtp PRIMARY KEY, " & _
         "[Server] TEXT(120), [Utente] TEXT(120), " & _
-        "[PasswordCifrata] MEMO, [CartellaRemota] TEXT(255))", dbFailOnError
+        "[PasswordCifrata] MEMO, [CartellaRemota] TEXT(255))", DbFailOnError
 End Sub
 
-Private Function Cifra(ByVal testo As String) As String
+Private Function cifra(ByVal testo As String) As String
     Dim dati() As Byte
     If Len(testo) = 0 Then Exit Function
     dati = testo                       ' byte Unicode della stringa
     dati = TrasformaAes(dati, True)
-    Cifra = ABase64(dati)
+    cifra = ABase64(dati)
 End Function
 
 Private Function Decifra(ByVal testoBase64 As String) As String
@@ -304,7 +304,7 @@ Private Function TrasformaAes(ByRef dati() As Byte, ByVal cifra As Boolean) As B
     Dim frase() As Byte, buffer() As Byte
     Dim lunghezza As Long, capienza As Long
 
-    On Error GoTo fine
+    On Error GoTo Fine
     If CryptAcquireContext(hProv, 0, 0, PROV_RSA_AES, CRYPT_VERIFYCONTEXT) = 0 Then
         Err.Raise vbObjectError + 2101, "modCredenzialiFtp", "CryptoAPI non disponibile."
     End If
@@ -325,13 +325,13 @@ Private Function TrasformaAes(ByRef dati() As Byte, ByVal cifra As Boolean) As B
     ReDim Preserve buffer(0 To lunghezza - 1)
     TrasformaAes = buffer
 
-fine:
-    Dim numero As Long, descrizione As String
-    numero = Err.Number: descrizione = Err.Description
+Fine:
+    Dim Numero As Long, Descrizione As String
+    Numero = Err.Number: Descrizione = Err.Description
     If hKey <> 0 Then CryptDestroyKey hKey
     If hHash <> 0 Then CryptDestroyHash hHash
     If hProv <> 0 Then CryptReleaseContext hProv, 0
-    If numero <> 0 Then Err.Raise numero, "modCredenzialiFtp", descrizione
+    If Numero <> 0 Then Err.Raise Numero, "modCredenzialiFtp", Descrizione
 End Function
 
 Private Sub CopiaByte(ByRef sorgente() As Byte, ByRef destinazione() As Byte, ByVal quanti As Long)

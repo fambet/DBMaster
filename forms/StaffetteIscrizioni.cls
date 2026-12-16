@@ -261,7 +261,8 @@ On Error GoTo Err_Cancella_Click
         SendKeys "{ESC}"
         Exit Sub
     End If
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim risposta As Integer
     Dim sqlTxt As String
     sqlTxt = "SELECT Staffette.* FROM Staffette " & _

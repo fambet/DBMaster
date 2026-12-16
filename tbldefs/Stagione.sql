@@ -1,0 +1,4 @@
+﻿CREATE TABLE [Stagione] (
+  [s_GUID] GUID CONSTRAINT [s_GUID] UNIQUE,
+  [Stagione] SHORT
+)

@@ -176,8 +176,10 @@ End Sub
 
 Private Sub Batteria_Enter()
     If Me.TempoGara = 0 And (Me.Batteria = 0 Or IsNull(Me.Batteria)) Then
-        Dim rsUB As New ADODB.Recordset
-        Dim cmdUB As New ADODB.Command
+        Dim rsUB As Object
+        Set rsUB = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
+        Dim cmdUB As Object
+        Set cmdUB = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
         cmdUB.CommandText = "qryUltimaBatteria"
         cmdUB.ActiveConnection = CurrentProject.Connection
         cmdUB.CommandType = adCmdTable
@@ -239,7 +241,7 @@ Private Sub CentGTxt_Exit(Cancel As Integer)
         End If
         If EsitoGara = 1 Then
             EsitoGara = 2
-            Me!Oragara = "0000"
+            Me!OraGara = "0000"
         End If
     ElseIf Me.EsitoGara <> 3 Then
         If Me!TempoIscrizione <> 0 Then
@@ -351,13 +353,13 @@ Private Sub EsitoGara_AfterUpdate()
             CentG = 0
             CentGTxt = 0
             TempoGara = 0
-            Me!Oragara = "0000"
+            Me!OraGara = "0000"
         End If
         If Not Me.PiazzManuale Then
             Punteggio = 0
         End If
-        If IsNull(Me!Oragara) Or Me!Oragara = "" Then
-            Me!Oragara = Format(Now, "hhmm")
+        If IsNull(Me!OraGara) Or Me!OraGara = "" Then
+            Me!OraGara = Format(Now, "hhmm")
         End If
     Else
         Me.Squalifica = 0
@@ -596,7 +598,8 @@ Private Sub SelezioneGara_Enter()
 End Sub
 Private Sub Stampa_Click()
 On Error GoTo Err_Stampa_Click
-    Dim rcsSelgare As New ADODB.Recordset
+    Dim rcsSelgare As Object
+    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     DoCmd.RunCommand acCmdSaveRecord
     CurrentDb.Execute "Delete * From StampaRisultati"
     Me.CercaRegistrazione.SetFocus

@@ -1,0 +1,4 @@
+﻿CREATE TABLE [Periodo] (
+  [Periodo] VARCHAR (1) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [DescPeriodo] VARCHAR (15)
+)

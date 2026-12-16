@@ -177,7 +177,8 @@ Err_Esci_Click:
 End Sub
 Private Sub Cancella_Click()
 On Error GoTo Err_Cancella_Click
-    Dim rcs As New ADODB.Recordset
+    Dim rcs As Object
+    Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim risposta As Integer
     Dim sqlTxt As String
     sqlTxt = "SELECT MeetingIscrizioni.CodiceAtleta FROM MeetingIscrizioni " & _

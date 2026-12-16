@@ -1,0 +1,5 @@
+﻿CREATE TABLE [StaffetteDescGara] (
+  [GaraStaffetta] SHORT CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [s_GUID] GUID CONSTRAINT [s_GUID] UNIQUE,
+  [DescStaffetta] VARCHAR (50)
+)

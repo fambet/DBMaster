@@ -72,7 +72,7 @@ On Error GoTo Err_Stampa_Click
     DocName = "ReportRisultatiGlobale"
     DocName2 = "ReportStaffette"
     Dim nomeCartella As String
-    Dim fs As FileSystemObject
+    Dim fs As Object
     Dim retVal As Integer
 
     DoCmd.Hourglass True

@@ -1,0 +1,5 @@
+﻿CREATE TABLE [TipoAtleta] (
+  [TA_TipoAtleta] VARCHAR (1) CONSTRAINT [PrimaryKey] PRIMARY KEY UNIQUE NOT NULL,
+  [TA_Desc] VARCHAR (25),
+  [TA_Desc_Eng] VARCHAR (25)
+)

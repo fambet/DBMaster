@@ -6,7 +6,8 @@ Option Compare Database
 Option Explicit
 Sub OrdinamentoTempi()
 On Error Resume Next
-    Dim rcsLocalità As New ADODB.Recordset
+    Dim rcsLocalità As Object
+    Set rcsLocalità = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     rcsLocalità.Open "select Località.* from Località where Località.IdLocalità = " & Forms!ImpostaLocalitàMeeting!CercaLocalità, CurrentProject.Connection, adOpenKeyset, adLockOptimistic
     rcsLocalità!OrdinamentoTempi = 1
     rcsLocalità.Update
@@ -14,7 +15,8 @@ On Error Resume Next
     Forms!LocalitàDati.Requery
 End Sub
 Private Sub Cancella_Click()
-    Dim RcsSelezioneSocieta As New ADODB.Recordset
+    Dim RcsSelezioneSocieta As Object
+    Set RcsSelezioneSocieta = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim risposta As Integer
     Dim VarTabella As Variant
 

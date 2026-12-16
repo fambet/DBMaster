@@ -3,6 +3,7 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Compare Database   'Utilizza il tipo di ordinamento del database per i confronti fra stringhe
+Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/2026)
 Sub SceltaGareTutte()
     Dim IntIndice As Variant
     For IntIndice = 1 To SceltaGara.ListCount - 1
@@ -29,7 +30,8 @@ Sub SceltaGareReset()
     Me.Refresh
 End Sub
 Sub CompilaTabellaStampaProgramma()
-    Dim rcsSelgare As New ADODB.Recordset
+    Dim rcsSelgare As Object
+    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim VarTabella As Variant
     CurrentDb.Execute "Delete * From StampaProgramma"
     rcsSelgare.Open "StampaProgramma", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
@@ -137,7 +139,7 @@ On Error GoTo Err_SceltaGara_Click
     If IsNull(SceltaGara) Then
         SceltaGara = "*"
     End If
-    SceltaGaraTxt = SceltaGara
+    'SceltaGaraTxt = SceltaGara   ' rimossa in revisione: variabile mai usata altrove
 Exit_SceltaGara_Click:
     Exit Sub
 

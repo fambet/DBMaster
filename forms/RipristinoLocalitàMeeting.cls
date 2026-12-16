@@ -3,8 +3,11 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Compare Database   'Utilizza il tipo di ordinamento del database per i confronti fra stringhe
+Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/2026)
 
 Private Sub CercaLocalità_AfterUpdate()
+    Dim Messaggio As String
+    Dim ConfermCanc As Integer
 
 Messaggio = "Attenzione!!!" & Chr$(13) & Chr$(10)
 Messaggio = Messaggio & "Confermando l'operazione verranno azzerrate tutte le iscrizioni" & Chr$(13) & Chr$(10)
@@ -28,7 +31,8 @@ End If
 End Sub
 
 Private Sub Enter_Click()
-
+Dim Messaggio As String
+Dim ConfermCanc As Integer
 Messaggio = "Attenzione!!!" & Chr$(13) & Chr$(10)
 Messaggio = Messaggio & "Confermando l'operazione verranno azzerrate tutte le iscrizioni" & Chr$(13) & Chr$(10)
 Messaggio = Messaggio & "della località selezionata"

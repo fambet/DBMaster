@@ -10,7 +10,8 @@ On Error GoTo err_VerificaImportClSocietaXls
     Dim Testata As String
     Dim TestataOri As String
     Dim campo As Variant
-    Dim rcsRecord As New ADODB.Recordset
+    Dim rcsRecord As Object
+    Set rcsRecord = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim Resto As Single
     Dim verifica As Boolean
 

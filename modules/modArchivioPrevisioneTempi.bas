@@ -46,23 +46,23 @@ Public Sub PTAllineaModello(ByVal db As Object)
         db.Execute "CREATE TABLE PTExportManifestazione (IdManifestazione LONG PRIMARY KEY, Formato LONG NOT NULL)", FAIL_ON_ERROR
 End Sub
 
-Public Sub PTEsportaArchivio(ByVal Percorso As String, ByVal idManifestazione As Long)
+Public Sub PTEsportaArchivio(ByVal Percorso As String, ByVal IdManifestazione As Long)
     Dim ws As Object, db As Object, archivio As Object, destinazione As Object, transazione As Boolean
     Dim Numero As Long, dettaglio As String
     On Error GoTo errore
     Set ws = DBEngine.Workspaces(0)
     Set db = CurrentDb
-    If idManifestazione <= 0 Then Err.Raise ERR_PT, , "Manifestazione di esportazione non valida."
+    If IdManifestazione <= 0 Then Err.Raise ERR_PT, , "Manifestazione di esportazione non valida."
     Set archivio = PTOpenBackend(db, ws)
     Set destinazione = ws.OpenDatabase(Percorso)
     PTVerificaArchivio archivio
     PTVerificaArchivio destinazione
     ws.BeginTrans
     transazione = True
-    PTCopiaManifestazione archivio, destinazione, idManifestazione, idManifestazione, Nothing
+    PTCopiaManifestazione archivio, destinazione, IdManifestazione, IdManifestazione, Nothing
     destinazione.Execute "DELETE FROM PTExportManifestazione", FAIL_ON_ERROR
     destinazione.Execute "INSERT INTO PTExportManifestazione (IdManifestazione, Formato) VALUES (" & _
-        idManifestazione & ",1)", FAIL_ON_ERROR
+        IdManifestazione & ",1)", FAIL_ON_ERROR
     ws.CommitTrans
     transazione = False
     destinazione.Close
@@ -97,7 +97,7 @@ Public Sub PTImportaArchivio(ByVal Percorso As String)
         origine.Close
         Exit Sub
     End If
-    idOrigine = CLng(r!idManifestazione.Value)
+    idOrigine = CLng(r!IdManifestazione.Value)
     If r!formato.Value <> 1 Or idOrigine <= 0 Then Err.Raise ERR_PT, , "Formato di previsione incompatibile."
     r.MoveNext
     If Not r.EOF Then Err.Raise ERR_PT, , "Il file contiene più manifestazioni di previsione."

@@ -3,6 +3,7 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Compare Database
+Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/2026)
 Dim fb As OPENFILENAME
 
 Private Sub Esci_Click()
@@ -31,7 +32,8 @@ End Sub
 Private Sub LinkPathTxt_Click()
 On Error GoTo Err_LinkPathTxt_Click
     Dim risposta As Integer
-    Dim fso As New FileSystemObject
+    Dim fso As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")   ' late binding (era: As New FileSystemObject)
     Dim FileName As String
 
     risposta = ShowFile(Me, fb, , "pdf")

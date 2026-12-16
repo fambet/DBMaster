@@ -7,7 +7,8 @@ Option Explicit
 Dim fb As OPENFILENAME
 Sub CollegaTabelleImportaMeeting(NomeFileDati As String)
     DoCmd.Hourglass True
-    Dim rcsTabelle As New ADODB.Recordset
+    Dim rcsTabelle As Object
+    Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim db As Object
     rcsTabelle.Open "TabelleImportaMeeting", CurrentProject.Connection
 
@@ -23,7 +24,8 @@ Sub CollegaTabelleImportaMeeting(NomeFileDati As String)
     DoCmd.Hourglass False
 End Sub
 Sub SCollegaTabelleImportaMeeting()
-    Dim rcsTabelle As New ADODB.Recordset
+    Dim rcsTabelle As Object
+    Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     rcsTabelle.Open "TabelleImportaMeeting", CurrentProject.Connection
     Do Until rcsTabelle.EOF
         On Error Resume Next
@@ -64,7 +66,8 @@ Sub ImportaLocalità()
     CurrentDb.Execute ("UPDATE StaffettaAtletiIscrittiImp INNER JOIN GareLocalità ON StaffettaAtletiIscrittiImp.IdgaraLocalità = GareLocalità.IdGaraLocalitàOld SET StaffettaAtletiIscrittiImp.IdgaraLocalità = GareLocalità!IdGaraLocalità")
 End Sub
 Sub ImportaSocietà()
-    Dim RcsSocietàImp As New ADODB.Recordset
+    Dim RcsSocietàImp As Object
+    Set RcsSocietàImp = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim PrefissoCodice As String
     Dim IdProvvisorio As String
 
@@ -74,7 +77,8 @@ Sub ImportaSocietà()
     DoCmd.SetWarnings False
     RcsSocietàImp.Open "SELECT SocietàImp.* FROM SocietàImp WHERE SocietàImp.Aggiungere=Yes", CurrentProject.Connection
     If Not RcsSocietàImp.EOF Then
-        Dim RcsSocietà As New ADODB.Recordset
+        Dim RcsSocietà As Object
+        Set RcsSocietà = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
         Dim Differenza As Integer
 
         RcsSocietà.Open "Società", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
@@ -195,7 +199,8 @@ Sub ImportaAtletiFIN()
     CurrentDb.Execute ("UPDATE MeetingAtleti INNER JOIN MeetingIscrizioniImp ON MeetingAtleti.CodiceAtletaOld = MeetingIscrizioniImp.CodiceAtleta SET MeetingIscrizioniImp.CodiceAtleta = MeetingAtleti!CodiceAtleta")
 End Sub
 Sub ImportaStaffette()
-    Dim rcsStaffetteDel As New ADODB.Recordset
+    Dim rcsStaffetteDel As Object
+    Set rcsStaffetteDel = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim cmdTxt As String
 
     rcsStaffetteDel.Open "SELECT StaffetteImp.IdGaraLocalità, StaffetteImp.CodSocietà, StaffetteImp.CategoriaStaffetta, StaffetteImp.Sesso FROM StaffetteImp WHERE StaffetteImp.EsitoGara<>2", CurrentProject.Connection
@@ -221,21 +226,21 @@ Sub ImportaStaffette()
     AccodaScambioIscrizioni CurrentDb, "Staffette", "StaffetteImp"
 
 End Sub
-Private Sub AccodaSenzaGruppo(ByVal tabella As String)
+Private Sub AccodaSenzaGruppo(ByVal TABELLA As String)
     Dim db As Object
     Dim origine As String
     Dim campo As Object
     Dim colonne As String
 
     Set db = CurrentDb
-    origine = tabella & "Imp"
+    origine = TABELLA & "Imp"
     For Each campo In db.TableDefs(origine).Fields
         If StrComp(campo.Name, "Gruppo", vbTextCompare) <> 0 Then
             If Len(colonne) > 0 Then colonne = colonne & ", "
             colonne = colonne & "[" & Replace(campo.Name, "]", "]]") & "]"
         End If
     Next
-    db.Execute "INSERT INTO [" & tabella & "] (" & colonne & ") SELECT " & colonne & _
+    db.Execute "INSERT INTO [" & TABELLA & "] (" & colonne & ") SELECT " & colonne & _
                " FROM [" & origine & "]", DbFailOnError
 End Sub
 
@@ -256,7 +261,7 @@ On Error GoTo Err_btnFile_Click
     If Len(Me.NomeFile) > 0 Then
         If Right(NomeFile, 3) = "zip" Then
             Dim strDestinazione As String
-            Dim fs As FileSystemObject
+            Dim fs As Object
             Set fs = CreateObject("scripting.FileSystemObject")
             strDestinazione = fs.GetParentFolderName(Me.NomeFile)
             risposta = DecomprimiZip(NomeFile, strDestinazione, FileOri)
@@ -272,7 +277,8 @@ On Error GoTo Err_btnFile_Click
         End If
         Call CollegaTabelleImportaMeeting(Me.NomeFile)
         Dim Messaggio As String
-        Dim rcsSocietàDiverse As New ADODB.Recordset
+        Dim rcsSocietàDiverse As Object
+        Set rcsSocietàDiverse = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
         'aggiorno società con stessa denominazione e codice diverso
         CurrentDb.Execute ("UPDATE Società INNER JOIN SocietàImp ON Società.DescRicevuta = SocietàImp.DescRicevuta SET SocietàImp.CodSocietà = [Società]![CodSocietà], SocietàImp.Aggiungere = No WHERE Società.CodSocietà<>[SocietàImp]![CodSocietà]")
         'azzero il flag aggiungi su tabella societàimp nel caso di corrispondenza del codice che non deve essere fittizio
@@ -315,7 +321,8 @@ On Error GoTo Err_ImportaDati_Click
     Dim ImportazioneOK As String
     Dim ImportazioneConErrori As String
     Dim risposta As Integer
-    Dim rcsScarti As New ADODB.Recordset
+    Dim rcsScarti As Object
+    Set rcsScarti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim sqlTxt As String
 
     If NomeFile = "" Or IsNull(NomeFile) Then

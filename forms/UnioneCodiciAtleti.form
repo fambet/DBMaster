@@ -12,7 +12,6 @@ Begin Form
     GridY =5
     Width =8617
     ItemSuffix =95
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -31,10 +30,12 @@ Begin Form
         End
         Begin Rectangle
             SpecialEffect =2
+            BorderLineStyle =0
             Width =850
             Height =850
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin CommandButton
@@ -46,6 +47,7 @@ Begin Form
             AddColon = NotDefault
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =187
             Height =187
             LabelX =-236
@@ -54,6 +56,7 @@ Begin Form
             AddColon = NotDefault
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =187
             Height =187
             LabelX =-236
@@ -62,6 +65,7 @@ Begin Form
             AutoLabel = NotDefault
             SpecialEffect =1
             LabelAlign =3
+            BorderLineStyle =0
             Width =1369
             Height =255
             LabelX =-236
@@ -70,6 +74,7 @@ Begin Form
         Begin ListBox
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =1701
             Height =1417
             LabelX =-236
@@ -77,12 +82,14 @@ Begin Form
         Begin ComboBox
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =1701
             Height =255
             LabelX =-236
         End
         Begin Subform
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -151,9 +158,7 @@ Begin Form
                         0x0000000000000000000000000000000000000000000000000000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
                 End

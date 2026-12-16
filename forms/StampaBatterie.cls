@@ -16,7 +16,8 @@ On Error GoTo Err_Cerca_Click
     Dim i As Integer
     Dim FinestraDialogo As Integer
     Dim Messaggio As String
-    Dim rcsSelgare As New ADODB.Recordset
+    Dim rcsSelgare As Object
+    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim VarTabella As Variant
     Dim sqlCrono As String
 

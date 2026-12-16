@@ -7,14 +7,6 @@
     "stdole": {
       "GUID": "{00020430-0000-0000-C000-000000000046}",
       "Version": "2.0"
-    },
-    "ADODB": {
-      "GUID": "{00000201-0000-0010-8000-00AA006D2EA4}",
-      "Version": "2.1"
-    },
-    "IWshRuntimeLibrary": {
-      "GUID": "{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}",
-      "Version": "1.0"
     }
   }
 }
