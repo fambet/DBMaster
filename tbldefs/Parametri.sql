@@ -3,7 +3,6 @@
   [FileDati] VARCHAR (100),
   [Percorso] VARCHAR (100),
   [PercorsoRete] VARCHAR (100),
-  [Password] VARCHAR (12),
   [LogoInizio] VARCHAR (50),
   [LunghezzaProgressivo] SHORT,
   [LunghezzaCodice] SHORT,

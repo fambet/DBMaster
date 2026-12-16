@@ -213,8 +213,9 @@ On Error GoTo Err_Form_Open
     Me.TestoFissoRicevuta = DLookup("TestoFissoRicevuta", "Configurazioni")
     CodiceFittizio = DLookup("CodiceFittizio", "DimCodici")
     On Error Resume Next
-    If Dir(PercorsoDatabase & Forms!Parametri!LogoInizio) <> "" Then
-        Logo.Picture = PercorsoDatabase & Forms!Parametri!LogoInizio
+    ' Revisione 16/12/2026: percorso del logo da PercorsoLogo (modPercorsi)
+    If PercorsoLogo(Nz(Forms!Parametri!LogoInizio, ""), Me.Comitato) <> "" Then
+        Logo.Picture = PercorsoLogo(Nz(Forms!Parametri!LogoInizio, ""), Me.Comitato)
     Else
         Logo.Picture = ""
     End If

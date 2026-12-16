@@ -58,6 +58,10 @@ Private Sub Report_Open(Cancel As Integer)
 
 On Error GoTo Err_Report_Open
 
+    ' Revisione 16/12/2026: i loghi avevano il percorso fisso C:\Master\...;
+    ' ora vengono presi da Immagini\<comitato>\ nella cartella del programma.
+    ImpostaLoghiReport Me
+
     Me.Section("IntestazioneGruppo0").Visible = False
     'If [Forms]![ProgrammaGareMeeting]![TipoStampa] < 3 Then
         If Forms!ProgrammaGareMeeting!Copertina = 2 Then

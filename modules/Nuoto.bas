@@ -4246,28 +4246,29 @@ Sub ConnectOutput(dbsTemp As Object, _
 
 End Sub
 Public Function VerificaCollegamenti() As Boolean
+    ' Collega all'avvio le tabelle all'archivio dati giusto.
+    ' Revisione 16/12/2026: le impostazioni della postazione (percorso di rete,
+    ' prechiamata) si leggono da Master.ini (modPercorsi) invece che dalla
+    ' tabella Parametri, e l'archivio viene verificato prima di collegarlo
+    ' (TrovaArchivio). Se l'archivio di rete non risponde si chiede all'utente.
     Dim percorsoRete As String
     Dim Comitato As String
     Dim prechiamata As Integer
-    Dim modalitaSalvata As Variant
-    Dim fs As Object
     Dim db As Object
 
-    Set fs = CreateObject("Scripting.FileSystemObject")
     Comitato = UCase$(Trim$(Nz(Forms!inizio!Comitato, "FIN")))
-    percorsoRete = Nz(Forms!Parametri!percorsoRete, "")
-    If Len(percorsoRete) > 0 Then
-        If Not fs.FileExists(percorsoRete) Then percorsoRete = ""
-    End If
-    If Len(percorsoRete) > 0 Then
-        modalitaSalvata = Nz(DLookup("CollegamentoPrechiamata", "Parametri", "[Comitato]=" & TestoCollegamento(Comitato)), 0)
-        If modalitaSalvata = 0 Then
-            Set db = CurrentDb
-            If StrComp(PercorsoTabellaDati(db.TableDefs("MeetingAtleti")), percorsoRete, vbTextCompare) = 0 _
-               And StrComp(PercorsoTabellaDati(db.TableDefs("Stagione")), percorsoRete, vbTextCompare) <> 0 Then
-                prechiamata = 1
-            End If
-        ElseIf modalitaSalvata = 2 Then
+    LeggiImpostazioniCollegamento Comitato, percorsoRete, prechiamata
+    If Not TrovaArchivio(Comitato, percorsoRete) Then Exit Function
+
+    If Len(percorsoRete) = 0 Then
+        prechiamata = 0                     ' la prechiamata ha senso solo con l'archivio di rete
+    ElseIf prechiamata = -1 Then
+        ' modalita' mai salvata: la si ricava dai collegamenti attuali
+        ' (anagrafica in rete e stagione in locale = postazione prechiamata)
+        prechiamata = 0
+        Set db = CurrentDb
+        If StrComp(PercorsoTabellaDati(db.TableDefs("MeetingAtleti")), percorsoRete, vbTextCompare) = 0 _
+           And StrComp(PercorsoTabellaDati(db.TableDefs("Stagione")), percorsoRete, vbTextCompare) <> 0 Then
             prechiamata = 1
         End If
     End If
@@ -4392,6 +4393,9 @@ Public Sub SalvaConfigurazioneCollegamento(ByVal percorsoRete As String, ByVal p
                       ", [PercorsoRete]=" & TestoCollegamento(percorsoRete) & _
                       ", [CollegamentoPrechiamata]=" & IIf(prechiamata <> 0, "2", "1") & _
                       " WHERE [Comitato]=" & TestoCollegamento(Comitato), DbFailOnError
+    ' Revisione 16/12/2026: la fonte principale e' Master.ini (resta anche dopo
+    ' un aggiornamento del programma); Parametri viene tenuta allineata.
+    SalvaImpostazioniCollegamento Comitato, percorsoRete, prechiamata
 End Sub
 
 Private Function PercorsoTabellaDati(ByVal tbl As Object) As String
