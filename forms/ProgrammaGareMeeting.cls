@@ -79,7 +79,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 
@@ -144,7 +144,7 @@ Exit_SceltaGara_Click:
     Exit Sub
 
 Err_SceltaGara_Click:
-    MsgBox Error$
+    GestisciErrore "SceltaGara_AfterUpdate"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_SceltaGara_Click
 End Sub
 

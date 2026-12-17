@@ -25,7 +25,7 @@ Exit_Esci_Click:
     Exit Sub
 
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 
 End Sub
@@ -146,7 +146,7 @@ On Error Resume Next
     DoCmd.Hourglass False
     Exit Sub
 Err_Stampa_Click:
-    MsgBox Err.Description
+    GestisciErrore "Stampa_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Stampa_Click
 End Sub
 

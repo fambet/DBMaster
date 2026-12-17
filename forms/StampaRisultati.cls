@@ -182,7 +182,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 

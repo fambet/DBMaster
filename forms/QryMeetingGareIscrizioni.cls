@@ -37,7 +37,7 @@ On Error GoTo err_Form_BeforeUpdate
 exit_Form_BeforeUpdate:
     Exit Sub
 err_Form_BeforeUpdate:
-    MsgBox Error$
+    GestisciErrore "Form_BeforeUpdate"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume exit_Form_BeforeUpdate
 End Sub
 Private Sub Form_Close()

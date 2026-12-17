@@ -63,7 +63,7 @@ Exit_Cerca_Click:
     Set rcsSelgare = Nothing
     Exit Sub
 Err_Cerca_Click:
-    MsgBox Error$
+    GestisciErrore "Cerca_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Cerca_Click
 End Sub
 
@@ -81,7 +81,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 

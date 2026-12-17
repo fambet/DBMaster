@@ -162,7 +162,7 @@ On Error GoTo Err_CodiceAtletaTxt_AfterUpdate
 Exit_CodiceAtletaTxt_AfterUpdate:
     Exit Sub
 Err_CodiceAtletaTxt_AfterUpdate:
-    MsgBox Err.Description
+    GestisciErrore "CodiceAtletaTxt_AfterUpdate"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_CodiceAtletaTxt_AfterUpdate
 End Sub
 
@@ -172,7 +172,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 End Sub
 Private Sub Cancella_Click()
@@ -215,7 +215,7 @@ On Error GoTo Err_Cancella_Click
 Exit_Cancella_Click:
     Exit Sub
 Err_Cancella_Click:
-    MsgBox Err.Description
+    GestisciErrore "Cancella_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Cancella_Click
 End Sub
 

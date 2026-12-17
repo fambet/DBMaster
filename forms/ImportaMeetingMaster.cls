@@ -303,7 +303,7 @@ exit_btnFile_Click:
     Exit Sub
 
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "btnFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Sub
 
@@ -375,7 +375,7 @@ Exit_ImportaDati_Click:
     DoCmd.SetWarnings True
     Exit Sub
 Err_ImportaDati_Click:
-    MsgBox Err.Description
+    GestisciErrore "ImportaDati_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Call SCollegaTabelleImportaMeeting
     Resume Exit_ImportaDati_Click
 End Sub

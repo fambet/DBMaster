@@ -1832,7 +1832,7 @@ exit_Ordinamento:
     Set rcsOrdinamento = Nothing
     Exit Sub
 err_Ordinamento:
-    MsgBox Err.Description
+    GestisciErrore "Ordinamento"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_Ordinamento
 End Sub
 Sub RimuoviOwnerAccess()

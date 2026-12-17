@@ -59,7 +59,7 @@ On Error GoTo Err_Apri_Click
 Exit_Apri_Click:
     Exit Sub
 Err_Apri_Click:
-    MsgBox Error$
+    GestisciErrore "Apri_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Apri_Click
 End Sub
 Private Sub CercaLocalità_AfterUpdate()

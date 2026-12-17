@@ -29,7 +29,7 @@ Exit_Cancella_Click:
     DoCmd.SetWarnings True
     Exit Sub
 Err_Cancella_Click:
-    MsgBox Error$
+    GestisciErrore "Cancella_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Cancella_Click
 End Sub
 
@@ -48,7 +48,7 @@ On Error GoTo error_CopiaPuntiGara_Click
 exit_CopiaPuntiGara_Click:
     Exit Sub
 error_CopiaPuntiGara_Click:
-    MsgBox Err.Description
+    GestisciErrore "CopiaPuntiGara_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_CopiaPuntiGara_Click
 End Sub
 
@@ -74,7 +74,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 

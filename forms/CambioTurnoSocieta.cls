@@ -23,7 +23,7 @@ Exit_CambioTurno_Click:
     DoCmd.Echo True
     Exit Sub
 Error_CambioTurno_Click:
-    MsgBox Err.Description
+    GestisciErrore "CambioTurno_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_CambioTurno_Click
 End Sub
 
@@ -36,7 +36,7 @@ Exit_Esci_Click:
     Exit Sub
 
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 
 End Sub
@@ -51,7 +51,7 @@ Exit_Comando1_Click:
     Exit Sub
 
 Err_Comando1_Click:
-    MsgBox Err.Description
+    GestisciErrore "Comando1_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Comando1_Click
 
 End Sub

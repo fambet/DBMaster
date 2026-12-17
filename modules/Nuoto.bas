@@ -50,7 +50,7 @@ exit_btnFile_Click:
     Exit Function
 
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "ShowFolder"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Function
 Public Function ShowFile(frm As Form, fb As OPENFILENAME, Optional NomeFile As String, Optional estensione As String)
@@ -897,7 +897,7 @@ exit_ClassificaSocietà:
     'CurrentDb.Execute ("delete * from ClassificaSocietaTemp")
     Exit Function
 err_ClassificaSocietà:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaSocietà"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_ClassificaSocietà
 End Function
 Function ClassificaSocietànew(Turno, Optional SenzaStaffette As Boolean, Optional TipoClassificaSocieta As String = "", Optional Punteggio As Integer = 1)
@@ -986,7 +986,7 @@ exit_ClassificaSocietà:
     'CurrentDb.Execute ("delete * from ClassificaSocietaTemp")
     Exit Function
 err_ClassificaSocietà:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaSocietànew"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_ClassificaSocietà
 End Function
 Sub OrdinamentoClassificaSocieta(Optional Punteggio = 1)
@@ -1020,7 +1020,7 @@ exit_OrdinamentoClassificaSocieta:
     Set rcsClassifica = Nothing
     Exit Sub
 err_OrdinamentoClassificaSocieta:
-    MsgBox Err.Description
+    GestisciErrore "OrdinamentoClassificaSocieta"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_OrdinamentoClassificaSocieta
 End Sub
 Sub OrdinamentoClassificaSocietaStagione()
@@ -1049,7 +1049,7 @@ exit_OrdinamentoClassificaSocietaStagione:
     Set rcsClassifica = Nothing
     Exit Sub
 err_OrdinamentoClassificaSocietaStagione:
-    MsgBox Err.Description
+    GestisciErrore "OrdinamentoClassificaSocietaStagione"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_OrdinamentoClassificaSocietaStagione
 End Sub
 Function ClassificaSocietàTurno(Optional Punteggio As Integer = 1)
@@ -3068,7 +3068,7 @@ On Error GoTo Error_AggiornaSenzaCodice
 exit_AggiornaSenzaCodice:
     Exit Sub
 Error_AggiornaSenzaCodice:
-    MsgBox Err.Description
+    GestisciErrore "AggiornaSenzaCodice"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_AggiornaSenzaCodice
 End Sub
 Function VisStoricoGare()
@@ -4124,7 +4124,7 @@ exit_percorsoapp:
     Exit Function
 
 Err_percorsoapp:
-    MsgBox Err.Description
+    GestisciErrore "PercorsoApp"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_percorsoapp
 End Function
 Function CreaZip_old(ByVal destinazione As String, ParamArray ElencoFile())
@@ -4460,7 +4460,7 @@ exit_SeparaCognomeNome:
     Set rcsIscrizioni = Nothing
     Exit Sub
 Error_SeparaCognomeNome:
-    MsgBox Err.Description
+    GestisciErrore "SeparaCognomeNome"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_SeparaCognomeNome
 End Sub
 Function PrimatiManifestazione()
@@ -4555,7 +4555,7 @@ exit_Combinata:
     'CurrentDb.Execute "Delete * from NumGaraCombinata"
     Exit Sub
 error_Combinata:
-    MsgBox Err.Description
+    GestisciErrore "Combinata"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_Combinata
 End Sub
 Sub StampaCombinata(Optional tipoClassifica As Integer = 1)
@@ -4721,7 +4721,7 @@ exit_StampaCombinata:
     Set RcsPariMerito = Nothing
     Exit Sub
 error_StampaCombinata:
-    MsgBox Err.Description
+    GestisciErrore "StampaCombinata"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_StampaCombinata
 End Sub
 Function elaboraCombinata(Optional tipoClassifica As Integer = 1)
@@ -5129,7 +5129,7 @@ exit_RielaboraProgressivoGare:
     End If
     Exit Function
 err_RielaboraProgressivoGare:
-    MsgBox Err.Description
+    GestisciErrore "RielaboraProgressivoGare"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_RielaboraProgressivoGare
 End Function
 Function RielaboraProgressivoStaffette() As Boolean
@@ -5163,7 +5163,7 @@ exit_RielaboraProgressivoStaffette:
     End If
     Exit Function
 err_RielaboraProgressivoStaffette:
-    MsgBox Err.Description
+    GestisciErrore "RielaboraProgressivoStaffette"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_RielaboraProgressivoStaffette
 End Function
 Function AggAccentoAtleti(Optional TABELLA As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
@@ -5442,7 +5442,7 @@ exit_classificaSocietaSenzaFiltroGare:
     Set qdfAccodaNumGare = Nothing
     Exit Sub
 err_classificaSocietaSenzaFiltroGare:
-    MsgBox Err.Description
+    GestisciErrore "classificaSocietaSenzaFiltroGare"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_classificaSocietaSenzaFiltroGare
 End Sub
 Sub classificaSocietaConFiltroGare(Turno, Optional Sesso = 0, Optional NumGareM = 1000, Optional NumGareF = 1000)
@@ -5556,7 +5556,7 @@ exit_classificaSocietaConFiltroGare:
     'Set qdfAccodaMedaglie = Nothing
     Exit Sub
 err_classificaSocietaConFiltroGare:
-    MsgBox Err.Description
+    GestisciErrore "classificaSocietaConFiltroGare"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_classificaSocietaConFiltroGare
 End Sub
 Function StampaBatteria()
@@ -5608,7 +5608,7 @@ exit_aggRecordIscrizione:
     Set qdfAggrecIsIT = Nothing
     Exit Sub
 err_aggRecordIscrizione:
-    MsgBox Err.Description
+    GestisciErrore "aggRecordIscrizioneM"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_aggRecordIscrizione
 End Sub
 Sub aggRecordIscrizioneT()
@@ -5696,7 +5696,7 @@ exit_CompilaOrdinePunteggioRisultatiSocietaAppoggio:
     Set rcs = Nothing
     Exit Sub
 err_CompilaOrdinePunteggioRisultatiSocietaAppoggio:
-    MsgBox Err.Description
+    GestisciErrore "CompilaOrdinePunteggioRisultatiSocietaAppoggio"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_CompilaOrdinePunteggioRisultatiSocietaAppoggio
 End Sub
 Function ClassificaSocietaPerformance(Turno, Optional SenzaStaffette As Boolean)
@@ -5754,7 +5754,7 @@ exit_ClassificaSocietaPerformance:
     Set qdefAggPuntiLimite = Nothing
     Exit Function
 err_ClassificaSocietaPerformance:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaSocietaPerformance"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_ClassificaSocietaPerformance
 End Function
 Function ClassificaSocietaPerformanceStagione()
@@ -5826,7 +5826,7 @@ exit_ClassificaSocietaPerformanceStagione:
     Set qdfAccodaNumGare = Nothing
     Exit Function
 err_ClassificaSocietaPerformanceStagione:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaSocietaPerformanceStagione"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_ClassificaSocietaPerformanceStagione
 End Function
 Sub ReportClassificaSocieta(Optional TipoClassificaSocieta As String = "", Optional Punteggio As Integer = 1)
@@ -6437,7 +6437,7 @@ exit_classificaSocietaConFiltroGareStaffette:
     Set qdfSelClassifica = Nothing
     Exit Sub
 err_classificaSocietaConFiltroGareStaffette:
-    MsgBox Err.Description
+    GestisciErrore "classificaSocietaConFiltroGareStaffette"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_classificaSocietaConFiltroGareStaffette
 End Sub
 Sub agg_Medaglie_Media_ClSocConFiltro(Turno)
@@ -6457,7 +6457,7 @@ exit_agg_Medaglie_Media_ClSocConFiltro:
     Set qdfAccodaMedaglie = Nothing
     Exit Sub
 err_agg_Medaglie_Media_ClSocConFiltro:
-    MsgBox Err.Description
+    GestisciErrore "agg_Medaglie_Media_ClSocConFiltro"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_agg_Medaglie_Media_ClSocConFiltro
 End Sub
 Sub AggPrimatoInMeetingIscrizioni()
@@ -7129,7 +7129,7 @@ Exit_IndiceGareHtml:
     Set rcsRisultati = Nothing
     Exit Sub
 Err_IndiceGareHtml:
-    MsgBox Err.Description
+    GestisciErrore "IndiceGareHtml"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_IndiceGareHtml
 End Sub
 Sub IndiceGareHtml_old(Optional ByVal NomeFile As String = "")
@@ -7186,7 +7186,7 @@ Exit_IndiceGareHtml:
     Close #1
     Exit Sub
 Err_IndiceGareHtml:
-    MsgBox Err.Description
+    GestisciErrore "IndiceGareHtml_old"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_IndiceGareHtml
 End Sub
 Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integer = 0)
@@ -8096,7 +8096,7 @@ exit_IndiceTurniHtml:
     Set rcsLinkWebEsterni = Nothing
     Exit Sub
 err_IndiceTurniHtml:
-    MsgBox Err.Description
+    GestisciErrore "IndiceTurniHtml"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_IndiceTurniHtml
 End Sub
 Function catStaffetta(ByVal LimiteInf As Integer)
@@ -8287,7 +8287,7 @@ Exit_ClassificaSocietaHtml:
     Set rcsClsocietà = Nothing
     Exit Function
 Err_ClassificaSocietaHtml:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaSocietaWeb"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_ClassificaSocietaHtml
 End Function
 Function compilaLinkWebEsterni()
@@ -8322,7 +8322,7 @@ Exit_TestataClSocietaHtml:
     Close #numFile
     Exit Sub
 Err_TestataClSocietaHtml:
-    MsgBox Err.Description
+    GestisciErrore "TestataClSocietaHtml"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_TestataClSocietaHtml
 End Sub
 Function ElencoAtletiToExcel()
@@ -8990,7 +8990,7 @@ exit_SerieCrono:
     DoCmd.DeleteObject acTable, "SerieCronoAppoggio"
     Exit Sub
 error_SerieCrono:
-    MsgBox Err.Description
+    GestisciErrore "SerieCrono"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_SerieCrono
 End Sub
 Sub StampaProgramma()
@@ -9053,7 +9053,7 @@ exit_ClassificaStaffettaVirtuale:
     CurrentDb.Execute "Delete * from StaffettaVirtualePuntiTab"
     Exit Sub
 err_ClassificaStaffettaVirtuale:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaStaffettaVirtuale"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_ClassificaStaffettaVirtuale
 End Sub
 Sub OrdinamentoClassificaStaffettaVirtuale()
@@ -9252,7 +9252,7 @@ Exit_ClassificaStaffettaVirtualeWeb:
     Set rcsStaffettaVirtuale = Nothing
     Exit Function
 Err_ClassificaStaffettaVirtualeWeb:
-    MsgBox Err.Description
+    GestisciErrore "ClassificaStaffettaVirtualeWeb"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_ClassificaStaffettaVirtualeWeb
 End Function
 Function ApriGruppiCategorie()

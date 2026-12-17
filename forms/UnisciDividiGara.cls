@@ -16,7 +16,7 @@ Exit_Comando2_Click:
     Exit Sub
 
 Err_Comando2_Click:
-    MsgBox Err.Description
+    GestisciErrore "Comando2_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Comando2_Click
 
 End Sub

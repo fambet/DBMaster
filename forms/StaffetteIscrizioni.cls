@@ -297,7 +297,7 @@ On Error GoTo Err_Cancella_Click
 Exit_Cancella_Click:
     Exit Sub
 Err_Cancella_Click:
-    MsgBox Error$
+    GestisciErrore "Cancella_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Cancella_Click
 End Sub
 Private Sub CentGTxt_AfterUpdate()
@@ -464,7 +464,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 

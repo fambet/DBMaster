@@ -46,7 +46,7 @@ Exit_Form_Close:
     DoCmd.SetWarnings True
     Exit Sub
 Error_Form_Close:
-    MsgBox Err.Description
+    GestisciErrore "Form_Close"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Form_Close
 End Sub
 

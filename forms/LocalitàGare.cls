@@ -75,7 +75,7 @@ Exit_Form_Unload:
     DoCmd.SetWarnings True
     Exit Sub
 Err_Form_Unload:
-    MsgBox Err.Description
+    GestisciErrore "Form_Unload"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Form_Unload
 End Sub
 

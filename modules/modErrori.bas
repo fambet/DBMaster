@@ -32,10 +32,16 @@ Option Explicit
 '
 ' REGISTRO MODIFICHE
 '   16/12/2026  Prima versione (fase 2 della revisione).
+'   17/12/2026  Costante REGISTRA_QUERY; primo uso in risultati e importazione iscrizioni.
 ' =============================================================================
 
 ' REGOLABILE: True mostra il messaggio all'utente, False scrive solo nel registro.
 Public Const MOSTRA_ERRORI As Boolean = True
+
+' REGOLABILE: True scrive nel registro ogni query eseguita con EseguiQuery
+' (nome e righe toccate). Utile nel periodo di prova; False per un registro
+' piu' leggero (gli errori vengono registrati comunque).
+Public Const REGISTRA_QUERY As Boolean = True
 
 ' Tipi di QueryDef (valori DAO, qui come costanti per il late binding).
 Private Const QRY_SELEZIONE As Long = 0
@@ -130,7 +136,7 @@ Public Function EseguiQuery(ByVal nomeQuery As String, Optional ByVal rigorosa A
                 qdf.Execute
             End If
             EseguiQuery = qdf.RecordsAffected
-            RegistraEvento "EseguiQuery", nomeQuery & ": " & EseguiQuery & " righe" & IIf(rigorosa, " (rigorosa)", "")
+            If REGISTRA_QUERY Then RegistraEvento "EseguiQuery", nomeQuery & ": " & EseguiQuery & " righe" & IIf(rigorosa, " (rigorosa)", "")
         Case Else
             ' Creazione tabella, selezione, unione, pass-through: come prima.
             ' Gli avvisi restano spenti come con il codice precedente: li
@@ -138,7 +144,7 @@ Public Function EseguiQuery(ByVal nomeQuery As String, Optional ByVal rigorosa A
             DoCmd.SetWarnings False
             DoCmd.OpenQuery nomeQuery
             EseguiQuery = -1
-            If Tipo = QRY_CREAZIONE_TABELLA Then RegistraEvento "EseguiQuery", nomeQuery & ": tabella ricreata"
+            If REGISTRA_QUERY And Tipo = QRY_CREAZIONE_TABELLA Then RegistraEvento "EseguiQuery", nomeQuery & ": tabella ricreata"
     End Select
     qdf.Close
 End Function

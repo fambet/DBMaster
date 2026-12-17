@@ -336,7 +336,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 
 End Sub
@@ -366,7 +366,7 @@ Private Sub EsitoGara_AfterUpdate()
     End If
     If EsitoGara = 2 Then
         DoCmd.SetWarnings False
-        DoCmd.OpenQuery "cmdCancPassaggiAssenti"
+        EseguiQuery "cmdCancPassaggiAssenti"
     End If
     If EsitoGara = 3 Then
         Me.Squalifica = 1
@@ -397,7 +397,7 @@ Exit_FiltroMancanti_Click:
     Exit Sub
 
 Err_FiltroMancanti_Click:
-    MsgBox Err.Description
+    GestisciErrore "FiltroMancanti_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_FiltroMancanti_Click
 End Sub
 
@@ -525,7 +525,7 @@ Exit_Passaggi_Click:
     Exit Sub
 
 Err_Passaggi_Click:
-    MsgBox Err.Description
+    GestisciErrore "Passaggi_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Passaggi_Click
 End Sub
 
@@ -611,7 +611,7 @@ On Error GoTo Err_Stampa_Click
     rcsSelgare.Close
     Call AggPuntiTabellari(1)
     DoCmd.SetWarnings False
-    DoCmd.OpenQuery "cmdResetPunteggi"
+    EseguiQuery "cmdResetPunteggi"
     If DCount("CodiceAtleta", "QryRisultati", "IdGaraLocalità = " & Me.IdGaraLocalità & " and Esitogara <> 2") = 0 Then
         Dim Messaggio As String
         If Me.risultatiWeb Then
@@ -632,17 +632,17 @@ On Error GoTo Err_Stampa_Click
         If Forms!LocalitàDati!coefficientePunti Then
             DoCmd.SetWarnings False
             CurrentDb.Execute "delete * from Coefficienti"
-            DoCmd.OpenQuery "cmdAccodaCoefficienti"
-            DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiMaster"
-            DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiAgonisti"
+            EseguiQuery "cmdAccodaCoefficienti"
+            EseguiQuery "QryCalcolaPunteggioCoefficientiMaster"
+            EseguiQuery "QryCalcolaPunteggioCoefficientiAgonisti"
         End If
     'End If
     If Forms!LocalitàDati!GestioneRecord Then
         DoCmd.SetWarnings False
-        DoCmd.OpenQuery "cmdTempiRecordAggIdRecordInGare"
-        DoCmd.OpenQuery "cmdTempiRecordResetPrimatoInGare"
-        DoCmd.OpenQuery "cmdTempiRecordAggPrimatoInGare"
-        DoCmd.OpenQuery "cmdTempiRecordAggPrimatoInGareNuovi"
+        EseguiQuery "cmdTempiRecordAggIdRecordInGare"
+        EseguiQuery "cmdTempiRecordResetPrimatoInGare"
+        EseguiQuery "cmdTempiRecordAggPrimatoInGare"
+        EseguiQuery "cmdTempiRecordAggPrimatoInGareNuovi"
     End If
     StampaPassaggi = Me.StPassaggi
     Forms!ImpostaLocalitàMeeting!StampaIntestazione = Me.StIntestazione

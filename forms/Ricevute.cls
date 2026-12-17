@@ -56,7 +56,7 @@ Exit_Esci_Click:
     Exit Sub
 
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 
 End Sub
@@ -137,7 +137,7 @@ Exit_StampaRicevutaSingola_Click:
     Exit Sub
 
 Err_StampaRicevutaSingola_Click:
-    MsgBox Err.Description
+    GestisciErrore "StampaRicevutaSingola_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_StampaRicevutaSingola_Click
 
 End Sub
@@ -157,7 +157,7 @@ Exit_StampaRicevuteTutte_Click:
     Exit Sub
 
 Err_StampaRicevuteTutte_Click:
-    MsgBox Err.Description
+    GestisciErrore "StampaRicevuteTutte_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_StampaRicevuteTutte_Click
 
 End Sub
@@ -178,6 +178,6 @@ Exit_AggiornaIscrizioni_Click:
     Exit Sub
 
 Err_AggiornaIscrizioni_Click:
-    MsgBox Err.Description
+    GestisciErrore "AggiornaIscrizioni_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_AggiornaIscrizioni_Click
 End Sub

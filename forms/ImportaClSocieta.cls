@@ -30,7 +30,7 @@ On Error GoTo err_VerificaImportClSocietaXls
 exit_VerificaImportClSocietaXls:
     Exit Function
 err_VerificaImportClSocietaXls:
-    MsgBox Err.Description
+    GestisciErrore "VerificaImportClSocietaXls"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_VerificaImportClSocietaXls
 End Function
 
@@ -51,7 +51,7 @@ exit_btnFile_Click:
     DoCmd.Hourglass False
     Exit Sub
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "btnFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Sub
 
@@ -86,6 +86,6 @@ Exit_ImportaDati_Click:
     DoCmd.Hourglass False
     Exit Sub
 Err_ImportaDati_Click:
-    MsgBox Err.Description
+    GestisciErrore "ImportaDati_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_ImportaDati_Click
 End Sub

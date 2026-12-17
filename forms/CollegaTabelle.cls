@@ -16,7 +16,7 @@ On Error GoTo Err_btnFile_Click
 exit_btnFile_Click:
     Exit Sub
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "btnFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Sub
 Private Sub Esci_Click()
@@ -65,10 +65,10 @@ Exit_ImportaDati_Click:
     DoCmd.Hourglass False
     Exit Sub
 Error_ImportaDati_Click:
-    MsgBox Err.Description
+    GestisciErrore "ImportaDati_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     GoTo Exit_ImportaDati_Click
 Error_ImportazioneTabelle:
-    MsgBox Err.Description
+    GestisciErrore "ImportaDati_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Next
 End Sub
 Private Sub RipristinoFile_Click()
@@ -88,6 +88,6 @@ Exit_RipristinoFile_Click:
     DoCmd.Hourglass False
     Exit Sub
 Err_RipristinoFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "RipristinoFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_RipristinoFile_Click
 End Sub

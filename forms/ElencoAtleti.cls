@@ -16,7 +16,7 @@ Exit_Esci_Click:
     Exit Sub
 
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 End Sub
 
@@ -52,6 +52,6 @@ Exit_Stampa_Click:
     DoCmd.SetWarnings True
     Exit Sub
 Err_Stampa_Click:
-    MsgBox Err.Description
+    GestisciErrore "Stampa_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Stampa_Click
 End Sub

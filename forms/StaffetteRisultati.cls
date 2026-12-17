@@ -341,7 +341,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 Private Sub EsitoGara_AfterUpdate()
@@ -388,7 +388,7 @@ End Sub
 Private Sub FiltraDuplicati_Click()
     DoCmd.SetWarnings False
     If Me.RecordSource = "MeetingStaffette" Then
-        DoCmd.OpenQuery "cmdCreaStaffette_Duplicate"
+        EseguiQuery "cmdCreaStaffette_Duplicate"
     End If
     If DCount("CodSocietà", "Staffette_Duplicate") > 0 Then
         Me.RecordSource = "MeetingStaffette_Duplicati"
@@ -418,7 +418,7 @@ End Sub
 Private Sub Form_AfterUpdate()
 
     DoCmd.SetWarnings False
-    DoCmd.OpenQuery "cmdAggTempoUltimoPassaggio_Parziale_Staffetta"
+    EseguiQuery "cmdAggTempoUltimoPassaggio_Parziale_Staffetta"
 End Sub
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
@@ -744,10 +744,10 @@ On Error GoTo Err_Stampa_Click
         risposta = StampaRisultatiStaffetta(Me.IdGaraLocalità, Me!Id)
         If Forms!LocalitàDati!GestioneRecord Then
             DoCmd.SetWarnings False
-            DoCmd.OpenQuery "cmdTempiRecordAggIdRecordInStaffette"
-            DoCmd.OpenQuery "cmdTempiRecordResetPrimatoInStaffette"
-            DoCmd.OpenQuery "cmdTempiRecordAggPrimatoInStaffette"
-            DoCmd.OpenQuery "cmdTempiRecordAggPrimatoInStaffetteNuovi"
+            EseguiQuery "cmdTempiRecordAggIdRecordInStaffette"
+            EseguiQuery "cmdTempiRecordResetPrimatoInStaffette"
+            EseguiQuery "cmdTempiRecordAggPrimatoInStaffette"
+            EseguiQuery "cmdTempiRecordAggPrimatoInStaffetteNuovi"
         End If
         Call AggStaffetteRigaAtleti
         'DoCmd.OpenQuery "cmdAggStaffetteRigaAtleti"
@@ -765,7 +765,7 @@ Exit_Stampa_Click:
     DoCmd.Echo True
     Exit Sub
 Err_Stampa_Click:
-    MsgBox Error$
+    GestisciErrore "Stampa_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Stampa_Click
 End Sub
 Private Sub Elimina_Click()
@@ -793,7 +793,7 @@ Exit_Elimina_Click:
     Exit Sub
 
 Err_Elimina_Click:
-    MsgBox Err.Description
+    GestisciErrore "Elimina_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Elimina_Click
 
 End Sub

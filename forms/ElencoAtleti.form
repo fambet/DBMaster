@@ -20,7 +20,6 @@ Begin Form
     Width =5929
     DatasheetFontHeight =10
     ItemSuffix =24
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -45,22 +44,26 @@ Begin Form
         End
         Begin CheckBox
             SpecialEffect =2
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin OptionGroup
             SpecialEffect =3
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
         Begin TextBox
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
         End
         Begin ComboBox
             SpecialEffect =2
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
         End
@@ -124,9 +127,7 @@ Begin Form
                         0x0000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
                 End
@@ -159,9 +160,7 @@ Begin Form
                         0x0000000000000000
                     End
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Stampa report"
                 End
@@ -243,9 +242,7 @@ Begin Form
                     End
                     FontName ="System"
                     ObjectPalette = Begin
-                        0x0003100000000000800000000080000080800000000080008000800000808000 ,
-                        0x80808000c0c0c000ff000000c0c0c000ffff00000000ff00c0c0c00000ffff00 ,
-                        0xffffff0000000000
+                        0x000301000000000000000000
                     End
                     ControlTipText ="Esporta Elenco Atleti (filtrato) in formato Excel"
                 End
@@ -280,7 +277,6 @@ Begin Form
                     OverlapFlags =85
                     Left =623
                     Top =820
-                    OptionValue =1
                     Name ="OrdineSesso"
                     DefaultValue ="False"
                     Begin
@@ -307,7 +303,6 @@ Begin Form
                     Left =1984
                     Top =811
                     TabIndex =1
-                    OptionValue =3
                     Name ="OrdineAnno"
                     DefaultValue ="False"
                     Begin
@@ -334,7 +329,6 @@ Begin Form
                     Left =3911
                     Top =815
                     TabIndex =2
-                    OptionValue =4
                     Name ="OrdineAtleta"
                     DefaultValue ="True"
                     Begin

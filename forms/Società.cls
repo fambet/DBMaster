@@ -17,7 +17,7 @@ On Error GoTo Err_Cancella_Click
 Exit_Cancella_Click:
     Exit Sub
 Err_Cancella_Click:
-    MsgBox Error$
+    GestisciErrore "Cancella_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Cancella_Click
 
 End Sub
@@ -83,7 +83,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Error$
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
     Resume Exit_Esci_Click
 End Sub
 
@@ -205,6 +205,6 @@ Exit_Stampa_Click:
     Exit Sub
 
 Err_Stampa_Click:
-    MsgBox Err.Description
+    GestisciErrore "Stampa_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Stampa_Click
 End Sub

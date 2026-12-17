@@ -108,7 +108,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 End Sub
 Private Sub Cancella_Click()
@@ -125,7 +125,7 @@ On Error GoTo Err_Cancella_Click
 Exit_Cancella_Click:
     Exit Sub
 Err_Cancella_Click:
-    MsgBox Err.Description
+    GestisciErrore "Cancella_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Cancella_Click
 End Sub
 Private Sub Form_Activate()

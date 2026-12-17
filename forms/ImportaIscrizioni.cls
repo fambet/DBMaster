@@ -73,8 +73,8 @@ Function ImportaIscrizioniOnline(NomeFile As String, TipoImpOnline As Integer)
         DoCmd.SetWarnings False
         CurrentDb.Execute "Delete * from TabCancIscrizioniOnLineEliminate"
         'DoCmd.OpenQuery "cmdAccIscrizioniOnlineEliminate"
-        DoCmd.OpenQuery "cmdAccIscrizioniOnlineEliminate_senzaCodice"
-        DoCmd.OpenQuery "cmdCancMeetingiscrizioniOnLine"
+        EseguiQuery "cmdAccIscrizioniOnlineEliminate_senzaCodice"
+        EseguiQuery "cmdCancMeetingiscrizioniOnLine"
         CurrentDb.Execute "Delete * from TabCancIscrizioniOnLineEliminate"
         Call CancIscrizioniNulle
     End If
@@ -84,7 +84,7 @@ exit_ImportaIscrizioniOnline:
     Set fs = Nothing
     Exit Function
 err_ImportaIscrizioniOnline:
-    MsgBox Err.Description
+    GestisciErrore "ImportaIscrizioniOnline"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     ImportaIscrizioniOnline = False
     Resume exit_ImportaIscrizioniOnline
 End Function
@@ -216,9 +216,9 @@ On Error GoTo Err_ImportaOnline
         ImportaOnline = -1
         DoCmd.SetWarnings False
         CurrentDb.Execute "Delete * from TabCancIscrizioniOnLineEliminate"
-        DoCmd.OpenQuery "cmdAccIscrizioniOnlineEliminate"
-        DoCmd.OpenQuery "cmdAccIscrizioniOnlineEliminate_senzaCodice"
-        DoCmd.OpenQuery "cmdCancMeetingiscrizioniOnLine"
+        EseguiQuery "cmdAccIscrizioniOnlineEliminate"
+        EseguiQuery "cmdAccIscrizioniOnlineEliminate_senzaCodice"
+        EseguiQuery "cmdCancMeetingiscrizioniOnLine"
         CurrentDb.Execute "Delete * from TabCancIscrizioniOnLineEliminate"
         Call CancIscrizioniNulle
     Else
@@ -512,7 +512,7 @@ exit_btnFile_Click:
     Exit Sub
 
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "btnFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Sub
 
@@ -650,7 +650,7 @@ On Error GoTo Err_ImportaDati_Click
     CurrentDb.Execute "Delete * from ImportaIscrizioni"
     CurrentDb.Execute "Delete * from IscrittiAtletiTemp"
     CurrentDb.Execute "Delete * from Errori_Impiscrizioni"
-    DoCmd.OpenQuery "cmdCancAtletiDoppi_SocietaFittizia"
+    EseguiQuery "cmdCancAtletiDoppi_SocietaFittizia"
 
 On Error Resume Next
     Dim NomeFileScarti As String
@@ -679,34 +679,34 @@ On Error GoTo Err_ImportaDati_Click
             Call SeparaCognomeNome("ImportaIscrizioni")
             risposta = AggAccentoAtleti("ImportaIscrizioni")
             If Me.ImportaAgonisti Then
-                DoCmd.OpenQuery ("cmdAggStaffetteImportaIscrizioni_agonisti")
+                EseguiQuery "cmdAggStaffetteImportaIscrizioni_agonisti"
             Else
-                DoCmd.OpenQuery ("cmdAggStaffetteImportaIscrizioni")
+                EseguiQuery "cmdAggStaffetteImportaIscrizioni"
             End If
-            DoCmd.OpenQuery ("cmdAggMaiuscoleImportaIscrizioni")
-            DoCmd.OpenQuery ("QCmdAggMin")
-            DoCmd.OpenQuery ("QCmdAggSec")
-            DoCmd.OpenQuery ("QCmdAggCent")
-            DoCmd.OpenQuery ("QCmdAggAnno")
+            EseguiQuery "cmdAggMaiuscoleImportaIscrizioni"
+            EseguiQuery "QCmdAggMin"
+            EseguiQuery "QCmdAggSec"
+            EseguiQuery "QCmdAggCent"
+            EseguiQuery "QCmdAggAnno"
             'annulla codici atleta vuoti
             CurrentDb.Execute "UPDATE ImportaIscrizioni SET ImportaIscrizioni.CodiceAtleta = Null WHERE ImportaIscrizioni.CodiceAtleta = ''"
             If Forms!inizio!Comitato = "Fin" Then
                 risposta = VerificaCodiceAtleta(ImpostaRegione)
             End If
 
-            DoCmd.OpenQuery ("QcmdImpIscrittiAtletiTemp")
+            EseguiQuery "QcmdImpIscrittiAtletiTemp"
             'DoCmd.OpenQuery ("QcmdImpIscrittiAtletiTemp2")
-            DoCmd.OpenQuery ("cmdCancCodiciIncongruenti")
-            DoCmd.OpenQuery "cmdAggRegioneAtletiTemp"
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleti") 'da aggiornare per uisp con codice fiscale - per la fin non più in uso
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleti2")
-            DoCmd.OpenQuery "cmdAggTipoAtletaDaImportaIscrizioni"   'ripristina tipo atleta dal file iscrizioni
-            DoCmd.OpenQuery "cmdCancIscrittiCategoriaIncongruente"  'elimina iscrizioni degli atleti con categoria incongruente
-            DoCmd.OpenQuery "cmdCancAtletiCategoriaIncongruente"    'elimina atleti che hanno anno di nascita incongruente con le categorie
-            DoCmd.OpenQuery ("QcmdAggDataNascita1")
-            DoCmd.OpenQuery ("QcmdAggDataNascita2")
-            DoCmd.OpenQuery ("QCmdAggCodiceAtleta")
-            DoCmd.OpenQuery ("QcmdAggCodFiscale2")
+            EseguiQuery "cmdCancCodiciIncongruenti"
+            EseguiQuery "cmdAggRegioneAtletiTemp"
+            EseguiQuery "QCmdAggSocietàAtleti"   'da aggiornare per uisp con codice fiscale - per la fin non più in uso
+            EseguiQuery "QCmdAggSocietàAtleti2"
+            EseguiQuery "cmdAggTipoAtletaDaImportaIscrizioni"   'ripristina tipo atleta dal file iscrizioni
+            EseguiQuery "cmdCancIscrittiCategoriaIncongruente"   'elimina iscrizioni degli atleti con categoria incongruente
+            EseguiQuery "cmdCancAtletiCategoriaIncongruente"   'elimina atleti che hanno anno di nascita incongruente con le categorie
+            EseguiQuery "QcmdAggDataNascita1"
+            EseguiQuery "QcmdAggDataNascita2"
+            EseguiQuery "QCmdAggCodiceAtleta"
+            EseguiQuery "QcmdAggCodFiscale2"
             NuoviAtleti = DCount("Atleta", "QryImpIscrittiNuoviAtleti") + DCount("Atleta", "QryImpIscrittiNuoviAtleti2") ' commento inserito in data 30/10/2005 da verificare avendo modificato la query QryImpIscrittiNuoviAtleti che verifica tutti i record anche quelli con codice definitivo + DCount("Atleta", "QryImpIscrittiNuoviAtleti2")
         Case 3
             TipoImpOnline = 1
@@ -722,31 +722,31 @@ On Error GoTo Err_ImportaDati_Click
             'DoCmd.OpenQuery ("cmdAggiornaAtletiOnLine")
             'DoCmd.OpenQuery ("cmdAggiornaAtletiOnLine2")
             'DoCmd.OpenQuery "cmdSocietOnLineNew"
-            DoCmd.OpenQuery ("QCmdImpIscrittiAtletiTempOnLine")
+            EseguiQuery "QCmdImpIscrittiAtletiTempOnLine"
             'DoCmd.OpenQuery ("QcmdImpIscrittiAtletiTemp2")
             'DoCmd.OpenQuery ("cmdCancCodiciIncongruentiOnLine")
             'DoCmd.OpenQuery ("cmdAggCodiceRegione")
             'DoCmd.OpenQuery "cmdAtletiOnLineNew"
             'DoCmd.OpenQuery ("QCmdAggSocietàAtleti")
-            DoCmd.OpenQuery ("QCmdAggCodiceAtleta")
+            EseguiQuery "QCmdAggCodiceAtleta"
             'NuoviAtleti = DCount("Atleta", "QryImpIscrittiNuoviAtletiOnLineProvvisori")
         Case 4
             risposta = ImportaOnlineStaffette()
             If Not risposta Then
                 GoTo Exit_ImportaDati_Click
             End If
-            DoCmd.OpenQuery "cmdSocietOnLineNew"
-            DoCmd.OpenQuery "cmdAtletiOnLineNewStaffette1"
-            DoCmd.OpenQuery "cmdAtletiOnLineNewStaffette2"
-            DoCmd.OpenQuery "cmdAtletiOnLineNewStaffette3"
-            DoCmd.OpenQuery "cmdAtletiOnLineNewStaffette4"
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleta1ImpOnLine")
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleta2ImpOnLine")
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleta3ImpOnLine")
-            DoCmd.OpenQuery ("QCmdAggSocietàAtleta4ImpOnLine")
-            DoCmd.OpenQuery "cmdCancStaffetteOnLine"
-            DoCmd.OpenQuery ("cmdAccodaIscrizioniStaffetteOnLine")                  'Aggiunge icrizioni staffette
-            DoCmd.OpenQuery ("QcmdImpIscrizioniErroreStaffetteScartate")
+            EseguiQuery "cmdSocietOnLineNew"
+            EseguiQuery "cmdAtletiOnLineNewStaffette1"
+            EseguiQuery "cmdAtletiOnLineNewStaffette2"
+            EseguiQuery "cmdAtletiOnLineNewStaffette3"
+            EseguiQuery "cmdAtletiOnLineNewStaffette4"
+            EseguiQuery "QCmdAggSocietàAtleta1ImpOnLine"
+            EseguiQuery "QCmdAggSocietàAtleta2ImpOnLine"
+            EseguiQuery "QCmdAggSocietàAtleta3ImpOnLine"
+            EseguiQuery "QCmdAggSocietàAtleta4ImpOnLine"
+            EseguiQuery "cmdCancStaffetteOnLine"
+            EseguiQuery "cmdAccodaIscrizioniStaffetteOnLine"   'Aggiunge icrizioni staffette
+            EseguiQuery "QcmdImpIscrizioniErroreStaffetteScartate"
             Set rcsNuoveStaffette = CreateObject("ADODB.Recordset")
             rcsNuoveStaffette.Open SqlTxt3, CurrentProject.Connection, adOpenKeyset, adLockOptimistic
             Do Until rcsNuoveStaffette.EOF
@@ -772,20 +772,20 @@ On Error GoTo Err_ImportaDati_Click
             If risposta = 2 Then
                 GoTo Exit_ImportaDati_Click
             End If
-            DoCmd.OpenQuery "QcmdImpIscrittiNuoviAtletiStaffette1"
-            DoCmd.OpenQuery "QcmdImpIscrittiNuoviAtletiStaffette2"
-            DoCmd.OpenQuery "QcmdImpIscrittiNuoviAtletiStaffette3"
-            DoCmd.OpenQuery "QcmdImpIscrittiNuoviAtletiStaffette4"
+            EseguiQuery "QcmdImpIscrittiNuoviAtletiStaffette1"
+            EseguiQuery "QcmdImpIscrittiNuoviAtletiStaffette2"
+            EseguiQuery "QcmdImpIscrittiNuoviAtletiStaffette3"
+            EseguiQuery "QcmdImpIscrittiNuoviAtletiStaffette4"
             Call correggiCognomeNullo
-            DoCmd.OpenQuery "cmdAggSenzaCodice"
+            EseguiQuery "cmdAggSenzaCodice"
             'DoCmd.OpenQuery "cmdAtleta1SessoStaffette" 'aggiorna sesso per atleti senza sesso valorizzato ma già presenti in archivio atleti
             'DoCmd.OpenQuery "cmdAtleta2SessoStaffette"
             'DoCmd.OpenQuery "cmdAtleta3SessoStaffette"
             'DoCmd.OpenQuery "cmdAtleta4SessoStaffette"
-            DoCmd.OpenQuery "cmdAtletiStaffette1"
-            DoCmd.OpenQuery "cmdAtletiStaffette2"
-            DoCmd.OpenQuery "cmdAtletiStaffette3"
-            DoCmd.OpenQuery "cmdAtletiStaffette4"
+            EseguiQuery "cmdAtletiStaffette1"
+            EseguiQuery "cmdAtletiStaffette2"
+            EseguiQuery "cmdAtletiStaffette3"
+            EseguiQuery "cmdAtletiStaffette4"
     End Select
     'If Me.OrigineDati <> 3 Or Forms!Inizio!Comitato = "Uisp" Then
     If NuoviAtleti > 0 Then
@@ -793,10 +793,10 @@ On Error GoTo Err_ImportaDati_Click
         Beep
         risposta = MsgBox("Attenzione!!! ci sono " & NuoviAtleti & " non presenti nell'archivio locale." & vbCr & vbLf & "Vuoi effetuare i nuovi inserimenti senza prima verificare la correttezza delle anagrafiche? (vedi apposito report)", vbInformation + vbYesNo, "Atleti non presenti in archivio")
         If risposta = vbYes Then
-            DoCmd.OpenQuery ("QcmdImpIscrittiNuoviAtleti")                   'Inserisce Atleti che non sono presenti in archivio confrontando: nome Atleta, Sesso, Anno di nascita, Società di appartenenza
-            DoCmd.OpenQuery ("QcmdImpIscrittiNuoviAtleti2")                   'Inserisce Atleti che non sono presenti in archivio confrontando: nome Atleta, Sesso, Anno di nascita, Società di appartenenza
-            DoCmd.OpenQuery "cmdCancAtletiCategoriaIncongruente"        'elimina atleti che hanno anno di nascita incongruente con le categorie
-            DoCmd.OpenQuery ("QCmdAggCodiceAtleta")
+            EseguiQuery "QcmdImpIscrittiNuoviAtleti"   'Inserisce Atleti che non sono presenti in archivio confrontando: nome Atleta, Sesso, Anno di nascita, Società di appartenenza
+            EseguiQuery "QcmdImpIscrittiNuoviAtleti2"   'Inserisce Atleti che non sono presenti in archivio confrontando: nome Atleta, Sesso, Anno di nascita, Società di appartenenza
+            EseguiQuery "cmdCancAtletiCategoriaIncongruente"   'elimina atleti che hanno anno di nascita incongruente con le categorie
+            EseguiQuery "QCmdAggCodiceAtleta"
             Call AggiornaSenzaCodice(IdProvvisorio)
         End If
     End If
@@ -804,54 +804,54 @@ On Error GoTo Err_ImportaDati_Click
     'DoCmd.OpenQuery ("QCmdAggCodiceImpIscrizioni") verificare
     If Me.Tipo = 2 Then
         If Me.OrigineDati = 3 Then
-            DoCmd.OpenQuery ("cmdAccodaCodiciAtletiTempOnLine")
-            DoCmd.OpenQuery ("cmdImportOnlineCancIscrizioniEsistenti")
-            DoCmd.OpenQuery ("QcmdImpIscrittiOnLineAgg")
+            EseguiQuery "cmdAccodaCodiciAtletiTempOnLine"
+            EseguiQuery "cmdImportOnlineCancIscrizioniEsistenti"
+            EseguiQuery "QcmdImpIscrittiOnLineAgg"
         Else
-            DoCmd.OpenQuery ("cmdAccodaCodiciAtletiTemp")
-            DoCmd.OpenQuery ("cmdCancGiaIscritti")
+            EseguiQuery "cmdAccodaCodiciAtletiTemp"
+            EseguiQuery "cmdCancGiaIscritti"
         End If
         CurrentDb.Execute "delete * from CodiciAtletiTemp"
         If Me.OrigineDati = 3 Then
-            DoCmd.OpenQuery ("cmdCancStaffetteOnLine")
+            EseguiQuery "cmdCancStaffetteOnLine"
         Else
-            DoCmd.OpenQuery ("cmdAccodaRegistrazioniStaffetteTemp")
-            DoCmd.OpenQuery ("cmdCancStaffetteIscritte")
+            EseguiQuery "cmdAccodaRegistrazioniStaffetteTemp"
+            EseguiQuery "cmdCancStaffetteIscritte"
             CurrentDb.Execute "delete * from RegistrazioniStaffetteTemp"
         End If
     End If
     If Me.Tipo = 3 Then
         If Me.OrigineDati = 3 Then
-            DoCmd.OpenQuery ("cmdImportOnlineCancIscrizioni")
-            DoCmd.OpenQuery ("cmdCancStaffetteOnLine")
+            EseguiQuery "cmdImportOnlineCancIscrizioni"
+            EseguiQuery "cmdCancStaffetteOnLine"
         Else
-            DoCmd.OpenQuery ("cmdCancIscrittiPerSocietà")
-            DoCmd.OpenQuery ("cmdCancStaffettePerSocietà")
+            EseguiQuery "cmdCancIscrittiPerSocietà"
+            EseguiQuery "cmdCancStaffettePerSocietà"
         End If
     End If
     If Me.OrigineDati = 3 Or Me.OrigineDati = 5 Then
-        DoCmd.OpenQuery ("cmdAccodaIscrizioniStaffetteOnLine")
+        EseguiQuery "cmdAccodaIscrizioniStaffetteOnLine"
     End If
     If Me.OrigineDati = 2 Then
-        DoCmd.OpenQuery ("cmdAccodaIscrizioniStaffette")                  'Aggiunge icrizioni staffette
+        EseguiQuery "cmdAccodaIscrizioniStaffette"   'Aggiunge icrizioni staffette
     End If
     If Me.OrigineDati = 3 Then
-        DoCmd.OpenQuery ("QcmdImpIscrittiOnLine")
-        DoCmd.OpenQuery ("QCmdAccodaImpIscrizioniOnLine")
+        EseguiQuery "QcmdImpIscrittiOnLine"
+        EseguiQuery "QCmdAccodaImpIscrizioniOnLine"
     Else
-        DoCmd.OpenQuery ("QcmdImpIscritti")                              'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscritti
-        DoCmd.OpenQuery ("QCmdAccodaImpIscrizioni")
+        EseguiQuery "QcmdImpIscritti"   'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscritti
+        EseguiQuery "QCmdAccodaImpIscrizioni"
     End If
-    DoCmd.OpenQuery ("QcmdAggIscrizioniConCategoria")
-    DoCmd.OpenQuery ("QcmdAggIscrizioni")
-    DoCmd.OpenQuery ("QcmdAggIscrizioniBatterieMisteConCategoria")
-    DoCmd.OpenQuery ("QcmdAggIscrizioniBatterieMiste")
-    DoCmd.OpenQuery ("QcmdImpIscrizioniConCategoria")                            'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscrizioni
-    DoCmd.OpenQuery ("QcmdImpIscrizioni")                            'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscrizioni
-    DoCmd.OpenQuery ("QcmdImpIscrizioniBatterieMisteConCategoria")
-    DoCmd.OpenQuery ("QcmdImpIscrizioniBatterieMiste")
-    DoCmd.OpenQuery ("QcmdImpIscrizioniErroreGareScartate")
-    DoCmd.OpenQuery ("QcmdImpIscrizioniErroreStaffetteScartate")
+    EseguiQuery "QcmdAggIscrizioniConCategoria"
+    EseguiQuery "QcmdAggIscrizioni"
+    EseguiQuery "QcmdAggIscrizioniBatterieMisteConCategoria"
+    EseguiQuery "QcmdAggIscrizioniBatterieMiste"
+    EseguiQuery "QcmdImpIscrizioniConCategoria"   'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscrizioni
+    EseguiQuery "QcmdImpIscrizioni"   'Aggiunge i nuovi atleti o gli Atleti con codice non corrispondente nella tabella MeetingIscrizioni
+    EseguiQuery "QcmdImpIscrizioniBatterieMisteConCategoria"
+    EseguiQuery "QcmdImpIscrizioniBatterieMiste"
+    EseguiQuery "QcmdImpIscrizioniErroreGareScartate"
+    EseguiQuery "QcmdImpIscrizioniErroreStaffetteScartate"
     RcsNuoveIscrizioni.Open SqlTxt1, CurrentProject.Connection, adOpenKeyset, adLockOptimistic
     Do Until RcsNuoveIscrizioni.EOF
         rcsLocalità!ProgressivoGare = rcsLocalità!ProgressivoGare + 1
@@ -874,7 +874,7 @@ On Error GoTo Err_ImportaDati_Click
     Loop
     rcsNuoveStaffette.Close
     Call AggStaffetteRigaAtleti
-    DoCmd.OpenQuery ("CmdImpIscrizioniStaffetteAnomale")
+    EseguiQuery "CmdImpIscrizioniStaffetteAnomale"
     Set RcsNuoveIscrizioni = Nothing
     Set rcsLocalità = Nothing
 

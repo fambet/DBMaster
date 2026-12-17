@@ -12,7 +12,7 @@ On Error GoTo Err_Esci_Click
 Exit_Esci_Click:
     Exit Sub
 Err_Esci_Click:
-    MsgBox Err.Description
+    GestisciErrore "Esci_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_Esci_Click
 End Sub
 
@@ -47,7 +47,7 @@ exit_LinkPathTxt_Click:
     On Error Resume Next
     Exit Sub
 Err_LinkPathTxt_Click:
-    MsgBox Err.Description
+    GestisciErrore "LinkPathTxt_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_LinkPathTxt_Click
 End Sub
 
@@ -72,6 +72,6 @@ exit_PubblicaLinkAggiuntivi_Click:
     Set rcsLinkWebEsterni = Nothing
     Exit Sub
 Err_PubblicaLinkAggiuntivi_Click:
-    MsgBox Err.Description
+    GestisciErrore "PubblicaLinkAggiuntivi_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_PubblicaLinkAggiuntivi_Click
 End Sub

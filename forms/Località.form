@@ -11,9 +11,8 @@ Begin Form
     Cycle =1
     GridX =5
     GridY =5
-    Width =10770
+    Width =10800
     ItemSuffix =257
-    Left =1000
     Top =1000
     Right =50000
     Bottom =50000
@@ -243,8 +242,8 @@ Begin Form
                             OverlapFlags =87
                             Left =113
                             Top =645
-                            Width =10522
-                            Height =6390
+                            Width =10552
+                            Height =6420
                             Name ="Dati Generali"
                             EventProcPrefix ="Dati_Generali"
                             Begin
@@ -295,8 +294,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10500
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Turni Gare"
                             EventProcPrefix ="Turni_Gare"
                             Begin
@@ -317,8 +316,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10500
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Programma gare"
                             EventProcPrefix ="Programma_gare"
                             Begin
@@ -339,8 +338,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10500
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Punti Master"
                             EventProcPrefix ="Punti_Master"
                             Begin
@@ -652,8 +651,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10500
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Punti Agon."
                             EventProcPrefix ="Punti_Agon_"
                             Begin
@@ -897,8 +896,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10500
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Quote Iscriz."
                             EventProcPrefix ="Quote_Iscriz_"
                             Begin
@@ -1007,8 +1006,8 @@ Begin Form
                             OverlapFlags =247
                             Left =135
                             Top =645
-                            Width =10507
-                            Height =6390
+                            Width =10530
+                            Height =6420
                             Name ="Combinata"
                             Begin
                                 Begin Subform

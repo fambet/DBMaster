@@ -45,7 +45,7 @@ exit_AccodaRecord:
     Set rcsTempiRecordImp = Nothing
     Exit Sub
 err_Accodarecord:
-    MsgBox Err.Description
+    GestisciErrore "AccodaRecord"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_AccodaRecord
 End Sub
 Function VerificaImportRecordXls()
@@ -94,7 +94,7 @@ On Error GoTo err_VerificaImportRecordXls
 exit_VerificaImportRecordXls:
     Exit Function
 err_VerificaImportRecordXls:
-    MsgBox Err.Description
+    GestisciErrore "VerificaImportRecordXls"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_VerificaImportRecordXls
 End Function
 
@@ -116,7 +116,7 @@ exit_btnFile_Click:
     DoCmd.Hourglass False
     Exit Sub
 Err_btnFile_Click:
-    MsgBox Err.Description
+    GestisciErrore "btnFile_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_btnFile_Click
 End Sub
 
@@ -175,6 +175,6 @@ Exit_ImportaDati_Click:
     DoCmd.Hourglass False
     Exit Sub
 Err_ImportaDati_Click:
-    MsgBox Err.Description
+    GestisciErrore "ImportaDati_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_ImportaDati_Click
 End Sub
