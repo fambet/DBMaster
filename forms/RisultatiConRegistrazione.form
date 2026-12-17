@@ -26,6 +26,7 @@ Begin Form
     RecordSource ="QryRisultati_maschera"
     Caption ="INSERIMENTO RISULTATI"
     OnCurrent ="[Event Procedure]"
+    BeforeUpdate ="[Event Procedure]"
     AfterUpdate ="[Event Procedure]"
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"

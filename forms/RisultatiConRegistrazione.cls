@@ -13,6 +13,12 @@ Dim FiltroAtleta As Boolean
 Dim mFiltroMancanti As Boolean
 Dim mFiltroBatteria As Boolean
 Dim RecManifestazione As Single
+' revisione 17/12/2026 (rettifiche): tempo gara prima del salvataggio, letto in
+' Form_BeforeUpdate e usato in Form_AfterUpdate per riconoscere una rettifica.
+Private mTempoPrecedente As Double
+' Colori delle caselle del tempo: normale e tempo rettificato dai giudici.
+Private Const COLORE_TEMPO_NORMALE As Long = 16776960      ' azzurro, come nella maschera
+Private Const COLORE_TEMPO_RETTIFICATO As Long = 33023     ' arancione
 
 Sub LeggiRecordFin()
     On Error Resume Next
@@ -424,9 +430,26 @@ Private Sub Form_Activate()
         End If
     End If
 End Sub
+Private Sub Form_BeforeUpdate(Cancel As Integer)
+    ' revisione 17/12/2026 (rettifiche): memorizzo il tempo com'era prima della
+    ' modifica. OldValue e' disponibile solo qui, prima del salvataggio.
+    On Error Resume Next
+    mTempoPrecedente = Nz(Me!TempoGara.OldValue, 0)
+End Sub
+
 Private Sub Form_AfterUpdate()
     Dim db As Object
     Dim QdfResetRistampa As Object
+    ' revisione 17/12/2026 (rettifiche): se un tempo gia' presente e' stato
+    ' cambiato (non azzerato), lo segno come rettificato e riallineo l'ultimo
+    ' passaggio. Escluse le gare Australiana, che hanno passaggi diversi.
+    If mTempoPrecedente > 0 And Nz(Me!TempoGara, 0) > 0 Then
+        If Not Nz(Me!IdGara, "") Like "aus*" Then
+            RegistraRettifica Me!IdGaraLocalità, Me!CodiceAtleta, mTempoPrecedente, Nz(Me!TempoGara, 0)
+        End If
+    End If
+    mTempoPrecedente = 0
+    MostraStatoRettifica
     DoCmd.SetWarnings False
     Set db = CurrentDb()
     Set QdfResetRistampa = db.QueryDefs("QCmdResetRistampa")
@@ -497,6 +520,20 @@ Private Sub Form_Current()
     Else
         Me.FiltroAttivo.Visible = False
     End If
+    MostraStatoRettifica   ' revisione 17/12/2026 (rettifiche)
+End Sub
+
+' revisione 17/12/2026 (rettifiche): caselle del tempo arancioni se il tempo
+' e' stato rettificato; passando il mouse si vede il tempo del cronometro.
+Private Sub MostraStatoRettifica()
+    Dim testo As String, colore As Long
+    On Error Resume Next
+    If Me.NewRecord Then Exit Sub
+    testo = DescrizioneRettifica(Nz(Me!IdGaraLocalità, 0), Nz(Me!CodiceAtleta, ""))
+    colore = IIf(Len(testo) > 0, COLORE_TEMPO_RETTIFICATO, COLORE_TEMPO_NORMALE)
+    Me.MinG.BackColor = colore: Me.MinG.ControlTipText = testo
+    Me.SecG.BackColor = colore: Me.SecG.ControlTipText = testo
+    Me.CentGTxt.BackColor = colore: Me.CentGTxt.ControlTipText = testo
 End Sub
 Private Sub Form_Open(Cancel As Integer)
     SelezioneGara = DLookup("IdGaraLocalità", "QGareLocalitàNoStaffette")
