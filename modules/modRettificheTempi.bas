@@ -44,6 +44,9 @@ Option Explicit
 '   17/12/2026  Prima versione (progetto rettifiche e passaggi).
 '   17/12/2026  Ritorno al tempo originale: annulla la rettifica e riallinea
 '               l'ultimo passaggio (richiesta di Fabio).
+'   17/12/2026  Passaggio creato: copia i campi propri di DBMeeting (IdGara,
+'               GruppoEta, IdGaraLocalitaOri) se presenti. Il file resta
+'               identico nei due applicativi.
 ' =============================================================================
 
 Private Const RT_dbOpenDynaset As Long = 2
@@ -126,6 +129,7 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
     Dim condizione As String, vOre As Long, vMin As Long, vSec As Long, vCent As Long
     Dim numFinale As Long, vReg As Variant, testoTempoFinale As String
     Dim numMassimo As Long, lngMetri As Long, valParziale As Double, creato As Boolean
+    Dim campiExtra As Variant, valExtra() As Variant, k As Long
     On Error GoTo errore
 
     Set db = CurrentDb
@@ -171,7 +175,20 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
         End If
         ' Manca il passaggio finale ma ci sono intermedi: lo creo.
         If numFinale <= 0 Then numFinale = numMassimo + 1
+        ' Campi che esistono solo in alcuni archivi (DBMeeting: IdGara,
+        ' GruppoEta, IdGaraLocalitaOri): li copio dall'ultimo passaggio gia'
+        ' presente dello stesso atleta. In DBMaster non ci sono e si saltano.
+        campiExtra = Array("IdGara", "GruppoEta", "IdGaraLocalitaOri")
+        ReDim valExtra(UBound(campiExtra))
+        pas.MoveLast
+        For k = 0 To UBound(campiExtra)
+            valExtra(k) = Null
+            If RT_CampoPresente(pas, CStr(campiExtra(k))) Then valExtra(k) = pas.Fields(CStr(campiExtra(k))).Value
+        Next k
         pas.AddNew
+        For k = 0 To UBound(campiExtra)
+            If RT_CampoPresente(pas, CStr(campiExtra(k))) Then pas.Fields(CStr(campiExtra(k))).Value = valExtra(k)
+        Next k
         pas.Fields("IdGaraLocalità") = idGaraLoc
         pas.Fields("CodiceAtleta") = codAtleta
         pas.Fields("Registrazione") = vReg
@@ -302,4 +319,14 @@ End Function
 ' Numero con il punto decimale per SQL, indipendente dalle impostazioni internazionali.
 Private Function NumeroSql(ByVal vTesto As Double) As String
     NumeroSql = Trim$(Str$(vTesto))
+End Function
+
+' True se il recordset ha un campo con quel nome (serve perche' le tabelle
+' Passaggi di DBMaster e DBMeeting non hanno esattamente gli stessi campi).
+Private Function RT_CampoPresente(ByVal rs As Object, ByVal nomeCampo As String) As Boolean
+    Dim fld As Object
+    On Error Resume Next
+    Set fld = rs.Fields(nomeCampo)
+    RT_CampoPresente = (Err.Number = 0)
+    Err.Clear
 End Function
