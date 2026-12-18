@@ -3,10 +3,15 @@ Option Compare Database
 Option Explicit
 
 '============================================================
-' CompatibilitÃ  late binding - Access/DAO/ADO/Office/Scripting
+' Compatibilita' late binding - Access/DAO/ADO/Office/Scripting
 ' Scopo: ridurre la dipendenza da riferimenti tipizzati/versionati.
-' Inserire in un modulo standard e poi sostituire le dichiarazioni tipizzate
-' DAO/ADODB/CommandBar/FileSystemObject con Object.
+' Le dichiarazioni tipizzate DAO/ADODB/CommandBar/FileSystemObject sono
+' sostituite da Object; le costanti che prima arrivavano dalle librerie
+' sono definite qui.
+'
+' MODULO COMUNE (revisione 18/12/2026): file identico in DBMaster e DBCrono.
+' Se si aggiunge una costante in un programma, copiare il file uguale
+' anche nell'altro. DBMeeting usa invece le sue costanti DBM_ (modDBMCostanti).
 '============================================================
 
 '--- Costanti DAO di uso ricorrente nel progetto
@@ -16,6 +21,8 @@ Public Const dbOpenSnapshot As Long = 4
 Public Const dbOpenForwardOnly As Long = 8
 
 Public Const DbFailOnError As Long = 128
+' Opzione di Workspace.CommitTrans: scrive subito su disco (usata da DBCrono).
+Public Const dbForceOSFlush As Long = 1
 Public Const dbSeeChanges As Long = 512
 Public Const dbReadOnly As Long = 4
 

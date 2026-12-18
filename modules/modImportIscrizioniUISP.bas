@@ -1842,6 +1842,7 @@ Public Function ApriUltimoCaricoCsv() As Boolean
     ApriUltimoCaricoCsv = True
     Exit Function
 errore:
+    RegistraEvento "modImportIscrizioniUISP.ApriUltimoCaricoCsv", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description, vbExclamation, "Ultimo carico"
 End Function
 

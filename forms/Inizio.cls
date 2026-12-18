@@ -242,6 +242,7 @@ Exit_Form_Open:
     Exit Sub
 Err_Form_Open:
     Cancel = True
+    RegistraEvento "Inizio.Form_Open", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_Form_Open
 End Sub

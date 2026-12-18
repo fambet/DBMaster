@@ -450,6 +450,7 @@ Public Function ApriPrevisioneTempi() As Boolean
     ApriPrevisioneTempi = True
     Exit Function
 Fallita:
+    RegistraEvento "modPrevisioneTempi.ApriPrevisioneTempi", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description, vbExclamation, "Previsione tempi"
 End Function
 
@@ -836,6 +837,7 @@ Public Function PTPrimaDiStampareSerie() As Boolean
     PTPrimaDiStampareSerie = True
     Exit Function
 Fallita:
+    RegistraEvento "modPrevisioneTempi.PTPrimaDiStampareSerie", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description, vbExclamation, "Orari previsti della stampa"
     DoCmd.CancelEvent
 End Function

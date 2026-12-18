@@ -10,7 +10,7 @@ Option Explicit
 '   in chiaro nel codice.
 '
 ' DOVE STANNO
-'   Tabella locale ConfigFtp dentro il frontend (Master.mdb / MDE).
+'   Tabella locale ConfigFtp dentro il frontend (Master.mdb, dbmeeting.mdb o MDE).
 '   - NON e' nell'elenco TablesToExportData di Version Control, quindi non
 '     finisce nell'export di testo ne' su git.
 '   - Viaggia dentro l'MDE: ogni postazione resta autonoma, senza file
@@ -33,12 +33,25 @@ Option Explicit
 '               Solo late binding: nessun riferimento a librerie (DAO come Object,
 '               MSXML con CreateObject, CryptoAPI via Declare di Windows).
 '               Frase di cifratura spostata in modSegretoLocale (fuori da git).
+'   17/12/2026  Portato in DBMeeting dalla versione di DBMaster; costanti DAO
+'               private qui dentro.
+'   18/12/2026  MODULO COMUNE: file identico in DBMaster e DBMeeting. La scelta
+'               del profilo, diversa nei due programmi, e' uscita da qui ed e'
+'               nella funzione ProfiloFtpApplicativo, che ogni programma ha nel
+'               proprio modulo di costanti (DBMaster: modCostantiApplicativo,
+'               DBMeeting: modDBMCostanti). Correggere questo file in un
+'               programma vuol dire copiarlo uguale anche nell'altro.
 ' =============================================================================
 
 ' La frase di cifratura NON sta qui: la restituisce FraseOscuramento()
 ' del modulo modSegretoLocale, escluso da git (.gitignore).
 
-Private Const TABELLA As String = "ConfigFtp"
+Private Const CF_TABELLA As String = "ConfigFtp"
+
+' Valori DAO (late binding): privati per non dipendere da altri moduli.
+Private Const CF_dbOpenDynaset As Long = 2
+Private Const CF_dbOpenSnapshot As Long = 4
+Private Const CF_dbFailOnError As Long = 128
 
 Private Const PROV_RSA_AES As Long = 24
 Private Const CRYPT_VERIFYCONTEXT As Long = &HF0000000
@@ -105,8 +118,8 @@ Public Function LeggiCredenzialiFtp(ByVal profilo As String, ByRef server As Str
     Dim rs As Object
 
     If Not EsisteTabellaConfig() Then Exit Function
-    Set rs = CurrentDb.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE [Profilo]='" & _
-                                     Replace(profilo, "'", "''") & "'", dbOpenSnapshot)
+    Set rs = CurrentDb.OpenRecordset("SELECT * FROM [" & CF_TABELLA & "] WHERE [Profilo]='" & _
+                                     Replace(profilo, "'", "''") & "'", CF_dbOpenSnapshot)
     If Not rs.EOF Then
         server = Nz(rs!server, "")
         utente = Nz(rs!utente, "")
@@ -145,8 +158,8 @@ Public Sub ImpostaCredenzialiFtp(ByVal profilo As String)
 
     CreaTabellaConfig
     Set db = CurrentDb
-    db.Execute "DELETE FROM [" & TABELLA & "] WHERE [Profilo]='" & Replace(profilo, "'", "''") & "'", DbFailOnError
-    With db.OpenRecordset(TABELLA, dbOpenDynaset)
+    db.Execute "DELETE FROM [" & CF_TABELLA & "] WHERE [Profilo]='" & Replace(profilo, "'", "''") & "'", CF_dbFailOnError
+    With db.OpenRecordset(CF_TABELLA, CF_dbOpenDynaset)
         .AddNew
         !profilo = profilo
         !server = server
@@ -165,10 +178,10 @@ End Sub
 Public Sub ElencaProfiliFtp()
     Dim rs As Object
     If Not EsisteTabellaConfig() Then
-        Debug.Print "Tabella " & TABELLA & " assente: usare ImpostaCredenzialiFtp."
+        Debug.Print "Tabella " & CF_TABELLA & " assente: usare ImpostaCredenzialiFtp."
         Exit Sub
     End If
-    Set rs = CurrentDb.OpenRecordset("SELECT Profilo, Server, Utente, CartellaRemota FROM [" & TABELLA & "]", dbOpenSnapshot)
+    Set rs = CurrentDb.OpenRecordset("SELECT Profilo, Server, Utente, CartellaRemota FROM [" & CF_TABELLA & "]", CF_dbOpenSnapshot)
     Do Until rs.EOF
         Debug.Print rs!profilo, rs!server, rs!utente, rs!cartellaRemota
         rs.MoveNext
@@ -179,8 +192,8 @@ End Sub
 ' -----------------------------------------------------------------------------
 ' UploadFTP
 '   Carica un file (pagine html dei risultati, indici, classifiche) sul server
-'   FTP del settore. Chiamata da trasferisciRisultatiWeb e dalle funzioni di
-'   pubblicazione web in Nuoto.bas.
+'   FTP del settore. Chiamata dalle funzioni di pubblicazione web in Nuoto.bas
+'   (CreaIndiceGare, risultatiWeb, ...).
 '
 '   Le credenziali NON sono scritte qui: vengono lette dalla tabella locale
 '   ConfigFtp tramite modCredenzialiFtp.LeggiCredenzialiFtp.
@@ -193,12 +206,7 @@ End Sub
 '     flagMsgSuccess  0 = messaggio "Caricamento completato", 1 = silenzioso
 ' -----------------------------------------------------------------------------
 Public Sub UploadFTP(Percorso As String, NomeFile As String, Optional flagMsgSuccess As Integer = 0)
-    ' REGOLABILE: province che pubblicano sul sito del comitato toscano.
-    Const PROVINCE_TOSCANE As String = "PI,AR,FI,LI,LU,MS,PT,PO,GR,SI"
-    ' REGOLABILE: provincia usata per scegliere il profilo (oggi fissa, come prima).
-    Const PROVINCIA_DEFAULT As String = "FI"
-
-    Dim profilo As String
+    Dim profilo As String, motivo As String
     Dim server As String, utente As String, password As String, cartellaRemota As String
     Dim fileAccesso As String
     Dim localfile As String
@@ -209,11 +217,13 @@ Public Sub UploadFTP(Percorso As String, NomeFile As String, Optional flagMsgSuc
 
     On Error GoTo errore
 
-    ' Scelta del profilo: stessa logica della versione precedente.
-    If Forms!inizio!Comitato = "Fin" And InStr(PROVINCE_TOSCANE, PROVINCIA_DEFAULT) > 0 Then
-        profilo = "TOSCANA"
-    Else
-        profilo = "UISPONLINE"
+    ' Scelta del profilo: la decide il programma (ProfiloFtpApplicativo, nel
+    ' modulo di costanti di DBMaster o di DBMeeting). Se torna vuota non si
+    ' carica nulla e "motivo" spiega perche'.
+    profilo = ProfiloFtpApplicativo(motivo)
+    If Len(profilo) = 0 Then
+        MsgBox motivo & vbCrLf & "Il file non e' stato caricato.", vbExclamation, "Pubblicazione risultati"
+        Exit Sub
     End If
 
     If Not LeggiCredenzialiFtp(profilo, server, utente, password, cartellaRemota) Then
@@ -246,7 +256,7 @@ Public Sub UploadFTP(Percorso As String, NomeFile As String, Optional flagMsgSuc
         MsgBox "Errore FTP (codice " & esito & ") durante il caricamento di " & NomeFile, vbExclamation
     End If
 
-uscita:
+FineUpload:
     On Error Resume Next
     If canale <> 0 Then Close #canale
     If Len(fileAccesso) > 0 Then If Dir(fileAccesso) <> "" Then Kill fileAccesso
@@ -255,15 +265,16 @@ uscita:
 
 errore:
     MsgBox "Pubblicazione FTP interrotta: " & Err.Description, vbExclamation
-    Resume uscita
+    Resume FineUpload
 End Sub
 
 ' ----------------------------- funzioni interne ------------------------------
 
 Private Function EsisteTabellaConfig() As Boolean
-    Dim td As Object
-    For Each td In CurrentDb.TableDefs
-        If StrComp(td.Name, TABELLA, vbTextCompare) = 0 Then
+    Dim db As Object, td As Object
+    Set db = CurrentDb          ' database in variabile: evita l'errore DAO 3420
+    For Each td In db.TableDefs
+        If StrComp(td.Name, CF_TABELLA, vbTextCompare) = 0 Then
             EsisteTabellaConfig = (Len(td.Connect) = 0)   ' deve essere locale, non collegata
             Exit Function
         End If
@@ -272,10 +283,10 @@ End Function
 
 Private Sub CreaTabellaConfig()
     If EsisteTabellaConfig() Then Exit Sub
-    CurrentDb.Execute "CREATE TABLE [" & TABELLA & "] (" & _
+    CurrentDb.Execute "CREATE TABLE [" & CF_TABELLA & "] (" & _
         "[Profilo] TEXT(20) CONSTRAINT PK_ConfigFtp PRIMARY KEY, " & _
         "[Server] TEXT(120), [Utente] TEXT(120), " & _
-        "[PasswordCifrata] MEMO, [CartellaRemota] TEXT(255))", DbFailOnError
+        "[PasswordCifrata] MEMO, [CartellaRemota] TEXT(255))", CF_dbFailOnError
 End Sub
 
 Private Function cifra(ByVal testo As String) As String

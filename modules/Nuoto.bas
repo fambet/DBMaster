@@ -2086,6 +2086,7 @@ Exit_StartList:
     Exit Function
 Error_StartList:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.StartListTxt", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_StartList
 End Function
@@ -2563,6 +2564,7 @@ Exit_RisultatiTxt:
     Exit Function
 Err_Risultatitxt:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.RisultatiTxt", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_RisultatiTxt
 End Function
@@ -2631,6 +2633,7 @@ Exit_RisultatiTxt:
     Exit Function
 Error_Risultatitxt:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.ClassificaStagionaleSocietàTxt", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_RisultatiTxt
 End Function
@@ -2712,6 +2715,7 @@ Exit_ClassificaIndividualeTxt:
     Exit Sub
 Error_ClassificaIndividualetxt:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.ClassificaIndividualetxt", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_ClassificaIndividualeTxt
 End Sub
@@ -3144,6 +3148,7 @@ Err_AbilitaShift:
         Resume Next
     Else
         Beep
+        RegistraEvento "Nuoto.AbilitaShift", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
         MsgBox Err.Description & " - Funzione disabilitazione tasto SHIFT non terminata correttamente", vbCritical, "Funzione non terminata"
         Resume Exit_AbilitaShift
     End If
@@ -3165,6 +3170,7 @@ Err_DisabilitaShift:
         Resume Next
     Else
         Beep
+        RegistraEvento "Nuoto.DisabilitaShift", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
         MsgBox Err.Description & " - Funzione disabilitazione tasto SHIFT non terminata correttamente", vbCritical, "Funzione non terminata"
         Resume Exit_DisabilitaShift
     End If
@@ -5004,6 +5010,7 @@ Exit_Cerca_Click:
     Exit Function
 Err_Cerca_Click:
     DoCmd.SetWarnings True
+    RegistraEvento "Nuoto.EsportaMeeting", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Call SCollegaTabelleEsportaMeeting(NomeFile)
     Resume Exit_Cerca_Click
@@ -5281,6 +5288,7 @@ Public Function PrevisioneTempi() As Boolean
     Exit Function
 
 Fallita:
+    RegistraEvento "Nuoto.PrevisioneTempi", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description, vbExclamation, "Previsione Tempi Gara"
 End Function
 Function StampaRecordManifestazione()
@@ -7946,6 +7954,7 @@ Exit_RisultatiTxt:
     Exit Function
 Err_Risultatitxt:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.RisultatiwebTxt", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_RisultatiTxt
 End Function
@@ -9762,6 +9771,7 @@ Exit_ClassificaSintesi_speed:
     Exit Function
 Error_ClassificaSintesi_speed:
     DoCmd.Echo True
+    RegistraEvento "Nuoto.ClassificaIndividuale", "Errore " & Err.Number & ": " & Err.Description   ' rev. 18/12/2026
     MsgBox Err.Description
     Resume Exit_ClassificaSintesi_speed
 End Function

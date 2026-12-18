@@ -17,7 +17,8 @@ Option Explicit
 '
 ' REGISTRO
 '   File di testo mensile nella cartella Log accanto al database:
-'   <cartella di Master.mdb>\Log\Registro_AAAAMM.txt
+'   <cartella del database>\Log\Registro_AAAAMM.txt
+'   (C:\Master\Log per DBMaster e DBCrono, C:\DBMeeting\Log per DBMeeting)
 '   Una riga per evento: data/ora | procedura | messaggio.
 '
 ' MODALITA' DI EseguiQuery
@@ -28,11 +29,18 @@ Option Explicit
 '     fallisce la query si ferma, nessuna riga viene scritta e si genera un
 '     errore. Da attivare query per query dopo aver letto il registro.
 '
-' Solo late binding: nessun riferimento a librerie.
+' Solo late binding: nessun riferimento a librerie. La costante DAO usata e'
+' privata qui dentro, cosi' il modulo non dipende da altri moduli.
+'
+' MODULO COMUNE: file identico in DBMaster, DBMeeting e DBCrono. Una
+' correzione fatta in un programma va copiata uguale negli altri due.
 '
 ' REGISTRO MODIFICHE
 '   16/12/2026  Prima versione (fase 2 della revisione).
 '   17/12/2026  Costante REGISTRA_QUERY; primo uso in risultati e importazione iscrizioni.
+'   17/12/2026  Portato in DBMeeting; costante ERR_dbFailOnError privata.
+'   18/12/2026  Reso identico nei tre programmi (anche DBMaster usa la
+'               costante privata); usato anche in DBCrono.
 ' =============================================================================
 
 ' REGOLABILE: True mostra il messaggio all'utente, False scrive solo nel registro.
@@ -49,6 +57,8 @@ Private Const QRY_ELIMINAZIONE As Long = 32
 Private Const QRY_AGGIORNAMENTO As Long = 48
 Private Const QRY_ACCODAMENTO As Long = 64
 Private Const QRY_CREAZIONE_TABELLA As Long = 80
+' dbFailOnError (valore DAO), privata per non dipendere da altri moduli.
+Private Const ERR_dbFailOnError As Long = 128
 
 ' -----------------------------------------------------------------------------
 ' GestisciErrore
@@ -131,7 +141,7 @@ Public Function EseguiQuery(ByVal nomeQuery As String, Optional ByVal rigorosa A
                 Exit Function
             End If
             If rigorosa Then
-                qdf.Execute DbFailOnError
+                qdf.Execute ERR_dbFailOnError
             Else
                 qdf.Execute
             End If
