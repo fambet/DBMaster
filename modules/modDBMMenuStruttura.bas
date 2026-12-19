@@ -56,7 +56,7 @@ Option Explicit
 '               Da riportare identico in DBMeeting dopo la Coppa Brema.
 ' =============================================================================
 
-Private Const tabella As String = "TabMenuLegacyConfig"
+Private Const TABELLA As String = "TabMenuLegacyConfig"
 ' REGOLABILE: True scrive nel log anche una riga per ogni voce elaborata
 ' (utile solo per diagnosi, rende il log molto lungo).
 Private Const TracciaDettagliata As Boolean = False
@@ -130,7 +130,7 @@ End Sub
 ' Prima posizione libera in fondo ai fratelli (stessa barra e stesso padre).
 Private Function OrdineSuccessivo(ByVal db As Object, ByVal barra As String, ByVal padre As Long) As Long
     Dim cursore As Object
-    Set cursore = db.OpenRecordset("SELECT Max(OrdineVisualizzazione) AS Ultimo FROM " & tabella & _
+    Set cursore = db.OpenRecordset("SELECT Max(OrdineVisualizzazione) AS Ultimo FROM " & TABELLA & _
         " WHERE " & FratelliSQL(barra, padre, True), 4)
     OrdineSuccessivo = CLng(Nz(cursore!ultimo, 0)) + 1
     cursore.Close
@@ -174,11 +174,11 @@ Private Sub RipristinaElenchi(ByVal origini As Collection)
 End Sub
 
 ' Scripting.Dictionary che non distingue maiuscole/minuscole.
-Private Function dizionario() As Object
+Private Function Dizionario() As Object
     Dim risultato As Object
     Set risultato = CreateObject("Scripting.Dictionary")
     risultato.CompareMode = vbTextCompare
-    Set dizionario = risultato
+    Set Dizionario = risultato
 End Function
 
 Private Sub RegistraOggetto(ByVal mappa As Object, ByVal chiave As String, ByVal valore As Object)
@@ -211,7 +211,7 @@ End Sub
 ' Apre la riga della voce idVoce (4 = sola lettura, 2 = modificabile).
 Private Function riga(ByVal db As Object, ByVal idVoce As Long, Optional ByVal Tipo As Long = 4) As Object
     Dim risultato As Object
-    Set risultato = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE ID=" & idVoce, Tipo)
+    Set risultato = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE ID=" & idVoce, Tipo)
     If risultato.EOF Then
         risultato.Close
         Err.Raise 5, , "Voce non trovata: " & idVoce
@@ -241,7 +241,7 @@ End Function
 ' altrimenti "DBM_Voce_<ID>" (assegnato al primo Applica).
 Private Function TagEffettivo(ByVal rs As Object) As String
     TagEffettivo = CStr(Nz(rs!TagNuovo, ""))
-    If Len(TagEffettivo) = 0 Then TagEffettivo = CStr(Nz(rs!TagVoce, ""))
+    If Len(TagEffettivo) = 0 Then TagEffettivo = CStr(Nz(rs!tagVoce, ""))
     If Len(TagEffettivo) = 0 Then TagEffettivo = CStr(Nz(rs!TagOriginale, ""))
     If Len(TagEffettivo) = 0 Then TagEffettivo = "DBM_Voce_" & rs!Id
 End Function
@@ -277,20 +277,20 @@ Public Function DBMMenuPercorsoVoce(ByVal idVoce As Long) As String
     Dim Titolo As String, risultato As String
     On Error GoTo errore
     Set db = CurrentDb
-    Set visitati = dizionario()
+    Set visitati = Dizionario()
     corrente = idVoce
     Do While corrente > 0
         If visitati.Exists(CStr(corrente)) Then Err.Raise 5, , "Ciclo nella gerarchia."
         visitati.Add CStr(corrente), True
         If visitati.Count > 32 Then Err.Raise 5, , "Gerarchia troppo profonda."
         Set rs = riga(db, corrente)
-        Titolo = Replace(CStr(Nz(rs!CaptionNuova, rs!Caption)), "&", "")
+        Titolo = Replace(CStr(Nz(rs!captionNuova, rs!Caption)), "&", "")
         If Len(risultato) = 0 Then
             risultato = Titolo
         Else
             risultato = Titolo & " > " & risultato
         End If
-        corrente = CLng(Nz(rs!IDPadre, 0))
+        corrente = CLng(Nz(rs!IdPadre, 0))
         rs.Close
     Loop
     DBMMenuPercorsoVoce = risultato
@@ -307,7 +307,7 @@ Public Function DBMMenuChiaveVoce(ByVal idVoce As Long) As String
     Dim segmento As String, risultato As String
     On Error GoTo errore
     Set db = CurrentDb
-    Set visitati = dizionario()
+    Set visitati = Dizionario()
     corrente = idVoce
     Do While corrente > 0
         If visitati.Exists(CStr(corrente)) Then Err.Raise 5, , "Ciclo nella gerarchia."
@@ -320,7 +320,7 @@ Public Function DBMMenuChiaveVoce(ByVal idVoce As Long) As String
         Else
             risultato = segmento & "." & risultato
         End If
-        corrente = CLng(Nz(rs!IDPadre, 0))
+        corrente = CLng(Nz(rs!IdPadre, 0))
         rs.Close
     Loop
     DBMMenuChiaveVoce = risultato
@@ -360,15 +360,15 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
         If CLng(rsPadre!TipoControlloCodice) <> 10 Then Err.Raise 5, , "Il padre deve essere un menu."
         If DBMMenuVoceProtetta(rsPadre) Then Err.Raise 5, , "Non si possono aggiungere o spostare voci in un menu riservato."
         If stato(rsPadre) <> "ATTIVA" And stato(rsPadre) <> "NUOVA" Then Err.Raise 5, , "Il menu padre non e disponibile."
-        If StrComp(CStr(rsPadre!NomeBarra), barra, vbTextCompare) <> 0 Then Err.Raise 5, , "Il padre appartiene a un'altra barra."
+        If StrComp(CStr(rsPadre!nomeBarra), barra, vbTextCompare) <> 0 Then Err.Raise 5, , "Il padre appartiene a un'altra barra."
         rsPadre.Close
     End If
     ws.BeginTrans
     transazione = True
     If nuova Then
-        Set rs = db.OpenRecordset(tabella, 2)
+        Set rs = db.OpenRecordset(TABELLA, 2)
         rs.AddNew
-        rs!NomeBarra = barra
+        rs!nomeBarra = barra
         rs!TipoControlloCodice = Tipo
         rs!Caption = Titolo
         rs!StatoVoce = "NUOVA"
@@ -382,16 +382,16 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
         If CLng(rs!TipoControlloCodice) <> Tipo Then Err.Raise 5, , "Il tipo di una voce esistente non puo essere cambiato."
         rs.Edit
     End If
-    If nuova Or CLng(Nz(rs!IDPadre, 0)) <> padre Then
+    If nuova Or CLng(Nz(rs!IdPadre, 0)) <> padre Then
         rs!OrdineVisualizzazione = OrdineSuccessivo(db, barra, padre)
     End If
     If padre = 0 Then
-        rs!IDPadre = Null
+        rs!IdPadre = Null
     Else
-        rs!IDPadre = padre
+        rs!IdPadre = padre
     End If
-    rs!CaptionNuova = Titolo
-    rs!OnAction = azione
+    rs!captionNuova = Titolo
+    rs!onAction = azione
     rs!TooltipText = suggerimento
     rs!BeginGroup = CBool(Nz(frm!chkGruppo, False))
     rs!RichiedeManifestazione = CBool(Nz(frm!chkLocalita, False))
@@ -407,7 +407,7 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
         idVoce = CLng(rs!Id)
         rs.Edit
         rs!TagNuovo = "DBM_Voce_" & idVoce
-        rs!TagVoce = rs!TagNuovo
+        rs!tagVoce = rs!TagNuovo
         rs.Update
     End If
     rs.Close
@@ -477,9 +477,9 @@ Public Function DBMMenuSpostaVoce( _
         Err.Raise 5, , "Voce non spostabile."
     End If
 
-    padre = CLng(Nz(rs!IDPadre, 0))
+    padre = CLng(Nz(rs!IdPadre, 0))
     Ordine = CLng(rs!OrdineVisualizzazione)
-    barra = CStr(rs!NomeBarra)
+    barra = CStr(rs!nomeBarra)
 
     rs.Close
     Set rs = Nothing
@@ -552,7 +552,7 @@ Private Sub RaccogliRamo(ByVal db As Object, ByVal idVoce As Long, ByVal raccolt
     If DBMMenuVoceProtetta(rs) Then Err.Raise 5, , "Il ramo contiene una voce riservata alla protezione o alla gestione menu."
     raccolti.Add chiave, stato(rs)
     rs.Close
-    Set figli = db.OpenRecordset("SELECT ID FROM " & tabella & " WHERE IDPadre=" & idVoce & " AND StatoVoce<>'ELIMINATA'", 4)
+    Set figli = db.OpenRecordset("SELECT ID FROM " & TABELLA & " WHERE IDPadre=" & idVoce & " AND StatoVoce<>'ELIMINATA'", 4)
     Do Until figli.EOF
         RaccogliRamo db, CLng(figli!Id), raccolti
         figli.MoveNext
@@ -573,7 +573,7 @@ Public Sub DBMMenuSegnaRimozione(ByVal idVoce As Long)
     RichiediGestione
     SospendiElenchi origini
     ApriArchivioMenu ws, db
-    Set ramo = dizionario()
+    Set ramo = Dizionario()
     RaccogliRamo db, idVoce, ramo
     For Each chiave In ramo.Keys
         Set rs = riga(db, CLng(chiave))
@@ -589,7 +589,7 @@ Public Sub DBMMenuSegnaRimozione(ByVal idVoce As Long)
     ws.BeginTrans
     transazione = True
     For Each chiave In ramo.Keys
-        db.Execute "UPDATE " & tabella & " SET StatoVoce='DA_ELIMINARE' WHERE ID=" & CLng(chiave), 128
+        db.Execute "UPDATE " & TABELLA & " SET StatoVoce='DA_ELIMINARE' WHERE ID=" & CLng(chiave), 128
     Next chiave
     ws.CommitTrans
     transazione = False
@@ -619,14 +619,14 @@ Public Sub DBMMenuAnnullaRimozione(ByVal idVoce As Long)
     ApriArchivioMenu ws, db
     Set rs = riga(db, idVoce)
     If stato(rs) <> "DA_ELIMINARE" Then Err.Raise 5, , "La voce non ha una rimozione pendente."
-    padre = CLng(Nz(rs!IDPadre, 0))
+    padre = CLng(Nz(rs!IdPadre, 0))
     rs.Close
     If padre > 0 Then
         Set rs = riga(db, padre)
         If stato(rs) = "DA_ELIMINARE" Then Err.Raise 5, , "Annullare prima la rimozione del menu padre."
         rs.Close
     End If
-    Set ramo = dizionario()
+    Set ramo = Dizionario()
     RaccogliRamo db, idVoce, ramo
     ws.BeginTrans
     transazione = True
@@ -665,29 +665,29 @@ Private Sub ValidaGerarchia(ByVal db As Object)
     Dim visitati As Object, padre As Long, corrente As String
     Dim k As String, tag As String, t As String
     FaseVerifica "Gerarchia: inizializzazione"
-    Set presenti = dizionario()
-    Set ordini = dizionario()
-    Set tags = dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
+    Set presenti = Dizionario()
+    Set ordini = Dizionario()
+    Set tags = Dizionario()
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Gerarchia: lettura voce", CLng(rs!Id)
         t = stato(rs)
         If t <> "ATTIVA" And t <> "NUOVA" And t <> "DA_ELIMINARE" Then Err.Raise 5, , "Stato non valido, ID " & rs!Id
-        padre = CLng(Nz(rs!IDPadre, 0))
-        presenti.Add CStr(rs!Id), Array(padre, CStr(rs!NomeBarra), CLng(rs!TipoControlloCodice), t)
+        padre = CLng(Nz(rs!IdPadre, 0))
+        presenti.Add CStr(rs!Id), Array(padre, CStr(rs!nomeBarra), CLng(rs!TipoControlloCodice), t)
         If CLng(Nz(rs!OrdineVisualizzazione, 0)) < 1 Then Err.Raise 5, , "Ordine non valido, ID " & rs!Id
         If t <> "DA_ELIMINARE" Then
-            k = CStr(rs!NomeBarra) & "|" & padre & "|" & CLng(rs!OrdineVisualizzazione)
+            k = CStr(rs!nomeBarra) & "|" & padre & "|" & CLng(rs!OrdineVisualizzazione)
             If ordini.Exists(k) Then Err.Raise 5, , "Ordine duplicato tra fratelli, ID " & rs!Id
             ordini.Add k, True
         End If
         tag = TagEffettivo(rs)
-        k = CStr(rs!NomeBarra) & "|" & tag
+        k = CStr(rs!nomeBarra) & "|" & tag
         If tags.Exists(k) Then Err.Raise 5, , "Identificativo duplicato, ID " & rs!Id
         tags.Add k, True
         If t = "NUOVA" Then
             If CLng(rs!TipoControlloCodice) <> 1 And CLng(rs!TipoControlloCodice) <> 10 Then Err.Raise 5, , "Nuovo controllo non supportato."
-            If CLng(rs!TipoControlloCodice) = 1 And Len(Trim$(CStr(Nz(rs!OnAction, "")))) = 0 Then Err.Raise 5, , "Azione mancante, ID " & rs!Id
+            If CLng(rs!TipoControlloCodice) = 1 And Len(Trim$(CStr(Nz(rs!onAction, "")))) = 0 Then Err.Raise 5, , "Azione mancante, ID " & rs!Id
         End If
         If DBMMenuVoceProtetta(rs) And t <> "ATTIVA" Then Err.Raise 5, , "Una voce riservata non puo essere eliminata."
         rs.MoveNext
@@ -706,7 +706,7 @@ Private Sub ValidaGerarchia(ByVal db As Object)
             If CStr(datiPadre(3)) = "DA_ELIMINARE" And CStr(valore(3)) <> "DA_ELIMINARE" Then Err.Raise 5, , "Un menu in rimozione contiene voci attive, ID " & chiave
         End If
         FaseVerifica "Gerarchia: controllo antenati", CLng(chiave)
-        Set visitati = dizionario()
+        Set visitati = Dizionario()
         corrente = CStr(chiave)
         Do While corrente <> "0"
             If visitati.Exists(corrente) Then Err.Raise 5, , "Ciclo nella gerarchia, ID " & chiave
@@ -734,7 +734,7 @@ Private Function RimozioneGiaAssente(ByVal rs As Object, ByVal barra As Object) 
     Dim tagStabile As String
     If stato(rs) <> "DA_ELIMINARE" Then Exit Function
     tagStabile = CStr(Nz(rs!TagNuovo, ""))
-    If Len(tagStabile) = 0 Then tagStabile = CStr(Nz(rs!TagVoce, ""))
+    If Len(tagStabile) = 0 Then tagStabile = CStr(Nz(rs!tagVoce, ""))
     If Len(tagStabile) = 0 Then tagStabile = CStr(Nz(rs!TagOriginale, ""))
     If Len(tagStabile) = 0 Then Exit Function
     RimozioneGiaAssente = (ContaTagVoce(barra.Controls, tagStabile) = 0)
@@ -748,12 +748,12 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
     Dim idAltro As Variant, Nome As String, k As Variant, identificativi As Object
     Dim chiaveTag As String, valoreTag As String
     FaseVerifica "Inventario: inizializzazione"
-    Set conta = dizionario()
-    Set identificativi = dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set conta = Dizionario()
+    Set identificativi = Dizionario()
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Inventario: risoluzione controllo", CLng(rs!Id)
-        Nome = CStr(rs!NomeBarra)
+        Nome = CStr(rs!nomeBarra)
         If Not barre.Exists(Nome) Then
             Set barra = Application.CommandBars(Nome)
             RegistraOggetto barre, Nome, barra
@@ -784,12 +784,12 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
         rs.MoveNext
     Loop
     rs.Close
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='NUOVA'", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='NUOVA'", 4)
     Do Until rs.EOF
-        chiaveTag = CStr(rs!NomeBarra) & "|" & TagEffettivo(rs)
+        chiaveTag = CStr(rs!nomeBarra) & "|" & TagEffettivo(rs)
         If identificativi.Exists(chiaveTag) Then Err.Raise 5, , "Il nuovo identificativo e gia in uso, ID " & rs!Id
         identificativi.Add chiaveTag, True
-        Nome = CStr(rs!NomeBarra)
+        Nome = CStr(rs!nomeBarra)
         If Not barre.Exists(Nome) Then
             Set barra = Application.CommandBars(Nome)
             RegistraOggetto barre, Nome, barra
@@ -820,7 +820,7 @@ Private Sub ConfrontaCopie(ByVal originali As Object, ByVal copie As Object)
         End If
         If CBool(a.Visible) <> CBool(b.Visible) Or CBool(a.Enabled) <> CBool(b.Enabled) Then Err.Raise 5, , "Stato della copia differente."
         If a.Type = 1 Then
-            If CStr(a.OnAction) <> CStr(b.OnAction) Then Err.Raise 5, , "Azione della copia differente."
+            If CStr(a.onAction) <> CStr(b.onAction) Then Err.Raise 5, , "Azione della copia differente."
         ElseIf a.Type = 10 Then
             ConfrontaCopie a.Controls, b.Controls
         End If
@@ -895,7 +895,7 @@ Private Function ProfonditaVoce(ByVal db As Object, ByVal idVoce As Long) As Lon
     corrente = idVoce
     Do While corrente > 0
         Set rs = riga(db, corrente)
-        corrente = CLng(Nz(rs!IDPadre, 0))
+        corrente = CLng(Nz(rs!IdPadre, 0))
         rs.Close
         n = n + 1
         If n > 32 Then Err.Raise 5, , "Gerarchia non valida."
@@ -915,14 +915,14 @@ End Function
 ' Contenitore in cui va la voce: la barra o il sottomenu del padre.
 Private Function BarraDestinazione(ByVal db As Object, ByVal rs As Object, ByVal tagsOperativi As Object) As Object
     Dim padre As Long, ctl As Object, rsPadre As Object, tagPadre As String
-    padre = CLng(Nz(rs!IDPadre, 0))
+    padre = CLng(Nz(rs!IdPadre, 0))
     If padre = 0 Then
-        Set BarraDestinazione = Application.CommandBars(CStr(rs!NomeBarra))
+        Set BarraDestinazione = Application.CommandBars(CStr(rs!nomeBarra))
     Else
         Set rsPadre = riga(db, padre)
         tagPadre = TagOperativo(rsPadre, tagsOperativi)
         rsPadre.Close
-        Set ctl = Application.CommandBars(CStr(rs!NomeBarra)).FindControl(10, , tagPadre, , True)
+        Set ctl = Application.CommandBars(CStr(rs!nomeBarra)).FindControl(10, , tagPadre, , True)
         If ctl Is Nothing Then Err.Raise 5, , "Menu padre non trovato nella barra, ID " & padre
         Set BarraDestinazione = ctl.CommandBar
     End If
@@ -931,10 +931,10 @@ End Function
 ' Applica al controllo didascalia, suggerimento, separatore e azione.
 Private Sub ApplicaProprieta(ByVal rs As Object, ByVal ctl As Object)
     If CLng(ctl.Type) <> 1 And CLng(ctl.Type) <> 10 Then Err.Raise 5, , "Proprieta non modificabili sul controllo ID " & rs!Id
-    If Len(CStr(Nz(rs!CaptionNuova, ""))) > 0 Then ctl.Caption = CStr(rs!CaptionNuova)
+    If Len(CStr(Nz(rs!captionNuova, ""))) > 0 Then ctl.Caption = CStr(rs!captionNuova)
     ctl.TooltipText = CStr(Nz(rs!TooltipText, ""))
     ctl.BeginGroup = CBool(Nz(rs!BeginGroup, False))
-    If CLng(ctl.Type) = 1 Then ctl.OnAction = CStr(Nz(rs!OnAction, ""))
+    If CLng(ctl.Type) = 1 Then ctl.onAction = CStr(Nz(rs!onAction, ""))
 End Sub
 
 ' Dopo l'applicazione legge la posizione reale di ogni controllo
@@ -947,8 +947,8 @@ Private Sub RaccogliPercorsi(ByVal controlli As Object, ByVal barra As String, _
         If Not tags.Exists(chiave) Then Err.Raise 5, , "Controllo non censito dopo l'applicazione."
         idVoce = CStr(tags.Item(chiave))
         If percorsi.Exists(idVoce) Then Err.Raise 5, , "Percorso duplicato, ID " & idVoce
-        Percorso = IIf(Len(prefisso) = 0, "", prefisso & ".") & ctl.Index
-        percorsi.Add idVoce, Array(Percorso, percorsoPopup, CLng(ctl.Index))
+        Percorso = IIf(Len(prefisso) = 0, "", prefisso & ".") & ctl.index
+        percorsi.Add idVoce, Array(Percorso, percorsoPopup, CLng(ctl.index))
         If ctl.Type = 10 Then
             nuovoPopup = IIf(Len(percorsoPopup) = 0, "", percorsoPopup & "|") & CStr(ctl.Caption)
             RaccogliPercorsi ctl.Controls, barra, Percorso, nuovoPopup, tags, percorsi
@@ -981,19 +981,19 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     mLogOperazione = ""
     FaseVerifica "Inizializzazione verifica"
     ApriArchivioMenu ws, db
-    Set oggetti = dizionario()
-    Set barre = dizionario()
-    Set copie = dizionario()
-    Set tags = dizionario()
-    Set livelli = dizionario()
-    Set assenti = dizionario()
-    Set tagsOperativi = dizionario()
+    Set oggetti = Dizionario()
+    Set barre = Dizionario()
+    Set copie = Dizionario()
+    Set tags = Dizionario()
+    Set livelli = Dizionario()
+    Set assenti = Dizionario()
+    Set tagsOperativi = Dizionario()
     Set fs = CreateObject("Scripting.FileSystemObject")
     percorsoLog = fs.BuildPath(CurrentProject.path, "DBMMenu_Piano_" & Format$(Now, "yyyymmdd_hhnnss") & ".txt")
     Set log = fs.CreateTextFile(percorsoLog, True, True)
     ValidaGerarchia db
     RisolviInventario db, oggetti, barre, assenti
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Piano: lettura voce", CLng(rs!Id)
         livelli.Add CStr(rs!Id), ProfonditaVoce(db, CLng(rs!Id))
@@ -1001,12 +1001,12 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
         If assenti.Exists(CStr(rs!Id)) Then operazione = "DA_ELIMINARE - controllo gia assente"
         If operazione = "ATTIVA" Then operazione = IIf(UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA", "AGGIORNA", "ORDINE/STATO")
         log.WriteLine rs!Id & " | " & operazione & " | " & DBMMenuPercorsoVoce(CLng(rs!Id)) & _
-            " | Padre=" & Nz(rs!IDPadre, 0) & " | Ordine=" & rs!OrdineVisualizzazione
+            " | Padre=" & Nz(rs!IdPadre, 0) & " | Ordine=" & rs!OrdineVisualizzazione
         If DBMMenuVoceProtetta(rs) And UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then Err.Raise 5, , "Modifica di una voce riservata."
         If stato(rs) = "NUOVA" Or UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then
             If CLng(rs!TipoControlloCodice) <> 1 And CLng(rs!TipoControlloCodice) <> 10 Then Err.Raise 5, , "Tipo non modificabile, ID " & rs!Id
-            If Len(CStr(Nz(rs!CaptionNuova, rs!Caption))) = 0 Then Err.Raise 5, , "Descrizione mancante."
-            If Len(CStr(Nz(rs!CaptionNuova, ""))) > 255 Or Len(CStr(Nz(rs!TooltipText, ""))) > 255 Then Err.Raise 5, , "Testo oltre 255 caratteri."
+            If Len(CStr(Nz(rs!captionNuova, rs!Caption))) = 0 Then Err.Raise 5, , "Descrizione mancante."
+            If Len(CStr(Nz(rs!captionNuova, ""))) > 255 Or Len(CStr(Nz(rs!TooltipText, ""))) > 255 Then Err.Raise 5, , "Testo oltre 255 caratteri."
         End If
         rs.MoveNext
     Loop
@@ -1038,7 +1038,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
 
     ' Tutte le modifiche Office precedono la transazione DAO di scrittura.
     FaseVerifica "Applicazione: identificativi dei controlli"
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         If oggetti.Exists(CStr(rs!Id)) Then
             FaseVerifica "Applicazione: identificativo controllo", CLng(rs!Id)
@@ -1058,7 +1058,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Set rs = Nothing
     FaseVerifica "Applicazione: nuovi controlli"
     For Livello = 1 To 32
-        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='NUOVA' ORDER BY ID", 4)
+        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='NUOVA' ORDER BY ID", 4)
         Do Until rs.EOF
             If CLng(livelli(CStr(rs!Id))) = Livello Then
                 FaseVerifica "Applicazione: nuovo controllo", CLng(rs!Id)
@@ -1066,7 +1066,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
                 Set ctl = destinazione.Controls.Add(CLng(rs!TipoControlloCodice), , , , False)
                 tag = TagEffettivo(rs)
                 ctl.tag = tag
-                ctl.Caption = CStr(Nz(rs!CaptionNuova, rs!Caption))
+                ctl.Caption = CStr(Nz(rs!captionNuova, rs!Caption))
                 ApplicaProprieta rs, ctl
                 tagsOperativi.Add CStr(rs!Id), tag
                 oggetti.Add CStr(rs!Id), True
@@ -1080,20 +1080,20 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Next Livello
     FaseVerifica "Applicazione: riordino e proprieta"
     For Livello = 1 To 32
-        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce IN ('ATTIVA','NUOVA') " & _
+        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce IN ('ATTIVA','NUOVA') " & _
             "ORDER BY NomeBarra,IDPadre,OrdineVisualizzazione,ID", 4)
-        Set tags = dizionario()
+        Set tags = Dizionario()
         Do Until rs.EOF
             If CLng(livelli(CStr(rs!Id))) = Livello Then
                 FaseVerifica "Applicazione: posizione e proprieta", CLng(rs!Id)
-                chiave = CStr(rs!NomeBarra) & "|" & CLng(Nz(rs!IDPadre, 0))
+                chiave = CStr(rs!nomeBarra) & "|" & CLng(Nz(rs!IdPadre, 0))
                 If Not tags.Exists(chiave) Then tags.Add chiave, 0&
                 tags(chiave) = CLng(tags(chiave)) + 1
                 tag = TagOperativo(rs, tagsOperativi)
                 Set destinazione = BarraDestinazione(db, rs, tagsOperativi)
-                Set ctl = Application.CommandBars(CStr(rs!NomeBarra)).FindControl(, , tag, , True)
+                Set ctl = Application.CommandBars(CStr(rs!nomeBarra)).FindControl(, , tag, , True)
                 If ctl Is Nothing Then Err.Raise 5, , "Controllo perso durante il riordino."
-                If Not (ctl.Parent Is destinazione) Or CLng(ctl.Index) <> CLng(tags(chiave)) Then
+                If Not (ctl.Parent Is destinazione) Or CLng(ctl.index) <> CLng(tags(chiave)) Then
                     If CLng(tags(chiave)) > destinazione.Controls.Count Then
                         ctl.Move destinazione
                     Else
@@ -1102,7 +1102,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
                 End If
                 Set ctl = Nothing
                 Set destinazione = Nothing
-                Set ctl = Application.CommandBars(CStr(rs!NomeBarra)).FindControl(, , tag, , True)
+                Set ctl = Application.CommandBars(CStr(rs!nomeBarra)).FindControl(, , tag, , True)
                 If ctl Is Nothing Then Err.Raise 5, , "Controllo non trovato dopo lo spostamento."
                 If CBool(Nz(rs!DaGestire, False)) And UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then ApplicaProprieta rs, ctl
                 Set ctl = Nothing
@@ -1114,14 +1114,14 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Next Livello
     FaseVerifica "Applicazione: eliminazioni"
     For Livello = 32 To 1 Step -1
-        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='DA_ELIMINARE' ORDER BY ID DESC", 4)
+        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='DA_ELIMINARE' ORDER BY ID DESC", 4)
         Do Until rs.EOF
             If CLng(livelli(CStr(rs!Id))) = Livello Then
                 idVoce = CStr(rs!Id)
                 FaseVerifica "Applicazione: eliminazione controllo", CLng(rs!Id)
                 If oggetti.Exists(idVoce) Then
                     tag = TagOperativo(rs, tagsOperativi)
-                    Set ctl = Application.CommandBars(CStr(rs!NomeBarra)).FindControl(, , tag, , True)
+                    Set ctl = Application.CommandBars(CStr(rs!nomeBarra)).FindControl(, , tag, , True)
                     If ctl Is Nothing Then Err.Raise 5, , "Controllo perso prima della rimozione."
                     ctl.Delete
                     Set ctl = Nothing
@@ -1136,12 +1136,12 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
 
     ' Legge i percorsi fisici prima di aprire l'unico cursore di scrittura.
     FaseVerifica "Configurazione: raccolta identificativi"
-    Set tags = dizionario()
-    Set percorsi = dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce IN ('ATTIVA','NUOVA')", 4)
+    Set tags = Dizionario()
+    Set percorsi = Dizionario()
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce IN ('ATTIVA','NUOVA')", 4)
     Do Until rs.EOF
         If Not tagsOperativi.Exists(CStr(rs!Id)) Then Err.Raise 5, , "Identificativo operativo assente, ID " & rs!Id
-        tags.Add CStr(rs!NomeBarra) & "|" & CStr(tagsOperativi.Item(CStr(rs!Id))), CLng(rs!Id)
+        tags.Add CStr(rs!nomeBarra) & "|" & CStr(tagsOperativi.Item(CStr(rs!Id))), CLng(rs!Id)
         rs.MoveNext
     Loop
     rs.Close
@@ -1158,7 +1158,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     FaseVerifica "Configurazione: rilascio letture"
     DBEngine.Idle
     FaseVerifica "Configurazione: apertura cursore unico"
-    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 2)
+    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 2)
     rs.LockEdits = False
     FaseVerifica "Configurazione: inizio transazione"
     ws.BeginTrans
@@ -1179,7 +1179,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
             rs!AzioneManutenzione = "NESSUNA"
         Else
             rs!TagNuovo = CStr(tagsOperativi.Item(idVoce))
-            rs!TagVoce = CStr(tagsOperativi.Item(idVoce))
+            rs!tagVoce = CStr(tagsOperativi.Item(idVoce))
             rs!PercorsoIndici = CStr(datiPercorso(0))
             rs!percorsoPopup = CStr(datiPercorso(1))
             rs!indice = CLng(datiPercorso(2))
@@ -1319,7 +1319,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
     ApriArchivioMenu ws, db
 
     ' Voce gia' presente con la stessa azione: niente doppioni.
-    Set rs = db.OpenRecordset("SELECT ID FROM " & tabella & " WHERE NomeBarra=" & TestoSql(barra) & _
+    Set rs = db.OpenRecordset("SELECT ID FROM " & TABELLA & " WHERE NomeBarra=" & TestoSql(barra) & _
         " AND OnAction=" & TestoSql(azioneVoce) & " AND StatoVoce<>'ELIMINATA'", 4)
     If Not rs.EOF Then
         DBMMenuAggiungiVoceDaCodice = CLng(rs!Id)
@@ -1332,7 +1332,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
     Set rs = Nothing
 
     ' Menu padre: per Tag, deve essere un menu attivo (o nuovo) della barra.
-    Set rsPadre = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE NomeBarra=" & TestoSql(barra) & _
+    Set rsPadre = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE NomeBarra=" & TestoSql(barra) & _
         " AND (TagNuovo=" & TestoSql(tagPadre) & " OR TagVoce=" & TestoSql(tagPadre) & _
         " OR TagOriginale=" & TestoSql(tagPadre) & ") AND StatoVoce IN ('ATTIVA','NUOVA')", 4)
     If rsPadre.EOF Then Err.Raise 5, , "Menu padre non trovato: " & tagPadre
@@ -1346,18 +1346,18 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
 
     ws.BeginTrans
     transazione = True
-    Set rs = db.OpenRecordset(tabella, 2)
+    Set rs = db.OpenRecordset(TABELLA, 2)
     rs.AddNew
-    rs!NomeBarra = barra
+    rs!nomeBarra = barra
     rs!TipoControlloCodice = 1
     rs!Caption = testoVoce
-    rs!CaptionNuova = testoVoce
+    rs!captionNuova = testoVoce
     rs!StatoVoce = "NUOVA"
     rs!VisibileRilevato = True
     rs!AbilitatoRilevato = True
-    rs!IDPadre = padre
+    rs!IdPadre = padre
     rs!OrdineVisualizzazione = OrdineSuccessivo(db, barra, padre)
-    rs!OnAction = azioneVoce
+    rs!onAction = azioneVoce
     rs!TooltipText = tooltipVoce
     rs!BeginGroup = gruppoVoce
     rs!RichiedeManifestazione = conManifestazione
@@ -1373,7 +1373,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
     idVoce = CLng(rs!Id)
     rs.Edit
     rs!TagNuovo = "DBM_Voce_" & idVoce
-    rs!TagVoce = rs!TagNuovo
+    rs!tagVoce = rs!TagNuovo
     rs.Update
     rs.Close
     Set rs = Nothing

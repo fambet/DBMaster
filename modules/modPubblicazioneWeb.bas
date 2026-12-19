@@ -1,0 +1,1349 @@
+﻿Attribute VB_Name = "modPubblicazioneWeb"
+Option Compare Database
+Option Explicit
+' =============================================================================
+' modPubblicazioneWeb  (DBMaster, creato il 19/12/2026 come copia adattata
+' del modulo omonimo di DBMeeting, collaudato per la Coppa Brema)
+'
+' NUOVA PUBBLICAZIONE DEI RISULTATI ONLINE (v2), in parallelo a quella classica
+' -----------------------------------------------------------------------------
+' La pubblicazione classica (pagine <codice>.htm, <codice>_tNN.htm e
+' <codice>_classificasocieta.htm fatte di testo a colonne) NON viene toccata:
+' continua a funzionare come prima.
+' Quando la v2 e' accesa per la manifestazione aperta, a ogni stampa dei
+' risultati questo modulo scrive ANCHE dei piccoli file di dati e li carica
+' via FTP in una cartella SOLO di DBMaster, con una sottocartella per ogni
+' manifestazione (nome scelto all'accensione, es. livorno-12-12-2026): cosi'
+' le gare successive nello stesso luogo NON sovrascrivono le precedenti, e
+' si tolgono dal sito solo quando lo si decide.
+'
+'   In locale (sotto PercorsoDatabase)       Sul sito
+'   AppoggioFile\web\dbmaster\              /dbmaster/
+'     asset_risultati_v2\ris.css, ris.js      /dbmaster/asset_risultati_v2/
+'     asset_risultati_v2\guscio.htm (modello della pagina, non va sul sito)
+'     <cartella gara>\index.htm               /dbmaster/<cartella gara>/index.htm
+'     <cartella gara>\meeting.js              titolo, turni, elenco gare
+'     <cartella gara>\tTT-gGG-....js          risultati di una gara (un file per sesso)
+'     <cartella gara>\cl_societa.js           classifica societa'
+' I tre file di asset_risultati_v2 sono GLI STESSI di DBMeeting (stessa
+' pagina, stesso motore ris.js): se si aggiornano, copiarli in tutte e due.
+'
+' Indirizzo da dare ai partecipanti (anche come QR code):
+'   http://<sito>/dbmaster/<cartella gara>/
+' La pagina index.htm non cambia mai: e' ris.js (nel browser) che legge i file
+' dati e disegna indice, gare, categorie, batterie, classifica assoluta e ricerca.
+' Anteprima senza internet: aprire con il browser il file
+'   AppoggioFile\web\dbmaster\<cartella gara>\index.htm
+'
+' DIFFERENZE DA DBMEETING (dati dei master)
+'   - IndiceGare ha una riga per gara e sesso (niente categoria): ogni file
+'     gara contiene tutte le categorie (M25, M30, ... o fasce delle staffette),
+'     che nella pagina diventano i gruppi della scheda "Per categoria";
+'   - i dati arrivano da QryEsportaRisultatiWeb -> qryStampaRisultatiWeb
+'     (campi Società, DescGara, DescCategoria, PunteggioTxt, DescPrimatoTxt);
+'   - la classifica societa' e' quella di DBMaster (fasce, gare disputate e
+'     media), pubblicata solo se la manifestazione ha "Classifica societa'
+'     sul web" (Località.ClSocietaWeb), come la classica.
+'
+' INTERRUTTORE E NOME DELLA CARTELLA (per manifestazione)
+'   File di testo AppoggioFile\web\dbmaster\pubblicazioni_v2.ini, una
+'   sezione per manifestazione:
+'       [Localita_123]          (123 = IdLocalità della manifestazione)
+'       Cartella=livorno-12-12-2026
+'       Attiva=1                (1 = accesa, 0 = spenta)
+'       Modificata=19/12/2026 10:45:00
+'   Si puo' leggere e, in emergenza, correggere con il Blocco note.
+'   Non e' nel backend (nessuna modifica alla struttura dei dati di gara) e
+'   non e' una tabella del front-end: il Merge build di Version Control
+'   cancella le tabelle locali che non sono nell'export (successo in DBMeeting).
+'   Si gestisce con la funzione AttivaDisattivaPubblicazioneWebV2 (da menu),
+'   che propone come nome luogo-data inizio (es. livorno-12-12-2026): si puo'
+'   aggiungere l'impianto (livorno-bastia-12-12-2026).
+'
+' FUNZIONI DA MENU (Azione  =NomeFunzione())
+'   AttivaDisattivaPubblicazioneWebV2   accende/spegne la v2 della manifestazione aperta
+'   InviaRisorseWebV2                   ricarica ris.css e ris.js sul sito (manutenzione)
+'   AzzeraPubblicazioneWebV2            azzera i risultati online (classica + v2) di
+'                                       UNA gara (turno-gara) o di TUTTE, es. dopo
+'                                       le prove; ricarica pagine dei turni e indice
+'   CreaIndiceOnline                    come il pulsante "Risultati online" di
+'                                       ImpostaLocalitàMeeting (indice classico + v2)
+'
+' SEQUENZA IN GARA: aprire la manifestazione -> AttivaDisattivaPubblicazioneWebV2
+' -> CreaIndiceOnline -> gestione normale (le caselle "risultati web" delle
+' maschere dei risultati decidono, come prima, se si pubblica ogni stampa).
+'
+' AGGANCI NEL RESTO DEL PROGRAMMA (tutti con "If PubblicazioneV2Attiva()")
+'   Nuoto.trasferisciRisultatiWeb -> PubblicaGareV2      (stampa risultati)
+'   Nuoto.CreaIndiceGare          -> PreparaPubblicazioneV2 (indice online)
+'   Nuoto.IndiceTurniHtml         -> LinkPubblicazioneV2Html (link nell'indice classico)
+'   Nuoto.ClassificaSocietaWeb    -> PubblicaClassificaSocietaV2
+'
+' ERRORI: un problema della v2 non deve mai fermare la gara. Ogni errore va
+' nel registro (modErrori.RegistraEvento) e solo il PRIMO della sessione
+' mostra un messaggio; la pubblicazione classica prosegue comunque.
+'
+' Codifica: i file dati sono scritti con Print # (ANSI, windows-1252); la
+' pagina lo dichiara (charsetDati) e gli accenti restano giusti.
+' Solo late binding (Scripting.Dictionary con CreateObject), costanti DAO da
+' modLateBindingCompat (dbOpenSnapshot).
+' =============================================================================
+
+' File con interruttore e nome della cartella per manifestazione (nella
+' cartella locale del programma, vedi intestazione).
+Private Const FILE_IMPOSTAZIONI As String = "pubblicazioni_v2.ini"
+' Cartella del programma, uguale in locale (sotto AppoggioFile\web) e sul sito.
+' (in DBMeeting e' "dbmeeting": le due applicazioni non si mescolano)
+Private Const CARTELLA_PROGRAMMA As String = "dbmaster"
+' Cartella delle risorse fisse (dentro la cartella del programma).
+Private Const CARTELLA_RISORSE As String = "asset_risultati_v2"
+' Modello della pagina guscio (dentro la cartella delle risorse locali).
+Private Const FILE_MODELLO_GUSCIO As String = "guscio.htm"
+
+' True dopo il primo messaggio d'errore della sessione: i successivi vanno
+' solo nel registro, per non interrompere di continuo chi stampa i risultati.
+Private mErroreGiaSegnalato As Boolean
+
+' Funzioni di Windows per leggere e scrivere i file .ini (come modPercorsi).
+' Private: non si scontrano con altre dichiarazioni.
+#If VBA7 Then
+    Private Declare PtrSafe Function IniLeggiV2 Lib "kernel32" Alias "GetPrivateProfileStringA" ( _
+        ByVal lpAppName As String, ByVal lpKeyName As String, ByVal lpDefault As String, _
+        ByVal lpReturnedString As String, ByVal nSize As Long, ByVal lpFileName As String) As Long
+    Private Declare PtrSafe Function IniScriviV2 Lib "kernel32" Alias "WritePrivateProfileStringA" ( _
+        ByVal lpAppName As String, ByVal lpKeyName As String, ByVal lpString As String, _
+        ByVal lpFileName As String) As Long
+#Else
+    Private Declare Function IniLeggiV2 Lib "kernel32" Alias "GetPrivateProfileStringA" ( _
+        ByVal lpAppName As String, ByVal lpKeyName As String, ByVal lpDefault As String, _
+        ByVal lpReturnedString As String, ByVal nSize As Long, ByVal lpFileName As String) As Long
+    Private Declare Function IniScriviV2 Lib "kernel32" Alias "WritePrivateProfileStringA" ( _
+        ByVal lpAppName As String, ByVal lpKeyName As String, ByVal lpString As String, _
+        ByVal lpFileName As String) As Long
+#End If
+
+
+' =============================================================================
+'  INTERRUTTORE
+' =============================================================================
+
+' True se la nuova pubblicazione e' accesa per la manifestazione aperta
+' (sezione del file pubblicazioni_v2.ini con Attiva=1 e una cartella).
+' Senza manifestazione aperta restituisce False.
+Public Function PubblicazioneV2Attiva() As Boolean
+    On Error Resume Next
+    PubblicazioneV2Attiva = (Len(CartellaGara()) > 0)
+End Function
+
+' Funzione da menu: accende o spegne la nuova pubblicazione per la
+' manifestazione aperta. All'accensione chiede il nome della cartella sul
+' sito, poi propone di inviare subito risorse fisse, pagina e indice.
+Public Function AttivaDisattivaPubblicazioneWebV2()
+    Dim idLoc As Long
+    Dim attuale As String, proposta As String, scelta As String
+    On Error GoTo errore
+
+    If Not ManifestazioneAperta() Then
+        MsgBox "Aprire prima la manifestazione.", vbExclamation, "Pubblicazione risultati v2"
+        Exit Function
+    End If
+    idLoc = Forms!LocalitàDati!IdLocalità
+    attuale = CartellaGara()
+
+    If Len(attuale) > 0 Then
+        If MsgBox("La nuova pubblicazione dei risultati (v2) e' ACCESA per questa manifestazione." & vbCrLf & _
+                  "Cartella sul sito: /" & CARTELLA_PROGRAMMA & "/" & attuale & "/" & vbCrLf & vbCrLf & _
+                  "Vuoi spegnerla? La pubblicazione classica continua a funzionare;" & vbCrLf & _
+                  "le pagine gia' caricate restano sul sito.", _
+                  vbQuestion + vbYesNo + vbDefaultButton2, "Pubblicazione risultati v2") = vbYes Then
+            SalvaImpostazione idLoc, attuale, False
+            MsgBox "Nuova pubblicazione spenta.", vbInformation, "Pubblicazione risultati v2"
+        End If
+        Exit Function
+    End If
+
+    ' Nome della cartella: proposta luogo-data inizio, oppure quello gia'
+    ' usato in passato per questa manifestazione (se era stata spenta).
+    proposta = LeggiImpostazione(idLoc, "Cartella")
+    If Len(proposta) > 0 Then
+        ' Manifestazione gia' pubblicata in passato: si riaccende con la STESSA
+        ' cartella, cosi' non si creano doppioni con nomi leggermente diversi.
+        ' Il nome si chiede solo se si risponde No (per cambiarlo di proposito).
+        If MsgBox("Questa manifestazione ha gia' una cartella sul sito:" & vbCrLf & _
+                  "/" & CARTELLA_PROGRAMMA & "/" & proposta & "/" & vbCrLf & vbCrLf & _
+                  "Riaccendere la nuova pubblicazione con questa cartella?" & vbCrLf & _
+                  "(No = scegliere un nome diverso)", _
+                  vbQuestion + vbYesNo, "Pubblicazione risultati v2") = vbYes Then
+            scelta = proposta
+        End If
+    Else
+        proposta = CartellaProposta(idLoc)
+    End If
+    If Len(scelta) = 0 Then scelta = InputBox("Nome della cartella sul sito per questa manifestazione." & vbCrLf & vbCrLf & _
+                      "Indirizzo: /" & CARTELLA_PROGRAMMA & "/<nome>/" & vbCrLf & _
+                      "Si puo' aggiungere l'impianto, es. livorno-bastia-12-12-2026." & vbCrLf & _
+                      "Solo lettere, numeri e trattini.", "Pubblicazione risultati v2", proposta)
+    scelta = PulisciNomeCartella(scelta)
+    If Len(scelta) = 0 Then Exit Function                ' Annulla o nome vuoto
+
+    SalvaImpostazione idLoc, scelta, True
+    mErroreGiaSegnalato = False
+    If MsgBox("Nuova pubblicazione accesa." & vbCrLf & "Cartella sul sito: /" & CARTELLA_PROGRAMMA & "/" & scelta & "/" & vbCrLf & vbCrLf & _
+              "Invio adesso le risorse fisse (ris.css, ris.js), la pagina e l'indice?" & vbCrLf & _
+              "(serve aver gia' creato l'indice online della manifestazione)", _
+              vbQuestion + vbYesNo, "Pubblicazione risultati v2") = vbYes Then
+        If InviaRisorseWebV2(True) Then
+            If PreparaPubblicazioneV2() Then
+                MsgBox "Fatto. Indirizzo della nuova pagina sul sito:" & vbCrLf & vbCrLf & _
+                       "/" & CARTELLA_PROGRAMMA & "/" & scelta & "/" & vbCrLf & vbCrLf & _
+                       "Anteprima locale: " & CartellaDatiLocale() & "index.htm", _
+                       vbInformation, "Pubblicazione risultati v2"
+            End If
+        End If
+    End If
+    Exit Function
+errore:
+    SegnalaErrore "AttivaDisattivaPubblicazioneWebV2", Err.Description, True
+End Function
+
+' Cartella della manifestazione aperta se la v2 e' accesa, altrimenti "".
+Private Function CartellaGara() As String
+    Dim idLoc As Long
+    If Not ManifestazioneAperta() Then Exit Function
+    idLoc = Forms!LocalitàDati!IdLocalità
+    If LeggiImpostazione(idLoc, "Attiva") = "1" Then CartellaGara = LeggiImpostazione(idLoc, "Cartella")
+End Function
+
+' Proposta: nome del luogo + data del primo turno, es. livorno-12-12-2026.
+Private Function CartellaProposta(ByVal idLoc As Long) As String
+    Dim primoGiorno As Variant
+    On Error Resume Next
+    primoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
+    CartellaProposta = NomefileLocalita()
+    If IsDate(primoGiorno) Then CartellaProposta = CartellaProposta & "-" & Format$(primoGiorno, "dd\-mm\-yyyy")
+End Function
+
+' Minuscole, spazi -> trattini, solo a-z 0-9 e "-" (IIS non distingue le maiuscole).
+Private Function PulisciNomeCartella(ByVal s As String) As String
+    s = Replace(Trim$(s), " ", "-")
+    s = SoloCaratteriId(s)
+    Do While InStr(s, "--") > 0
+        s = Replace(s, "--", "-")
+    Loop
+    Do While Left$(s, 1) = "-"
+        s = mID$(s, 2)
+    Loop
+    Do While Right$(s, 1) = "-"
+        s = Left$(s, Len(s) - 1)
+    Loop
+    PulisciNomeCartella = s
+End Function
+
+' True se nel front-end c'e' una tabella (locale o collegata) con questo nome.
+Private Function TabellaPresente(ByVal Nome As String) As Boolean
+    Dim td As Object
+    For Each td In CurrentDb.TableDefs
+        If StrComp(td.Name, Nome, vbTextCompare) = 0 Then TabellaPresente = True: Exit Function
+    Next td
+End Function
+
+' Percorso completo del file delle impostazioni.
+Private Function FileImpostazioni() As String
+    FileImpostazioni = CartellaProgrammaLocale() & FILE_IMPOSTAZIONI
+End Function
+
+' Legge un valore ("Cartella" o "Attiva") della manifestazione idLoc
+' dal file delle impostazioni ("" se manca).
+Private Function LeggiImpostazione(ByVal idLoc As Long, ByVal chiave As String) As String
+    Dim buffer As String
+    Dim n As Long
+    buffer = String$(512, vbNullChar)
+    n = IniLeggiV2("Localita_" & idLoc, chiave, "", buffer, Len(buffer), FileImpostazioni())
+    LeggiImpostazione = Trim$(Left$(buffer, n))
+End Function
+
+' Scrive cartella e interruttore della manifestazione (crea il file e la
+' cartella se mancano).
+Private Sub SalvaImpostazione(ByVal idLoc As Long, ByVal cartella As String, ByVal attiva As Boolean)
+    Dim sezione As String
+    sezione = "Localita_" & idLoc
+    CreaCartella CartellaProgrammaLocale()
+    If IniScriviV2(sezione, "Cartella", cartella, FileImpostazioni()) = 0 Then
+        Err.Raise vbObjectError + 513, , "Impossibile scrivere il file " & FileImpostazioni()
+    End If
+    IniScriviV2 sezione, "Attiva", IIf(attiva, "1", "0"), FileImpostazioni()
+    IniScriviV2 sezione, "Modificata", Format$(Now, "dd\/mm\/yyyy hh\:nn\:ss"), FileImpostazioni()
+End Sub
+
+
+' Funzione da menu: crea l'indice online della manifestazione aperta,
+' esattamente come il pulsante "Risultati online" della maschera
+' ImpostaLocalitàMeeting (RisultatiOnline_Click): abilita l'invio online
+' (LocalitàDati.RisultatiWeb = 1) e lancia Nuoto.CreaIndiceGare, che pubblica
+' l'indice classico e, se la v2 e' accesa, anche quello nuovo.
+' Usa i turni "dal/al" impostati nella maschera ImpostaLocalitàMeeting, che
+' quindi deve essere aperta (anche nascosta).
+Public Function CreaIndiceOnline()
+    On Error GoTo errore
+    If Not ManifestazioneAperta() Or Not CurrentProject.AllForms("ImpostaLocalitàMeeting").IsLoaded Then
+        MsgBox "Aprire prima la manifestazione.", vbExclamation, "Indice online"
+        Exit Function
+    End If
+    Forms!LocalitàDati!risultatiWeb = 1
+    Call CreaIndiceGare
+    MsgBox "Indice online creato e inviato." & _
+           IIf(PubblicazioneV2Attiva(), vbCrLf & "Aggiornato anche l'indice della nuova pubblicazione (v2).", ""), _
+           vbInformation, "Indice online"
+    Exit Function
+errore:
+    GestisciErrore "modPubblicazioneWeb.CreaIndiceOnline"
+End Function
+
+
+' =============================================================================
+'  PREPARAZIONE (indice online): pagina guscio + meeting.js
+' =============================================================================
+
+' Chiamata da Nuoto.CreaIndiceGare dopo la pubblicazione classica (e
+' all'accensione). Crea la cartella della gara, scrive la pagina index.htm
+' dal modello guscio.htm (con la versione di ris.js) e meeting.js, e li
+' carica sul sito.
+' Restituisce True se tutto e' andato bene.
+Public Function PreparaPubblicazioneV2() As Boolean
+    Dim modello As String
+    Dim versione As String
+    Dim canale As Integer
+    On Error GoTo errore
+
+    If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    CreaCartella CartellaDatiLocale()
+
+    ' 1. pagina index.htm: copia identica del modello (e' uguale per tutte le gare)
+    modello = CartellaRisorseLocale() & FILE_MODELLO_GUSCIO
+    If Dir(modello) = "" Then
+        SegnalaErrore "PreparaPubblicazioneV2", "Manca il modello della pagina: " & modello & vbCrLf & _
+                      "In quella cartella devono esserci guscio.htm, ris.css e ris.js.", True
+        Exit Function
+    End If
+    ' {{VERSIONE}} = data e ora di ris.js: se ris.js cambia, l'indirizzo
+    ' ris.js?v=... cambia e i browser non usano la copia vecchia in memoria.
+    versione = ""
+    If Dir(CartellaRisorseLocale() & "ris.js") <> "" Then versione = Format$(FileDateTime(CartellaRisorseLocale() & "ris.js"), "yyyymmddhhnnss")
+    canale = FreeFile
+    Open CartellaDatiLocale() & "index.htm" For Output As #canale
+    Print #canale, Replace(LeggiFileTesto(modello), "{{VERSIONE}}", versione);   ' ";" = senza a capo in fondo
+    Close #canale
+    canale = 0
+
+    ' 2. indice dei turni e delle gare
+    If Not ScriviMeetingJs() Then Exit Function
+
+    ' 3. invio di pagina e indice nella cartella della gara (creata se manca)
+    If Not InviaFtp(CartellaDatiLocale(), Array("index.htm", "meeting.js"), CartellaDatiRemota()) Then Exit Function
+
+    PreparaPubblicazioneV2 = True
+    Exit Function
+errore:
+    If canale <> 0 Then Close #canale
+    SegnalaErrore "PreparaPubblicazioneV2", Err.Description
+End Function
+
+' Funzione da menu (e chiamata all'accensione): carica sul sito ris.css e
+' ris.js nella cartella /dbmaster/asset_risultati_v2/, comune a tutte le
+' manifestazioni. Serve una volta sola, o quando si aggiornano quei due file.
+Public Function InviaRisorseWebV2(Optional ByVal silenzioso As Boolean = False) As Boolean
+    Dim cartella As String
+    On Error GoTo errore
+
+    cartella = CartellaRisorseLocale()
+    If Dir(cartella & "ris.css") = "" Or Dir(cartella & "ris.js") = "" Then
+        SegnalaErrore "InviaRisorseWebV2", "Mancano ris.css o ris.js in " & cartella, True
+        Exit Function
+    End If
+    If Not InviaFtp(cartella, Array("ris.css", "ris.js"), CARTELLA_PROGRAMMA & "/" & CARTELLA_RISORSE) Then Exit Function
+    ' pagina della manifestazione aperta con la nuova versione di ris.js
+    If Len(CartellaGara()) > 0 Then PreparaPubblicazioneV2
+    If Not silenzioso Then MsgBox "Risorse inviate (ris.css, ris.js).", vbInformation, "Pubblicazione risultati v2"
+    InviaRisorseWebV2 = True
+    Exit Function
+errore:
+    SegnalaErrore "InviaRisorseWebV2", Err.Description, True
+End Function
+
+' Funzione da menu (stessa voce di prima): AZZERA i risultati pubblicati,
+' sia nella pubblicazione CLASSICA sia nella v2 (se accesa), per tutta la
+' manifestazione oppure per una sola gara.
+'   - Si scrive turno-gara (es. 2-15 = gara 15 del turno 2) oppure TUTTE.
+'   - Classica: cancella i file della gara (o di tutte le gare) nelle
+'     cartelle AppoggioFile\web\<localita'>\tNN\ (restano 00_indice.txt e
+'     1000_fine_corpo.txt), ricompone le pagine <localita'>_tNN.htm e le
+'     ricarica sul sito: la gara sparisce dalla pagina del turno.
+'   - v2: cancella i file .js della gara (o tutti) e ripubblica index.htm
+'     e meeting.js: la gara torna "da disputare".
+' Serve dopo le prove, o quando nella cartella classica sono rimasti
+' risultati di una manifestazione precedente nello stesso luogo.
+' Sul sito i vecchi file non si cancellano: semplicemente non sono piu'
+' collegati (alla prossima stampa della gara vengono sovrascritti).
+Public Function AzzeraPubblicazioneWebV2()
+    Dim scelta As String
+    Dim parti() As String
+    Dim numTurno As Integer, numGara As Integer
+    Dim Descrizione As String
+    Dim nClassica As Long, nV2 As Long
+    Dim esitoV2 As String
+    On Error GoTo errore
+
+    If Not ManifestazioneAperta() Then
+        MsgBox "Aprire prima la manifestazione.", vbExclamation, "Azzera pubblicazione online"
+        Exit Function
+    End If
+
+    scelta = InputBox("Quali risultati online vuoi azzerare?" & vbCrLf & vbCrLf & _
+                      "Una gara: scrivi turno-gara, es. 2-15 (gara 15 del turno 2)" & vbCrLf & _
+                      "Tutta la manifestazione: scrivi TUTTE" & vbCrLf & vbCrLf & _
+                      "Vale per la pubblicazione classica e per la nuova (v2).", _
+                      "Azzera pubblicazione online")
+    scelta = UCase$(Trim$(scelta))
+    If Len(scelta) = 0 Then Exit Function                ' Annulla
+
+    If Left$(scelta, 4) = "TUTT" Then
+        If MsgBox("Cancello TUTTI i risultati online della manifestazione" & vbCrLf & _
+                  "(pubblicazione classica" & IIf(PubblicazioneV2Attiva(), " e nuova v2", "") & ")?" & vbCrLf & vbCrLf & _
+                  "Le pagine sul sito torneranno senza risultati.", _
+                  vbQuestion + vbYesNo + vbDefaultButton2, "Azzera pubblicazione online") <> vbYes Then Exit Function
+        numTurno = 0: numGara = 0
+        Descrizione = "tutta la manifestazione"
+    Else
+        parti = Split(Replace(Replace(scelta, " ", ""), "/", "-"), "-")
+        If UBound(parti) <> 1 Then GoTo formatoErrato
+        If Not (IsNumeric(parti(0)) And IsNumeric(parti(1))) Then GoTo formatoErrato
+        numTurno = CInt(parti(0)): numGara = CInt(parti(1))
+        If numTurno <= 0 Or numGara <= 0 Then GoTo formatoErrato
+        Descrizione = DescrizioneGaraIndice(numTurno, numGara)
+        If Len(Descrizione) = 0 Then
+            MsgBox "Nell'indice gare non c'e' la gara " & numGara & " del turno " & numTurno & "." & vbCrLf & _
+                   "(se l'indice non e' aggiornato, eseguire prima Crea indice online)", _
+                   vbExclamation, "Azzera pubblicazione online"
+            Exit Function
+        End If
+        If MsgBox("Cancello i risultati online di:" & vbCrLf & vbCrLf & Descrizione & vbCrLf & vbCrLf & _
+                  "(pubblicazione classica" & IIf(PubblicazioneV2Attiva(), " e nuova v2", "") & ")?", _
+                  vbQuestion + vbYesNo + vbDefaultButton2, "Azzera pubblicazione online") <> vbYes Then Exit Function
+    End If
+
+    DoCmd.Hourglass True
+    mErroreGiaSegnalato = False
+    nClassica = AzzeraClassica(numTurno, numGara)
+    If PubblicazioneV2Attiva() Then
+        nV2 = AzzeraFileV2(numTurno, numGara)
+        If PreparaPubblicazioneV2() Then
+            esitoV2 = vbCrLf & "Nuova pubblicazione (v2): " & nV2 & " file cancellati, indice ripubblicato."
+        Else
+            esitoV2 = vbCrLf & "Nuova pubblicazione (v2): " & nV2 & " file cancellati, ma l'invio dell'indice NON e' riuscito (vedi registro)."
+        End If
+    End If
+    DoCmd.Hourglass False
+
+    MsgBox "Azzerati i risultati online di " & Descrizione & "." & vbCrLf & vbCrLf & _
+           "Pubblicazione classica: " & nClassica & " file cancellati, pagine dei turni ricaricate." & esitoV2, _
+           vbInformation, "Azzera pubblicazione online"
+    Exit Function
+
+formatoErrato:
+    MsgBox "Scrivere turno-gara (es. 2-15) oppure TUTTE.", vbExclamation, "Azzera pubblicazione online"
+    Exit Function
+errore:
+    DoCmd.Hourglass False
+    SegnalaErrore "AzzeraPubblicazioneWebV2", Err.Description, True
+End Function
+
+' Descrizione della gara dall'indice gare (es. "Turno 2 - gara 15: 100SL F M"),
+' "" se la gara non c'e'. In DBMaster una gara mista ha una riga per sesso:
+' si elencano tutti (l'azzeramento vale per tutti i sessi della gara).
+Private Function DescrizioneGaraIndice(ByVal numTurno As Integer, ByVal numGara As Integer) As String
+    Dim rs As Object, sessi As String, Gara As String
+    Set rs = CurrentDb.OpenRecordset("SELECT Gara, Sesso FROM IndiceGare WHERE Turno=" & numTurno & _
+                                     " AND GaraNum=" & numGara & " ORDER BY Sesso", dbOpenSnapshot)
+    Do Until rs.EOF
+        Gara = Nz(rs!Gara, "")
+        sessi = sessi & " " & Nz(rs!Sesso, "")
+        rs.MoveNext
+    Loop
+    rs.Close
+    If Len(Gara) > 0 Then DescrizioneGaraIndice = "Turno " & numTurno & " - gara " & numGara & ": " & Gara & sessi
+End Function
+
+' Pubblicazione CLASSICA: cancella i file di risultati della gara (turno,
+' gara) o di tutte le gare (turno = 0) nelle cartelle tNN della localita',
+' poi ricompone le pagine dei turni toccati e le ricarica sul sito.
+' I nomi dei file vengono da QryEsportaRisultatiWeb.NomeFileWeb:
+'   TT-GG-IdGara-Sesso.txt   (TT turno, GG gara)
+' Non si toccano 00_indice.txt e 1000_fine_corpo.txt (testa e coda della
+' pagina del turno, scritte da Nuoto.IndiceGareHtml). Restituisce quanti file ha cancellato.
+Private Function AzzeraClassica(ByVal numTurno As Integer, ByVal numGara As Integer) As Long
+    Dim cartellaWebLoc As String, cartellaTurno As String
+    Dim Nome As String, schema As String
+    Dim turni As New Collection, daCancellare As New Collection
+    Dim pagine() As String
+    Dim t As Variant, f As Variant
+    Dim n As Long, i As Long
+
+    cartellaWebLoc = PercorsoDatabase & "AppoggioFile\web\" & NomefileLocalita() & "\"
+    If Dir(cartellaWebLoc, vbDirectory) = "" Then Exit Function
+
+    ' cartelle dei turni da trattare (tNN)
+    If numTurno > 0 Then
+        If Dir(cartellaWebLoc & "t" & Format$(numTurno, "00"), vbDirectory) <> "" Then turni.Add "t" & Format$(numTurno, "00")
+    Else
+        Nome = Dir(cartellaWebLoc & "t*", vbDirectory)
+        Do While Len(Nome) > 0
+            If (GetAttr(cartellaWebLoc & Nome) And vbDirectory) = vbDirectory Then
+                If Len(Nome) = 3 And IsNumeric(mID$(Nome, 2)) Then turni.Add Nome
+            End If
+            Nome = Dir()
+        Loop
+    End If
+    If turni.Count = 0 Then Exit Function
+
+    ' file da cancellare (prima l'elenco, poi si cancella)
+    For Each t In turni
+        cartellaTurno = cartellaWebLoc & t & "\"
+        If numTurno > 0 Then
+            schema = Format$(numTurno, "00") & "-" & Format$(numGara, "00") & "-*.txt"
+        Else
+            schema = "*.txt"
+        End If
+        Nome = Dir(cartellaTurno & schema)
+        Do While Len(Nome) > 0
+            If StrComp(Nome, "00_indice.txt", vbTextCompare) <> 0 And _
+               StrComp(Nome, "1000_fine_corpo.txt", vbTextCompare) <> 0 Then
+                daCancellare.Add cartellaTurno & Nome
+            End If
+            Nome = Dir()
+        Loop
+    Next t
+    For Each f In daCancellare
+        SetAttr f, vbNormal
+        Kill f
+        n = n + 1
+    Next f
+
+    ' ricompone e ricarica le pagine dei turni (anche se non c'era nulla:
+    ' sul sito potevano esserci risultati vecchi)
+    ReDim pagine(0 To turni.Count - 1)
+    i = 0
+    For Each t In turni
+        pagine(i) = NomefileLocalita() & "_" & t & ".htm"
+        Call UnisciFileweb(pagine(i), cartellaWebLoc & t & "\", cartellaWebLoc)
+        i = i + 1
+    Next t
+    If Not UploadFTPElenco(cartellaWebLoc, pagine, "", True) Then
+        SegnalaErrore "AzzeraClassica", "Invio delle pagine dei turni non riuscito (" & cartellaWebLoc & ")", True
+    End If
+    AzzeraClassica = n
+End Function
+
+' Pubblicazione v2: cancella i file dati della gara (tTT-gGG-*.js) o tutti
+' i file .js della manifestazione (turno = 0; meeting.js viene riscritto
+' subito dopo da PreparaPubblicazioneV2). Restituisce quanti file ha cancellato.
+Private Function AzzeraFileV2(ByVal numTurno As Integer, ByVal numGara As Integer) As Long
+    Dim cartella As String, Nome As String, schema As String
+    Dim elenco As New Collection
+    Dim voce As Variant
+    cartella = CartellaDatiLocale()
+    If Dir(cartella, vbDirectory) = "" Then Exit Function
+    If numTurno > 0 Then
+        schema = "t" & Format$(numTurno, "00") & "-g" & Format$(numGara, "00") & "-*.js"
+    Else
+        schema = "*.js"
+    End If
+    Nome = Dir(cartella & schema)
+    Do While Len(Nome) > 0
+        elenco.Add Nome
+        Nome = Dir()
+    Loop
+    For Each voce In elenco
+        Kill cartella & voce
+        AzzeraFileV2 = AzzeraFileV2 + 1
+    Next voce
+End Function
+
+
+' =============================================================================
+'  RISULTATI DI GARA (a ogni stampa)
+' =============================================================================
+
+' Chiamata da Nuoto.trasferisciRisultatiWeb dopo la pubblicazione classica.
+' Legge la stessa query della pubblicazione classica (QryEsportaRisultatiWeb,
+' che contiene le gare appena stampate, tabella StampaRisultati), scrive un
+' file dati per ogni gara e sesso (una riga di IndiceGare), riscrive
+' meeting.js e carica tutto con un solo collegamento FTP.
+'   Passaggi = 1 se nella stampa sono richiesti i passaggi (come la classica).
+Public Function PubblicaGareV2(Optional ByVal Passaggi As Integer = 0) As Boolean
+    Dim qdf As Object, prm As Object, rs As Object
+    Dim cartella As String
+    Dim idLink As String, idLinkCorrente As String
+    Dim IdGara As String
+    Dim riga As String
+    Dim Staffetta As Boolean
+    Dim Batterie As Object                 ' Scripting.Dictionary CodiceAtleta -> Array(batteria, corsia)
+    Dim valori As Variant
+    Dim conPassaggi As Boolean
+    ' Gare lette, per IdLink. Si usano dizionari invece di "gara corrente"
+    ' perche' le righe di una stessa gara potrebbero non essere consecutive.
+    Dim gRighe As Object, gNum As Object, gTitolo As Object, gStaff As Object, gBatt As Object
+    Dim chiave As Variant
+    Dim nomi() As String, i As Long
+    Dim fase As String                     ' per il registro: dove si e' fermato
+    On Error GoTo errore
+
+    If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    fase = "preparazione"
+    cartella = CartellaDatiLocale()
+    CreaCartella cartella
+    Set gRighe = CreateObject("Scripting.Dictionary")
+    Set gNum = CreateObject("Scripting.Dictionary")
+    Set gTitolo = CreateObject("Scripting.Dictionary")
+    Set gStaff = CreateObject("Scripting.Dictionary")
+    Set gBatt = CreateObject("Scripting.Dictionary")
+
+    ' Stessa query della pubblicazione classica. I parametri (riferimenti a
+    ' maschere aperte: [Forms]![Inizio]![Comitato] e
+    ' [Forms]![ImpostaLocalitàMeeting]![CercaLocalità]) si risolvono con Eval,
+    ' come fa Access quando la query si apre da sola.
+    fase = "apertura QryEsportaRisultatiWeb"
+    Set qdf = CurrentDb.QueryDefs("QryEsportaRisultatiWeb")
+    For Each prm In qdf.Parameters
+        prm.Value = Eval(prm.Name)
+    Next prm
+    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+
+    idLinkCorrente = vbNullChar
+    Do Until rs.EOF
+        idLink = EstraiIdLink(Nz(rs!IdLinkHtml, ""))
+
+        ' ---- cambio di gara: preparo i dati che valgono per tutta la gara
+        If idLink <> idLinkCorrente Then
+            idLinkCorrente = idLink
+            fase = "lettura gara " & idLink
+            Staffetta = (Nz(rs!Staffetta, 0) <> 0)
+            IdGara = Nz(rs!IdGara, "")
+            If Not gRighe.Exists(idLink) Then
+                gRighe.Add idLink, ""
+                gNum.Add idLink, 0
+                gTitolo.Add idLink, TitoloStampa(Nz(rs!Descgara, ""), Nz(rs!GaraTurno, ""))
+                gStaff.Add idLink, Staffetta
+                gBatt.Add idLink, CreateObject("Scripting.Dictionary")   ' batterie distinte, per il conteggio
+            End If
+            ' batteria e corsia: solo gare individuali (per le staffette la
+            ' chiave verso la squadra non e' nei dati di stampa)
+            If Staffetta Then
+                Set Batterie = CreateObject("Scripting.Dictionary")
+            Else
+                Set Batterie = LeggiBatterie(rs!IdGaraLocalità)
+            End If
+            ' passaggi: come la classica, solo se richiesti; non per l'australiana
+            conPassaggi = (Passaggi = 1) And Not Staffetta And (UCase$(Left$(IdGara, 3)) <> "AUS")
+        End If
+
+        ' ---- una riga di risultato
+        riga = "{" & CoppiaJson("pos", PulisciPiazzamento(Nz(rs!PiazzamentoTxt, "")))
+        If Staffetta Then
+            ' staffetta: nome della societa' (il campo Società della query
+            ' contiene anche la categoria, che qui sta gia' nel gruppo)
+            riga = riga & "," & CoppiaJson("atleta", Nz(rs!Atleta, ""))
+            riga = riga & "," & CoppiaJson("soc", Nz(rs!Atleta, ""))
+        Else
+            riga = riga & "," & CoppiaJson("atleta", Nz(rs!AtletatXT, ""))
+            riga = riga & "," & CoppiaJson("anno", Nz(rs!AnnoNascita, ""))
+            riga = riga & "," & CoppiaJson("soc", Nz(rs!Società, ""))
+        End If
+        riga = riga & "," & CoppiaJson("tempo", Trim$(Nz(rs!TempoGaraTxt, "")))
+        riga = riga & "," & CoppiaJson("punti", Trim$(Nz(rs!PunteggioTxt, "")))
+        ' primato (es. "RI (M25)"): come la classica, sempre se presente
+        If Len(Trim$(Nz(rs!DescPrimatoTxt, ""))) > 0 Then riga = riga & "," & CoppiaJson("rec", "R." & Replace(rs!DescPrimatoTxt, " ", ""))
+        ' categoria master (M25, M30... o fascia della staffetta): nella pagina
+        ' diventa il gruppo "Categoria ..." della scheda "Per categoria".
+        ' Vuota per l'australiana (la query la lascia vuota apposta).
+        If Len(Trim$(Nz(rs!DescCategoria, ""))) > 0 Then riga = riga & "," & CoppiaJson("cat", Trim$(rs!DescCategoria))
+        If Staffetta Then
+            If Len(Nz(rs!DescRido, "")) > 0 Then riga = riga & "," & CoppiaJson("fraz", rs!DescRido)
+        Else
+            If Batterie.Exists(CStr(Nz(rs!CodiceAtleta, ""))) Then
+                valori = Batterie(CStr(rs!CodiceAtleta))
+                riga = riga & ",""batt"":" & CLng(valori(0)) & ",""corsia"":" & CLng(valori(1))
+                If Not gBatt(idLink).Exists(CStr(valori(0))) Then gBatt(idLink).Add CStr(valori(0)), True
+            End If
+            If conPassaggi Then riga = riga & PassaggiJson(rs!IdGaraLocalità, Nz(rs!CodiceAtleta, ""))
+        End If
+        riga = riga & "}"
+
+        gRighe(idLink) = gRighe(idLink) & IIf(gNum(idLink) > 0, "," & vbCrLf, "") & riga
+        gNum(idLink) = gNum(idLink) + 1
+        rs.MoveNext
+    Loop
+    rs.Close
+    Set rs = Nothing
+
+    ' un file per gara
+    For Each chiave In gRighe.Keys
+        fase = "scrittura gara " & chiave
+        ScriviFileGara cartella, IdGaraV2(CStr(chiave)), gTitolo(chiave), gStaff(chiave), gNum(chiave), gBatt(chiave).Count, gRighe(chiave)
+    Next chiave
+
+    ' indice aggiornato e invio di tutto in un colpo solo
+    fase = "meeting.js"
+    If Not ScriviMeetingJs() Then Exit Function
+    ReDim nomi(0 To gRighe.Count)
+    i = 0
+    For Each chiave In gRighe.Keys
+        nomi(i) = IdGaraV2(CStr(chiave)) & ".js"
+        i = i + 1
+    Next chiave
+    nomi(i) = "meeting.js"
+    fase = "invio FTP"
+    If Not InviaFtp(cartella, nomi, CartellaDatiRemota()) Then Exit Function
+
+    PubblicaGareV2 = True
+    Exit Function
+errore:
+    SegnalaErrore "PubblicaGareV2", "(" & fase & ") " & Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+End Function
+
+' Scrive il file dati di una gara. La PRIMA riga contiene i dati riassuntivi
+' (titolo, numero atleti, batterie, ora) che ScriviMeetingJs rilegge per
+' costruire l'indice senza riaprire le query: non spostarli su piu' righe.
+Private Sub ScriviFileGara(ByVal cartella As String, ByVal Id As String, ByVal Titolo As String, _
+                           ByVal Staffetta As Boolean, ByVal atleti As Long, ByVal numBatterie As Long, _
+                           ByVal righe As String)
+    Dim canale As Integer
+    canale = FreeFile
+    Open cartella & Id & ".js" For Output As #canale
+    Print #canale, "RIS.gara({" & CoppiaJson("id", Id) & "," & CoppiaJson("titolo", Titolo) & _
+                   ",""atleti"":" & atleti & ",""batterie"":" & numBatterie & _
+                   ",""staffetta"":" & IIf(Staffetta, "true", "false") & _
+                   "," & CoppiaJson("aggiornato", OraJson()) & "," & CoppiaJson("stato", "ufficiale") & ","
+    Print #canale, """righe"":["
+    Print #canale, righe
+    Print #canale, "]});"
+    Close #canale
+End Sub
+
+' Batteria e corsia degli iscritti di una gara (MeetingIscrizioni).
+' Restituisce un dizionario CodiceAtleta -> Array(batteria, corsia).
+' La batteria e' quella del cronometraggio (campo SerieCrono, come in
+' DBMeeting). Corsia 98/99 = non assegnata -> 0.
+' In caso di problemi restituisce un dizionario vuoto: la gara si pubblica
+' lo stesso, solo senza la scheda Batterie.
+Private Function LeggiBatterie(ByVal IdGaraLocalita As Long) As Object
+    Dim d As Object, rs As Object
+    Dim Corsia As Long, Batteria As Long
+    Set d = CreateObject("Scripting.Dictionary")
+    Set LeggiBatterie = d
+    On Error GoTo Fine
+
+    Set rs = CurrentDb.OpenRecordset("SELECT CodiceAtleta, SerieCrono, Corsia FROM MeetingIscrizioni " & _
+                                     "WHERE IdGaraLocalità=" & IdGaraLocalita, dbOpenSnapshot)
+    Do Until rs.EOF
+        Batteria = Nz(rs!SerieCrono, 0)
+        Corsia = Nz(rs!Corsia, 0)
+        If Corsia >= 98 Then Corsia = 0
+        If Batteria > 0 And Not d.Exists(CStr(Nz(rs!CodiceAtleta, ""))) Then
+            d.Add CStr(rs!CodiceAtleta), Array(Batteria, Corsia)
+        End If
+        rs.MoveNext
+    Loop
+Fine:
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.LeggiBatterie", "Gara " & IdGaraLocalita & ": " & Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+End Function
+
+' Passaggi di un atleta come  ,"pass":[["50","00.27.92","27,92"],...]
+' (vuoto se non ce ne sono). Usa la stessa query della classica (qryPassaggio,
+' che in DBMaster ha solo i parametri gara e atleta).
+Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta As String) As String
+    Dim qdf As Object, rs As Object, testo As String
+    On Error GoTo Fine
+    Set qdf = CurrentDb.QueryDefs("qryPassaggio")
+    qdf.Parameters("[IdGaraLocalitàImp]").Value = IdGaraLocalita
+    qdf.Parameters("[CodiceAtletaImp]").Value = CodiceAtleta
+    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+    Do Until rs.EOF
+        testo = testo & IIf(Len(testo) > 0, ",", "") & "[" & TestoJson(Nz(rs!Distanza, "")) & "," & _
+                TestoJson(Nz(rs!Tempo, "")) & "," & TestoJson(Nz(rs!Parziale, "")) & "]"
+        rs.MoveNext
+    Loop
+    If Len(testo) > 0 Then PassaggiJson = ",""pass"":[" & testo & "]"
+Fine:
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.PassaggiJson", "Gara " & IdGaraLocalita & " atleta " & CodiceAtleta & ": " & Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+End Function
+
+' Titolo della gara dalla stampa: DescGara senza la parte "Gara n / Turno n"
+' (che la pagina mostra gia' a parte):
+'   "50 Stile Libero Femmine Gara 3 / Turno 1" -> "50 Stile Libero Femmine"
+Private Function TitoloStampa(ByVal Descgara As String, ByVal GaraTurno As String) As String
+    Dim t As String
+    t = Descgara
+    If Len(GaraTurno) > 0 Then t = Replace(t, GaraTurno, "")
+    t = Trim$(t)
+    Do While Right$(t, 1) = "-"
+        t = Trim$(Left$(t, Len(t) - 1))
+    Loop
+    TitoloStampa = t
+End Function
+
+' Piazzamento come lo vuole la pagina: solo il numero, il resto com'e'.
+'   "1" , "1)" , "1." -> "1"
+'   "3(1)" -> "3"   (tra parentesi c'e' il piazzamento regionale: nella
+'                     classifica ufficiale conta il primo numero)
+'   "nc", "sq", "fc", "SQ", "FG" -> invariati (fuori classifica)
+Private Function PulisciPiazzamento(ByVal p As String) As String
+    Dim i As Long
+    p = Trim$(p)
+    i = 0
+    Do While i < Len(p)
+        If Not (mID$(p, i + 1, 1) Like "#") Then Exit Do
+        i = i + 1
+    Loop
+    If i > 0 Then p = Left$(p, i)
+    PulisciPiazzamento = p
+End Function
+
+
+' =============================================================================
+'  INDICE DELLA MANIFESTAZIONE (meeting.js)
+' =============================================================================
+
+' Riscrive meeting.js dalla tabella IndiceGare (riempita da CreaIndiceGare:
+' in DBMaster una riga per gara e sesso, Categoria vuota).
+' Una gara e' "pubblicata" se il suo file dati esiste nella cartella locale:
+' in quel caso titolo, atleti e batterie si rileggono dalla prima riga del file.
+Private Function ScriviMeetingJs() As Boolean
+    Dim rs As Object
+    Dim cartella As String
+    Dim testo As String, turni As String, gare As String
+    Dim TurnoCorrente As Long
+    Dim Id As String, Intestazione As String, Titolo As String
+    Dim primo As Boolean
+    Dim canale As Integer
+    Dim orariGare As Object                ' IdGaraLocalità -> orario previsto (previsione tempi)
+    Dim titoloMan As String, luogoMan As String
+    On Error GoTo errore
+
+    cartella = CartellaDatiLocale()
+    Set orariGare = OrariPrevistiGare()
+    Set rs = CurrentDb.OpenRecordset("SELECT * FROM IndiceGare ORDER BY Turno, GaraNum, Sesso, OrdineCategorie", dbOpenSnapshot)
+    TurnoCorrente = -1
+    primo = True
+    Do Until rs.EOF
+        If rs!Turno <> TurnoCorrente Then
+            If TurnoCorrente >= 0 Then turni = turni & gare & vbCrLf & "]}"
+            turni = turni & IIf(primo, "", "," & vbCrLf) & "{""n"":" & rs!Turno & "," & _
+                    CoppiaJson("data", DataJson(rs!DataTurno)) & "," & _
+                    CoppiaJson("periodo", PeriodoTxt(Nz(rs!Periodo, ""))) & "," & _
+                    CoppiaJson("titolo", Nz(rs!DescTurno, "")) & OrariTurnoJson(rs!Turno) & ",""gare"":["
+            gare = ""
+            TurnoCorrente = rs!Turno
+            primo = False
+        End If
+
+        Id = IdGaraV2(Nz(rs!idLink, ""))
+        gare = gare & IIf(Len(gare) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("id", Id) & _
+               ",""gara"":" & Nz(rs!GaraNum, 0) & "," & CoppiaJson("sesso", Nz(rs!Sesso, "")) & "," & _
+               CoppiaJson("specialita", Nz(rs!Gara, "")) & "," & _
+               CoppiaJson("breve", BreveGara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, "")))
+        If orariGare.Exists(CStr(Nz(rs!IdGaraLocalità, 0))) Then
+            gare = gare & "," & CoppiaJson("orario", orariGare(CStr(rs!IdGaraLocalità)))
+        End If
+        If Dir(cartella & Id & ".js") <> "" Then
+            ' pubblicata: riassunto dalla prima riga del file dati
+            Intestazione = PrimaRigaFile(cartella & Id & ".js")
+            Titolo = ValoreJson(Intestazione, "titolo")
+            If Len(Titolo) = 0 Then Titolo = Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))
+            gare = gare & "," & CoppiaJson("titolo", Titolo) & "," & CoppiaJson("stato", "ufficiale") & _
+                   "," & CoppiaJson("aggiornato", ValoreJson(Intestazione, "aggiornato")) & _
+                   ",""atleti"":" & Val(ValoreJson(Intestazione, "atleti")) & _
+                   ",""batterie"":" & Val(ValoreJson(Intestazione, "batterie")) & _
+                   ",""staffetta"":" & IIf(ValoreJson(Intestazione, "staffetta") = "true", "true", "false") & "}"
+        Else
+            gare = gare & "," & CoppiaJson("titolo", Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))) & _
+                   "," & CoppiaJson("stato", "attesa") & "}"
+        End If
+        rs.MoveNext
+    Loop
+    If TurnoCorrente >= 0 Then turni = turni & gare & vbCrLf & "]}"
+    rs.Close
+    Set rs = Nothing
+
+    ' Titolo e luogo: in DBMaster c'e' solo Località.Descrizione, su piu'
+    ' righe (la classica la divide allo stesso modo): prima riga = titolo,
+    ' le altre = sottotitolo.
+    DescrizioneManifestazione titoloMan, luogoMan
+    testo = "RIS.meeting({" & CoppiaJson("codice", CartellaGara()) & "," & vbCrLf & _
+            CoppiaJson("titolo", titoloMan) & "," & vbCrLf & _
+            CoppiaJson("luogo", luogoMan) & "," & vbCrLf & _
+            CoppiaJson("date", "") & "," & vbCrLf & _
+            CoppiaJson("aggiornato", OraJson()) & "," & vbCrLf & _
+            """turni"":[" & vbCrLf & turni & vbCrLf & "]," & vbCrLf & _
+            """documenti"":[" & DocumentiJson() & "]," & vbCrLf & _
+            """classifiche"":[" & ClassificheJson(cartella) & "]" & vbCrLf & "});"
+
+    canale = FreeFile
+    Open cartella & "meeting.js" For Output As #canale
+    Print #canale, testo
+    Close #canale
+    ScriviMeetingJs = True
+    Exit Function
+errore:
+    SegnalaErrore "ScriviMeetingJs", Err.Description
+    On Error Resume Next
+    If canale <> 0 Then Close #canale
+    If Not rs Is Nothing Then rs.Close
+End Function
+
+' Titolo (prima riga) e sottotitolo (righe successive, separate da " - ")
+' della manifestazione aperta, da Località.Descrizione.
+Private Sub DescrizioneManifestazione(ByRef Titolo As String, ByRef sottotitolo As String)
+    Dim d As String, righe() As String, i As Long
+    On Error Resume Next
+    Titolo = "": sottotitolo = ""
+    d = Nz(DLookup("Descrizione", "Località", "IdLocalità=" & Forms!LocalitàDati!IdLocalità), "")
+    d = Replace(d, vbCrLf, vbLf)
+    d = Replace(d, vbCr, vbLf)
+    righe = Split(d, vbLf)
+    For i = LBound(righe) To UBound(righe)
+        If Len(Trim$(righe(i))) > 0 Then
+            If Len(Titolo) = 0 Then
+                Titolo = Trim$(righe(i))
+            Else
+                sottotitolo = sottotitolo & IIf(Len(sottotitolo) > 0, " - ", "") & Trim$(righe(i))
+            End If
+        End If
+    Next i
+End Sub
+
+' Orari del turno per l'indice:  ,"apertura":"14:00","inizio":"15:00","fine":"18:40"
+' Apertura vasca e inizio gare da LocalitàTurni; la fine prevista e' l'ultima
+' FinePrevista della previsione tempi (tabella PTSequenza), se e' stata
+' calcolata. Ogni dato mancante viene semplicemente omesso.
+Private Function OrariTurnoJson(ByVal Turno As Long) As String
+    Dim idLoc As Long, criterio As String, testo As String
+    On Error Resume Next
+    idLoc = Forms!LocalitàDati!IdLocalità
+    criterio = "IdLocalità=" & idLoc & " AND Turno=" & Turno
+    testo = testo & OrarioJson("apertura", DLookup("AperturaVasca", "LocalitàTurni", criterio))
+    testo = testo & OrarioJson("inizio", DLookup("InizioGare", "LocalitàTurni", criterio))
+    testo = testo & OrarioJson("fine", DMax("FinePrevista", "PTSequenza", "IdManifestazione=" & idLoc & " AND Turno=" & Turno))
+    OrariTurnoJson = testo
+End Function
+
+' ,"chiave":"hh:nn"  se il valore e' un orario, altrimenti niente
+Private Function OrarioJson(ByVal chiave As String, ByVal valore As Variant) As String
+    If IsDate(valore) Then OrarioJson = "," & CoppiaJson(chiave, Format$(valore, "hh\:nn"))
+End Function
+
+' Orario previsto di inizio di ogni gara, dalla previsione tempi: la prima
+' serie (SerieCrono) della gara nella sequenza calcolata (PTSequenza).
+' Restituisce un dizionario IdGaraLocalità -> "hh:nn"; vuoto se la
+' previsione non c'e' o non e' leggibile.
+Private Function OrariPrevistiGare() As Object
+    Dim d As Object, rs As Object, idLoc As Long, sql As String
+    Set d = CreateObject("Scripting.Dictionary")
+    Set OrariPrevistiGare = d
+    On Error GoTo Fine
+    If Not TabellaPresente("PTSequenza") Then Exit Function   ' previsione tempi mai usata
+    idLoc = Forms!LocalitàDati!IdLocalità
+    sql = "SELECT X.IdGaraLocalità, Min(S.InizioPrevisto) AS Ora FROM PTSequenza AS S INNER JOIN (" & _
+          "SELECT G.Turno, R.SerieCrono, G.IdGaraLocalità FROM GareLocalità AS G INNER JOIN MeetingIscrizioni AS R " & _
+          "ON G.IdGaraLocalità=R.IdGaraLocalità WHERE G.IdLocalità=" & idLoc & " AND R.SerieCrono>0 " & _
+          "UNION SELECT G.Turno, R.SerieCrono, G.IdGaraLocalità FROM GareLocalità AS G INNER JOIN Staffette AS R " & _
+          "ON G.IdGaraLocalità=R.IdGaraLocalità WHERE G.IdLocalità=" & idLoc & " AND R.SerieCrono>0" & _
+          ") AS X ON (S.Turno=X.Turno) AND (S.SerieCrono=X.SerieCrono) " & _
+          "WHERE S.IdManifestazione=" & idLoc & " AND S.Tipo<>'Pausa' AND S.InizioPrevisto Is Not Null " & _
+          "GROUP BY X.IdGaraLocalità"
+    Set rs = CurrentDb.OpenRecordset(sql, dbOpenSnapshot)
+    Do Until rs.EOF
+        If IsDate(rs!Ora) Then d(CStr(rs!IdGaraLocalità)) = Format$(rs!Ora, "hh\:nn")
+        rs.MoveNext
+    Loop
+Fine:
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.OrariPrevistiGare", "Previsione tempi non letta: " & Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+End Function
+
+' Link aggiuntivi della manifestazione (startlist, pdf...) come nella classica.
+Private Function DocumentiJson() As String
+    Dim qdf As Object, rs As Object, testo As String, Percorso As String, Tipo As String
+    On Error GoTo Fine
+    Set qdf = CurrentDb.QueryDefs("qryLinkWebAggiuntivi")
+    qdf.Parameters("[forms]![LocalitàDati]![IdLocalità]").Value = Forms!LocalitàDati!IdLocalità
+    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+    Do Until rs.EOF
+        Percorso = Nz(rs!LinkPath, "")
+        If Len(Percorso) > 0 Then
+            Tipo = ""
+            If InStrRev(Percorso, ".") > 0 Then Tipo = mID$(Percorso, InStrRev(Percorso, ".") + 1)
+            If Len(Tipo) > 5 Then Tipo = "link"
+            ' I link della classica sono relativi alla radice del sito; la pagina
+            ' v2 sta due livelli sotto (/dbmaster/<cartella gara>/): "../../".
+            If InStr(Percorso, "://") = 0 And Left$(Percorso, 1) <> "/" Then Percorso = "../../" & Percorso
+            testo = testo & IIf(Len(testo) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("titolo", Nz(rs!LinkDesc, Percorso)) & _
+                    "," & CoppiaJson("href", Percorso) & "," & CoppiaJson("tipo", LCase$(Tipo)) & "}"
+        End If
+        rs.MoveNext
+    Loop
+Fine:
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.DocumentiJson", Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+    DocumentiJson = testo
+End Function
+
+Private Function ClassificheJson(ByVal cartella As String) As String
+    If Dir(cartella & "cl_societa.js") <> "" Then
+        ClassificheJson = "{""id"":""societa"",""titolo"":""Classifica società""}"
+    End If
+End Function
+
+
+' =============================================================================
+'  CLASSIFICA SOCIETA'
+' =============================================================================
+
+' Chiamata da Nuoto.ClassificaSocietaWeb dopo la pagina classica, solo se
+' la manifestazione pubblica la classifica societa' sul web (ClSocietaWeb).
+' Stessa query della classica (QryClassificaSocietà, parametri dalle maschere
+' aperte risolti con Eval) e stessa regola: si pubblicano le righe con
+' piazzamento, divise per fascia quando le fasce sono usate (IdFascia > 0).
+'   Titolo = tipo di classifica e momento, come la classica
+'            (es. "PUNTI TABELLARI dopo 100 SL M ...", "... FINALE")
+Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = "") As Boolean
+    Dim qdf As Object, prm As Object, rs As Object
+    Dim gruppi As String, righe As String
+    Dim fasciaCorrente As Variant, titoloGruppo As String
+    Dim primoGruppo As Boolean, gruppoAperto As Boolean
+    Dim cartella As String, canale As Integer
+    On Error GoTo errore
+
+    If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    cartella = CartellaDatiLocale()
+    CreaCartella cartella
+    primoGruppo = True
+
+    If DCount("Società", "QryClassificaSocietà", "Punteggio > 0") > 0 Then
+        Set qdf = CurrentDb.QueryDefs("QryClassificaSocietà")
+        For Each prm In qdf.Parameters
+            prm.Value = Eval(prm.Name)
+        Next prm
+        Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+        fasciaCorrente = Null
+        Do Until rs.EOF
+            If Not IsNull(rs!Piazzamento) Then
+                ' nuovo gruppo al cambio di fascia (o al primo record)
+                If Not gruppoAperto Or Nz(rs!IdFascia, 0) <> Nz(fasciaCorrente, -1) Then
+                    If gruppoAperto Then gruppi = gruppi & righe & "]}"
+                    fasciaCorrente = Nz(rs!IdFascia, 0)
+                    titoloGruppo = ""
+                    If Nz(rs!IdFascia, 0) > 0 Then titoloGruppo = Nz(rs!DescFascia, "")
+                    gruppi = gruppi & IIf(primoGruppo, "", ",") & vbCrLf & "{" & CoppiaJson("titolo", titoloGruppo) & ",""righe"":["
+                    righe = ""
+                    primoGruppo = False
+                    gruppoAperto = True
+                End If
+                righe = righe & IIf(Len(righe) > 0, ",", "") & vbCrLf & RigaSocietaJson(rs)
+            End If
+            rs.MoveNext
+        Loop
+        If gruppoAperto Then gruppi = gruppi & righe & "]}"
+        rs.Close
+    End If
+    Set rs = Nothing
+
+    canale = FreeFile
+    Open cartella & "cl_societa.js" For Output As #canale
+    Print #canale, "RIS.classifica({" & CoppiaJson("id", "societa") & "," & CoppiaJson("titolo", "Classifica società") & "," & _
+                   CoppiaJson("sottotitolo", Trim$(Titolo)) & "," & CoppiaJson("aggiornato", OraJson()) & "," & vbCrLf & _
+                   """colonne"":[[""pos"",""Pos."",false],[""soc"",""Società"",false],[""reg"",""Reg."",true]," & _
+                   "[""punti"",""Punti"",false],[""oro"",""Oro"",true],[""arg"",""Arg."",true],[""bro"",""Bro."",true]," & _
+                   "[""gare"",""Gare"",true],[""media"",""Media"",true]]," & vbCrLf & _
+                   """gruppi"":[" & gruppi & vbCrLf & "]});"
+    Close #canale
+    canale = 0
+
+    If Not ScriviMeetingJs() Then Exit Function
+    If Not InviaFtp(cartella, Array("cl_societa.js", "meeting.js"), CartellaDatiRemota()) Then Exit Function
+    PubblicaClassificaSocietaV2 = True
+    Exit Function
+errore:
+    If canale <> 0 Then Close #canale
+    SegnalaErrore "PubblicaClassificaSocietaV2", Err.Description
+End Function
+
+' Una riga della classifica societa' (campi di QryClassificaSocietà).
+Private Function RigaSocietaJson(ByVal rs As Object) As String
+    RigaSocietaJson = "{" & CoppiaJson("pos", CStr(Nz(rs!Piazzamento, ""))) & "," & _
+                      CoppiaJson("soc", Nz(rs!Società, "")) & "," & _
+                      CoppiaJson("reg", Nz(rs!Reg, "")) & "," & _
+                      CoppiaJson("punti", Format$(Nz(rs!Punteggio, 0), "0.00")) & "," & _
+                      CoppiaJson("oro", CStr(Nz(rs!Oro, 0))) & "," & _
+                      CoppiaJson("arg", CStr(Nz(rs!Argento, 0))) & "," & _
+                      CoppiaJson("bro", CStr(Nz(rs!Bronzo, 0))) & "," & _
+                      CoppiaJson("gare", CStr(Nz(rs!GareDisputate, 0))) & "," & _
+                      CoppiaJson("media", Nz(rs!Media, "")) & "," & _
+                      CoppiaJson("note", Nz(rs!Note, "")) & "}"
+End Function
+
+
+' =============================================================================
+'  LINK NELL'INDICE CLASSICO
+' =============================================================================
+
+' Riga HTML con il link alla nuova pagina, stampata da Nuoto.IndiceTurniHtml
+' in cima all'elenco dei turni della pagina classica <codice>.htm
+' (che sta nella radice del sito, quindi il link parte da dbmaster/...).
+Public Function LinkPubblicazioneV2Html() As String
+    LinkPubblicazioneV2Html = "<a class='list-group-item list-group-item-action list-group-item-success' href='" & _
+        CARTELLA_PROGRAMMA & "/" & CartellaGara() & "/index.htm'><i class='icon-swimmer'></i>&nbsp;&nbsp;&nbsp;" & _
+        "<b>NUOVA PAGINA RISULTATI</b>: batterie, ricerca atleta e aggiornamento automatico</a>"
+End Function
+
+
+' =============================================================================
+'  INVIO FTP
+' =============================================================================
+
+' Carica uno o piu' file della stessa cartella locale nella cartella remota
+' indicata (relativa alla cartella del profilo FTP; "" = radice), senza
+' messaggi. In caso di errore lo segnala con SegnalaErrore e restituisce False.
+Private Function InviaFtp(ByVal cartellaLocale As String, ByVal nomiFile As Variant, ByVal cartellaRemota As String) As Boolean
+    Dim motivo As String
+    If UploadFTPElenco(cartellaLocale, nomiFile, cartellaRemota, True, motivo) Then
+        InviaFtp = True
+    Else
+        SegnalaErrore "InviaFtp", motivo
+    End If
+End Function
+
+
+' =============================================================================
+'  PERCORSI E NOMI
+' =============================================================================
+
+' AppoggioFile\web\dbmaster\  (stessa struttura del sito, per l'anteprima locale)
+Private Function CartellaProgrammaLocale() As String
+    CartellaProgrammaLocale = PercorsoDatabase & "AppoggioFile\web\" & CARTELLA_PROGRAMMA & "\"
+End Function
+
+' AppoggioFile\web\dbmaster\<cartella gara>\  (pagina e file dati della manifestazione)
+Private Function CartellaDatiLocale() As String
+    CartellaDatiLocale = CartellaProgrammaLocale() & CartellaGara() & "\"
+End Function
+
+' AppoggioFile\web\dbmaster\asset_risultati_v2\  (ris.css, ris.js, guscio.htm)
+Private Function CartellaRisorseLocale() As String
+    CartellaRisorseLocale = CartellaProgrammaLocale() & CARTELLA_RISORSE & "\"
+End Function
+
+' Cartella della gara sul sito, relativa alla cartella del profilo FTP: dbmaster/<cartella gara>
+Private Function CartellaDatiRemota() As String
+    CartellaDatiRemota = CARTELLA_PROGRAMMA & "/" & CartellaGara()
+End Function
+
+' Id della gara nei file v2, ricavato da IndiceGare.IdLink
+' (OrdineImpianto-Turno-GaraNum-Gara-Sesso-Categoria, es. "1-1-13-4X100SL-F-A")
+'   -> "t01-g13-4x100sl-f-a"  (minuscole, solo lettere, cifre e trattini).
+' Lo stesso IdLink arriva sia dalla stampa (IdLinkHtml) sia da IndiceGare,
+' quindi i due lati producono sempre lo stesso nome di file.
+Private Function IdGaraV2(ByVal idLink As String) As String
+    Dim parti() As String, resto As String, i As Long
+    parti = Split(idLink, "-")
+    If UBound(parti) >= 3 Then
+        If IsNumeric(parti(1)) And IsNumeric(parti(2)) Then
+            For i = 3 To UBound(parti)
+                resto = resto & IIf(i > 3, "-", "") & parti(i)
+            Next i
+            IdGaraV2 = "t" & Format$(Val(parti(1)), "00") & "-g" & Format$(Val(parti(2)), "00") & "-" & SoloCaratteriId(resto)
+            Exit Function
+        End If
+    End If
+    IdGaraV2 = "t00-g00-" & SoloCaratteriId(idLink)      ' formato inatteso: nome comunque valido
+End Function
+
+Private Function SoloCaratteriId(ByVal s As String) As String
+    Dim i As Long, c As String, r As String
+    s = LCase$(s)
+    For i = 1 To Len(s)
+        c = mID$(s, i, 1)
+        If (c >= "a" And c <= "z") Or (c >= "0" And c <= "9") Or c = "-" Then r = r & c
+    Next i
+    SoloCaratteriId = r
+End Function
+
+' Da  <a id="1-1-13-4X100SL-F-A"></a>  a  1-1-13-4X100SL-F-A
+Private Function EstraiIdLink(ByVal html As String) As String
+    Dim parti() As String
+    parti = Split(html, """")
+    If UBound(parti) >= 1 Then EstraiIdLink = parti(1) Else EstraiIdLink = html
+End Function
+
+' Etichetta corta per i bottoni dell'indice: "200SL F A"
+Private Function BreveGara(ByVal Gara As String, ByVal Sesso As String, ByVal Categoria As String) As String
+    BreveGara = Trim$(Gara & IIf(Sesso <> "Z" And Sesso <> "X" And Sesso <> "", " " & Sesso, "") & " " & Categoria)
+End Function
+
+' Titolo leggibile di una gara non ancora pubblicata, dal codice:
+' "200SL","F","A" -> "200 Stile Libero Femmine A" ; "4X100MX" -> "Staffetta 4x100 Misti".
+' Quando la gara e' pubblicata si usa invece il titolo della stampa (DescGara).
+Private Function Titologara(ByVal Gara As String, ByVal Sesso As String, ByVal Categoria As String) As String
+    Dim g As String, Distanza As String, Stile As String, i As Long
+    g = UCase$(Trim$(Gara))
+    i = 1
+    Do While i <= Len(g)
+        If InStr("0123456789X", mID$(g, i, 1)) = 0 Then Exit Do
+        i = i + 1
+    Loop
+    Distanza = LCase$(Left$(g, i - 1))
+    Select Case mID$(g, i)
+        Case "SL": Stile = "Stile Libero"
+        Case "DO", "DS": Stile = "Dorso"
+        Case "RA": Stile = "Rana"
+        Case "FA", "DF", "FF": Stile = "Farfalla"
+        Case "MX", "MI", "MS": Stile = "Misti"
+        Case Else: Stile = mID$(Gara, i)
+    End Select
+    If Len(Distanza) = 0 Then
+        Titologara = Gara                                   ' codice non riconosciuto: com'e'
+    Else
+        Titologara = IIf(InStr(Distanza, "x") > 0, "Staffetta ", "") & Distanza & " " & Stile
+    End If
+    Select Case Sesso
+        Case "F": Titologara = Titologara & " Femmine"
+        Case "M": Titologara = Titologara & " Maschi"
+        Case "Z", "X": Titologara = Titologara & " Misti"
+    End Select
+    If Len(Categoria) > 0 Then Titologara = Titologara & " " & Categoria
+End Function
+
+Private Function PeriodoTxt(ByVal p As String) As String
+    Select Case UCase$(Left$(p, 1))
+        Case "M": PeriodoTxt = "Mattina"
+        Case "P": PeriodoTxt = "Pomeriggio"
+        Case "S": PeriodoTxt = "Sera"
+        Case Else: PeriodoTxt = p
+    End Select
+End Function
+
+
+' =============================================================================
+'  JSON E FILE DI TESTO (funzioni di servizio)
+' =============================================================================
+
+' "chiave":"valore" con il valore protetto
+Private Function CoppiaJson(ByVal chiave As String, ByVal valore As Variant) As String
+    CoppiaJson = """" & chiave & """:" & TestoJson(valore)
+End Function
+
+' Testo tra virgolette per JSON: raddoppia \ e ", toglie i caratteri di
+' controllo (a capo, tabulazioni) che romperebbero il file.
+Private Function TestoJson(ByVal valore As Variant) As String
+    Dim s As String, i As Long, c As String, r As String
+    s = Nz(valore, "") & ""
+    s = Replace(s, "\", "\\")
+    s = Replace(s, """", "\""")
+    For i = 1 To Len(s)
+        c = mID$(s, i, 1)
+        If AscW(c) < 32 Then r = r & " " Else r = r & c
+    Next i
+    TestoJson = """" & r & """"
+End Function
+
+' Data e ora nel formato che legge ris.js: 20/12/2026 10:35:07
+' (separatori scritti come caratteri fissi, indipendenti dalle impostazioni di Windows)
+Private Function OraJson() As String
+    OraJson = Format$(Now, "dd\/mm\/yyyy hh\:nn\:ss")
+End Function
+
+Private Function DataJson(ByVal d As Variant) As String
+    If IsDate(d) Then DataJson = Format$(d, "dd\/mm\/yyyy")
+End Function
+
+' Valore di una chiave nella prima riga di un file dati (scritta da ScriviFileGara):
+'   "titolo":"200 Stile..."  -> 200 Stile...   ;   "atleti":12 -> 12
+Private Function ValoreJson(ByVal riga As String, ByVal chiave As String) As String
+    Dim p As Long, q As Long, s As String
+    p = InStr(riga, """" & chiave & """:")
+    If p = 0 Then Exit Function
+    p = p + Len(chiave) + 3
+    If mID$(riga, p, 1) = """" Then
+        ' testo: fino alla prossima virgoletta non preceduta da \
+        q = p + 1
+        Do While q <= Len(riga)
+            If mID$(riga, q, 1) = """" And mID$(riga, q - 1, 1) <> "\" Then Exit Do
+            q = q + 1
+        Loop
+        s = mID$(riga, p + 1, q - p - 1)
+        ValoreJson = Replace(Replace(s, "\""", """"), "\\", "\")
+    Else
+        ' numero o true/false: fino alla virgola o alla graffa
+        q = p
+        Do While q <= Len(riga)
+            If InStr(",}", mID$(riga, q, 1)) > 0 Then Exit Do
+            q = q + 1
+        Loop
+        ValoreJson = Trim$(mID$(riga, p, q - p))
+    End If
+End Function
+
+Private Function PrimaRigaFile(ByVal NomeFile As String) As String
+    Dim canale As Integer, riga As String
+    canale = FreeFile
+    Open NomeFile For Input As #canale
+    If Not EOF(canale) Then Line Input #canale, riga
+    Close #canale
+    PrimaRigaFile = riga
+End Function
+
+Private Function LeggiFileTesto(ByVal NomeFile As String) As String
+    Dim canale As Integer
+    canale = FreeFile
+    Open NomeFile For Input As #canale
+    LeggiFileTesto = Input$(LOF(canale), canale)
+    Close #canale
+End Function
+
+' Crea la cartella e, se servono, quelle che la contengono.
+Private Sub CreaCartella(ByVal cartella As String)
+    Dim padre As String
+    If Right$(cartella, 1) = "\" Then cartella = Left$(cartella, Len(cartella) - 1)
+    If Len(cartella) < 3 Then Exit Sub                     ' radice del disco (es. C:)
+    If Dir(cartella, vbDirectory) <> "" Then Exit Sub
+    padre = Left$(cartella, InStrRev(cartella, "\") - 1)
+    CreaCartella padre
+    MkDir cartella
+End Sub
+
+Private Function ManifestazioneAperta() As Boolean
+    On Error Resume Next
+    ManifestazioneAperta = CurrentProject.AllForms("LocalitàDati").IsLoaded
+End Function
+
+' Errore della v2: sempre nel registro; messaggio solo la prima volta nella
+' sessione (o sempre, se "sempre" = True, per le funzioni lanciate da menu).
+Private Sub SegnalaErrore(ByVal procedura As String, ByVal Descrizione As String, Optional ByVal sempre As Boolean = False)
+    On Error Resume Next
+    RegistraEvento "modPubblicazioneWeb." & procedura, Descrizione
+    If sempre Or Not mErroreGiaSegnalato Then
+        mErroreGiaSegnalato = True
+        MsgBox "Nuova pubblicazione risultati (v2): problema in " & procedura & "." & vbCrLf & vbCrLf & _
+               Descrizione & vbCrLf & vbCrLf & _
+               "La pubblicazione classica NON e' interessata. Gli errori successivi della v2" & vbCrLf & _
+               "vanno solo nel registro (cartella Log), senza altri messaggi.", _
+               vbExclamation, "Pubblicazione risultati v2"
+    End If
+End Sub

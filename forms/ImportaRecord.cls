@@ -55,7 +55,7 @@ On Error GoTo err_VerificaImportRecordXls
     Dim campo As Variant
     Dim rcsRecord As Object
     Set rcsRecord = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
-    Dim Resto As Single
+    Dim resto As Single
     Dim verifica As Boolean
 
     rcsRecord.Open "ImportRecordXls", CurrentProject.Connection
@@ -66,7 +66,7 @@ On Error GoTo err_VerificaImportRecordXls
     If Testata = TestataOri Then
         Do Until rcsRecord.EOF
             On Error Resume Next
-            Resto = rcsRecord!Tempo Mod 1
+            resto = rcsRecord!Tempo Mod 1
             If Err.Number = 0 Then
                 verifica = True
             End If

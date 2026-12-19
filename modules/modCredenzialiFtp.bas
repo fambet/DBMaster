@@ -291,14 +291,14 @@ End Sub
 '     silenzioso          True = nessun MsgBox
 '     motivo              (uscita) descrizione dell'errore
 ' -----------------------------------------------------------------------------
-Public Function UploadFTPElenco(ByVal Percorso As String, ByVal NomiFile As Variant, _
+Public Function UploadFTPElenco(ByVal Percorso As String, ByVal nomiFile As Variant, _
                                 Optional ByVal SottoCartellaRemota As String = "", _
                                 Optional ByVal silenzioso As Boolean = False, _
                                 Optional ByRef motivo As String = "") As Boolean
     Dim profilo As String
     Dim server As String, utente As String, password As String, cartellaRemota As String
     Dim fileAccesso As String
-    Dim elencoFile As String
+    Dim ElencoFile As String
     Dim comando As String
     Dim esito As Long
     Dim canale As Integer
@@ -316,18 +316,18 @@ Public Function UploadFTPElenco(ByVal Percorso As String, ByVal NomiFile As Vari
     End If
 
     ' elenco dei file locali tra virgolette (controllo che esistano)
-    If IsArray(NomiFile) Then
-        For Each voce In NomiFile
+    If IsArray(nomiFile) Then
+        For Each voce In nomiFile
             If Len(voce) > 0 Then
                 If Dir(Percorso & voce) = "" Then motivo = "File non trovato: " & Percorso & voce: GoTo fallito
-                elencoFile = elencoFile & " """ & Percorso & voce & """"
+                ElencoFile = ElencoFile & " """ & Percorso & voce & """"
             End If
         Next voce
     Else
-        If Dir(Percorso & NomiFile) = "" Then motivo = "File non trovato: " & Percorso & NomiFile: GoTo fallito
-        elencoFile = " """ & Percorso & NomiFile & """"
+        If Dir(Percorso & nomiFile) = "" Then motivo = "File non trovato: " & Percorso & nomiFile: GoTo fallito
+        ElencoFile = " """ & Percorso & nomiFile & """"
     End If
-    If Len(elencoFile) = 0 Then motivo = "Nessun file da caricare.": GoTo fallito
+    If Len(ElencoFile) = 0 Then motivo = "Nessun file da caricare.": GoTo fallito
 
     ' cartella remota = cartella del profilo + sottocartella
     If Len(SottoCartellaRemota) > 0 Then
@@ -350,7 +350,7 @@ Public Function UploadFTPElenco(ByVal Percorso As String, ByVal NomiFile As Vari
     password = vbNullString
 
     comando = """" & PercorsoDatabase & "ncftpput.exe"" -f """ & fileAccesso & """" & _
-              IIf(Len(SottoCartellaRemota) > 0, " -m", "") & " """ & cartellaRemota & """" & elencoFile
+              IIf(Len(SottoCartellaRemota) > 0, " -m", "") & " """ & cartellaRemota & """" & ElencoFile
     Set WshShell = CreateObject("WScript.Shell")
     esito = WshShell.Run(comando, 7, True)            ' 7 = finestra ridotta, True = aspetta la fine
     If esito <> 0 Then
@@ -359,7 +359,7 @@ Public Function UploadFTPElenco(ByVal Percorso As String, ByVal NomiFile As Vari
     End If
     UploadFTPElenco = True
 
-fine:
+Fine:
     On Error Resume Next
     If canale <> 0 Then Close #canale
     If Len(fileAccesso) > 0 Then If Dir(fileAccesso) <> "" Then Kill fileAccesso
@@ -368,7 +368,7 @@ fine:
 
 fallito:
     If Not silenzioso Then MsgBox motivo & vbCrLf & "Il file non e' stato caricato.", vbExclamation, "Pubblicazione risultati"
-    GoTo fine
+    GoTo Fine
 
 errore:
     motivo = "Pubblicazione FTP interrotta: " & Err.Description

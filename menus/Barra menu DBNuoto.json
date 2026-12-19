@@ -23,7 +23,7 @@
         "OLEMenuGroup": -1,
         "OLEUsage": 0,
         "Parameter": "",
-        "Tag": "",
+        "Tag": "DBM_Voce_1",
         "TooltipText": "",
         "Type": 10,
         "Visible": true,
@@ -937,6 +937,86 @@
             "Type": 1,
             "Visible": true,
             "ImagePath": "rel:Barra menu DBNuoto_Images\\Link aggiuntivi in risultati WEB"
+          },
+          {
+            "BeginGroup": true,
+            "BuiltIn": false,
+            "Caption": "Attiva Pubblicazione Online",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=AttivaDisattivaPubblicazioneWebV2()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_142",
+            "TooltipText": "Attiva o disattiva la pubblicazione online v2",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Attiva Pubblicazione Online"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Crea Indice Gare Online",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=CreaIndiceOnline()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_143",
+            "TooltipText": "Crea e pubblica l'indice delle gare",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Crea Indice Gare Online"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Azzera pubblicazione Online",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=AzzeraPubblicazioneWebV2()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_144",
+            "TooltipText": "Azzera la pubblicazione di una gara o di tutte",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Azzera pubblicazione Online"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Trasferisci Risorse Online",
+            "DescriptionText": "",
+            "Enabled": true,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=InviaRisorseWebV2()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_145",
+            "TooltipText": "Invia al sito pagina, stile e script (solo manutenzione)",
+            "Type": 1,
+            "Visible": true,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Trasferisci Risorse Online"
           }
         ]
       },
@@ -2346,7 +2426,7 @@
                 "TooltipText": "Gare",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_Images\\Gare_101"
+                "ImagePath": "rel:Barra menu DBNuoto_Images\\Gare_105"
               },
               {
                 "BeginGroup": false,
@@ -2366,7 +2446,7 @@
                 "TooltipText": "Staffette",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_Images\\Staffette_102"
+                "ImagePath": "rel:Barra menu DBNuoto_Images\\Staffette_106"
               }
             ]
           },

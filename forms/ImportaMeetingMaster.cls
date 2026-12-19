@@ -226,21 +226,21 @@ Sub ImportaStaffette()
     AccodaScambioIscrizioni CurrentDb, "Staffette", "StaffetteImp"
 
 End Sub
-Private Sub AccodaSenzaGruppo(ByVal tabella As String)
+Private Sub AccodaSenzaGruppo(ByVal TABELLA As String)
     Dim db As Object
     Dim origine As String
     Dim campo As Object
     Dim colonne As String
 
     Set db = CurrentDb
-    origine = tabella & "Imp"
+    origine = TABELLA & "Imp"
     For Each campo In db.TableDefs(origine).Fields
         If StrComp(campo.Name, "Gruppo", vbTextCompare) <> 0 Then
             If Len(colonne) > 0 Then colonne = colonne & ", "
             colonne = colonne & "[" & Replace(campo.Name, "]", "]]") & "]"
         End If
     Next
-    db.Execute "INSERT INTO [" & tabella & "] (" & colonne & ") SELECT " & colonne & _
+    db.Execute "INSERT INTO [" & TABELLA & "] (" & colonne & ") SELECT " & colonne & _
                " FROM [" & origine & "]", DbFailOnError
 End Sub
 

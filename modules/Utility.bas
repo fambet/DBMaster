@@ -1,10 +1,10 @@
 ﻿Attribute VB_Name = "Utility"
 Option Compare Database
 Option Explicit
-Function eliminaCampo(ByVal dbs As Object, tabella As String, campo As String)
+Function eliminaCampo(ByVal dbs As Object, TABELLA As String, campo As String)
 
     Dim tdef As Object
-    Set tdef = dbs.TableDefs(tabella)
+    Set tdef = dbs.TableDefs(TABELLA)
     On Error Resume Next
     tdef.Fields.Delete campo
     If Err Then
@@ -13,13 +13,13 @@ Function eliminaCampo(ByVal dbs As Object, tabella As String, campo As String)
         eliminaCampo = True
     End If
 End Function
-Function aggiungiCampo(ByVal dbs As Object, tabella As String, campo As String, Tipo As Integer, _
+Function aggiungiCampo(ByVal dbs As Object, TABELLA As String, campo As String, Tipo As Integer, _
     Optional dimensioni As Long, Optional incrementa As Boolean = False, _
     Optional default As Variant, Optional descr As String = "@") As Boolean
 
     Dim tdef As Object, fld As Object, fld2 As Object
     Dim prp As Object
-    Set tdef = dbs.TableDefs(tabella)
+    Set tdef = dbs.TableDefs(TABELLA)
     Set fld = tdef.CreateField(campo, Tipo, dimensioni)
     If fld.Type = dbLong And incrementa = True Then fld.Attributes = dbAutoIncrField
     If Not IsNull(dimensioni) Then fld.Size = dimensioni
@@ -37,10 +37,10 @@ Function aggiungiCampo(ByVal dbs As Object, tabella As String, campo As String, 
         aggiungiCampo = True
     End If
 End Function
-Function ModificaCampo_valoreiniziale(ByVal dbs As Object, tabella As String, campo As String, default As Variant) As Boolean
+Function ModificaCampo_valoreiniziale(ByVal dbs As Object, TABELLA As String, campo As String, default As Variant) As Boolean
 
     Dim tdef As Object, fld As Object
-    Set tdef = dbs.TableDefs(tabella)
+    Set tdef = dbs.TableDefs(TABELLA)
     Set fld = tdef.Fields(campo)
     If Not IsMissing(default) Then fld.DefaultValue = default
     Set fld = Nothing
@@ -51,11 +51,11 @@ Function ModificaCampo_valoreiniziale(ByVal dbs As Object, tabella As String, ca
         ModificaCampo_valoreiniziale = True
     End If
 End Function
-Function modificaCampo(ByVal dbs As Object, tabella As String, campo As String, Tipo As String, _
+Function modificaCampo(ByVal dbs As Object, TABELLA As String, campo As String, Tipo As String, _
     Optional dimensioni As Long) As Boolean
 
     Dim sqlTxt As String
-    sqlTxt = "ALTER TABLE " & tabella & " ALTER COLUMN " & campo & " " & Tipo
+    sqlTxt = "ALTER TABLE " & TABELLA & " ALTER COLUMN " & campo & " " & Tipo
     If dimensioni > 0 Then
         sqlTxt = sqlTxt & "(" & dimensioni & ")"
     End If
@@ -66,19 +66,19 @@ Function modificaCampo(ByVal dbs As Object, tabella As String, campo As String, 
         modificaCampo = True
     End If
 End Function
-Function creaTabella_old(ByVal dbs As Object, tabella As String) As Boolean
+Function creaTabella_old(ByVal dbs As Object, TABELLA As String) As Boolean
     Dim tdf As Object, fld, fldindice As Object
     Dim idx As Object
 
-    Set tdf = dbs.CreateTableDef(tabella)
-    Set fld = tdf.CreateField("ID" & tabella, dbLong)
+    Set tdf = dbs.CreateTableDef(TABELLA)
+    Set fld = tdf.CreateField("ID" & TABELLA, dbLong)
     fld.Attributes = fld.Attributes + dbAutoIncrField
 On Error Resume Next
     ' Accoda i campi.
     tdf.Fields.Append fld
     ' Crea indice chiave primaria.
     Set idx = tdf.CreateIndex("ChiavePrimaria")
-    Set fldindice = idx.CreateField("ID" & tabella, dbLong)
+    Set fldindice = idx.CreateField("ID" & TABELLA, dbLong)
     ' Accoda i campi indice.
     idx.Fields.Append fldindice
     ' Imposta la proprietï¿½ Primary.
@@ -94,11 +94,11 @@ On Error Resume Next
         creaTabella_old = True
     End If
 End Function
-Function creaTabella(ByVal dbs As Object, tabella As String, Optional NomeId As String, Optional incremento As Boolean = False) As Boolean
+Function creaTabella(ByVal dbs As Object, TABELLA As String, Optional NomeId As String, Optional incremento As Boolean = False) As Boolean
     Dim tdf As Object, fld, fldindice As Object
     Dim idx As Object
 
-    Set tdf = dbs.CreateTableDef(tabella)
+    Set tdf = dbs.CreateTableDef(TABELLA)
 On Error Resume Next
     ' Accoda i campi.
     If Not IsNull(NomeId) And NomeId <> "" Then
@@ -107,7 +107,7 @@ On Error Resume Next
             fld.Attributes = fld.Attributes + dbAutoIncrField
         End If
     Else
-        Set fld = tdf.CreateField("ID" & tabella, dbLong)
+        Set fld = tdf.CreateField("ID" & TABELLA, dbLong)
         fld.Attributes = fld.Attributes + dbAutoIncrField
     End If
     tdf.Fields.Append fld
@@ -120,9 +120,9 @@ On Error Resume Next
         creaTabella = True
     End If
 End Function
-Function eliminaIndice(ByVal dbs As Object, tabella As String, indice As String)
+Function eliminaIndice(ByVal dbs As Object, TABELLA As String, indice As String)
     Dim tdf As Object
-    Set tdf = dbs.TableDefs(tabella)
+    Set tdf = dbs.TableDefs(TABELLA)
     On Error Resume Next
     tdf.Indexes.Delete indice
     tdf.Indexes.Refresh
@@ -134,12 +134,12 @@ Function eliminaIndice(ByVal dbs As Object, tabella As String, indice As String)
     End If
 End Function
 
-Function creaIndice(ByVal dbs As Object, tabella As String, indice As String, campo1 As String, _
+Function creaIndice(ByVal dbs As Object, TABELLA As String, indice As String, campo1 As String, _
     Optional campo2 As String, Optional campo3 As String, Optional campo4 As String, _
     Optional campo5 As String, Optional primario As Boolean = False, Optional univoco As Boolean = False) As Boolean
 
     Dim tdf As Object, idx As Object
-    Set tdf = dbs.TableDefs(tabella)
+    Set tdf = dbs.TableDefs(TABELLA)
     With tdf
         Set idx = .CreateIndex(indice)
         With idx
@@ -382,7 +382,7 @@ End Sub
 
 Private Sub DismettiGruppiManifestazione(ByVal db As Object)
     Dim Nome As Variant
-    Dim tabella As String
+    Dim TABELLA As String
     Dim relazione As Object
     Dim indice As Long
     Dim ritirata As String
@@ -403,13 +403,13 @@ Private Sub DismettiGruppiManifestazione(ByVal db As Object)
     Next
 
     For Each Nome In Array("ClassificaSocietà", "LocalitàTurni", "MeetingIscritti", "Staffette")
-        tabella = CStr(Nome)
-        If EsisteTabellaGruppiDaDismettere(db, tabella) Then
-            If EsisteCampoArchivio(db, tabella, "Gruppo") Then
-                db.Execute "ALTER TABLE [" & tabella & "] DROP COLUMN [Gruppo]", DbFailOnError
-                db.TableDefs(tabella).Fields.Refresh
-                If EsisteCampoArchivio(db, tabella, "Gruppo") Then
-                    Err.Raise vbObjectError + 1881, , tabella & ".Gruppo è ancora presente."
+        TABELLA = CStr(Nome)
+        If EsisteTabellaGruppiDaDismettere(db, TABELLA) Then
+            If EsisteCampoArchivio(db, TABELLA, "Gruppo") Then
+                db.Execute "ALTER TABLE [" & TABELLA & "] DROP COLUMN [Gruppo]", DbFailOnError
+                db.TableDefs(TABELLA).Fields.Refresh
+                If EsisteCampoArchivio(db, TABELLA, "Gruppo") Then
+                    Err.Raise vbObjectError + 1881, , TABELLA & ".Gruppo è ancora presente."
                 End If
             End If
         End If
@@ -477,9 +477,9 @@ Private Sub ScriviVersioneArchivio(ByVal db As Object, ByVal versione As String)
     db.Properties.Append proprieta
 End Sub
 
-Private Function EsisteCampoArchivio(ByVal db As Object, ByVal tabella As String, ByVal campo As String) As Boolean
+Private Function EsisteCampoArchivio(ByVal db As Object, ByVal TABELLA As String, ByVal campo As String) As Boolean
     Dim fld As Object
-    For Each fld In db.TableDefs(tabella).Fields
+    For Each fld In db.TableDefs(TABELLA).Fields
         If StrComp(fld.Name, campo, vbTextCompare) = 0 Then
             EsisteCampoArchivio = True
             Exit Function
@@ -487,19 +487,19 @@ Private Function EsisteCampoArchivio(ByVal db As Object, ByVal tabella As String
     Next
 End Function
 
-Private Function AggiungiCampoStorico(ByVal db As Object, ByVal tabella As String, ByVal campo As String, _
+Private Function AggiungiCampoStorico(ByVal db As Object, ByVal TABELLA As String, ByVal campo As String, _
                                        ByVal Tipo As Integer, Optional ByVal dimensioni As Long, _
                                        Optional ByVal incrementa As Boolean = False, _
                                        Optional ByVal valore As Variant, Optional ByVal descr As String = "@") As Boolean
-    If EsisteCampoArchivio(db, tabella, campo) Then Exit Function
+    If EsisteCampoArchivio(db, TABELLA, campo) Then Exit Function
     If IsMissing(valore) Then
-        Call aggiungiCampo(db, tabella, campo, Tipo, dimensioni, incrementa, , descr)
+        Call aggiungiCampo(db, TABELLA, campo, Tipo, dimensioni, incrementa, , descr)
     Else
-        Call aggiungiCampo(db, tabella, campo, Tipo, dimensioni, incrementa, valore, descr)
+        Call aggiungiCampo(db, TABELLA, campo, Tipo, dimensioni, incrementa, valore, descr)
     End If
-    db.TableDefs(tabella).Fields.Refresh
-    If Not EsisteCampoArchivio(db, tabella, campo) Then
-        Err.Raise vbObjectError + 1852, , "Impossibile aggiungere " & tabella & "." & campo
+    db.TableDefs(TABELLA).Fields.Refresh
+    If Not EsisteCampoArchivio(db, TABELLA, campo) Then
+        Err.Raise vbObjectError + 1852, , "Impossibile aggiungere " & TABELLA & "." & campo
     End If
     AggiungiCampoStorico = True
 End Function
@@ -577,16 +577,16 @@ Private Sub AccodaCorsieStoriche(ByVal db As Object, ByVal front As Object)
                "WHERE D.[NumPartenti]=A.[NumPartenti] AND D.[NumCorsie]=A.[NumCorsie] AND D.[Ordine]=A.[Ordine])", DbFailOnError
 End Sub
 
-Private Sub RinominaCampoStorico(ByVal db As Object, ByVal tabella As String, ByVal precedente As String, ByVal corrente As String)
-    If EsisteCampoArchivio(db, tabella, corrente) Then Exit Sub
-    Call RinominaCampo(db, tabella, precedente, corrente)
-    db.TableDefs(tabella).Fields.Refresh
-    If Not EsisteCampoArchivio(db, tabella, corrente) Then
-        Err.Raise vbObjectError + 1859, , "Campo non rinominato: " & tabella & "." & precedente
+Private Sub RinominaCampoStorico(ByVal db As Object, ByVal TABELLA As String, ByVal precedente As String, ByVal corrente As String)
+    If EsisteCampoArchivio(db, TABELLA, corrente) Then Exit Sub
+    Call RinominaCampo(db, TABELLA, precedente, corrente)
+    db.TableDefs(TABELLA).Fields.Refresh
+    If Not EsisteCampoArchivio(db, TABELLA, corrente) Then
+        Err.Raise vbObjectError + 1859, , "Campo non rinominato: " & TABELLA & "." & precedente
     End If
 End Sub
 
-Private Sub CreaIndiceStorico(ByVal db As Object, ByVal tabella As String, ByVal Nome As String, ByVal campo1 As String, _
+Private Sub CreaIndiceStorico(ByVal db As Object, ByVal TABELLA As String, ByVal Nome As String, ByVal campo1 As String, _
                               Optional ByVal campo2 As String, Optional ByVal campo3 As String, Optional ByVal campo4 As String, _
                               Optional ByVal campo5 As String, Optional ByVal primario As Boolean = False, _
                               Optional ByVal univoco As Boolean = False)
@@ -594,18 +594,18 @@ Private Sub CreaIndiceStorico(ByVal db As Object, ByVal tabella As String, ByVal
     Dim campo As Variant
     Dim i As Long
 
-    Call creaIndice(db, tabella, Nome, campo1, campo2, campo3, campo4, campo5, primario, univoco)
-    Set idx = db.TableDefs(tabella).Indexes(Nome)
+    Call creaIndice(db, TABELLA, Nome, campo1, campo2, campo3, campo4, campo5, primario, univoco)
+    Set idx = db.TableDefs(TABELLA).Indexes(Nome)
     For Each campo In Array(campo1, campo2, campo3, campo4, campo5)
         If Len(campo) > 0 Then
             If StrComp(idx.Fields(i).Name, CStr(campo), vbTextCompare) <> 0 Then
-                Err.Raise vbObjectError + 1860, , "Indice inatteso: " & tabella & "." & Nome
+                Err.Raise vbObjectError + 1860, , "Indice inatteso: " & TABELLA & "." & Nome
             End If
             i = i + 1
         End If
     Next
     If i <> idx.Fields.Count Or (primario And Not idx.Primary) Or (univoco And Not idx.Unique) Then
-        Err.Raise vbObjectError + 1860, , "Indice inatteso: " & tabella & "." & Nome
+        Err.Raise vbObjectError + 1860, , "Indice inatteso: " & TABELLA & "." & Nome
     End If
 End Sub
 
@@ -1851,9 +1851,9 @@ Sub RimuoviOwnerAccess()
     MsgBox "Clausola OWNERACCESS rimossa dalle query."
 End Sub
 
-Public Function CampoPresenteScambio(ByVal tabella As Object, ByVal Nome As String) As Boolean
+Public Function CampoPresenteScambio(ByVal TABELLA As Object, ByVal Nome As String) As Boolean
     Dim campo As Object
-    For Each campo In tabella.Fields
+    For Each campo In TABELLA.Fields
         If StrComp(campo.Name, Nome, vbTextCompare) = 0 Then
             CampoPresenteScambio = True
             Exit Function
@@ -1896,9 +1896,9 @@ Public Sub AllineaCampiIscrizione(ByVal db As Object, ByVal modello As Boolean)
     If modello Then AmpliaTestoScambio db, "Staffette", "CodSocietà", 16
 End Sub
 
-Private Sub AmpliaTestoScambio(ByVal db As Object, ByVal tabella As String, ByVal campo As String, ByVal larghezza As Long)
-    If db.TableDefs(tabella).Fields(campo).Size < larghezza Then _
-        db.Execute "ALTER TABLE [" & tabella & "] ALTER COLUMN [" & campo & "] TEXT(" & larghezza & ")", DbFailOnError
+Private Sub AmpliaTestoScambio(ByVal db As Object, ByVal TABELLA As String, ByVal campo As String, ByVal larghezza As Long)
+    If db.TableDefs(TABELLA).Fields(campo).Size < larghezza Then _
+        db.Execute "ALTER TABLE [" & TABELLA & "] ALTER COLUMN [" & campo & "] TEXT(" & larghezza & ")", DbFailOnError
 End Sub
 
 Public Sub AccodaScambioIscrizioni(ByVal db As Object, ByVal destinazione As String, _

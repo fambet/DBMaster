@@ -13,7 +13,7 @@ Option Explicit
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
     Dim filtro As String
-    Dim tabella As String
+    Dim TABELLA As String
     Dim risposta As Integer
     Dim NumRecord As Integer
 
@@ -38,8 +38,8 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
         Me!Id = Me!IdGaraLocalità
     End If
     filtro = "[IdLocalità] = " & Me.IdLocalità & " and [Turno] = " & Me.Turno & " and [IdGara] = '" & Me.IdGara & "' and [Sesso] = '" & Me.Sesso & "' and [categoria] = '" & Me.Categoria & "' and [vasca] = " & Me.Vasca & " and [Livello] = '" & Me.Livello & "'"
-    tabella = "GareLocalità"
-    risposta = ControlloDuplicati(filtro, tabella)
+    TABELLA = "GareLocalità"
+    risposta = ControlloDuplicati(filtro, TABELLA)
     If Me.NewRecord Then
         NumRecord = 0
     Else

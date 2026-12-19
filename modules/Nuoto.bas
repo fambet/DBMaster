@@ -282,7 +282,7 @@ Function Importaiscrizioni()
 End Function
 Function CorreggiInizialiMaiuscole()
     Dim db As Object
-    Dim tabella As Object
+    Dim TABELLA As Object
     Dim lunghezza As Integer
     Dim valore As String
     Dim ValoreFinale As String
@@ -290,9 +290,9 @@ Function CorreggiInizialiMaiuscole()
     Dim Controllo As String
 
     Set db = CurrentDb
-    Set tabella = db.OpenRecordset("MeetingAtleti")
-    Do Until tabella.EOF
-        Controllo = tabella!Atleta
+    Set TABELLA = db.OpenRecordset("MeetingAtleti")
+    Do Until TABELLA.EOF
+        Controllo = TABELLA!Atleta
         If Not IsNull(Controllo) Then
             lunghezza = Len(Controllo)
             valore = UCase(mID$(Controllo, 1, 1))
@@ -354,12 +354,12 @@ Function CorreggiInizialiMaiuscole()
                     Loop
                 End If
             Next i
-            tabella.Edit
-            tabella!Atleta = ValoreFinale
-            tabella.Update
+            TABELLA.Edit
+            TABELLA!Atleta = ValoreFinale
+            TABELLA.Update
             ValoreFinale = ""
         End If
-        tabella.MoveNext
+        TABELLA.MoveNext
     Loop
 
 End Function
@@ -4133,18 +4133,18 @@ Err_percorsoapp:
     GestisciErrore "PercorsoApp"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_percorsoapp
 End Function
-Function CreaZip_old(ByVal destinazione As String, ParamArray elencoFile())
+Function CreaZip_old(ByVal destinazione As String, ParamArray ElencoFile())
 On Error GoTo err_CreaZip_old
     Dim objZip
     Dim intX As Integer
     Dim intLBound As Integer
     Dim intUBound As Integer
     Dim strElenco As String
-    intLBound = LBound(elencoFile)
-    intUBound = UBound(elencoFile)
+    intLBound = LBound(ElencoFile)
+    intUBound = UBound(ElencoFile)
     If intUBound >= intLBound Then
         For intX = intLBound To intUBound
-            strElenco = strElenco & elencoFile(intX) & ","
+            strElenco = strElenco & ElencoFile(intX) & ","
         Next
         strElenco = Left(strElenco, Len(strElenco) - 1)
         Set objZip = CreateObject("XStandard.Zip")
@@ -4738,10 +4738,10 @@ Function elaboraCombinata(Optional tipoClassifica As Integer = 1)
     DocName = "ReportRisultatiCombinata"
     DoCmd.OpenReport DocName, A_PREVIEW
 End Function
-Function resetCombinata(Optional Avviso As Integer = 0)
+Function resetCombinata(Optional avviso As Integer = 0)
     CurrentDb.Execute "delete * from CombinataDettaglio"
     CurrentDb.Execute "DELETE * FROM Combinata WHERE Combinata.IdLocalità=" & Forms!ImpostaLocalitàMeeting!CercaLocalità
-    If Avviso = 0 Then
+    If avviso = 0 Then
         MsgBox "AGGIORNAMENTO EFFETTUATO", , "Reset Risultati Combinata"
     End If
 End Function
@@ -5173,14 +5173,14 @@ err_RielaboraProgressivoStaffette:
     GestisciErrore "RielaboraProgressivoStaffette"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_RielaboraProgressivoStaffette
 End Function
-Function AggAccentoAtleti(Optional tabella As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ò"",""o'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ù"",""u'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""à"",""a'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""è"",""e'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""é"",""e'"")"
-    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ì"",""i'"")"
-    If tabella = "MeetingAtleti" Then
+Function AggAccentoAtleti(Optional TABELLA As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ò"",""o'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ù"",""u'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""à"",""a'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""è"",""e'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""é"",""e'"")"
+    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ì"",""i'"")"
+    If TABELLA = "MeetingAtleti" Then
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.Atleta = strconv([Atleta],3)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.cognome = strconv([cognome],1)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.nome = strconv([nome],1)"
@@ -6129,8 +6129,8 @@ Function AggFasceFINTabellaRif()
     DoCmd.SetWarnings False
     DoCmd.OpenQuery "cmdAtletiSocietaRegionaliFin"
 End Function
-Function ControlloDuplicati(filtro As String, tabella As String)
-    ControlloDuplicati = DCount("*", tabella, filtro)
+Function ControlloDuplicati(filtro As String, TABELLA As String)
+    ControlloDuplicati = DCount("*", TABELLA, filtro)
 End Function
 Function RiepilogoAtletiStaffette()
 On Error GoTo err_RiepilogoAtletiStaffette
@@ -7073,6 +7073,10 @@ Sub CreaIndiceGare()
     End If
     Call UploadFTP(percorsoWeb, NomeFileLoc & ".htm", 1)
     'End If
+
+    ' rev. 19/12/2026: nuova pubblicazione (v2): pagina index.htm e indice
+    ' meeting.js nella cartella /dbmaster/<cartella gara>/ (modPubblicazioneWeb)
+    If PubblicazioneV2Attiva() Then Call PreparaPubblicazioneV2
 End Sub
 Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
     Dim Percorso As String
@@ -7080,6 +7084,11 @@ Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
 
     Percorso = PercorsoDatabase & "AppoggioFile\web\" & NomefileLocalita & "\"
     risposta = risultatiWeb(Percorso, Passaggi)
+
+    ' rev. 19/12/2026: nuova pubblicazione risultati (v2, file dati + pagina
+    ' fissa), in aggiunta alla classica qui sopra. Solo se accesa per la
+    ' manifestazione aperta; i suoi errori non fermano nulla (modPubblicazioneWeb).
+    If PubblicazioneV2Attiva() Then Call PubblicaGareV2(Passaggi)
 End Sub
 Sub IndiceGareHtml(ByVal percorsoTurno As String, ByVal nomeFileIndice As String, ByVal nomeFileFineCorpo As String, ByVal TurnoImp As Integer, ByVal percorsoWeb As String)
 On Error GoTo Err_IndiceGareHtml
@@ -8006,18 +8015,63 @@ Function UnisciFileweb(Optional NomeFile As String = "", Optional Percorso As St
         NomeFile = NomefileLocalita & ".htm"
     End If
 
-    DosCommand = "COPY " & Percorso & "*.txt " & PercorsoDest & NomeFile
+    ' rev. 19/12/2026 (come DBMeeting): COPY /B (binario) non aggiunge in fondo
+    ' il carattere 0x1A che compariva nelle pagine; i percorsi sono tra
+    ' virgolette (spazi nei nomi); MyShell con Attendi = True aspetta che la
+    ' copia sia finita, cosi' UploadFTP subito dopo carica la pagina completa
+    ' (prima Shell partiva in parallelo e a volte si caricava la versione
+    ' precedente).
+    DosCommand = "COPY /B " & Chr$(34) & Percorso & "*.txt" & Chr$(34) & " " & Chr$(34) & PercorsoDest & NomeFile & Chr$(34)
 
-    Shell Environ("comspec") & " /c " & DosCommand, vbHide
+    MyShell Environ("comspec") & " /c " & DosCommand, 0, True
 End Function
+' Cancella dalla cartella web classica della localita' i file piu' vecchi
+' di 7 giorni (avanzi di manifestazioni precedenti nello stesso luogo).
+' rev. 19/12/2026 (come DBMeeting): prima si usava ForFiles /s ... del @file
+' lanciato nascosto e senza attendere. Con /s ForFiles passa anche le
+' SOTTOCARTELLE: su una cartella "del" chiede conferma (S/N), ma la finestra
+' era nascosta, quindi forfiles.exe + cmd.exe restavano appesi per sempre
+' bloccando la cartella (in DBMeeting se ne contavano uno in piu' a ogni
+' creazione dell'indice). Ora si fa tutto in VBA, nessun processo esterno:
+' i file della cartella e delle sue sottocartelle dirette (turni tNN e
+' clsocieta), mai le cartelle stesse. Un file che non si riesce a cancellare
+' (es. aperto) si salta.
 Function DeleteFileweb()
-    Dim DosCommand As String
     Dim Percorso As String
+    Dim Nome As String
+    Dim daCancellare As New Collection
+    Dim cartelle As New Collection
+    Dim f As Variant, c As Variant
 
     Percorso = PercorsoDatabase & "AppoggioFile\web\" & NomefileLocalita & "\"
-    DosCommand = "ForFiles /p " & Percorso & " /s /d -7 /c """ & Environ("comspec") & " /c del @file"""
+    If Dir(Percorso, vbDirectory) = "" Then Exit Function
 
-    Shell DosCommand, vbHide
+    ' prima si raccolgono le cartelle (la principale + le sottocartelle),
+    ' poi i file, poi si cancella (Dir non va usata mentre si cancella)
+    cartelle.Add Percorso
+    Nome = Dir(Percorso & "*", vbDirectory)
+    Do While Len(Nome) > 0
+        If Nome <> "." And Nome <> ".." Then
+            If (GetAttr(Percorso & Nome) And vbDirectory) = vbDirectory Then cartelle.Add Percorso & Nome & "\"
+        End If
+        Nome = Dir
+    Loop
+    For Each c In cartelle
+        Nome = Dir(c & "*.*", vbNormal + vbReadOnly + vbHidden)
+        Do While Len(Nome) > 0
+            daCancellare.Add c & Nome
+            Nome = Dir
+        Loop
+    Next c
+
+    On Error Resume Next                    ' file aperto o protetto: si salta
+    For Each f In daCancellare
+        If FileDateTime(f) < Now - 7 Then
+            SetAttr f, vbNormal
+            Kill f
+        End If
+    Next f
+    On Error GoTo 0
 End Function
 Sub IndiceTurniHtml(ByVal nomeFileIndiceTurni As String, ByVal percorsoWeb As String)
 On Error GoTo err_IndiceTurniHtml
@@ -8060,6 +8114,8 @@ On Error GoTo err_IndiceTurniHtml
         Print #numFile, Testata
         Print #numFile, rcsTurni!DescLocalitaHtml
         Print #numFile, inizioCorpo
+        ' rev. 19/12/2026: link alla nuova pagina risultati (v2), in cima all'elenco
+        If PubblicazioneV2Attiva() Then Print #numFile, LinkPubblicazioneV2Html()
         Do Until rcsTurni.EOF
             Turno = rcsTurni!Turno
             PercorsoTurnoGareWeb = percorsoWeb & "t" & Format(Turno, "00") & "\"
@@ -8287,6 +8343,8 @@ Function ClassificaSocietaWeb(ByVal NomeFile As String, NomeFileLoc As String, p
         End If
         Call UnisciFileweb(nomeFileClSocieta, PercorsoWebClSocieta, percorsoWeb)
         Call UploadFTP(percorsoWeb, nomeFileClSocieta, 0)
+        ' rev. 19/12/2026: stessa classifica anche nella nuova pubblicazione (v2)
+        If PubblicazioneV2Attiva() Then Call PubblicaClassificaSocietaV2(Trim$(Descreport & " " & DettaglioTitolo))
     End If
 
 Exit_ClassificaSocietaHtml:

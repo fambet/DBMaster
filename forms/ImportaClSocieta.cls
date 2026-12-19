@@ -12,7 +12,7 @@ On Error GoTo err_VerificaImportClSocietaXls
     Dim campo As Variant
     Dim rcsRecord As Object
     Set rcsRecord = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
-    Dim Resto As Single
+    Dim resto As Single
     Dim verifica As Boolean
 
     rcsRecord.Open "ImportClSOcietaXls", CurrentProject.Connection

@@ -16,6 +16,7 @@
     <PercorsoCompleto>Barra menu DBNuoto &gt; File</PercorsoCompleto>
     <OnAction></OnAction>
     <PercorsoPopup></PercorsoPopup>
+    <TagVoce>DBM_Voce_1</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
@@ -28,6 +29,7 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>File</RibbonLabel>
     <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_1</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
@@ -53,6 +55,7 @@
     <PercorsoCompleto>Barra menu DBNuoto &gt; File &gt; Apri</PercorsoCompleto>
     <OnAction></OnAction>
     <PercorsoPopup>&amp;File</PercorsoPopup>
+    <TagVoce>DBM_Voce_2</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
@@ -65,6 +68,7 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Apri</RibbonLabel>
     <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_2</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>1</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
@@ -91,6 +95,7 @@
     <PercorsoCompleto>Barra menu DBNuoto &gt; File &gt; Esci Dall'applicazione</PercorsoCompleto>
     <OnAction></OnAction>
     <PercorsoPopup>&amp;File</PercorsoPopup>
+    <TagVoce>DBM_Voce_3</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
@@ -103,6 +108,7 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esci Dall'applicazione</RibbonLabel>
     <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_3</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>1</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
@@ -5933,6 +5939,142 @@
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
     <PercorsoIndici>10.14</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>142</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>9</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Attiva Pubblicazione Online</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=AttivaDisattivaPubblicazioneWebV2()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_142</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>1</BeginGroup>
+    <TooltipText>Attiva o disattiva la pubblicazione online v2</TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>0</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_142</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Attiva Pubblicazione Online</CaptionNuova>
+    <PercorsoIndici>6.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>143</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>10</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Crea Indice Gare Online</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=CreaIndiceOnline()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_143</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>0</BeginGroup>
+    <TooltipText>Crea e pubblica l'indice delle gare</TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>0</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_143</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Crea Indice Gare Online</CaptionNuova>
+    <PercorsoIndici>6.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>144</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>11</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Azzera pubblicazione Online</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=AzzeraPubblicazioneWebV2()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_144</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>0</BeginGroup>
+    <TooltipText>Azzera la pubblicazione di una gara o di tutte</TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>0</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_144</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Azzera pubblicazione Online</CaptionNuova>
+    <PercorsoIndici>6.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>145</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>12</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Trasferisci Risorse Online</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=InviaRisorseWebV2()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_145</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>0</BeginGroup>
+    <TooltipText>Invia al sito pagina, stile e script (solo manutenzione)</TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>1</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_145</TagNuovo>
+    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>12</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Trasferisci Risorse Online</CaptionNuova>
+    <PercorsoIndici>6.12</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>

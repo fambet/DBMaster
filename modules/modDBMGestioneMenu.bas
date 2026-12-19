@@ -54,7 +54,7 @@ Option Explicit
 '               Coppa Brema del 20/12 (insieme allo stub della regola).
 ' =============================================================================
 
-Private Const tabella As String = "TabMenuLegacyConfig"
+Private Const TABELLA As String = "TabMenuLegacyConfig"
 
 ' True tra la chiusura della maschera ImpostaLocalitaMeeting e la scelta di
 ' una nuova localita': durante la chiusura la maschera e' ancora caricata e
@@ -135,7 +135,7 @@ Public Function DBMMenuAggiornaStato() As Boolean
     Set db = CurrentDb
     ' 4 = dbOpenSnapshot. DBMMenuFiltroPresenti esclude le voci eliminate
     ' e quelle nuove non ancora create nella barra.
-    Set rs = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE DaGestire=True AND " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE DaGestire=True AND " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
 
     ' FASE 1: risolve ogni riga nel suo controllo e calcola il nuovo stato,
     ' senza cambiare ancora nulla.
@@ -204,9 +204,9 @@ Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Obj
     Dim parti As Variant, parte As Variant, indice As Long, tag As String, n As Long
     Dim Titolo As String, trovatoDaTag As Boolean
     On Error GoTo errore
-    Set barra = Application.CommandBars(CStr(rs!NomeBarra))
+    Set barra = Application.CommandBars(CStr(rs!nomeBarra))
     tag = CStr(Nz(rs!TagNuovo, ""))
-    If Len(tag) = 0 Then tag = CStr(Nz(rs!TagVoce, ""))
+    If Len(tag) = 0 Then tag = CStr(Nz(rs!tagVoce, ""))
     If Len(tag) = 0 Then tag = CStr(Nz(rs!TagOriginale, ""))
     If Len(tag) > 0 Then
         CercaTag barra.Controls, tag, candidato, n
@@ -236,7 +236,7 @@ Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Obj
     ' Trovato per posizione: la didascalia deve coincidere (originale o nuova).
     If Not trovatoDaTag Then
         If Titolo <> NormalizzaCaption(CStr(Nz(rs!Caption, ""))) And _
-            Titolo <> NormalizzaCaption(CStr(Nz(rs!CaptionNuova, ""))) Then
+            Titolo <> NormalizzaCaption(CStr(Nz(rs!captionNuova, ""))) Then
             Err.Raise 5, , "Didascalia differente: " & candidato.Caption
         End If
     End If
@@ -244,7 +244,7 @@ Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Obj
     tag = CStr(Nz(candidato.tag, ""))
     If Len(tag) > 0 Then
         If StrComp(tag, CStr(Nz(rs!TagOriginale, "")), vbTextCompare) <> 0 And _
-           StrComp(tag, CStr(Nz(rs!TagVoce, "")), vbTextCompare) <> 0 And _
+           StrComp(tag, CStr(Nz(rs!tagVoce, "")), vbTextCompare) <> 0 And _
            StrComp(tag, CStr(Nz(rs!TagNuovo, "")), vbTextCompare) <> 0 Then
             Err.Raise 5, , "Tag inatteso."
         End If
@@ -300,13 +300,13 @@ Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
     Set db = CurrentDb
     Set duplicati = CreateObject("Scripting.Dictionary")
     duplicati.CompareMode = vbTextCompare
-    Set rs = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         n = n + 1
         Set ctl = DBMMenuRisolvi(rs, esito)
         If Not ctl Is Nothing Then
             ' Due righe sulla stessa posizione sono un errore di configurazione.
-            chiave = CStr(rs!NomeBarra) & "|" & CStr(rs!PercorsoIndici)
+            chiave = CStr(rs!nomeBarra) & "|" & CStr(rs!PercorsoIndici)
             If duplicati.Exists(chiave) Then
                 esito = "Righe duplicate sulla stessa posizione."
                 Set ctl = Nothing
@@ -315,7 +315,7 @@ Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
             End If
         End If
         If ctl Is Nothing Then errori = errori + 1
-        log.WriteLine rs!Id & " | " & rs!NomeBarra & " | " & Nz(rs!percorsoPopup, "") & "|" & _
+        log.WriteLine rs!Id & " | " & rs!nomeBarra & " | " & Nz(rs!percorsoPopup, "") & "|" & _
             Nz(rs!Caption, "") & " | " & esito & " | DaGestire=" & Nz(rs!DaGestire, False)
         rs.MoveNext
     Loop
