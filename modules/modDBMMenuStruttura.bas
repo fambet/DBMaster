@@ -56,7 +56,7 @@ Option Explicit
 '               Da riportare identico in DBMeeting dopo la Coppa Brema.
 ' =============================================================================
 
-Private Const TABELLA As String = "TabMenuLegacyConfig"
+Private Const tabella As String = "TabMenuLegacyConfig"
 ' REGOLABILE: True scrive nel log anche una riga per ogni voce elaborata
 ' (utile solo per diagnosi, rende il log molto lungo).
 Private Const TracciaDettagliata As Boolean = False
@@ -130,7 +130,7 @@ End Sub
 ' Prima posizione libera in fondo ai fratelli (stessa barra e stesso padre).
 Private Function OrdineSuccessivo(ByVal db As Object, ByVal barra As String, ByVal padre As Long) As Long
     Dim cursore As Object
-    Set cursore = db.OpenRecordset("SELECT Max(OrdineVisualizzazione) AS Ultimo FROM " & TABELLA & _
+    Set cursore = db.OpenRecordset("SELECT Max(OrdineVisualizzazione) AS Ultimo FROM " & tabella & _
         " WHERE " & FratelliSQL(barra, padre, True), 4)
     OrdineSuccessivo = CLng(Nz(cursore!ultimo, 0)) + 1
     cursore.Close
@@ -211,7 +211,7 @@ End Sub
 ' Apre la riga della voce idVoce (4 = sola lettura, 2 = modificabile).
 Private Function riga(ByVal db As Object, ByVal idVoce As Long, Optional ByVal Tipo As Long = 4) As Object
     Dim risultato As Object
-    Set risultato = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE ID=" & idVoce, Tipo)
+    Set risultato = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE ID=" & idVoce, Tipo)
     If risultato.EOF Then
         risultato.Close
         Err.Raise 5, , "Voce non trovata: " & idVoce
@@ -366,7 +366,7 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
     ws.BeginTrans
     transazione = True
     If nuova Then
-        Set rs = db.OpenRecordset(TABELLA, 2)
+        Set rs = db.OpenRecordset(tabella, 2)
         rs.AddNew
         rs!nomeBarra = barra
         rs!TipoControlloCodice = Tipo
@@ -552,7 +552,7 @@ Private Sub RaccogliRamo(ByVal db As Object, ByVal idVoce As Long, ByVal raccolt
     If DBMMenuVoceProtetta(rs) Then Err.Raise 5, , "Il ramo contiene una voce riservata alla protezione o alla gestione menu."
     raccolti.Add chiave, stato(rs)
     rs.Close
-    Set figli = db.OpenRecordset("SELECT ID FROM " & TABELLA & " WHERE IDPadre=" & idVoce & " AND StatoVoce<>'ELIMINATA'", 4)
+    Set figli = db.OpenRecordset("SELECT ID FROM " & tabella & " WHERE IDPadre=" & idVoce & " AND StatoVoce<>'ELIMINATA'", 4)
     Do Until figli.EOF
         RaccogliRamo db, CLng(figli!Id), raccolti
         figli.MoveNext
@@ -589,7 +589,7 @@ Public Sub DBMMenuSegnaRimozione(ByVal idVoce As Long)
     ws.BeginTrans
     transazione = True
     For Each chiave In ramo.Keys
-        db.Execute "UPDATE " & TABELLA & " SET StatoVoce='DA_ELIMINARE' WHERE ID=" & CLng(chiave), 128
+        db.Execute "UPDATE " & tabella & " SET StatoVoce='DA_ELIMINARE' WHERE ID=" & CLng(chiave), 128
     Next chiave
     ws.CommitTrans
     transazione = False
@@ -668,7 +668,7 @@ Private Sub ValidaGerarchia(ByVal db As Object)
     Set presenti = Dizionario()
     Set ordini = Dizionario()
     Set tags = Dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Gerarchia: lettura voce", CLng(rs!Id)
         t = stato(rs)
@@ -750,7 +750,7 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
     FaseVerifica "Inventario: inizializzazione"
     Set conta = Dizionario()
     Set identificativi = Dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Inventario: risoluzione controllo", CLng(rs!Id)
         Nome = CStr(rs!nomeBarra)
@@ -784,7 +784,7 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
         rs.MoveNext
     Loop
     rs.Close
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='NUOVA'", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='NUOVA'", 4)
     Do Until rs.EOF
         chiaveTag = CStr(rs!nomeBarra) & "|" & TagEffettivo(rs)
         If identificativi.Exists(chiaveTag) Then Err.Raise 5, , "Il nuovo identificativo e gia in uso, ID " & rs!Id
@@ -993,7 +993,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Set log = fs.CreateTextFile(percorsoLog, True, True)
     ValidaGerarchia db
     RisolviInventario db, oggetti, barre, assenti
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Piano: lettura voce", CLng(rs!Id)
         livelli.Add CStr(rs!Id), ProfonditaVoce(db, CLng(rs!Id))
@@ -1038,7 +1038,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
 
     ' Tutte le modifiche Office precedono la transazione DAO di scrittura.
     FaseVerifica "Applicazione: identificativi dei controlli"
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         If oggetti.Exists(CStr(rs!Id)) Then
             FaseVerifica "Applicazione: identificativo controllo", CLng(rs!Id)
@@ -1058,7 +1058,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Set rs = Nothing
     FaseVerifica "Applicazione: nuovi controlli"
     For Livello = 1 To 32
-        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='NUOVA' ORDER BY ID", 4)
+        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='NUOVA' ORDER BY ID", 4)
         Do Until rs.EOF
             If CLng(livelli(CStr(rs!Id))) = Livello Then
                 FaseVerifica "Applicazione: nuovo controllo", CLng(rs!Id)
@@ -1080,7 +1080,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Next Livello
     FaseVerifica "Applicazione: riordino e proprieta"
     For Livello = 1 To 32
-        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce IN ('ATTIVA','NUOVA') " & _
+        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce IN ('ATTIVA','NUOVA') " & _
             "ORDER BY NomeBarra,IDPadre,OrdineVisualizzazione,ID", 4)
         Set tags = Dizionario()
         Do Until rs.EOF
@@ -1114,7 +1114,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Next Livello
     FaseVerifica "Applicazione: eliminazioni"
     For Livello = 32 To 1 Step -1
-        Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce='DA_ELIMINARE' ORDER BY ID DESC", 4)
+        Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce='DA_ELIMINARE' ORDER BY ID DESC", 4)
         Do Until rs.EOF
             If CLng(livelli(CStr(rs!Id))) = Livello Then
                 idVoce = CStr(rs!Id)
@@ -1138,7 +1138,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     FaseVerifica "Configurazione: raccolta identificativi"
     Set tags = Dizionario()
     Set percorsi = Dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce IN ('ATTIVA','NUOVA')", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce IN ('ATTIVA','NUOVA')", 4)
     Do Until rs.EOF
         If Not tagsOperativi.Exists(CStr(rs!Id)) Then Err.Raise 5, , "Identificativo operativo assente, ID " & rs!Id
         tags.Add CStr(rs!nomeBarra) & "|" & CStr(tagsOperativi.Item(CStr(rs!Id))), CLng(rs!Id)
@@ -1158,7 +1158,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     FaseVerifica "Configurazione: rilascio letture"
     DBEngine.Idle
     FaseVerifica "Configurazione: apertura cursore unico"
-    Set rs = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 2)
+    Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 2)
     rs.LockEdits = False
     FaseVerifica "Configurazione: inizio transazione"
     ws.BeginTrans
@@ -1319,7 +1319,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
     ApriArchivioMenu ws, db
 
     ' Voce gia' presente con la stessa azione: niente doppioni.
-    Set rs = db.OpenRecordset("SELECT ID FROM " & TABELLA & " WHERE NomeBarra=" & TestoSql(barra) & _
+    Set rs = db.OpenRecordset("SELECT ID FROM " & tabella & " WHERE NomeBarra=" & TestoSql(barra) & _
         " AND OnAction=" & TestoSql(azioneVoce) & " AND StatoVoce<>'ELIMINATA'", 4)
     If Not rs.EOF Then
         DBMMenuAggiungiVoceDaCodice = CLng(rs!Id)
@@ -1332,7 +1332,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
     Set rs = Nothing
 
     ' Menu padre: per Tag, deve essere un menu attivo (o nuovo) della barra.
-    Set rsPadre = db.OpenRecordset("SELECT * FROM " & TABELLA & " WHERE NomeBarra=" & TestoSql(barra) & _
+    Set rsPadre = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE NomeBarra=" & TestoSql(barra) & _
         " AND (TagNuovo=" & TestoSql(tagPadre) & " OR TagVoce=" & TestoSql(tagPadre) & _
         " OR TagOriginale=" & TestoSql(tagPadre) & ") AND StatoVoce IN ('ATTIVA','NUOVA')", 4)
     If rsPadre.EOF Then Err.Raise 5, , "Menu padre non trovato: " & tagPadre
@@ -1346,7 +1346,7 @@ Public Function DBMMenuAggiungiVoceDaCodice(ByVal barra As String, ByVal tagPadr
 
     ws.BeginTrans
     transazione = True
-    Set rs = db.OpenRecordset(TABELLA, 2)
+    Set rs = db.OpenRecordset(tabella, 2)
     rs.AddNew
     rs!nomeBarra = barra
     rs!TipoControlloCodice = 1

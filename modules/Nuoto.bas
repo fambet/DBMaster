@@ -282,7 +282,7 @@ Function Importaiscrizioni()
 End Function
 Function CorreggiInizialiMaiuscole()
     Dim db As Object
-    Dim TABELLA As Object
+    Dim tabella As Object
     Dim lunghezza As Integer
     Dim valore As String
     Dim ValoreFinale As String
@@ -290,9 +290,9 @@ Function CorreggiInizialiMaiuscole()
     Dim Controllo As String
 
     Set db = CurrentDb
-    Set TABELLA = db.OpenRecordset("MeetingAtleti")
-    Do Until TABELLA.EOF
-        Controllo = TABELLA!Atleta
+    Set tabella = db.OpenRecordset("MeetingAtleti")
+    Do Until tabella.EOF
+        Controllo = tabella!Atleta
         If Not IsNull(Controllo) Then
             lunghezza = Len(Controllo)
             valore = UCase(mID$(Controllo, 1, 1))
@@ -354,12 +354,12 @@ Function CorreggiInizialiMaiuscole()
                     Loop
                 End If
             Next i
-            TABELLA.Edit
-            TABELLA!Atleta = ValoreFinale
-            TABELLA.Update
+            tabella.Edit
+            tabella!Atleta = ValoreFinale
+            tabella.Update
             ValoreFinale = ""
         End If
-        TABELLA.MoveNext
+        tabella.MoveNext
     Loop
 
 End Function
@@ -5173,14 +5173,14 @@ err_RielaboraProgressivoStaffette:
     GestisciErrore "RielaboraProgressivoStaffette"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_RielaboraProgressivoStaffette
 End Function
-Function AggAccentoAtleti(Optional TABELLA As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ò"",""o'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ù"",""u'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""à"",""a'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""è"",""e'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""é"",""e'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ì"",""i'"")"
-    If TABELLA = "MeetingAtleti" Then
+Function AggAccentoAtleti(Optional tabella As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ò"",""o'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ù"",""u'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""à"",""a'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""è"",""e'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""é"",""e'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ì"",""i'"")"
+    If tabella = "MeetingAtleti" Then
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.Atleta = strconv([Atleta],3)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.cognome = strconv([cognome],1)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.nome = strconv([nome],1)"
@@ -6129,8 +6129,8 @@ Function AggFasceFINTabellaRif()
     DoCmd.SetWarnings False
     DoCmd.OpenQuery "cmdAtletiSocietaRegionaliFin"
 End Function
-Function ControlloDuplicati(filtro As String, TABELLA As String)
-    ControlloDuplicati = DCount("*", TABELLA, filtro)
+Function ControlloDuplicati(filtro As String, tabella As String)
+    ControlloDuplicati = DCount("*", tabella, filtro)
 End Function
 Function RiepilogoAtletiStaffette()
 On Error GoTo err_RiepilogoAtletiStaffette

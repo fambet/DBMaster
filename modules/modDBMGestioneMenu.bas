@@ -54,7 +54,7 @@ Option Explicit
 '               Coppa Brema del 20/12 (insieme allo stub della regola).
 ' =============================================================================
 
-Private Const TABELLA As String = "TabMenuLegacyConfig"
+Private Const tabella As String = "TabMenuLegacyConfig"
 
 ' True tra la chiusura della maschera ImpostaLocalitaMeeting e la scelta di
 ' una nuova localita': durante la chiusura la maschera e' ancora caricata e
@@ -135,7 +135,7 @@ Public Function DBMMenuAggiornaStato() As Boolean
     Set db = CurrentDb
     ' 4 = dbOpenSnapshot. DBMMenuFiltroPresenti esclude le voci eliminate
     ' e quelle nuove non ancora create nella barra.
-    Set rs = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE DaGestire=True AND " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE DaGestire=True AND " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
 
     ' FASE 1: risolve ogni riga nel suo controllo e calcola il nuovo stato,
     ' senza cambiare ancora nulla.
@@ -300,7 +300,7 @@ Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
     Set db = CurrentDb
     Set duplicati = CreateObject("Scripting.Dictionary")
     duplicati.CompareMode = vbTextCompare
-    Set rs = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
+    Set rs = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         n = n + 1
         Set ctl = DBMMenuRisolvi(rs, esito)

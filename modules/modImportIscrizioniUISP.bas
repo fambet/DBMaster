@@ -336,10 +336,10 @@ Private Function IntestazioneComponentiUisp() As String
     IntestazioneComponentiUisp = "Componenti con i dati (codice fiscale - tipo atleta - sesso - data di nascita)"
 End Function
 
-Private Sub CompletaAppoggioFin(ByVal db As Object, ByVal TABELLA As Object)
+Private Sub CompletaAppoggioFin(ByVal db As Object, ByVal tabella As Object)
     Dim f As Object, Nome As Variant, Descrizione As Variant
     Set f = Dizionario()
-    For Each Nome In TABELLA.Fields
+    For Each Nome In tabella.Fields
         f(Nome.Name) = True
     Next Nome
     For Each Descrizione In Array(Array("SettoreCsv", "TEXT(4)"), _
@@ -981,14 +981,14 @@ Private Sub VerificaTipoIndividuale(ByVal tipi As Object, ByVal cf As String)
     End If
 End Sub
 
-Private Sub VerificaVecchiaChiave(ByVal db As Object, ByVal TABELLA As String, _
+Private Sub VerificaVecchiaChiave(ByVal db As Object, ByVal tabella As String, _
     ByVal nomeChiave As String, ByVal cf As String)
     Dim r As Object, trovato As Boolean
-    Set r = db.OpenRecordset("SELECT [" & nomeChiave & "] FROM [" & TABELLA & _
+    Set r = db.OpenRecordset("SELECT [" & nomeChiave & "] FROM [" & tabella & _
         "] WHERE [CodFiscale]=" & TestoSql(cf) & " AND [" & nomeChiave & "]<>" & TestoSql(cf), ISTANTANEA)
     trovato = Not r.EOF
     r.Close
-    If trovato Then Scarta "Codice fiscale già presente con chiave diversa in " & TABELLA & "."
+    If trovato Then Scarta "Codice fiscale già presente con chiave diversa in " & tabella & "."
 End Sub
 
 Private Function AtletaDaArchivio(ByVal db As Object, ByVal cf As String, ByVal classi As Object) As Variant
@@ -1204,11 +1204,11 @@ Private Sub AccodaSoloStaffetta(ByVal db As Object, ByVal idMeeting As Long, ByV
 End Sub
 
 Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As String) As Object
-    Dim r As Object, stati As Object, TABELLA As Variant, Tempo As String
+    Dim r As Object, stati As Object, tabella As Variant, Tempo As String
     Dim segnali As String, IdGara As String, stato As Long
     Set stati = Dizionario()
-    For Each TABELLA In Array("MeetingIscrizioni", "Staffette")
-        If TABELLA = "Staffette" Then
+    For Each tabella In Array("MeetingIscrizioni", "Staffette")
+        If tabella = "Staffette" Then
             Tempo = "TempoStaffetta"
             segnali = " OR Nz([Passaggio1],0)>0 OR Nz([Passaggio2],0)>0 OR Nz([Passaggio3],0)>0"
         Else
@@ -1220,7 +1220,7 @@ Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As Strin
             " OR Nz([Piazzamento],0) Not In (0,99)" & segnali & _
             ",2,IIf(Nz([Serie],0)>0 OR Nz([Batteria],0)>0 OR Nz([SerieCrono],0)>0" & _
             " OR Nz([Corsia],98) Not In (0,98),1,0)) AS [StatoUisp]" & _
-            " FROM [" & TABELLA & "] WHERE [IdGaraLocalità] IN (" & programma & ")", ISTANTANEA)
+            " FROM [" & tabella & "] WHERE [IdGaraLocalità] IN (" & programma & ")", ISTANTANEA)
         Do While Not r.EOF
             IdGara = CStr(r!IdGaraLocalità.Value)
             stato = CLng(r!StatoUisp.Value)
@@ -1229,7 +1229,7 @@ Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As Strin
             r.MoveNext
         Loop
         r.Close
-    Next TABELLA
+    Next tabella
     Set r = db.OpenRecordset("SELECT DISTINCT [IdGaraLocalità] FROM [Passaggi]" & _
         " WHERE (Nz([Ore],0)>0 OR Nz([Min],0)>0 OR Nz([Sec],0)>0 OR Nz([Cent],0)>0" & _
         " OR Val(Replace(Replace(Replace(Nz([Tempo],''),'.',''),':',''),',',''))>0)" & _
@@ -1325,16 +1325,16 @@ Private Sub RegistraVariazioneUisp(ByVal db As Object, ByVal carico As Long, _
 End Sub
 
 Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal carico As Long, _
-    ByVal programma As String, ByVal TABELLA As String, ByVal chiavi As Object, _
+    ByVal programma As String, ByVal tabella As String, ByVal chiavi As Object, _
     ByVal gruppiSospesi As Object, ByVal stati As Object, ByVal avvisi As Object, ByVal settore As String, _
     Optional ByVal atletiCsv As Object = Nothing)
     Dim r As Object, IdGara As Long, chiave As String, gruppoStaff As String, dettaglio As String
     Dim Staff As Boolean, motivo As String, applica As Boolean, origine As String
     Dim nominativo As String, societaDesc As String, componenti As String
-    Staff = (TABELLA = "Staffette")
+    Staff = (tabella = "Staffette")
     origine = "CSV completo"
     If Not atletiCsv Is Nothing Then origine = "prospetto gare dell'atleta nel CSV"
-    Set r = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE [OnLine]=True" & _
+    Set r = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE [OnLine]=True" & _
         " AND [IdGaraLocalità] IN (" & programma & ")", DINAMICO)
     Do While Not r.EOF
         IdGara = CLng(r!IdGaraLocalità.Value)
@@ -1713,10 +1713,10 @@ nonApplicata:
     SalvaStaffetta = "DA VERIFICARE"
 End Function
 
-Private Function UltimoProgressivo(ByVal db As Object, ByVal TABELLA As String, _
+Private Function UltimoProgressivo(ByVal db As Object, ByVal tabella As String, _
     ByVal idMeeting As Long, ByVal contatore As Long) As Long
     Dim r As Object, Registrazione As Long, sql As String
-    If TABELLA = "Staffette" Then
+    If tabella = "Staffette" Then
         sql = "SELECT Max(S.[Registrazione]) AS Ultimo FROM [Staffette] AS S" & _
             " INNER JOIN [GareLocalità] AS G ON S.[IdGaraLocalità]=G.[IdGaraLocalità]" & _
             " WHERE G.[IdLocalità]=" & idMeeting
@@ -1927,7 +1927,7 @@ Public Function UispApriUltimoCarico() As Boolean
 End Function
 
 Public Function ApriUltimoCaricoCsv() As Boolean
-    Dim carico As Long, idMeeting As Long, db As Object, TABELLA As Object, settore As String, filtro As String
+    Dim carico As Long, idMeeting As Long, db As Object, tabella As Object, settore As String, filtro As String
     On Error GoTo errore
     settore = UCase$(Trim$(Nz(Forms!inizio!Comitato, "")))
     If settore <> "FIN" And settore <> "UISP" Then Exit Function
@@ -1935,14 +1935,14 @@ Public Function ApriUltimoCaricoCsv() As Boolean
     idMeeting = CLng(Nz(Forms!ImpostaLocalitàMeeting!CercaLocalità, 0))
     If idMeeting <= 0 Then Err.Raise 5, , "Seleziona una manifestazione."
     Set db = CurrentDb
-    For Each TABELLA In db.TableDefs
-        If StrComp(TABELLA.Name, TABELLA_CARICHI, vbTextCompare) = 0 Then
-            CompletaAppoggioFin db, TABELLA
+    For Each tabella In db.TableDefs
+        If StrComp(tabella.Name, TABELLA_CARICHI, vbTextCompare) = 0 Then
+            CompletaAppoggioFin db, tabella
             filtro = "[IdMeeting]=" & idMeeting & " AND Nz([SettoreCsv],'UISP')=" & TestoSql(settore)
             carico = Nz(DMax("[IdCarico]", TABELLA_CARICHI, filtro), 0)
             Exit For
         End If
-    Next TABELLA
+    Next tabella
     If carico = 0 Then
         MsgBox "Nessun carico " & settore & " per la manifestazione selezionata.", vbInformation, "Ultimo carico"
         Exit Function

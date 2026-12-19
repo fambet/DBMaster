@@ -1,3 +1,0 @@
-﻿CREATE TABLE [TurniWeb] (
-  [Turno] SHORT CONSTRAINT [Turno] UNIQUE
-)
