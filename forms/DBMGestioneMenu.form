@@ -1,0 +1,710 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    PopUp = NotDefault
+    Modal = NotDefault
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    AllowDesignChanges = NotDefault
+    DefaultView =0
+    ScrollBars =2
+    ViewsAllowed =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =14456
+    DatasheetFontHeight =11
+    ItemSuffix =54
+    Left =1000
+    Top =1000
+    Right =50000
+    Bottom =50000
+    DatasheetGridlinesColor =15062992
+    OnUnload ="[Event Procedure]"
+    Tag ="DBMEditorMenu_v3"
+    RecSrcDt = Begin
+        0x967b959435a2e640
+    End
+    Caption ="Gestione menu"
+    OnOpen ="[Event Procedure]"
+    DatasheetFontName ="Calibri"
+    OnLoad ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontFamily =0
+            FontSize =11
+            BorderColor =16777215
+            ForeColor =13598509
+            FontName ="Aptos"
+        End
+        Begin CommandButton
+            TextFontFamily =0
+            Width =1701
+            Height =283
+            FontSize =11
+            FontWeight =400
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin CheckBox
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+            BorderColor =13750737
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin ListBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =2102279
+            BorderColor =13750737
+            FontName ="Aptos"
+        End
+        Begin ComboBox
+            TextFontFamily =0
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontSize =11
+            BorderColor =13750737
+            ForeColor =2102279
+            FontName ="Aptos"
+        End
+        Begin Section
+            Height =9977
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =240
+                    Top =56
+                    Width =14000
+                    Height =350
+                    FontSize =14
+                    Name ="lblTitolo"
+                    Caption ="Gestione menu - ordine proposto e dettaglio voce"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =226
+                    Top =453
+                    Width =1290
+                    Height =340
+                    FontSize =10
+                    Name ="lbl_cboBarra"
+                    Caption ="Barra"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1587
+                    Top =453
+                    Width =4500
+                    Height =340
+                    FontSize =10
+                    Name ="cboBarra"
+                    RowSourceType ="Table/Query"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =7483
+                    Top =623
+                    Width =300
+                    Height =300
+                    TabIndex =1
+                    Name ="chkMostraEliminate"
+                    AfterUpdate ="[Event Procedure]"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =7863
+                            Top =623
+                            Width =2300
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta4"
+                            Caption ="Mostra eliminate"
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =240
+                    Top =1116
+                    Width =1245
+                    Height =360
+                    FontSize =10
+                    Name ="lbl_cboVoce"
+                    Caption ="Percorsi barra"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    ListWidth =13950
+                    Left =1590
+                    Top =1116
+                    Width =12600
+                    Height =360
+                    FontSize =10
+                    TabIndex =2
+                    Name ="cboVoce"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;13041"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =240
+                    Top =1706
+                    Width =5000
+                    Height =470
+                    FontSize =10
+                    Name ="lblMenuVista"
+                    Caption ="Menu visualizzato"
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =4
+                    Left =226
+                    Top =2277
+                    Width =5000
+                    Height =5000
+                    FontSize =10
+                    TabIndex =3
+                    Name ="lstOrdine"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;483;3091;1361"
+                    AfterUpdate ="[Event Procedure]"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =226
+                    Top =7397
+                    Width =5000
+                    Height =480
+                    FontSize =10
+                    Name ="lblPosizione"
+                    Caption ="Ordine proposto"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =1700
+                    Width =1780
+                    Height =320
+                    FontSize =10
+                    Name ="lbl_txtPercorso"
+                    Caption ="Percorso proposto"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7540
+                    Top =1700
+                    Width =6655
+                    Height =320
+                    FontSize =10
+                    TabIndex =4
+                    Name ="txtPercorso"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =2211
+                    Width =5800
+                    Height =250
+                    FontSize =10
+                    Name ="lbl_txtOriginale"
+                    Caption ="Descrizione originale"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =5700
+                    Top =2536
+                    Width =5800
+                    Height =320
+                    FontSize =10
+                    TabIndex =5
+                    Name ="txtOriginale"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =11676
+                    Top =2211
+                    Width =2500
+                    Height =250
+                    FontSize =10
+                    Name ="lbl_txtTipo"
+                    Caption ="Tipo"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =11676
+                    Top =2537
+                    Width =2500
+                    Height =320
+                    FontSize =10
+                    TabIndex =6
+                    Name ="txtTipo"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =2948
+                    Width =1270
+                    Height =340
+                    FontSize =10
+                    Name ="lbl_txtDescrizione"
+                    Caption ="Descrizione"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7101
+                    Top =2948
+                    Width =7075
+                    Height =340
+                    FontSize =10
+                    TabIndex =7
+                    Name ="txtDescrizione"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =3386
+                    Width =1270
+                    Height =340
+                    FontSize =10
+                    Name ="lbl_txtTooltip"
+                    Caption ="Suggerimento"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7086
+                    Top =3386
+                    Width =7090
+                    Height =340
+                    FontSize =10
+                    TabIndex =8
+                    Name ="txtTooltip"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =3946
+                    Width =1270
+                    Height =340
+                    FontSize =10
+                    Name ="lbl_txtAzione"
+                    Caption ="Azione"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7086
+                    Top =3946
+                    Width =7090
+                    Height =340
+                    FontSize =10
+                    TabIndex =9
+                    Name ="txtAzione"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =4478
+                    Width =8500
+                    Height =250
+                    FontSize =10
+                    Name ="lbl_cboPadre"
+                    Caption ="Menu padre (vuoto = livello principale)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =5700
+                    Top =4776
+                    Width =8500
+                    Height =340
+                    FontSize =10
+                    TabIndex =10
+                    Name ="cboPadre"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;7938"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =5215
+                    Width =1270
+                    Height =320
+                    FontSize =10
+                    Name ="lbl_txtTag"
+                    Caption ="Id. tecnico"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =7086
+                    Top =5215
+                    Width =7105
+                    Height =320
+                    FontSize =10
+                    TabIndex =11
+                    Name ="txtTag"
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =5760
+                    Top =5676
+                    Width =300
+                    Height =300
+                    TabIndex =12
+                    Name ="chkLocalita"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =6140
+                            Top =5676
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta27"
+                            Caption ="Richiede localita"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =10100
+                    Top =5676
+                    Width =300
+                    Height =300
+                    TabIndex =13
+                    Name ="chkManutenzione"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =10480
+                            Top =5676
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta29"
+                            Caption ="Solo in manutenzione"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =5760
+                    Top =6126
+                    Width =300
+                    Height =300
+                    TabIndex =14
+                    Name ="chkNascondi"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =6140
+                            Top =6126
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta31"
+                            Caption ="Nascondi senza condizioni"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =10100
+                    Top =6126
+                    Width =300
+                    Height =300
+                    TabIndex =15
+                    Name ="chkGruppo"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =10480
+                            Top =6126
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta33"
+                            Caption ="Separatore prima della voce"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =5760
+                    Top =6576
+                    Width =300
+                    Height =300
+                    TabIndex =16
+                    Name ="chkVisibile"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =6140
+                            Top =6576
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta35"
+                            Caption ="Voce visibile"
+                        End
+                    End
+                End
+                Begin CheckBox
+                    Locked = NotDefault
+                    OverlapFlags =85
+                    Left =10100
+                    Top =6576
+                    Width =300
+                    Height =300
+                    TabIndex =17
+                    Name ="chkAbilitata"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =10480
+                            Top =6576
+                            Width =3700
+                            Height =360
+                            FontSize =10
+                            Name ="Etichetta37"
+                            Caption ="Voce abilitata"
+                        End
+                    End
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =7106
+                    Width =8500
+                    Height =310
+                    FontSize =10
+                    Name ="lblEsito"
+                    Caption ="Selezionare una voce."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5669
+                    Top =7492
+                    Width =8500
+                    Height =315
+                    FontSize =10
+                    Name ="lblRegole"
+                    Caption ="Su/Giu aggiorna subito l'elenco proposto a sinistra. Applica aggiorna la barra r"
+                        "eale."
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =240
+                    Top =7946
+                    Width =2450
+                    Height =395
+                    TabIndex =18
+                    Name ="cmdSu"
+                    Caption ="Sposta su"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2800
+                    Top =7946
+                    Width =2450
+                    Height =395
+                    TabIndex =19
+                    Name ="cmdGiu"
+                    Caption ="Sposta giu"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =226
+                    Top =8460
+                    Width =2450
+                    Height =395
+                    TabIndex =20
+                    Name ="cmdApriMenu"
+                    Caption ="Apri menu"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2786
+                    Top =8460
+                    Width =2450
+                    Height =395
+                    TabIndex =21
+                    Name ="cmdLivelloSu"
+                    Caption ="Livello su"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =226
+                    Top =8970
+                    Width =2450
+                    Height =395
+                    TabIndex =22
+                    Name ="cmdNuovoComando"
+                    Caption ="Nuovo comando"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2786
+                    Top =8970
+                    Width =2450
+                    Height =395
+                    TabIndex =23
+                    Name ="cmdNuovoMenu"
+                    Caption ="Nuovo menu"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =226
+                    Top =9480
+                    Width =5010
+                    Height =395
+                    TabIndex =24
+                    Name ="cmdElimina"
+                    Caption ="Elimina voce o ramo"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5669
+                    Top =7946
+                    Width =2650
+                    Height =395
+                    TabIndex =25
+                    Name ="cmdModifica"
+                    Caption ="Modifica"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =8569
+                    Top =7946
+                    Width =2650
+                    Height =395
+                    TabIndex =26
+                    Name ="cmdSalva"
+                    Caption ="Salva"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =11469
+                    Top =7946
+                    Width =2650
+                    Height =395
+                    TabIndex =27
+                    Name ="cmdAnnulla"
+                    Caption ="Annulla"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5669
+                    Top =8460
+                    Width =2650
+                    Height =395
+                    TabIndex =28
+                    Name ="cmdVerifica"
+                    Caption ="Verifica"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =8569
+                    Top =8460
+                    Width =2650
+                    Height =395
+                    TabIndex =29
+                    Name ="cmdApplica"
+                    Caption ="Applica"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =11469
+                    Top =8460
+                    Width =2650
+                    Height =395
+                    TabIndex =30
+                    Name ="cmdChiudi"
+                    Caption ="Chiudi"
+                    OnClick ="[Event Procedure]"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =5700
+                    Top =9480
+                    Width =8450
+                    Height =395
+                    TabIndex =31
+                    Name ="cmdAnnullaRimozione"
+                    Caption ="Annulla rimozione preparata"
+                    OnClick ="[Event Procedure]"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "DBMGestioneMenu.cls"

@@ -78,9 +78,9 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     If IsNull(meeting!DataManifestazione) Then Err.Raise 5, , "Data manifestazione mancante."
     annoMeeting = Year(meeting!DataManifestazione)
     meeting.Close
-    Set Societa = Dizionario()
-    Set atleti = Dizionario()
-    Set iscrizioni = Dizionario()
+    Set Societa = dizionario()
+    Set atleti = dizionario()
+    Set iscrizioni = dizionario()
     fase = "Lettura Regioni"
     Set regioni = LeggiRegioni(db)
     fase = "Lettura Distanze"
@@ -91,8 +91,8 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     End If
     fase = "Lettura Categorie"
     Set classi = LeggiCategorie(db)
-    Set codCategorie = Dizionario()
-    Set tipiCsv = Dizionario()
+    Set codCategorie = dizionario()
+    Set tipiCsv = dizionario()
     fase = "Lettura DescCategorie"
     LeggiCodCategorie db, codCategorie, tipiCsv
     fase = "Lettura programma gare"
@@ -177,13 +177,13 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     nStaff = UltimoProgressivo(db, "Staffette", idMeeting, nStaff)
     programma = "SELECT G.[IdGaraLocalità]" & FiltroProgramma(idMeeting, Turno)
     Set statiGare = LeggiStatoGareUisp(db, programma)
-    Set avvisiSerie = Dizionario()
-    Set individualiCsv = Dizionario()
-    Set staffCsv = Dizionario()
-    Set gruppiStaffCsv = Dizionario()
-    Set gruppiSospesi = Dizionario()
-    Set societaScritte = Dizionario()
-    Set atletiScritti = Dizionario()
+    Set avvisiSerie = dizionario()
+    Set individualiCsv = dizionario()
+    Set staffCsv = dizionario()
+    Set gruppiStaffCsv = dizionario()
+    Set gruppiSospesi = dizionario()
+    Set societaScritte = dizionario()
+    Set atletiScritti = dizionario()
     Set rs = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE " & filtro & _
         " ORDER BY [RigaCsv]", DINAMICO)
     LeggiChiaviCsvUisp rs, individualiCsv, staffCsv, gruppiStaffCsv
@@ -336,10 +336,10 @@ Private Function IntestazioneComponentiUisp() As String
     IntestazioneComponentiUisp = "Componenti con i dati (codice fiscale - tipo atleta - sesso - data di nascita)"
 End Function
 
-Private Sub CompletaAppoggioFin(ByVal db As Object, ByVal TABELLA As Object)
+Private Sub CompletaAppoggioFin(ByVal db As Object, ByVal tabella As Object)
     Dim f As Object, Nome As Variant, Descrizione As Variant
-    Set f = Dizionario()
-    For Each Nome In TABELLA.Fields
+    Set f = dizionario()
+    For Each Nome In tabella.Fields
         f(Nome.Name) = True
     Next Nome
     For Each Descrizione In Array(Array("SettoreCsv", "TEXT(4)"), _
@@ -399,7 +399,7 @@ Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
             rs!dataCarico = dataCarico
             rs!idMeeting = idMeeting
             rs!FileCsv = Percorso
-            rs!RecordCsv = Mid$(csv, inizio, pos - inizio)
+            rs!RecordCsv = mID$(csv, inizio, pos - inizio)
             rs!stato = "GREZZA"
             rs!NormStaffetta = Null
             rs!SettoreCsv = settore
@@ -425,7 +425,7 @@ Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
             rs.Update
             If carico = 0 Then
                 rs.Bookmark = rs.LastModified
-                carico = rs!IdRiga
+                carico = rs!idRiga
                 rs.Edit
                 rs!IdCarico = carico
                 rs.Update
@@ -457,7 +457,7 @@ Private Function LeggiUtf8(ByVal Percorso As String) As String
     stream.LoadFromFile Percorso
     testo = stream.ReadText
     stream.Close
-    If Left$(testo, 1) = ChrW(&HFEFF) Then testo = Mid$(testo, 2)
+    If Left$(testo, 1) = ChrW(&HFEFF) Then testo = mID$(testo, 2)
     LeggiUtf8 = testo
 End Function
 
@@ -465,12 +465,12 @@ Private Function LeggiRecord(ByVal csv As String, ByRef pos As Long) As Collecti
     Dim valori As New Collection, campo As String, c As String
     Dim virgolette As Boolean, chiuso As Boolean
     Do While pos <= Len(csv)
-        c = Mid$(csv, pos, 1)
+        c = mID$(csv, pos, 1)
         pos = pos + 1
         If virgolette Then
             If c <> """" Then
                 campo = campo & c
-            ElseIf Mid$(csv, pos, 1) = """" Then
+            ElseIf mID$(csv, pos, 1) = """" Then
                 campo = campo & c
                 pos = pos + 1
             Else
@@ -484,7 +484,7 @@ Private Function LeggiRecord(ByVal csv As String, ByRef pos As Long) As Collecti
                     campo = ""
                     chiuso = False
                 Case vbCr, vbLf
-                    If c = vbCr And Mid$(csv, pos, 1) = vbLf Then pos = pos + 1
+                    If c = vbCr And mID$(csv, pos, 1) = vbLf Then pos = pos + 1
                     valori.Add campo
                     Set LeggiRecord = valori
                     Exit Function
@@ -516,11 +516,11 @@ Private Function contiene(ByVal valori As Collection, ByVal Nome As String) As B
     contiene = IndiceCampo(valori, Nome) > 0
 End Function
 
-Private Function Dizionario() As Object
+Private Function dizionario() As Object
     Dim d As Object
     Set d = CreateObject("Scripting.Dictionary")
     d.CompareMode = vbTextCompare
-    Set Dizionario = d
+    Set dizionario = d
 End Function
 
 Private Function TestoSql(ByVal testo As String) As String
@@ -533,7 +533,7 @@ End Sub
 
 Private Function LeggiRegioni(ByVal db As Object) As Object
     Dim r As Object, d As Object
-    Set d = Dizionario()
+    Set d = dizionario()
     Set r = db.OpenRecordset("SELECT [Regione],[Codice] FROM [Regioni] WHERE [Regione] Is Not Null", ISTANTANEA)
     Do Until r.EOF
         AggiungiCodice d, CStr(r!Regione), Nz(r!Codice, "")
@@ -546,7 +546,7 @@ End Function
 
 Private Function LeggiDistanze(ByVal db As Object) As Object
     Dim r As Object, d As Object, aliasGara As String
-    Set d = Dizionario()
+    Set d = dizionario()
     Set r = db.OpenRecordset("SELECT [IdGara],[Descrizione],[Staffetta] FROM [Distanze]", ISTANTANEA)
     Do Until r.EOF
         AggiungiCodice d, CStr(r!IdGara), CStr(r!IdGara)
@@ -555,7 +555,7 @@ Private Function LeggiDistanze(ByVal db As Object) As Object
             If r!Staffetta Then
                 aliasGara = CStr(r!Descrizione)
                 If StrComp(Left$(aliasGara, 10), "Staffetta ", vbTextCompare) = 0 Then
-                    aliasGara = Mid$(aliasGara, 11)
+                    aliasGara = mID$(aliasGara, 11)
                     AggiungiCodice d, aliasGara, CStr(r!IdGara)
                     If StrComp(Right$(aliasGara, 6), " Misti", vbTextCompare) = 0 Then
                         AggiungiCodice d, Left$(aliasGara, Len(aliasGara) - 1) & "a", CStr(r!IdGara)
@@ -580,7 +580,7 @@ End Sub
 
 Private Function LeggiCategorie(ByVal db As Object) As Object
     Dim r As Object, d As Object
-    Set d = Dizionario()
+    Set d = dizionario()
     Set r = db.OpenRecordset("SELECT [TipoAtleta],[Sesso],[AnnoNascita],[Categoria],[EtaStaffetta] FROM [Categorie]", ISTANTANEA)
     Do Until r.EOF
         If Not IsNull(r!AnnoNascita) And Len(Nz(r!Categoria, "")) > 0 Then
@@ -629,7 +629,7 @@ End Function
 Private Function DicituraCsv(ByVal garaCsv As String) As String
     Dim p As Long
     p = InStr(garaCsv, ChrW(&H2014))
-    If p > 0 Then DicituraCsv = Trim$(Mid$(garaCsv, p + 1))
+    If p > 0 Then DicituraCsv = Trim$(mID$(garaCsv, p + 1))
 End Function
 
 Private Function TipoDaDicitura(ByVal tipi As Object, ByVal dicitura As String) As String
@@ -641,7 +641,7 @@ Private Function TipoDaDicitura(ByVal tipi As Object, ByVal dicitura As String) 
         ' La fascia della staffetta è la parte tra parentesi, es. CAT. A (80-119).
         p = InStr(chiave, "(")
         If p > 0 Then
-            chiave = Mid$(chiave, p + 1, Len(chiave) - p - 1)
+            chiave = mID$(chiave, p + 1, Len(chiave) - p - 1)
             If tipi.Exists(chiave) Then TipoDaDicitura = tipi(chiave)
         End If
     End If
@@ -649,7 +649,7 @@ End Function
 
 Private Function LeggiTipiIndividuali(ByVal rs As Object, ByVal tipi As Object) As Object
     Dim esiti As Object, cf As String, Tipo As String
-    Set esiti = Dizionario()
+    Set esiti = dizionario()
     If Not (rs.EOF And rs.BOF) Then
         rs.MoveFirst
         Do While Not rs.EOF
@@ -677,7 +677,7 @@ End Function
 
 Private Function CaricaGare(ByVal db As Object, ByVal idMeeting As Long, ByVal Turno As Long) As Object
     Dim r As Object, d As Object, elenco As Collection, IdGara As String
-    Set d = Dizionario()
+    Set d = dizionario()
     Set r = db.OpenRecordset("SELECT G.[IdGaraLocalità],G.[IdGara],G.[Sesso],G.[Categoria]" _
         & FiltroProgramma(idMeeting, Turno), ISTANTANEA)
     Do Until r.EOF
@@ -792,7 +792,7 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
     tempi = LeggiTempo(Trim$(Nz(rs!TempoCsv, "")))
     If Staff Then
         If Len(Trim$(Nz(rs!CFAtleta, ""))) > 0 Then Scarta "Riga con codice individuale e componenti."
-        Set team = Dizionario()
+        Set team = dizionario()
         If Len(Trim$(Nz(rs!DatiComponentiCsv, ""))) > 0 Then
             datiComponenti = Split(CStr(rs!DatiComponentiCsv), ",")
             nominativi = Split(Nz(rs!ComponentiCsv, ""), ",")
@@ -919,7 +919,7 @@ Private Function CodiceConCaratteriAmmessi(ByVal Codice As String, ByVal lunghez
     Dim i As Long
     If Len(Codice) <> lunghezza Then Exit Function
     For i = 1 To lunghezza
-        If InStr(1, caratteri, Mid$(Codice, i, 1), vbBinaryCompare) = 0 Then Exit Function
+        If InStr(1, caratteri, mID$(Codice, i, 1), vbBinaryCompare) = 0 Then Exit Function
     Next i
     CodiceConCaratteriAmmessi = True
 End Function
@@ -936,8 +936,8 @@ Private Function DataNascitaCsv(ByVal testo As String) As Date
     Dim d As Date
     If Not testo Like "##/##/####" Then Scarta "Data di nascita attesa in formato gg/mm/aaaa."
     If Val(Right$(testo, 4)) < 1900 Then Scarta "Anno di nascita non valido."
-    d = DateSerial(CInt(Right$(testo, 4)), CInt(Mid$(testo, 4, 2)), CInt(Left$(testo, 2)))
-    If Day(d) <> Val(Left$(testo, 2)) Or Month(d) <> Val(Mid$(testo, 4, 2)) _
+    d = DateSerial(CInt(Right$(testo, 4)), CInt(mID$(testo, 4, 2)), CInt(Left$(testo, 2)))
+    If Day(d) <> Val(Left$(testo, 2)) Or Month(d) <> Val(mID$(testo, 4, 2)) _
         Or Year(d) <> Val(Right$(testo, 4)) Then Scarta "Data di nascita non valida."
     DataNascitaCsv = d
 End Function
@@ -953,7 +953,7 @@ Private Function LeggiTempo(ByVal testo As String) As Variant
         parte = Left$(testo, p - 1)
         If Not (parte Like "#" Or parte Like "##") Then Scarta "Minuti del tempo non validi."
         m = CLng(parte)
-        testo = Mid$(testo, p + 1)
+        testo = mID$(testo, p + 1)
     End If
     If Not testo Like "[0-5]#.##" Then Scarta "Tempo non valido. Formati ammessi ss.cc o m:ss.cc."
     s = CLng(Left$(testo, 2))
@@ -967,14 +967,14 @@ Private Sub VerificaTipoIndividuale(ByVal tipi As Object, ByVal cf As String)
     End If
 End Sub
 
-Private Sub VerificaVecchiaChiave(ByVal db As Object, ByVal TABELLA As String, _
+Private Sub VerificaVecchiaChiave(ByVal db As Object, ByVal tabella As String, _
     ByVal nomeChiave As String, ByVal cf As String)
     Dim r As Object, trovato As Boolean
-    Set r = db.OpenRecordset("SELECT [" & nomeChiave & "] FROM [" & TABELLA & _
+    Set r = db.OpenRecordset("SELECT [" & nomeChiave & "] FROM [" & tabella & _
         "] WHERE [CodFiscale]=" & TestoSql(cf) & " AND [" & nomeChiave & "]<>" & TestoSql(cf), ISTANTANEA)
     trovato = Not r.EOF
     r.Close
-    If trovato Then Scarta "Codice fiscale già presente con chiave diversa in " & TABELLA & "."
+    If trovato Then Scarta "Codice fiscale già presente con chiave diversa in " & tabella & "."
 End Sub
 
 Private Function AtletaDaArchivio(ByVal db As Object, ByVal cf As String, ByVal classi As Object) As Variant
@@ -1190,11 +1190,11 @@ Private Sub AccodaSoloStaffetta(ByVal db As Object, ByVal idMeeting As Long, ByV
 End Sub
 
 Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As String) As Object
-    Dim r As Object, stati As Object, TABELLA As Variant, Tempo As String
+    Dim r As Object, stati As Object, tabella As Variant, Tempo As String
     Dim segnali As String, IdGara As String, stato As Long
-    Set stati = Dizionario()
-    For Each TABELLA In Array("MeetingIscrizioni", "Staffette")
-        If TABELLA = "Staffette" Then
+    Set stati = dizionario()
+    For Each tabella In Array("MeetingIscrizioni", "Staffette")
+        If tabella = "Staffette" Then
             Tempo = "TempoStaffetta"
             segnali = " OR Nz([Passaggio1],0)>0 OR Nz([Passaggio2],0)>0 OR Nz([Passaggio3],0)>0"
         Else
@@ -1206,7 +1206,7 @@ Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As Strin
             " OR Nz([Piazzamento],0) Not In (0,99)" & segnali & _
             ",2,IIf(Nz([Serie],0)>0 OR Nz([Batteria],0)>0 OR Nz([SerieCrono],0)>0" & _
             " OR Nz([Corsia],98) Not In (0,98),1,0)) AS [StatoUisp]" & _
-            " FROM [" & TABELLA & "] WHERE [IdGaraLocalità] IN (" & programma & ")", ISTANTANEA)
+            " FROM [" & tabella & "] WHERE [IdGaraLocalità] IN (" & programma & ")", ISTANTANEA)
         Do While Not r.EOF
             IdGara = CStr(r!IdGaraLocalità.Value)
             stato = CLng(r!StatoUisp.Value)
@@ -1215,7 +1215,7 @@ Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As Strin
             r.MoveNext
         Loop
         r.Close
-    Next TABELLA
+    Next tabella
     Set r = db.OpenRecordset("SELECT DISTINCT [IdGaraLocalità] FROM [Passaggi]" & _
         " WHERE (Nz([Ore],0)>0 OR Nz([Min],0)>0 OR Nz([Sec],0)>0 OR Nz([Cent],0)>0" & _
         " OR Val(Replace(Replace(Replace(Nz([Tempo],''),'.',''),':',''),',',''))>0)" & _
@@ -1306,15 +1306,15 @@ Private Sub RegistraVariazioneUisp(ByVal db As Object, ByVal carico As Long, _
 End Sub
 
 Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal carico As Long, _
-    ByVal programma As String, ByVal TABELLA As String, ByVal chiavi As Object, _
+    ByVal programma As String, ByVal tabella As String, ByVal chiavi As Object, _
     ByVal gruppiSospesi As Object, ByVal stati As Object, ByVal avvisi As Object, ByVal settore As String, _
     Optional ByVal atletiCsv As Object = Nothing)
     Dim r As Object, IdGara As Long, chiave As String, gruppoStaff As String, dettaglio As String
     Dim Staff As Boolean, motivo As String, applica As Boolean, origine As String
-    Staff = (TABELLA = "Staffette")
+    Staff = (tabella = "Staffette")
     origine = "CSV completo"
     If Not atletiCsv Is Nothing Then origine = "prospetto gare dell'atleta nel CSV"
-    Set r = db.OpenRecordset("SELECT * FROM [" & TABELLA & "] WHERE [OnLine]=True" & _
+    Set r = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE [OnLine]=True" & _
         " AND [IdGaraLocalità] IN (" & programma & ")", DINAMICO)
     Do While Not r.EOF
         IdGara = CLng(r!IdGaraLocalità.Value)
@@ -1357,8 +1357,8 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
     Dim Codice As String, codiceGara As String, stato As String, pos As Long
     Dim Distanza As Variant, chiave As Variant, nonIdentificato As Boolean, esclusi As Long
 
-    Set pronti = Dizionario()
-    Set sospesi = Dizionario()
+    Set pronti = dizionario()
+    Set sospesi = dizionario()
     Set r = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE [IdCarico]=" & carico, ISTANTANEA)
     Do Until r.EOF
         If IsNull(r!NormStaffetta.Value) Then
@@ -1638,10 +1638,10 @@ nonApplicata:
     SalvaStaffetta = "DA VERIFICARE"
 End Function
 
-Private Function UltimoProgressivo(ByVal db As Object, ByVal TABELLA As String, _
+Private Function UltimoProgressivo(ByVal db As Object, ByVal tabella As String, _
     ByVal idMeeting As Long, ByVal contatore As Long) As Long
     Dim r As Object, Registrazione As Long, sql As String
-    If TABELLA = "Staffette" Then
+    If tabella = "Staffette" Then
         sql = "SELECT Max(S.[Registrazione]) AS Ultimo FROM [Staffette] AS S" & _
             " INNER JOIN [GareLocalità] AS G ON S.[IdGaraLocalità]=G.[IdGaraLocalità]" & _
             " WHERE G.[IdLocalità]=" & idMeeting
@@ -1739,7 +1739,7 @@ Private Sub CaricaElencoEsitoUisp(ByVal frm As Access.Form, ByVal soloScarti As 
     Set db = CurrentDb
     Set rs = db.OpenRecordset(sql, ISTANTANEA)
     primaRiga = Null
-    If Not rs.EOF Then primaRiga = rs!IdRiga.Value
+    If Not rs.EOF Then primaRiga = rs!idRiga.Value
     rs.Close
     frm!lstRighe.RowSource = sql
     frm!lstRighe.Requery
@@ -1817,7 +1817,7 @@ Public Function UispApriUltimoCarico() As Boolean
 End Function
 
 Public Function ApriUltimoCaricoCsv() As Boolean
-    Dim carico As Long, idMeeting As Long, db As Object, TABELLA As Object, settore As String, filtro As String
+    Dim carico As Long, idMeeting As Long, db As Object, tabella As Object, settore As String, filtro As String
     On Error GoTo errore
     settore = UCase$(Trim$(Nz(Forms!inizio!Comitato, "")))
     If settore <> "FIN" And settore <> "UISP" Then Exit Function
@@ -1825,14 +1825,14 @@ Public Function ApriUltimoCaricoCsv() As Boolean
     idMeeting = CLng(Nz(Forms!ImpostaLocalitàMeeting!CercaLocalità, 0))
     If idMeeting <= 0 Then Err.Raise 5, , "Seleziona una manifestazione."
     Set db = CurrentDb
-    For Each TABELLA In db.TableDefs
-        If StrComp(TABELLA.Name, TABELLA_CARICHI, vbTextCompare) = 0 Then
-            CompletaAppoggioFin db, TABELLA
+    For Each tabella In db.TableDefs
+        If StrComp(tabella.Name, TABELLA_CARICHI, vbTextCompare) = 0 Then
+            CompletaAppoggioFin db, tabella
             filtro = "[IdMeeting]=" & idMeeting & " AND Nz([SettoreCsv],'UISP')=" & TestoSql(settore)
             carico = Nz(DMax("[IdCarico]", TABELLA_CARICHI, filtro), 0)
             Exit For
         End If
-    Next TABELLA
+    Next tabella
     If carico = 0 Then
         MsgBox "Nessun carico " & settore & " per la manifestazione selezionata.", vbInformation, "Ultimo carico"
         Exit Function
@@ -1870,7 +1870,7 @@ End Function
 
 Private Function IndiciCsvFin(ByVal Intestazione As Collection) As Object
     Dim indici As Object, nomi As Variant, Nome As Variant, i As Long, prefisso As String
-    Set indici = Dizionario()
+    Set indici = dizionario()
     nomi = Array("Tipo_Atleta", "Sesso_Atleta", "Codice_Gara", "Codice_Atleta", _
         "Cognome_Atleta", "Nome_Atleta", "Data_Nascita_Atleta", "Codice_Societa", _
         "Denominazione_Societa", "Comitato_Societa", "Tempo_Iscrizione", _
@@ -1904,7 +1904,7 @@ End Function
 
 Private Function LeggiDistanzeFin(ByVal db As Object) As Object
     Dim r As Object, codici As Object, Codice As String
-    Set codici = Dizionario()
+    Set codici = dizionario()
     Set r = db.OpenRecordset("SELECT [CodiceFin],[IdGara],[Staffetta] FROM [Distanze] WHERE [CodiceFin] Is Not Null", ISTANTANEA)
     Do Until r.EOF
         Codice = Trim$(r!CodiceFin.Value)
@@ -1977,7 +1977,7 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
     SessoGara = SessoProgrammaFin(ValoreFin(riga, indici, "Sesso_Gara_Programma"))
     progressivo = ValoreFin(riga, indici, "Progressivo_Squadra_Staffetta")
     Atleta = ValoreFin(riga, indici, "Codice_Atleta")
-    Set anagrafiche = Dizionario()
+    Set anagrafiche = dizionario()
     If Staff Then
         If Len(Atleta) > 0 Then Scarta "Riga staffetta con codice atleta individuale."
         If Len(progressivo) > 0 Then ControllaCodiceNumericoFin progressivo, 5, "Progressivo squadra"
@@ -2094,7 +2094,7 @@ Private Function AnagraficaFin(ByVal Codice As String, ByVal Cognome As String, 
         Or Len(Cognome & " " & Nome) > 50 Then Scarta "Nome o cognome mancante o troppo lungo."
     Sesso = SessoAtleta(sessoCsv)
     If Not dataCsv Like "########" Then Scarta "Data di nascita FIN attesa in formato aaaammgg."
-    nascita = DataNascitaCsv(Right$(dataCsv, 2) & "/" & Mid$(dataCsv, 5, 2) & "/" & Left$(dataCsv, 4))
+    nascita = DataNascitaCsv(Right$(dataCsv, 2) & "/" & mID$(dataCsv, 5, 2) & "/" & Left$(dataCsv, 4))
     chiave = ChiaveCategoria(Tipo, Sesso, Year(nascita))
     If Not classi.Exists(chiave) Then Scarta "Categoria Access mancante per tipo " & Tipo & ", sesso " & Sesso & " e anno " & Year(nascita) & "."
     classe = classi(chiave)
@@ -2136,7 +2136,7 @@ Private Function TempoFin(ByVal Tempo As String) As Variant
         Exit Function
     End If
     If Not Tempo Like "##[0-5]###" Then Scarta "Tempo FIN non valido. Formato atteso mmsscc."
-    TempoFin = Array(CLng(Left$(Tempo, 2)), CLng(Mid$(Tempo, 3, 2)), CLng(Right$(Tempo, 2)))
+    TempoFin = Array(CLng(Left$(Tempo, 2)), CLng(mID$(Tempo, 3, 2)), CLng(Right$(Tempo, 2)))
 End Function
 
 Private Function LeggiAssenzaFin(ByVal testo As String) As Variant

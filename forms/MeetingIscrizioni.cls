@@ -98,7 +98,7 @@ Private Sub AtletatXT_NotInList(NewData As String, Response As Integer)
         End If
     End If
     If UltimaPosizione > 0 Then
-        Nome = Mid(Atleta, UltimaPosizione + 1)
+        Nome = mID(Atleta, UltimaPosizione + 1)
         Nome = Format(CambiaAccento(Nome), ">")
         Cognome = Left(Atleta, UltimaPosizione - 1)
         Cognome = Format(CambiaAccento(Cognome), ">")

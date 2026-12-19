@@ -292,7 +292,7 @@ End Function
 
 Private Function SafeBeginGroup(ByVal ctl As Object) As Boolean
     On Error Resume Next
-    SafeBeginGroup = ctl.beginGroup
+    SafeBeginGroup = ctl.BeginGroup
 End Function
 
 Private Function SafeTooltipText(ByVal ctl As Object) As String

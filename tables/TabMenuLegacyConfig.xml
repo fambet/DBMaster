@@ -14,10 +14,12 @@
     <CaptionPulita>File</CaptionPulita>
     <MenuPrincipale>File</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; File</PercorsoCompleto>
-    <PercorsoPopup>File</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -25,7 +27,15 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>File</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>2</ID>
@@ -41,7 +51,8 @@
     <CaptionPulita>Apri</CaptionPulita>
     <MenuPrincipale>File</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; File &gt; Apri</PercorsoCompleto>
-    <PercorsoPopup>File</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>&amp;File</PercorsoPopup>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
@@ -53,7 +64,16 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Apri</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <IdPadre>1</IdPadre>
+    <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>1.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>3</ID>
@@ -69,7 +89,8 @@
     <CaptionPulita>Esci Dall'applicazione</CaptionPulita>
     <MenuPrincipale>File</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; File &gt; Esci Dall'applicazione</PercorsoCompleto>
-    <PercorsoPopup>File</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>&amp;File</PercorsoPopup>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
@@ -81,7 +102,16 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esci Dall'applicazione</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <IdPadre>1</IdPadre>
+    <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>1.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>4</ID>
@@ -98,6 +128,7 @@
     <MenuPrincipale>Aggiorna Stagione</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Aggiorna Stagione</PercorsoCompleto>
     <OnAction>=VisImpostaStagione()</OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0001</TagVoce>
     <NomeFunzione>VisImpostaStagione</NomeFunzione>
     <Visible>1</Visible>
@@ -112,10 +143,17 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Stagione</RibbonLabel>
     <RibbonOnAction>=VisImpostaStagione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0001</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>5</ID>
@@ -131,11 +169,13 @@
     <CaptionPulita>Località</CaptionPulita>
     <MenuPrincipale>Località</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Località</PercorsoCompleto>
-    <PercorsoPopup>Località</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0002</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -143,10 +183,17 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Località</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Localita</TagOriginale>
     <TagNuovo>mnuDBN0002</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>6</ID>
@@ -178,11 +225,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gestione Località</RibbonLabel>
     <RibbonOnAction>=DatiLocalità()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0003</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>7</ID>
@@ -214,11 +268,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Selezione Località Meeting</RibbonLabel>
     <RibbonOnAction>=VisualizzaImpostaLocalitàMeeting()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0004</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>8</ID>
@@ -245,17 +306,24 @@
     <TooltipText>Modifica dettaglio orari</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Modifica dettaglio orari</RibbonLabel>
     <RibbonOnAction>=apriform("OrariGara","",false,true)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0005</TagNuovo>
-    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>9</ID>
@@ -282,17 +350,24 @@
     <TooltipText>Importa Punti Base Classifica Societa</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa Punti Base Classifica Societa</RibbonLabel>
     <RibbonOnAction>=ApriForm("ImportaClSocieta")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0006</TagNuovo>
-    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>10</ID>
@@ -319,17 +394,24 @@
     <TooltipText>Modifica Punti Base Classifica Società</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Visualizza/Modifica Punti Base</RibbonLabel>
     <RibbonOnAction>=apriform("puntibase","",false,true)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0007</TagNuovo>
-    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>11</ID>
@@ -355,17 +437,24 @@
     <TooltipText>Reset Punti Base Classifica Societa</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Punti Base Classifica Societa</RibbonLabel>
     <RibbonOnAction>=ResetPuntiBase()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0008</TagNuovo>
-    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>3.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>12</ID>
@@ -381,11 +470,13 @@
     <CaptionPulita>Anagrafiche</CaptionPulita>
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche</PercorsoCompleto>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0009</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -393,10 +484,17 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Anagrafiche</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Anagrafiche</TagOriginale>
     <TagNuovo>mnuDBN0009</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>13</ID>
@@ -413,7 +511,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Società</PercorsoCompleto>
     <OnAction>=AnagraficaSocietà()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0010</TagVoce>
     <NomeFunzione>AnagraficaSocietà</NomeFunzione>
     <Visible>1</Visible>
@@ -428,11 +526,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Società</RibbonLabel>
     <RibbonOnAction>=AnagraficaSocietà()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0010</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>14</ID>
@@ -449,7 +554,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Atleti</PercorsoCompleto>
     <OnAction>=VisualizzaMeetingAtleti()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0011</TagVoce>
     <NomeFunzione>VisualizzaMeetingAtleti</NomeFunzione>
     <Visible>1</Visible>
@@ -464,11 +569,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Atleti</RibbonLabel>
     <RibbonOnAction>=VisualizzaMeetingAtleti()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>"Atleti"</TagOriginale>
     <TagNuovo>mnuDBN0011</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>15</ID>
@@ -485,7 +597,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Unione Codici Atleti</PercorsoCompleto>
     <OnAction>=VisUnioneCodiciAtleti()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0012</TagVoce>
     <NomeFunzione>VisUnioneCodiciAtleti</NomeFunzione>
     <Visible>1</Visible>
@@ -500,11 +612,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Unione Codici Atleti</RibbonLabel>
     <RibbonOnAction>=VisUnioneCodiciAtleti()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0012</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>16</ID>
@@ -521,7 +640,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Atleti corrispondenti (Nome - Sesso - Anno - Data Nascita)</PercorsoCompleto>
     <OnAction>=VisAtletiDoppi()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0013</TagVoce>
     <NomeFunzione>VisAtletiDoppi</NomeFunzione>
     <Visible>1</Visible>
@@ -536,11 +655,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Atleti corrispondenti (Nome - Sesso - Anno - Data Nascita)</RibbonLabel>
     <RibbonOnAction>=VisAtletiDoppi()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0013</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>17</ID>
@@ -557,7 +683,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Definizione corsie</PercorsoCompleto>
     <OnAction>=AssegnazioneCorsia()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0014</TagVoce>
     <NomeFunzione>AssegnazioneCorsia</NomeFunzione>
     <Visible>1</Visible>
@@ -572,11 +698,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Definizione corsie</RibbonLabel>
     <RibbonOnAction>=AssegnazioneCorsia()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0014</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>18</ID>
@@ -593,7 +726,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Gare</PercorsoCompleto>
     <OnAction>=AnagraficaGare()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0015</TagVoce>
     <NomeFunzione>AnagraficaGare</NomeFunzione>
     <Visible>1</Visible>
@@ -608,11 +741,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gare</RibbonLabel>
     <RibbonOnAction>=AnagraficaGare()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0015</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>19</ID>
@@ -629,7 +769,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Categorie</PercorsoCompleto>
     <OnAction>=VisCategorie()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0016</TagVoce>
     <NomeFunzione>VisCategorie</NomeFunzione>
     <Visible>1</Visible>
@@ -644,11 +784,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Categorie</RibbonLabel>
     <RibbonOnAction>=VisCategorie()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0016</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>20</ID>
@@ -665,7 +812,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Gruppi Categorie</PercorsoCompleto>
     <OnAction>=ApriGruppiCategorie()</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0017</TagVoce>
     <NomeFunzione>ApriGruppiCategorie</NomeFunzione>
     <Visible>0</Visible>
@@ -674,17 +821,24 @@
     <TooltipText>Gruppi Categorie</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gruppi Categorie</RibbonLabel>
     <RibbonOnAction>=ApriGruppiCategorie()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>GruppiCategorie</TagOriginale>
     <TagNuovo>mnuDBN0017</TagNuovo>
-    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>21</ID>
@@ -701,7 +855,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Impostazione Regione</PercorsoCompleto>
     <OnAction>=ApriForm("ImpostazioneRegione")</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0018</TagVoce>
     <NomeFunzione>ApriForm</NomeFunzione>
     <ArgomentiFunzione>"ImpostazioneRegione"</ArgomentiFunzione>
@@ -717,11 +871,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Impostazione Regione</RibbonLabel>
     <RibbonOnAction>=ApriForm("ImpostazioneRegione")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0018</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>22</ID>
@@ -737,11 +898,13 @@
     <CaptionPulita>Definizione Campionato di Lega Regionale</CaptionPulita>
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Definizione Campionato di Lega Regionale</PercorsoCompleto>
-    <PercorsoPopup>Anagrafiche|Definizione Campionato di Lega Regionale</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0019</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -749,11 +912,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Definizione Campionato di Lega Regionale</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0019</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>23</ID>
@@ -770,7 +940,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Definizione Campionato di Lega Regionale &gt; Descrizione</PercorsoCompleto>
     <OnAction>=apriform("DescCampionatoLegaRegionale","",true,true)</OnAction>
-    <PercorsoPopup>Anagrafiche|Definizione Campionato di Lega Regionale</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche|Definizione Campionato di Lega Regionale</PercorsoPopup>
     <TagVoce>mnuDBN0020</TagVoce>
     <NomeFunzione>apriform</NomeFunzione>
     <ArgomentiFunzione>"DescCampionatoLegaRegionale","",true,true</ArgomentiFunzione>
@@ -786,11 +956,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Descrizione</RibbonLabel>
     <RibbonOnAction>=apriform("DescCampionatoLegaRegionale","",true,true)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0020</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>22</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.10.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>24</ID>
@@ -807,7 +984,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Definizione Campionato di Lega Regionale &gt; Definizione Fascie per Societa</PercorsoCompleto>
     <OnAction>=apriform("Fascie","",true,true)</OnAction>
-    <PercorsoPopup>Anagrafiche|Definizione Campionato di Lega Regionale</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche|Definizione Campionato di Lega Regionale</PercorsoPopup>
     <TagVoce>mnuDBN0021</TagVoce>
     <NomeFunzione>apriform</NomeFunzione>
     <ArgomentiFunzione>"Fascie","",true,true</ArgomentiFunzione>
@@ -823,11 +1000,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Definizione Fascie per Societa</RibbonLabel>
     <RibbonOnAction>=apriform("Fascie","",true,true)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0021</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>22</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.10.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>25</ID>
@@ -844,7 +1028,7 @@
     <MenuPrincipale>Anagrafiche</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Anagrafiche &gt; Personalizz. Colonne Punteggi nei report</PercorsoCompleto>
     <OnAction>=apriform("PersonalizzaColonneReportRisultati","",False,True)</OnAction>
-    <PercorsoPopup>Anagrafiche</PercorsoPopup>
+    <PercorsoPopup>&amp;Anagrafiche</PercorsoPopup>
     <TagVoce>mnuDBN0022</TagVoce>
     <NomeFunzione>apriform</NomeFunzione>
     <ArgomentiFunzione>"PersonalizzaColonneReportRisultati","",False,True</ArgomentiFunzione>
@@ -860,11 +1044,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Personalizz. Colonne Punteggi nei report</RibbonLabel>
     <RibbonOnAction>=apriform("PersonalizzaColonneReportRisultati","",False,True)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0022</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>12</IdPadre>
     <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>4.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>26</ID>
@@ -880,22 +1071,31 @@
     <CaptionPulita>Iscrizioni</CaptionPulita>
     <MenuPrincipale>Iscrizioni</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Iscrizioni</PercorsoCompleto>
-    <PercorsoPopup>Iscrizioni</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0023</TagVoce>
     <Visible>0</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Iscrizioni</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Iscrizioni</TagOriginale>
     <TagNuovo>mnuDBN0023</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>27</ID>
@@ -927,11 +1127,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gare</RibbonLabel>
     <RibbonOnAction>=VisualizzaIscrizioniMeeting()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0024</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>28</ID>
@@ -963,11 +1170,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Staffette</RibbonLabel>
     <RibbonOnAction>=VIsStaffette()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0025</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>29</ID>
@@ -999,11 +1213,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Staffette Atleti Duplicati</RibbonLabel>
     <RibbonOnAction>=StaffetteAtletiDuplicati()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0026</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>30</ID>
@@ -1035,11 +1256,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Controllo Staffette</RibbonLabel>
     <RibbonOnAction>=VisControlloStaffette()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0027</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>31</ID>
@@ -1071,11 +1299,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa Iscrizioni</RibbonLabel>
     <RibbonOnAction>=ImportaIscrizioni()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0028</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>32</ID>
@@ -1108,11 +1343,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa Assenti</RibbonLabel>
     <RibbonOnAction>=apriform("ImportaAssenti")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0029</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>33</ID>
@@ -1128,11 +1370,13 @@
     <CaptionPulita>Cancella Iscrizioni</CaptionPulita>
     <MenuPrincipale>Iscrizioni</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Iscrizioni &gt; Cancella Iscrizioni</PercorsoCompleto>
-    <PercorsoPopup>Iscrizioni|Cancella Iscrizioni</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>Iscrizioni</PercorsoPopup>
     <TagVoce>mnuDBN0030</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>1</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -1140,11 +1384,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Cancella Iscrizioni</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0030</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>34</ID>
@@ -1177,11 +1428,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Cancellazione per Società</RibbonLabel>
     <RibbonOnAction>=ApriForm("CancIscrizioniGareSoc")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0031</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>33</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.7.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>35</ID>
@@ -1213,11 +1471,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Tutte le iscrizioni</RibbonLabel>
     <RibbonOnAction>=CancellaIscrizioniGara()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0032</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>33</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.7.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>36</ID>
@@ -1249,11 +1514,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Iscrizione Finalisti</RibbonLabel>
     <RibbonOnAction>=IscrizioniFinali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0033</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>37</ID>
@@ -1285,11 +1557,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Cancella Iscrizioni Finali</RibbonLabel>
     <RibbonOnAction>=CancIscrizioniFinali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0034</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>38</ID>
@@ -1322,11 +1601,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Veterani Iscritti (Numero)</RibbonLabel>
     <RibbonOnAction>=ApriForm("NumVeterani")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0035</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>39</ID>
@@ -1358,11 +1644,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Predisponi Tabella per Fasce Fin</RibbonLabel>
     <RibbonOnAction>=AggFasceFINTabellaRif()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0036</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>26</IdPadre>
     <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>5.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>40</ID>
@@ -1378,22 +1671,31 @@
     <CaptionPulita>Risultati</CaptionPulita>
     <MenuPrincipale>Risultati</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Risultati</PercorsoCompleto>
-    <PercorsoPopup>Risultati</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0037</TagVoce>
     <Visible>0</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Risultati</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Risultati</TagOriginale>
     <TagNuovo>mnuDBN0037</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>41</ID>
@@ -1425,11 +1727,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gare</RibbonLabel>
     <RibbonOnAction>=RisultatiMeetingConRegistrazione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0038</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>42</ID>
@@ -1461,11 +1770,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Combinata</RibbonLabel>
     <RibbonOnAction>=resetCombinata()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0039</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>43</ID>
@@ -1497,11 +1813,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Punteggi Tabellari</RibbonLabel>
     <RibbonOnAction>=AggPuntiTabellari()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0040</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>44</ID>
@@ -1533,11 +1856,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Punteggi Tabellari</RibbonLabel>
     <RibbonOnAction>=ResetPuntitabellari()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0041</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>45</ID>
@@ -1569,11 +1899,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Fuori Gara</RibbonLabel>
     <RibbonOnAction>=AggFuoriGaraRegionali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0042</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>46</ID>
@@ -1605,11 +1942,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Staffette</RibbonLabel>
     <RibbonOnAction>=VRIStaffette()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0043</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>47</ID>
@@ -1641,11 +1985,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Combinata FI-MO</RibbonLabel>
     <RibbonOnAction>=CombinataFirenzeMontecatini()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0044</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>48</ID>
@@ -1678,11 +2029,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Link aggiuntivi in risultati WEB</RibbonLabel>
     <RibbonOnAction>=apriform("LinkWebAggiuntivi")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0045</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>6.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>49</ID>
@@ -1698,22 +2056,31 @@
     <CaptionPulita>Report</CaptionPulita>
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report</PercorsoCompleto>
-    <PercorsoPopup>Report</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0046</TagVoce>
     <Visible>0</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Report</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Report</TagOriginale>
     <TagNuovo>mnuDBN0046</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>50</ID>
@@ -1745,11 +2112,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Programma Gare</RibbonLabel>
     <RibbonOnAction>=StampaMeetingProgrammaGare()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0047</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>51</ID>
@@ -1781,11 +2155,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Programma Per Societa</RibbonLabel>
     <RibbonOnAction>=ProgrammaPerSocieta()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0048</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>52</ID>
@@ -1817,11 +2198,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Previsione Tempi Gara (xls)</RibbonLabel>
     <RibbonOnAction>=previsionetempi()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0049</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>53</ID>
@@ -1853,11 +2241,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Medagliere</RibbonLabel>
     <RibbonOnAction>=Medagliere()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0050</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>54</ID>
@@ -1889,11 +2284,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Elenco Atleti Iscritti</RibbonLabel>
     <RibbonOnAction>=ElencoAtleti()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0051</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>55</ID>
@@ -1925,11 +2327,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Atleti senza Codice</RibbonLabel>
     <RibbonOnAction>=StampaAtletiSenzaCodice()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0052</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>56</ID>
@@ -1961,11 +2370,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Staffette con Atleti Anomali</RibbonLabel>
     <RibbonOnAction>=StaffetteConAtletiAnomali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0053</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>57</ID>
@@ -1997,11 +2413,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Società Iscritte</RibbonLabel>
     <RibbonOnAction>=StampaSocietàIscritte()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0054</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>58</ID>
@@ -2033,11 +2456,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Iscritti e Staffette</RibbonLabel>
     <RibbonOnAction>=RiepilogoAtletiStaffette()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0055</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>59</ID>
@@ -2069,11 +2499,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Quote Iscrizione</RibbonLabel>
     <RibbonOnAction>=StampaQuoteIscrizionePerGara()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0056</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>60</ID>
@@ -2105,11 +2542,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Ricevute iscrizioni Società</RibbonLabel>
     <RibbonOnAction>=StampaRicevute()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0057</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>61</ID>
@@ -2141,11 +2585,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Stampa Risultati</RibbonLabel>
     <RibbonOnAction>=VisStampaRisultati()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0058</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>12</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.12</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>62</ID>
@@ -2161,11 +2612,13 @@
     <CaptionPulita>Riepilogo Risultati e Classifica</CaptionPulita>
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica</PercorsoCompleto>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>Report</PercorsoPopup>
     <TagVoce>mnuDBN0059</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -2173,11 +2626,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Risultati e Classifica</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0059</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>63</ID>
@@ -2209,11 +2669,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Risultati - Parziale</RibbonLabel>
     <RibbonOnAction>=RisultatiParziali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0060</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>62</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>64</ID>
@@ -2245,11 +2712,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Riepilogo Risultati - Finale</RibbonLabel>
     <RibbonOnAction>=RisultatiFinali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0061</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>62</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>65</ID>
@@ -2259,17 +2733,19 @@
     <Livello>2</Livello>
     <Indice>3</Indice>
     <IdControllo>1</IdControllo>
-    <Caption>Classifica di Società</Caption>
+    <Caption>Classifica di Società </Caption>
     <TipoControllo>Popup/Sottomenu</TipoControllo>
     <TipoControlloCodice>10</TipoControlloCodice>
     <CaptionPulita>Classifica di Società</CaptionPulita>
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società</PercorsoCompleto>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica</PercorsoPopup>
     <TagVoce>mnuDBN0062</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>1</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -2277,11 +2753,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica di Società</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0062</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>62</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>66</ID>
@@ -2298,7 +2781,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Parziale - Master</PercorsoCompleto>
     <OnAction>=ClassificaSocietàParziale(1)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0063</TagVoce>
     <NomeFunzione>ClassificaSocietàParziale</NomeFunzione>
     <ArgomentiFunzione>1</ArgomentiFunzione>
@@ -2314,11 +2797,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Parziale - Master</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàParziale(1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0063</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>67</ID>
@@ -2335,7 +2825,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Parziale - Agonisti</PercorsoCompleto>
     <OnAction>=ClassificaSocietàParziale(2)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0064</TagVoce>
     <NomeFunzione>ClassificaSocietàParziale</NomeFunzione>
     <ArgomentiFunzione>2</ArgomentiFunzione>
@@ -2351,11 +2841,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Parziale - Agonisti</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàParziale(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0064</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>68</ID>
@@ -2372,7 +2869,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Dopo il Turno 'xx' - Master</PercorsoCompleto>
     <OnAction>=ClassificaSocietàTurno(1)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0065</TagVoce>
     <NomeFunzione>ClassificaSocietàTurno</NomeFunzione>
     <ArgomentiFunzione>1</ArgomentiFunzione>
@@ -2388,11 +2885,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Dopo il Turno 'xx' - Master</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàTurno(1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0065</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>69</ID>
@@ -2409,7 +2913,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Dopo il Turno xx - Agonisti</PercorsoCompleto>
     <OnAction>=ClassificaSocietàTurno(2)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0066</TagVoce>
     <NomeFunzione>ClassificaSocietàTurno</NomeFunzione>
     <ArgomentiFunzione>2</ArgomentiFunzione>
@@ -2425,11 +2929,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Dopo il Turno xx - Agonisti</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàTurno(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0066</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>70</ID>
@@ -2446,7 +2957,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Senza Staffette - Master</PercorsoCompleto>
     <OnAction>=ClassificaSocietà(1000,true,1)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0067</TagVoce>
     <NomeFunzione>ClassificaSocietà</NomeFunzione>
     <ArgomentiFunzione>1000,true,1</ArgomentiFunzione>
@@ -2462,11 +2973,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Senza Staffette - Master</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietà(1000,true,1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0067</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>71</ID>
@@ -2483,7 +3001,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Senza Staffette - Agonisti</PercorsoCompleto>
     <OnAction>=ClassificaSocietà(1000,true,2)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0068</TagVoce>
     <NomeFunzione>ClassificaSocietà</NomeFunzione>
     <ArgomentiFunzione>1000,true,2</ArgomentiFunzione>
@@ -2499,11 +3017,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Senza Staffette - Agonisti</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietà(1000,true,2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0068</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>72</ID>
@@ -2520,7 +3045,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Finale - Master</PercorsoCompleto>
     <OnAction>=ClassificaSocietàTotale(1)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0069</TagVoce>
     <NomeFunzione>ClassificaSocietàTotale</NomeFunzione>
     <ArgomentiFunzione>1</ArgomentiFunzione>
@@ -2536,11 +3061,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Finale - Master</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàTotale(1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0069</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>73</ID>
@@ -2557,7 +3089,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Finale - Agonisti</PercorsoCompleto>
     <OnAction>=ClassificaSocietàTotale(2)</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0070</TagVoce>
     <NomeFunzione>ClassificaSocietàTotale</NomeFunzione>
     <ArgomentiFunzione>2</ArgomentiFunzione>
@@ -2573,11 +3105,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Finale - Agonisti</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàTotale(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0070</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>74</ID>
@@ -2594,7 +3133,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Performance con staffette</PercorsoCompleto>
     <OnAction>=ClassificaSocietà(1000, 0, "performance")</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0071</TagVoce>
     <NomeFunzione>ClassificaSocietà</NomeFunzione>
     <ArgomentiFunzione>1000, 0, "performance"</ArgomentiFunzione>
@@ -2610,11 +3149,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Performance con staffette</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietà(1000, 0, "performance")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0071</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>75</ID>
@@ -2631,7 +3177,7 @@
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Riepilogo Risultati e Classifica &gt; Classifica di Società &gt; Performance senza staffette</PercorsoCompleto>
     <OnAction>=ClassificaSocietà(1000, -1, "performance")</OnAction>
-    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società</PercorsoPopup>
+    <PercorsoPopup>Report|Riepilogo Risultati e Classifica|Classifica di Società </PercorsoPopup>
     <TagVoce>mnuDBN0072</TagVoce>
     <NomeFunzione>ClassificaSocietà</NomeFunzione>
     <ArgomentiFunzione>1000, -1, "performance"</ArgomentiFunzione>
@@ -2647,11 +3193,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Performance senza staffette</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietà(1000, -1, "performance")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0072</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>65</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.3.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>76</ID>
@@ -2683,11 +3236,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica Società - HTML</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietàHtml()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Classifica Società - HTML</TagOriginale>
     <TagNuovo>mnuDBN0073</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>62</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.13.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>77</ID>
@@ -2719,11 +3279,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Combinata per Categoria</RibbonLabel>
     <RibbonOnAction>=elaboraCombinata()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0074</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>14</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.14</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>78</ID>
@@ -2756,11 +3323,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Combinata Assoluta</RibbonLabel>
     <RibbonOnAction>=elaboraCombinata(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0075</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>15</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.15</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>79</ID>
@@ -2793,11 +3367,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Top Ten Masters</RibbonLabel>
     <RibbonOnAction>=TopTen(1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0076</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>16</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.16</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>80</ID>
@@ -2830,11 +3411,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Top Ten Agonisti</RibbonLabel>
     <RibbonOnAction>=topten(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0077</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>17</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.17</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>81</ID>
@@ -2866,11 +3454,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Punti 100</RibbonLabel>
     <RibbonOnAction>=Punti100()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0078</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>18</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.18</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>82</ID>
@@ -2902,11 +3497,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Somma Punti Tabellari</RibbonLabel>
     <RibbonOnAction>=ClassificaSommaPuntiTab()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0079</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>19</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.19</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>83</ID>
@@ -2914,7 +3516,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>20</Indice>
+    <Indice>21</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Primati manifestazione</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -2928,7 +3530,7 @@
     <NomeFunzione>PrimatiManifestazione</NomeFunzione>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
-    <BeginGroup>1</BeginGroup>
+    <BeginGroup>0</BeginGroup>
     <TooltipText>Primati Manifestazione</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
@@ -2938,11 +3540,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Primati manifestazione</RibbonLabel>
     <RibbonOnAction>=PrimatiManifestazione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0080</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>21</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.21</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>84</ID>
@@ -2950,7 +3559,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>21</Indice>
+    <Indice>22</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Stampa Cartellini</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -2974,11 +3583,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Stampa Cartellini</RibbonLabel>
     <RibbonOnAction>=StampaCartellini()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0081</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>22</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.22</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>85</ID>
@@ -2986,7 +3602,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>22</Indice>
+    <Indice>23</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Stampa Batteria</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -3010,11 +3626,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Stampa Batteria</RibbonLabel>
     <RibbonOnAction>=StampaBatteria()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0082</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>23</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.23</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>86</ID>
@@ -3022,7 +3645,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>23</Indice>
+    <Indice>24</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Stampa Batterie</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -3047,11 +3670,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Stampa Batterie</RibbonLabel>
     <RibbonOnAction>=ApriForm("StampaBatterie")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0083</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>24</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.24</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>87</ID>
@@ -3059,7 +3689,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>24</Indice>
+    <Indice>25</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Classifica Veterani</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -3083,11 +3713,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica Veterani</RibbonLabel>
     <RibbonOnAction>=ClassificaVeterani()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0084</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>25</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.25</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>88</ID>
@@ -3115,11 +3752,16 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifiche Stagionali</RibbonLabel>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale>ClassificheStagionali</TagOriginale>
     <TagNuovo>mnuDBN0085</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>89</ID>
@@ -3151,12 +3793,17 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica Società</RibbonLabel>
     <RibbonOnAction>=VisualizzaclassificaStagionale()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0086</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>88</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>90</ID>
@@ -3188,12 +3835,17 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica individuale</RibbonLabel>
     <RibbonOnAction>=VisClassificaIndividuale()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0087</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>88</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>91</ID>
@@ -3201,7 +3853,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>0</Livello>
-    <Indice>9</Indice>
+    <Indice>8</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Classifiche Stagionali</Caption>
     <TipoControllo>Popup/Sottomenu</TipoControllo>
@@ -3209,11 +3861,13 @@
     <CaptionPulita>Classifiche Stagionali</CaptionPulita>
     <MenuPrincipale>Classifiche Stagionali</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Classifiche Stagionali</PercorsoCompleto>
-    <PercorsoPopup>Classifiche Stagionali</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0088</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -3221,10 +3875,17 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifiche Stagionali</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>classifichestagionali</TagOriginale>
     <TagNuovo>mnuDBN0088</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
-    <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>92</ID>
@@ -3257,11 +3918,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica Società Master</RibbonLabel>
     <RibbonOnAction>=apriform("ClassificaStagionale")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0089</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>93</ID>
@@ -3293,11 +3961,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>ClassificaSocietà Agonisti</RibbonLabel>
     <RibbonOnAction>=ClassificaStagionaleSocietà_Agonisti()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0090</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>94</ID>
@@ -3329,11 +4004,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifica Società Performance</RibbonLabel>
     <RibbonOnAction>=ClassificaSocietaPerformanceStagione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0091</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>95</ID>
@@ -3366,11 +4048,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Classifiche Individuali</RibbonLabel>
     <RibbonOnAction>=apriform("ClassificheStagionali")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0092</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>96</ID>
@@ -3403,11 +4092,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Speed</RibbonLabel>
     <RibbonOnAction>=ClassificaIndividuale("speed")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0093</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>97</ID>
@@ -3440,11 +4136,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Top</RibbonLabel>
     <RibbonOnAction>=ClassificaIndividuale("top")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0094</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>91</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>8.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>98</ID>
@@ -3452,7 +4155,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>0</Livello>
-    <Indice>10</Indice>
+    <Indice>9</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Importa/EsportaDati</Caption>
     <TipoControllo>Popup/Sottomenu</TipoControllo>
@@ -3460,11 +4163,13 @@
     <CaptionPulita>Importa/EsportaDati</CaptionPulita>
     <MenuPrincipale>Importa/EsportaDati</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Importa/EsportaDati</PercorsoCompleto>
-    <PercorsoPopup>Importa/EsportaDati</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0095</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -3472,10 +4177,17 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa/EsportaDati</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Importa/Esporta Dati</TagOriginale>
     <TagNuovo>mnuDBN0095</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
-    <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>99</ID>
@@ -3507,11 +4219,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Trasfer. dati su file o db-storico</RibbonLabel>
     <RibbonOnAction>=TrasferisciDatiSuStorico()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0096</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>100</ID>
@@ -3543,11 +4262,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Collega tabelle in rete</RibbonLabel>
     <RibbonOnAction>=VisCollegaTabelle()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0097</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>101</ID>
@@ -3573,17 +4299,24 @@
     <TooltipText>Esporta Iscrizioni formato xls</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Iscrizioni formato xls</RibbonLabel>
     <RibbonOnAction>=EsportaProgrammaInExcel()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0098</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>102</ID>
@@ -3609,17 +4342,24 @@
     <TooltipText>Esporta Dati Fin</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Dati Fin</RibbonLabel>
     <RibbonOnAction>=EsportaDatiFin()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0099</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>103</ID>
@@ -3645,17 +4385,24 @@
     <TooltipText>Esporta Classifica Società</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Classifica Società</RibbonLabel>
     <RibbonOnAction>=EsportaClassificaSocieta()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0100</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>104</ID>
@@ -3687,11 +4434,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa Meeting Formato Access</RibbonLabel>
     <RibbonOnAction>=ImportaMeeting()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0101</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>105</ID>
@@ -3717,17 +4471,24 @@
     <TooltipText>Esporta Meeting in formato Access</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Meeting in formato Access</RibbonLabel>
     <RibbonOnAction>=EsportaMeeting()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0102</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>106</ID>
@@ -3759,11 +4520,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Errori Importazione Meeting</RibbonLabel>
     <RibbonOnAction>=ErroriImportazioneMeeting()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0103</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>107</ID>
@@ -3789,17 +4557,24 @@
     <TooltipText>Reset Record Manifestazione</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Record Manifestazione</RibbonLabel>
     <RibbonOnAction>=ResetRecordManifestazione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0104</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>108</ID>
@@ -3826,17 +4601,24 @@
     <TooltipText>Importa Record Manifestazione (xls)</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Importa Record Manifestazione (xls)</RibbonLabel>
     <RibbonOnAction>=apriform("ImportaRecord")</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0105</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>109</ID>
@@ -3862,17 +4644,24 @@
     <TooltipText>Esporta Record Manifestazione</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Record Manifestazione</RibbonLabel>
     <RibbonOnAction>=EsportaTempiRecord()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0106</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>110</ID>
@@ -3898,17 +4687,24 @@
     <TooltipText>Esporta Dati Federnuoto</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Dati Federnuoto</RibbonLabel>
     <RibbonOnAction>=EsportaFedernuoto()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0107</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>12</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.12</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>111</ID>
@@ -3935,17 +4731,24 @@
     <TooltipText>Esporta Dati Per Super Coppa Toscana</TooltipText>
     <FaceId>1</FaceId>
     <DaEsportazione>1</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>0</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta Dati Per Super Coppa Toscana</RibbonLabel>
     <RibbonOnAction>=EsportaFedernuoto(3)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0108</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>98</IdPadre>
     <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>9.13</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>112</ID>
@@ -3953,7 +4756,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>0</Livello>
-    <Indice>11</Indice>
+    <Indice>10</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Utility</Caption>
     <TipoControllo>Popup/Sottomenu</TipoControllo>
@@ -3961,11 +4764,13 @@
     <CaptionPulita>Utility</CaptionPulita>
     <MenuPrincipale>Utility</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Utility</PercorsoCompleto>
-    <PercorsoPopup>Utility</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup></PercorsoPopup>
     <TagVoce>mnuDBN0109</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -3973,10 +4778,17 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Utility</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale>Utility</TagOriginale>
     <TagNuovo>mnuDBN0109</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
-    <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>113</ID>
@@ -4008,11 +4820,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Crea Link per Desktop</RibbonLabel>
     <RibbonOnAction>=LinkPerDeskTop()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0110</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>114</ID>
@@ -4028,11 +4847,13 @@
     <CaptionPulita>Stampa Moduli</CaptionPulita>
     <MenuPrincipale>Utility</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Utility &gt; Stampa Moduli</PercorsoCompleto>
-    <PercorsoPopup>Utility|Stampa Moduli</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>Utility</PercorsoPopup>
     <TagVoce>mnuDBN0111</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>1</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -4040,11 +4861,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Stampa Moduli</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0111</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>115</ID>
@@ -4076,11 +4904,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Modulo Cartellino</RibbonLabel>
     <RibbonOnAction>=StampaModuloCartellino()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0112</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>114</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.2.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>116</ID>
@@ -4112,11 +4947,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Modulo Staffetta</RibbonLabel>
     <RibbonOnAction>=StampaModuloStaffetta()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0113</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>114</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.2.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>117</ID>
@@ -4148,11 +4990,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Tabelle Temporanee</RibbonLabel>
     <RibbonOnAction>=ResetTabTemp()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0114</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>118</ID>
@@ -4184,11 +5033,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Reset Serie e Corsie</RibbonLabel>
     <RibbonOnAction>=AzzeraCronoCorsia()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0115</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>4</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.4</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>119</ID>
@@ -4204,11 +5060,13 @@
     <CaptionPulita>Rielabora Registrazioni</CaptionPulita>
     <MenuPrincipale>Utility</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Utility &gt; Rielabora Registrazioni</PercorsoCompleto>
-    <PercorsoPopup>Utility|Rielabora Registrazioni</PercorsoPopup>
+    <OnAction></OnAction>
+    <PercorsoPopup>Utility</PercorsoPopup>
     <TagVoce>mnuDBN0116</TagVoce>
     <Visible>1</Visible>
     <Enabled>1</Enabled>
     <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>1</DaEsportazione>
     <DaGestire>0</DaGestire>
@@ -4216,11 +5074,18 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Rielabora Registrazioni</RibbonLabel>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0116</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>5</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.5</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>120</ID>
@@ -4252,11 +5117,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Tutte</RibbonLabel>
     <RibbonOnAction>=RielaboraRegistrazione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0117</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>119</IdPadre>
     <OrdineVisualizzazione>1</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.5.1</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>121</ID>
@@ -4289,11 +5161,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Gare</RibbonLabel>
     <RibbonOnAction>=RielaboraRegistrazione(1)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0118</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>119</IdPadre>
     <OrdineVisualizzazione>2</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.5.2</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>122</ID>
@@ -4326,11 +5205,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Staffette</RibbonLabel>
     <RibbonOnAction>=RielaboraRegistrazione(2)</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0119</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>119</IdPadre>
     <OrdineVisualizzazione>3</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.5.3</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>123</ID>
@@ -4362,11 +5248,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna tempi passaggi finali</RibbonLabel>
     <RibbonOnAction>=AggUltimoPassaggioParziali()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0120</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.6</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>124</ID>
@@ -4398,11 +5291,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Accenti</RibbonLabel>
     <RibbonOnAction>=AggAccentoAtleti()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0121</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.7</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>125</ID>
@@ -4434,11 +5334,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Cognome Nome Nulli</RibbonLabel>
     <RibbonOnAction>=correggiCognomeNullo()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0122</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.8</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>126</ID>
@@ -4470,11 +5377,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Ripristino Fuori Gara</RibbonLabel>
     <RibbonOnAction>=AggFuoriGaraReset()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0123</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.9</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>127</ID>
@@ -4506,11 +5420,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Carica Tempi Gara da Iscrizioni</RibbonLabel>
     <RibbonOnAction>=TempoGaradaIscrizione()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0124</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.10</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>128</ID>
@@ -4542,11 +5463,18 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Apri Tabella staffette</RibbonLabel>
     <RibbonOnAction>=ApriTabStaffette()</RibbonOnAction>
+    <StatoVoce>ATTIVA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0125</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.11</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>129</ID>
@@ -4577,8 +5505,13 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna Turno Gara 50SL</RibbonLabel>
     <RibbonOnAction>=AggiornaTurno50sl()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>130</ID>
@@ -4606,8 +5539,13 @@
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Tasto Shift</RibbonLabel>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>131</ID>
@@ -4638,8 +5576,13 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Abilita</RibbonLabel>
     <RibbonOnAction>=AbilitaShift()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>132</ID>
@@ -4670,8 +5613,13 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Disabilita</RibbonLabel>
     <RibbonOnAction>=DisabilitaShift()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>133</ID>
@@ -4703,12 +5651,17 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta definizione tabelle</RibbonLabel>
     <RibbonOnAction>=Menu_EsportaDefinizioneTabelle()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale>cmdEsportaDefinizioneTabelle</TagOriginale>
     <TagNuovo>mnuDBN0126</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>14</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>134</ID>
@@ -4740,12 +5693,17 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Esporta struttura menu DBNuoto</RibbonLabel>
     <RibbonOnAction>=Menu_EsportaStrutturaMenuDBNuoto()</RibbonOnAction>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale>cmdEsportaStrutturaMenuDBNuoto</TagOriginale>
     <TagNuovo>mnuDBN0127</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>15</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>135</ID>
@@ -4763,20 +5721,26 @@
     <SoloInManutenzione>0</SoloInManutenzione>
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <RichiedeManifestazione>0</RichiedeManifestazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>136</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>0</Indice>
+    <Indice>12</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Esporta sorgenti VBA</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
     <MenuPrincipale>Utility</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Utility &gt; Esporta sorgenti VBA</PercorsoCompleto>
     <OnAction>=Menu_EsportaSorgentiVBA()</OnAction>
-    <PercorsoPopup>Barra menu DBNuoto &gt; Utility</PercorsoPopup>
+    <PercorsoPopup>Utility</PercorsoPopup>
     <TagVoce>mnuDBN0128</TagVoce>
     <Visible>0</Visible>
     <Enabled>0</Enabled>
@@ -4784,28 +5748,34 @@
     <TooltipText>Esporta sorgenti VBA</TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>0</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>1</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <StatoVoce>ATTIVA</StatoVoce>
     <TagNuovo>mnuDBN0128</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>12</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.12</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>137</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>0</Indice>
+    <Indice>13</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Esporta progetto completo</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
     <MenuPrincipale>Utility</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Utility &gt; Esporta progetto completo</PercorsoCompleto>
     <OnAction>=Menu_EsportaProgettoCompleto()</OnAction>
-    <PercorsoPopup>Barra menu DBNuoto &gt; Utility</PercorsoPopup>
+    <PercorsoPopup>Utility</PercorsoPopup>
     <TagVoce>mnuDBN0129</TagVoce>
     <Visible>0</Visible>
     <Enabled>0</Enabled>
@@ -4813,15 +5783,21 @@
     <TooltipText>Esporta progetto completo</TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>0</DaEsportazione>
-    <DaGestire>0</DaGestire>
+    <DaGestire>1</DaGestire>
     <SoloInManutenzione>1</SoloInManutenzione>
-    <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <StatoVoce>ATTIVA</StatoVoce>
     <TagNuovo>mnuDBN0129</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
     <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.13</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>138</ID>
@@ -4846,11 +5822,16 @@
     <SoloInManutenzione>0</SoloInManutenzione>
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagNuovo>mnuDBN0130</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>139</ID>
@@ -4875,28 +5856,33 @@
     <SoloInManutenzione>0</SoloInManutenzione>
     <NascondiSeNonAbilitata>0</NascondiSeNonAbilitata>
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
-    <StatoVoce>DISMESSA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagNuovo>mnuDBN0131</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>5</IdPadre>
     <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <VisibileRilevato>0</VisibileRilevato>
+    <AbilitatoRilevato>0</AbilitatoRilevato>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
+    <VisibileBase>0</VisibileBase>
+    <AbilitatoBase>0</AbilitatoBase>
   </TabMenuLegacyConfig>
   <TabMenuLegacyConfig>
     <ID>140</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>0</Indice>
+    <Indice>20</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Somma Punti Tabellari 2 Gare</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
     <MenuPrincipale>Report</MenuPrincipale>
     <PercorsoCompleto>Barra menu DBNuoto &gt; Report &gt; Classifica somma punti tab 2 gare</PercorsoCompleto>
     <OnAction>=ClassificaDuePunteggiTab()</OnAction>
-    <PercorsoPopup>Barra menu DBNuoto &gt; Report</PercorsoPopup>
+    <PercorsoPopup>Report</PercorsoPopup>
     <TagVoce>mnuDBN0132</TagVoce>
     <Visible>0</Visible>
     <Enabled>0</Enabled>
-    <BeginGroup>0</BeginGroup>
+    <BeginGroup>1</BeginGroup>
     <TooltipText>Classifica somma migliori due punteggi</TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>0</DaEsportazione>
@@ -4909,5 +5895,45 @@
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>49</IdPadre>
     <OrdineVisualizzazione>20</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>7.20</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>141</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>14</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Gestione menu</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=DBMMenuApriGestione()</OnAction>
+    <PercorsoPopup>Utility</PercorsoPopup>
+    <TagVoce>DBM_GestioneMenu</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>1</BeginGroup>
+    <TooltipText>Gestione del menu (solo in manutenzione)</TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>1</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagOriginale>DBM_GestioneMenu</TagOriginale>
+    <TagNuovo>DBM_GestioneMenu</TagNuovo>
+    <RichiedeManifestazione>0</RichiedeManifestazione>
+    <IdPadre>112</IdPadre>
+    <OrdineVisualizzazione>14</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <PercorsoIndici>10.14</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
 </dataroot>

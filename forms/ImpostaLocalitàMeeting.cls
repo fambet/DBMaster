@@ -137,6 +137,9 @@ Private Sub CercaLocalità_AfterUpdate()
     End If
     provinceToscane = "PI,AR,FI,LI,LU,MS,PT,PO,GR,SI"
     Me.RisultatiOnline.Visible = True
+    ' Localita' scelta: ricalcola il menu (voci "Richiede localita'").
+    ' Rev. 19/12/2026, come in DBMeeting.
+    Call DBMMenuSelezioneCambiata
 End Sub
 
 Private Sub CoefficientePunti_AfterUpdate()
@@ -147,12 +150,21 @@ Private Sub Form_Activate()
         'NComunicato = DLookup("Ncomunicato", "Località", "IdLocalità = " & CercaLocalità)
     'End If
     Me.CercaLocalità.Requery
+    ' Rev. 19/12/2026: toglie l'eventuale stato "manifestazione in chiusura"
+    ' lasciato da una chiusura precedente della maschera e ricalcola il menu.
+    Call DBMMenuSelezioneCambiata
 End Sub
 
 
 Private Sub Form_Close()
 
     On Error GoTo GestioneErrore
+
+    ' Da qui in poi il menu considera la manifestazione chiusa (anche se la
+    ' maschera e' ancora caricata): le voci "Richiede localita'" spariscono.
+    ' Rev. 19/12/2026, come in DBMeeting (prima: AggiornaVisibilitaMenuApplicativo
+    ' in fondo alla procedura).
+    Call DBMMenuChiudiManifestazione
 
     ' Chiusura delle maschere collegate alla manifestazione
 
@@ -170,10 +182,6 @@ Private Sub Form_Close()
 
     ' Chiusura della maschera dati località
     Call ChiudiMascheraSeAperta("LocalitàDati")
-
-    ' Applica lo stato di manifestazione chiusa
-    ' dopo le altre operazioni sulla maschera.
-    Call AggiornaVisibilitaMenuApplicativo(True)
 
     Exit Sub
 

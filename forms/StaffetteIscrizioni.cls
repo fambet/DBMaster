@@ -301,7 +301,7 @@ Err_Cancella_Click:
     Resume Exit_Cancella_Click
 End Sub
 Private Sub CentGTxt_AfterUpdate()
-    If Mid$(CentTxt, 1, 1) = "0" Then
+    If mID$(CentTxt, 1, 1) = "0" Then
         Cent = CInt(CentTxt)
     Else
         If Len(CentTxt) > 1 Then

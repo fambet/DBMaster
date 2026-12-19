@@ -189,26 +189,26 @@ On Error GoTo Err_ImportaOnline
             Else
                 rcsImport!CodiceAtleta = Trim(Left$(RigaFile, 9))
             End If
-            Atleta = Trim(Mid$(RigaFile, 11, 35))
+            Atleta = Trim(mID$(RigaFile, 11, 35))
             Atleta = delSpazi(Atleta)
             rcsImport!Atleta = Replace(Atleta, "`", "'")
-            rcsImport!anno = Mid(RigaFile, 47, 4)
-            rcsImport!Sesso = Mid$(RigaFile, 52, 1)
-            rcsImport!CodSocietà = Mid$(RigaFile, 58, 9)
-            rcsImport!Società = Mid$(RigaFile, 68, 35)
-            TestGara = Trim$(Mid$(RigaFile, 103, 7))
+            rcsImport!anno = mID(RigaFile, 47, 4)
+            rcsImport!Sesso = mID$(RigaFile, 52, 1)
+            rcsImport!CodSocietà = mID$(RigaFile, 58, 9)
+            rcsImport!Società = mID$(RigaFile, 68, 35)
+            TestGara = Trim$(mID$(RigaFile, 103, 7))
             If Right$(TestGara, 2) = "MI" Then
                 TestGara = Replace(TestGara, "MI", "MX")
             End If
             rcsImport!Gara = Trim(TestGara)
-            rcsImport!Min = Mid(RigaFile, 111, 2)
-            rcsImport!Sec = Mid(RigaFile, 114, 2)
-            rcsImport!Cent = CInt(Mid(RigaFile, 117, 1)) * 10
+            rcsImport!Min = mID(RigaFile, 111, 2)
+            rcsImport!Sec = mID(RigaFile, 114, 2)
+            rcsImport!Cent = CInt(mID(RigaFile, 117, 1)) * 10
             rcsImport!IdLocalità = Forms!ImpostaLocalitàMeeting!CercaLocalità
             If Left$(RigaFile, 1) <> "?" Then
                 rcsImport!CodiceRegione = Format(Trim(Left$(RigaFile, 3)), ">")
             Else
-                rcsImport!CodiceRegione = Mid$(RigaFile, 58, 3)
+                rcsImport!CodiceRegione = mID$(RigaFile, 58, 3)
             End If
             rcsImport.Update
         Loop
@@ -293,7 +293,7 @@ On Error GoTo Err_ImportaOnline
             RigaImport = Split(RigaFile, ";")
             Gara = RigaImport(2)
             LunghezzaGara = Len(Gara)
-            Distanza = Mid(Gara, 2, LunghezzaGara - 3)
+            Distanza = mID(Gara, 2, LunghezzaGara - 3)
             Stile = Right(Gara, 2)
             If Stile = "MI" Then Stile = "MX"
             Cat = RigaImport(4)
@@ -305,7 +305,7 @@ On Error GoTo Err_ImportaOnline
             Sesso = RigaImport(3)
             If Sesso = "X" Then Sesso = "Z"
             Min = Left(RigaImport(5), 2)
-            Sec = Mid(RigaImport(5), 4, 2)
+            Sec = mID(RigaImport(5), 4, 2)
             Cent = Right(RigaImport(5), 2)
             rcsImport.AddNew
             rcsImport!CodSocietà = RigaImport(0)
@@ -319,26 +319,26 @@ On Error GoTo Err_ImportaOnline
             rcsImport!Cent = Cent
             rcsImport!CodiceAtleta1 = StrConv(RigaImport(6), vbUpperCase)
             rcsImport!Cognome1 = StrConv(Left(RigaImport(7), InStr(RigaImport(7), "  ") - 1), vbUpperCase)
-            rcsImport!Nome1 = StrConv(Mid$(RigaImport(7), InStrRev(RigaImport(7), "  ") + 2), vbUpperCase)
-            rcsImport!Atleta1 = StrConv(Left(RigaImport(7), InStr(RigaImport(7), "  ") - 1) & " " & Mid$(RigaImport(7), InStrRev(RigaImport(7), "  ") + 2), vbProperCase)
+            rcsImport!Nome1 = StrConv(mID$(RigaImport(7), InStrRev(RigaImport(7), "  ") + 2), vbUpperCase)
+            rcsImport!Atleta1 = StrConv(Left(RigaImport(7), InStr(RigaImport(7), "  ") - 1) & " " & mID$(RigaImport(7), InStrRev(RigaImport(7), "  ") + 2), vbProperCase)
             rcsImport!Sesso1 = StrConv(RigaImport(8), vbUpperCase)
             rcsImport!Anno1 = RigaImport(9)
             rcsImport!CodiceAtleta2 = StrConv(RigaImport(10), vbUpperCase)
             rcsImport!Cognome2 = StrConv(Left(RigaImport(11), InStr(RigaImport(11), "  ") - 1), vbUpperCase)
-            rcsImport!Nome2 = StrConv(Mid$(RigaImport(11), InStrRev(RigaImport(11), "  ") + 2), vbUpperCase)
-            rcsImport!Atleta2 = StrConv(Left(RigaImport(11), InStr(RigaImport(11), "  ") - 1) & " " & Mid$(RigaImport(11), InStrRev(RigaImport(11), "  ") + 2), vbProperCase)
+            rcsImport!Nome2 = StrConv(mID$(RigaImport(11), InStrRev(RigaImport(11), "  ") + 2), vbUpperCase)
+            rcsImport!Atleta2 = StrConv(Left(RigaImport(11), InStr(RigaImport(11), "  ") - 1) & " " & mID$(RigaImport(11), InStrRev(RigaImport(11), "  ") + 2), vbProperCase)
             rcsImport!Sesso2 = StrConv(RigaImport(12), vbUpperCase)
             rcsImport!Anno2 = RigaImport(13)
             rcsImport!CodiceAtleta3 = StrConv(RigaImport(14), vbUpperCase)
             rcsImport!Cognome3 = StrConv(Left(RigaImport(15), InStr(RigaImport(15), "  ") - 1), vbUpperCase)
-            rcsImport!Nome3 = StrConv(Mid$(RigaImport(15), InStrRev(RigaImport(15), "  ") + 2), vbUpperCase)
-            rcsImport!Atleta3 = StrConv(Left(RigaImport(15), InStr(RigaImport(15), "  ") - 1) & " " & Mid$(RigaImport(15), InStrRev(RigaImport(15), "  ") + 2), vbProperCase)
+            rcsImport!Nome3 = StrConv(mID$(RigaImport(15), InStrRev(RigaImport(15), "  ") + 2), vbUpperCase)
+            rcsImport!Atleta3 = StrConv(Left(RigaImport(15), InStr(RigaImport(15), "  ") - 1) & " " & mID$(RigaImport(15), InStrRev(RigaImport(15), "  ") + 2), vbProperCase)
             rcsImport!Sesso3 = StrConv(RigaImport(16), vbUpperCase)
             rcsImport!Anno3 = RigaImport(17)
             rcsImport!CodiceAtleta4 = StrConv(RigaImport(18), vbUpperCase)
             rcsImport!Cognome4 = StrConv(Left(RigaImport(19), InStr(RigaImport(19), "  ") - 1), vbUpperCase)
-            rcsImport!Nome4 = StrConv(Mid$(RigaImport(19), InStrRev(RigaImport(19), "  ") + 2), vbUpperCase)
-            rcsImport!Atleta4 = StrConv(Left(RigaImport(19), InStr(RigaImport(19), "  ") - 1) & " " & Mid$(RigaImport(19), InStrRev(RigaImport(19), "  ") + 2), vbProperCase)
+            rcsImport!Nome4 = StrConv(mID$(RigaImport(19), InStrRev(RigaImport(19), "  ") + 2), vbUpperCase)
+            rcsImport!Atleta4 = StrConv(Left(RigaImport(19), InStr(RigaImport(19), "  ") - 1) & " " & mID$(RigaImport(19), InStrRev(RigaImport(19), "  ") + 2), vbProperCase)
             rcsImport!Sesso4 = StrConv(RigaImport(20), vbUpperCase)
             rcsImport!Anno4 = RigaImport(21)
             rcsImport!Staffetta = -1

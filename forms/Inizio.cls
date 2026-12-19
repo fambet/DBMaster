@@ -62,8 +62,11 @@ Private Sub Form_Activate()
 
         End If
 
-        ' Gestione centralizzata dei menu legacy
-        Call AggiornaVisibilitaMenuApplicativo
+        ' Menu gestito da tabella (moduli comuni con DBMeeting, rev. 19/12/2026):
+        ' stato delle voci (localita', manutenzione, regole del programma) e
+        ' titolo "DBMaster - Manutenzione" quando la manutenzione e' attiva.
+        Call DBMMenuAggiornaStato
+        Call DBMMenuAggiornaInizio
 
     Else
 

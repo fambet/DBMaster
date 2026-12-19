@@ -38,5 +38,12 @@
   [TagNuovo] VARCHAR (50),
   [RichiedeManifestazione] BIT,
   [IdPadre] LONG,
-  [OrdineVisualizzazione] LONG
+  [OrdineVisualizzazione] LONG,
+  [VisibileRilevato] BIT,
+  [AbilitatoRilevato] BIT,
+  [AzioneManutenzione] VARCHAR (30),
+  [CaptionNuova] VARCHAR (255),
+  [PercorsoIndici] VARCHAR (255),
+  [VisibileBase] BIT,
+  [AbilitatoBase] BIT
 )

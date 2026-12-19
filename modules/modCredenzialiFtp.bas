@@ -41,6 +41,9 @@ Option Explicit
 '               proprio modulo di costanti (DBMaster: modCostantiApplicativo,
 '               DBMeeting: modDBMCostanti). Correggere questo file in un
 '               programma vuol dire copiarlo uguale anche nell'altro.
+'   19/12/2026  Aggiunta UploadFTPElenco (piu' file, sottocartella remota,
+'               nessun messaggio): la usa la pubblicazione risultati v2.
+'               UploadFTP non e' cambiata.
 ' =============================================================================
 
 ' La frase di cifratura NON sta qui: la restituisce FraseOscuramento()
@@ -267,6 +270,110 @@ errore:
     MsgBox "Pubblicazione FTP interrotta: " & Err.Description, vbExclamation
     Resume FineUpload
 End Sub
+
+' -----------------------------------------------------------------------------
+' UploadFTPElenco  (aggiunta il 19/12/2026 per la pubblicazione risultati v2)
+'   Come UploadFTP, ma:
+'   - carica PIU' file della stessa cartella locale con un solo collegamento
+'     (ncftpput accetta un elenco di file);
+'   - li mette in una SOTTOCARTELLA della cartella remota del profilo
+'     (es. "dbmeeting/livorno-12-12-2026"), creandola se manca (opzione -m
+'     di ncftpput, che crea anche le cartelle intermedie);
+'   - non mostra messaggi se silenzioso = True: l'esito torna come valore
+'     (True = caricato) e il motivo dell'eventuale errore in "motivo".
+'   UploadFTP resta com'era: le pagine classiche continuano a usare quella.
+'
+'   Parametri
+'     Percorso            cartella locale dei file, con "\" finale
+'     NomiFile            un nome (String) oppure un elenco (Array di nomi)
+'     SottoCartellaRemota "" = cartella remota del profilo; altrimenti percorso
+'                         relativo a quella, con "/" (es. "dbmeeting/asset")
+'     silenzioso          True = nessun MsgBox
+'     motivo              (uscita) descrizione dell'errore
+' -----------------------------------------------------------------------------
+Public Function UploadFTPElenco(ByVal Percorso As String, ByVal NomiFile As Variant, _
+                                Optional ByVal SottoCartellaRemota As String = "", _
+                                Optional ByVal silenzioso As Boolean = False, _
+                                Optional ByRef motivo As String = "") As Boolean
+    Dim profilo As String
+    Dim server As String, utente As String, password As String, cartellaRemota As String
+    Dim fileAccesso As String
+    Dim elencoFile As String
+    Dim comando As String
+    Dim esito As Long
+    Dim canale As Integer
+    Dim WshShell As Object
+    Dim voce As Variant
+
+    On Error GoTo errore
+    motivo = ""
+
+    profilo = ProfiloFtpApplicativo(motivo)
+    If Len(profilo) = 0 Then GoTo fallito
+    If Not LeggiCredenzialiFtp(profilo, server, utente, password, cartellaRemota) Then
+        motivo = "Credenziali FTP del profilo " & profilo & " non configurate."
+        GoTo fallito
+    End If
+
+    ' elenco dei file locali tra virgolette (controllo che esistano)
+    If IsArray(NomiFile) Then
+        For Each voce In NomiFile
+            If Len(voce) > 0 Then
+                If Dir(Percorso & voce) = "" Then motivo = "File non trovato: " & Percorso & voce: GoTo fallito
+                elencoFile = elencoFile & " """ & Percorso & voce & """"
+            End If
+        Next voce
+    Else
+        If Dir(Percorso & NomiFile) = "" Then motivo = "File non trovato: " & Percorso & NomiFile: GoTo fallito
+        elencoFile = " """ & Percorso & NomiFile & """"
+    End If
+    If Len(elencoFile) = 0 Then motivo = "Nessun file da caricare.": GoTo fallito
+
+    ' cartella remota = cartella del profilo + sottocartella
+    If Len(SottoCartellaRemota) > 0 Then
+        If Len(cartellaRemota) = 0 Then cartellaRemota = "/"
+        If Right$(cartellaRemota, 1) <> "/" Then cartellaRemota = cartellaRemota & "/"
+        cartellaRemota = cartellaRemota & SottoCartellaRemota
+    ElseIf Len(cartellaRemota) = 0 Then
+        cartellaRemota = "/"
+    End If
+
+    ' File di accesso temporaneo per ncftpput (host/user/pass), letto solo da ncftpput.
+    fileAccesso = Environ$("TEMP") & "\ftp_" & Format$(Now, "hhnnss") & "_" & CLng(Rnd * 100000) & ".cfg"
+    canale = FreeFile
+    Open fileAccesso For Output As #canale
+    Print #canale, "host " & server
+    Print #canale, "user " & utente
+    Print #canale, "pass " & password
+    Close #canale
+    canale = 0
+    password = vbNullString
+
+    comando = """" & PercorsoDatabase & "ncftpput.exe"" -f """ & fileAccesso & """" & _
+              IIf(Len(SottoCartellaRemota) > 0, " -m", "") & " """ & cartellaRemota & """" & elencoFile
+    Set WshShell = CreateObject("WScript.Shell")
+    esito = WshShell.Run(comando, 7, True)            ' 7 = finestra ridotta, True = aspetta la fine
+    If esito <> 0 Then
+        motivo = "Errore FTP (codice ncftpput " & esito & ") caricando in " & cartellaRemota
+        GoTo fallito
+    End If
+    UploadFTPElenco = True
+
+fine:
+    On Error Resume Next
+    If canale <> 0 Then Close #canale
+    If Len(fileAccesso) > 0 Then If Dir(fileAccesso) <> "" Then Kill fileAccesso
+    Set WshShell = Nothing
+    Exit Function
+
+fallito:
+    If Not silenzioso Then MsgBox motivo & vbCrLf & "Il file non e' stato caricato.", vbExclamation, "Pubblicazione risultati"
+    GoTo fine
+
+errore:
+    motivo = "Pubblicazione FTP interrotta: " & Err.Description
+    Resume fallito
+End Function
 
 ' ----------------------------- funzioni interne ------------------------------
 

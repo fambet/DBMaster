@@ -20,7 +20,7 @@ On Error GoTo err_Accodarecord
     rcsTempiRecordImp.Open "TempiRecordImp", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
     Do Until rcsTempiRecordImp.EOF
         Stringa = rcsTempiRecordImp!Tempo
-        If Mid(rcsTempiRecordImp!Gara, 2, 1) <> "X" Then
+        If mID(rcsTempiRecordImp!Gara, 2, 1) <> "X" Then
             Distanza = CInt(Left(rcsTempiRecordImp!Gara, Len(rcsTempiRecordImp!Gara) - 2)) * 4
         End If
         Min = TempoIsMin(Stringa, Distanza)

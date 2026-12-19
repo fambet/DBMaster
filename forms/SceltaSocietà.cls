@@ -12,8 +12,8 @@ Private Sub Form_Activate()
     Dim FineParametro1 As Integer
     On Error Resume Next
     FineParametro1 = InStr(1, Me.OpenArgs, ";")
-    NomeForm = Mid(Me.OpenArgs, 1, FineParametro1 - 1)
-    nomeControllo = Mid(Me.OpenArgs, FineParametro1 + 1)
+    NomeForm = mID(Me.OpenArgs, 1, FineParametro1 - 1)
+    nomeControllo = mID(Me.OpenArgs, FineParametro1 + 1)
 End Sub
 Private Sub Form_Close()
     'On Error Resume Next

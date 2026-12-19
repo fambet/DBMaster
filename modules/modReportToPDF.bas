@@ -246,7 +246,7 @@ Else
 
 
     If Len(OutputPDFname & vbNullString) = 0 Then
-        sOutFile = Mid(strPathandFileName, 1, Len(strPathandFileName) - 3)
+        sOutFile = mID(strPathandFileName, 1, Len(strPathandFileName) - 3)
         sOutFile = sOutFile & "PDF"
     Else
         sOutFile = OutputPDFname

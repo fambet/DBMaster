@@ -2,6 +2,17 @@
 
 Option Compare Database
 Option Explicit
+' =============================================================================
+' modManutenzione
+'   Attivazione/disattivazione della modalita' manutenzione (tasto Shift
+'   all'apertura abilitato = proprieta' AllowBypassKey) e aggiornamento del
+'   menu di conseguenza.
+'
+' REGISTRO MODIFICHE
+'   19/12/2026  Il menu si aggiorna con la gestione da tabella comune a
+'               DBMeeting (DBMMenuAggiornaStato / DBMMenuAggiornaInizio)
+'               invece della vecchia AggiornaVisibilitaMenuApplicativo.
+' =============================================================================
 
 Public gManutenzioneAttiva As Boolean
 
@@ -29,7 +40,7 @@ Public Sub AttivaModalitaManutenzione()
 
     gManutenzioneAttiva = GetAllowBypassKey()
 
-    Call AggiornaVisibilitaMenuApplicativo
+    Call AggiornaMenuManutenzione(True)
 
     Exit Sub
 
@@ -51,7 +62,7 @@ Public Sub DisattivaModalitaManutenzione()
 
     gManutenzioneAttiva = GetAllowBypassKey()
 
-    Call AggiornaVisibilitaMenuApplicativo
+    Call AggiornaMenuManutenzione(True)
 
     Exit Sub
 
@@ -71,7 +82,10 @@ Public Sub InizializzaModalitaManutenzione()
 
     gManutenzioneAttiva = GetAllowBypassKey()
 
-    Call AggiornaVisibilitaMenuApplicativo
+    ' Da Inizio.Form_Load: solo lo stato delle voci; il titolo lo aggiorna
+    ' subito dopo Inizio.Form_Activate (in Form_Load la maschera non e'
+    ' ancora pienamente accessibile).
+    Call AggiornaMenuManutenzione(False)
 
     Exit Sub
 
@@ -81,4 +95,18 @@ GestioneErrore:
            vbCrLf & Err.Number & " - " & _
            Err.Description, vbExclamation
 
+End Sub
+
+
+' -----------------------------------------------------------------------------
+' AggiornaMenuManutenzione
+'   Ricalcola le voci del menu gestite da tabella (modDBMGestioneMenu) e, se
+'   aggiornaTitolo = True, il titolo "DBMaster - Manutenzione" della finestra
+'   e della maschera Inizio (modDBMEditorMenu).
+'   DBMMenuAggiornaStato non genera errori: se qualcosa non va mostra lui
+'   il messaggio e lascia il menu com'era.
+' -----------------------------------------------------------------------------
+Private Sub AggiornaMenuManutenzione(ByVal aggiornaTitolo As Boolean)
+    Call DBMMenuAggiornaStato
+    If aggiornaTitolo Then Call DBMMenuAggiornaInizio
 End Sub

@@ -239,7 +239,7 @@ Private Function EstraiNomeFunzioneDaOnAction(ByVal onAction As String) As Strin
     s = Trim$(onAction)
 
     If Left$(s, 1) = "=" Then
-        s = Mid$(s, 2)
+        s = mID$(s, 2)
     End If
 
     p = InStr(1, s, "(", vbTextCompare)
@@ -265,7 +265,7 @@ Private Function EstraiArgomentiDaOnAction(ByVal onAction As String) As String
     p2 = InStrRev(s, ")")
 
     If p1 > 0 And p2 > p1 Then
-        EstraiArgomentiDaOnAction = Mid$(s, p1 + 1, p2 - p1 - 1)
+        EstraiArgomentiDaOnAction = mID$(s, p1 + 1, p2 - p1 - 1)
     Else
         EstraiArgomentiDaOnAction = ""
     End If
@@ -400,7 +400,7 @@ End Function
 
 Private Function SafeBeginGroup(ByVal ctl As Object) As Boolean
     On Error Resume Next
-    SafeBeginGroup = ctl.beginGroup
+    SafeBeginGroup = ctl.BeginGroup
 End Function
 
 Private Function SafeTooltipText(ByVal ctl As Object) As String

@@ -41,7 +41,7 @@
       "Type": 4
     },
     "AppTitle": {
-      "Value": "DBMEETING_MASTER",
+      "Value": "DBMaster - Manutenzione",
       "Type": 10
     },
     "Auto Compact": {
@@ -63,6 +63,22 @@
     "Continuous Form Record Navigation Keys": {
       "Value": 0,
       "Type": 4
+    },
+    "DBMAppTitleBase": {
+      "Value": "DBMEETING_MASTER",
+      "Type": 10
+    },
+    "DBMInizioCaptionBase": {
+      "Value": "DB MEETING - NUOTO MASTER",
+      "Type": 10
+    },
+    "DBMMenuCopiaPreInstallazione": {
+      "Value": "TabMenuLegacyConfig_PreDBM_20261219_154748",
+      "Type": 10
+    },
+    "DBMMenuSchemaVersion": {
+      "Value": "2",
+      "Type": 10
     },
     "Default Zoom Level": {
       "Value": 100,

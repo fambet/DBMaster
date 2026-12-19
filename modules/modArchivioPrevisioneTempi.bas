@@ -151,7 +151,7 @@ Private Function PTOpenBackend(ByVal db As Object, ByVal ws As Object) As Object
     c = db.TableDefs("GareLocalità").Connect
     If StrComp(Left$(c, 10), ";DATABASE=", vbTextCompare) <> 0 Then _
         Err.Raise ERR_PT, , "GareLocalità non è collegata a un backend Access."
-    Set PTOpenBackend = ws.OpenDatabase(Mid$(c, 11))
+    Set PTOpenBackend = ws.OpenDatabase(mID$(c, 11))
 End Function
 
 Private Sub PTVerificaArchivio(ByVal db As Object)

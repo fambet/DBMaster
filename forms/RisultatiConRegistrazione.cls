@@ -201,7 +201,7 @@ Private Sub Batteria_Enter()
 End Sub
 Private Sub CentGTxt_AfterUpdate()
     If Not IsNull(CentGTxt) Then
-        If Mid$(CentGTxt, 1, 1) = "0" Then
+        If mID$(CentGTxt, 1, 1) = "0" Then
             CentG = CInt(CentGTxt)
         Else
             If Len(CentGTxt) > 1 Then

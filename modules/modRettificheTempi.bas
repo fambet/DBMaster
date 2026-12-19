@@ -94,7 +94,7 @@ Public Sub RegistraRettifica(ByVal idGaraLoc As Long, ByVal codAtleta As String,
         RegistraEvento "RegistraRettifica", "Gara " & idGaraLoc & ", atleta " & codAtleta & _
                        ": rettifica annullata, ripristinato il tempo originale " & RT_TestoTempo(tempoNuovo)
         If allineaPassaggi Then AllineaUltimoPassaggio idGaraLoc, codAtleta
-        GoTo uscita
+        GoTo Uscita
     End If
 
     ' 1) Tempo originale: solo alla prima rettifica (flag ancora spento),
@@ -109,13 +109,13 @@ Public Sub RegistraRettifica(ByVal idGaraLoc As Long, ByVal codAtleta As String,
 
     If allineaPassaggi Then AllineaUltimoPassaggio idGaraLoc, codAtleta
 
-uscita:
+Uscita:
     Set ris = Nothing
     Set db = Nothing
     Exit Sub
 errore:
     GestisciErrore "RegistraRettifica", "Gara " & idGaraLoc & ", atleta " & codAtleta
-    Resume uscita
+    Resume Uscita
 End Sub
 
 ' -----------------------------------------------------------------------------
@@ -139,8 +139,8 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
     ' Tempo finale dell'atleta.
     Set ris = db.OpenRecordset("SELECT OreG, MinG, SecG, CentG, TempoGara, NumPassaggi, Registrazione " & _
                                "FROM MeetingIscrizioni" & condizione, RT_dbOpenSnapshot)
-    If ris.EOF Then GoTo uscita
-    If Nz(ris.Fields("TempoGara"), 0) <= 0 Then GoTo uscita          ' assente o squalificato: non si tocca
+    If ris.EOF Then GoTo Uscita
+    If Nz(ris.Fields("TempoGara"), 0) <= 0 Then GoTo Uscita          ' assente o squalificato: non si tocca
     vOre = Nz(ris.Fields("OreG"), 0): vMin = Nz(ris.Fields("MinG"), 0)
     vSec = Nz(ris.Fields("SecG"), 0): vCent = Nz(ris.Fields("CentG"), 0)
     numFinale = Nz(ris.Fields("NumPassaggi"), 0)
@@ -151,7 +151,7 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
     ' Passaggi dell'atleta in quella gara, in ordine.
     Set pas = db.OpenRecordset("SELECT * FROM Passaggi" & condizione & _
                                " ORDER BY NumPassaggio", RT_dbOpenDynaset)
-    If pas.EOF Then GoTo uscita                              ' solo tempo finale: niente da fare
+    If pas.EOF Then GoTo Uscita                              ' solo tempo finale: niente da fare
 
     ' Cerca l'ultimo passaggio, in quest'ordine:
     '   1) il flag UltimoPassaggio;
@@ -171,7 +171,7 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
             RegistraEvento "AllineaUltimoPassaggio", "Ultimo passaggio non riconosciuto: gara " & _
                            idGaraLoc & ", atleta " & codAtleta & " (attesi " & numFinale & _
                            ", presente il n. " & numMassimo & ")"
-            GoTo uscita
+            GoTo Uscita
         End If
         ' Manca il passaggio finale ma ci sono intermedi: lo creo.
         If numFinale <= 0 Then numFinale = numMassimo + 1
@@ -245,13 +245,13 @@ Public Function AllineaUltimoPassaggio(ByVal idGaraLoc As Long, ByVal codAtleta 
     End If
     AllineaUltimoPassaggio = True
 
-uscita:
+Uscita:
     On Error Resume Next
     Set ris = Nothing: Set pas = Nothing: Set recPrec = Nothing: Set db = Nothing
     Exit Function
 errore:
     GestisciErrore "AllineaUltimoPassaggio", "Gara " & idGaraLoc & ", atleta " & codAtleta
-    Resume uscita
+    Resume Uscita
 End Function
 
 ' -----------------------------------------------------------------------------

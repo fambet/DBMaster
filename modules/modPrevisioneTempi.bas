@@ -14,7 +14,7 @@ Public Function PTFonteSerieSQL() As String
     PTFonteSerieSQL = PTSorgente("MeetingIscrizioni") & " UNION ALL " & PTSorgente("Staffette") & ";"
 End Function
 
-Private Function PTSorgente(ByVal TABELLA As String) As String
+Private Function PTSorgente(ByVal tabella As String) As String
     Dim Tempo As String
     Tempo = "(CLng(Nz(R.[Min],0))*60+Nz(R.[Sec],0))"
     PTSorgente = "SELECT G.[IdLocalità] AS IdManifestazione, G.Turno, R.SerieCrono, " & _
@@ -22,7 +22,7 @@ Private Function PTSorgente(ByVal TABELLA As String) As String
         "Max(" & Tempo & ") AS NuotoSec, " & _
         "Max(" & Tempo & "*100+Nz(R.[Cent],0)) AS TempoCentesimi, " & _
         "IIf(Nz(G.intervalloGara,0)=0,Nz(L.Intervallo,0),G.intervalloGara) AS IntervalloSec " & _
-        "FROM ([GareLocalità] AS G INNER JOIN [" & TABELLA & "] AS R " & _
+        "FROM ([GareLocalità] AS G INNER JOIN [" & tabella & "] AS R " & _
         "ON G.[IdGaraLocalità]=R.[IdGaraLocalità]) INNER JOIN [Località] AS L " & _
         "ON G.[IdLocalità]=L.[IdLocalità] " & _
         "WHERE R.SerieCrono>0 AND G.Livello IN ('B','D','S','F') " & _
@@ -39,18 +39,18 @@ Private Function PTBackend(ByVal db As Object, ByVal ws As Object) As Object
         If StrComp(Left$(collegamento, 10), ";DATABASE=", vbTextCompare) <> 0 Then
             Err.Raise vbObjectError + 610, , "Il collegamento di GareLocalità non è un file Access."
         End If
-        Set PTBackend = ws.OpenDatabase(Mid$(collegamento, 11))
+        Set PTBackend = ws.OpenDatabase(mID$(collegamento, 11))
     End If
 End Function
 
 Private Function PTPausePresenti(ByVal db As Object) As Boolean
-    Dim TABELLA As Object
-    For Each TABELLA In db.TableDefs
-        If StrComp(TABELLA.Name, TabPause, vbTextCompare) = 0 Then
+    Dim tabella As Object
+    For Each tabella In db.TableDefs
+        If StrComp(tabella.Name, TabPause, vbTextCompare) = 0 Then
             PTPausePresenti = True
             Exit Function
         End If
-    Next TABELLA
+    Next tabella
 End Function
 
 Private Sub PTCreaArchivioPause(ByVal db As Object)
@@ -747,7 +747,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
     Set db = CurrentDb
     Set rs = db.OpenRecordset("SELECT Tipo, SerieCrono, IdPausa, Voce FROM PTSequenza WHERE " & _
         filtro & " AND Ordine=" & Ordine, SnapshotDAO)
-    If rs.EOF Then GoTo uscita
+    If rs.EOF Then GoTo Uscita
     elenco.ControlTipText = Nz(rs.Fields("Voce").Value, "")
 
     If rs.Fields("Tipo").Value = "Serie" Then
@@ -771,7 +771,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
             fase = "lettura dell'intervallo della gara"
             PTMostraIntervallo frm
         End If
-        GoTo uscita
+        GoTo Uscita
     End If
 
     fase = "lettura della pausa"
@@ -805,7 +805,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
         frm!lblPausa.Caption = "Modifica pausa selezionata"
     End If
 
-uscita:
+Uscita:
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If Not dati Is Nothing Then
@@ -818,7 +818,7 @@ uscita:
 Fallita:
     Numero = Err.Number
     dettaglio = Err.Description
-    Resume uscita
+    Resume Uscita
 End Sub
 
 Public Function PTChiudi() As Boolean

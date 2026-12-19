@@ -282,7 +282,7 @@ Function Importaiscrizioni()
 End Function
 Function CorreggiInizialiMaiuscole()
     Dim db As Object
-    Dim TABELLA As Object
+    Dim tabella As Object
     Dim lunghezza As Integer
     Dim valore As String
     Dim ValoreFinale As String
@@ -290,76 +290,76 @@ Function CorreggiInizialiMaiuscole()
     Dim Controllo As String
 
     Set db = CurrentDb
-    Set TABELLA = db.OpenRecordset("MeetingAtleti")
-    Do Until TABELLA.EOF
-        Controllo = TABELLA!Atleta
+    Set tabella = db.OpenRecordset("MeetingAtleti")
+    Do Until tabella.EOF
+        Controllo = tabella!Atleta
         If Not IsNull(Controllo) Then
             lunghezza = Len(Controllo)
-            valore = UCase(Mid$(Controllo, 1, 1))
+            valore = UCase(mID$(Controllo, 1, 1))
             ValoreFinale = ValoreFinale & valore
             For i = 2 To lunghezza
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
                 If valore = Chr$(146) Then 'Apostrofo
                     ValoreFinale = ValoreFinale & valore
                     i = i + 1
-                    valore = UCase(Mid$(Controllo, i, 1))
+                    valore = UCase(mID$(Controllo, i, 1))
                     ValoreFinale = ValoreFinale & valore
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                 End If
 
                 If valore = Chr$(94) Then 'carattere tegolino per mantenere uguale il carattere seguente
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                     Do Until valore = Chr$(94) ' mantiene uguali i caratteri compresi fra 2 tegolini
                         ValoreFinale = ValoreFinale & valore
                         i = i + 1
-                        valore = Mid$(Controllo, i, 1)
+                        valore = mID$(Controllo, i, 1)
                     Loop
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                 End If
 
                 If valore <> Chr$(32) Then 'spazio
-                    valore = LCase(Mid$(Controllo, i, 1))
+                    valore = LCase(mID$(Controllo, i, 1))
                     ValoreFinale = ValoreFinale & valore
                 Else
                     ValoreFinale = ValoreFinale & valore
                     Do While valore = Chr$(32)
                         i = i + 1
-                        valore = UCase(Mid$(Controllo, i, 1))
+                        valore = UCase(mID$(Controllo, i, 1))
                     Loop
                     If valore = Chr$(94) Then
                         i = i + 1
-                        valore = Mid$(Controllo, i, 1)
+                        valore = mID$(Controllo, i, 1)
                         Do Until valore = Chr$(94)
                             ValoreFinale = ValoreFinale & valore
                             i = i + 1
-                            valore = Mid$(Controllo, i, 1)
+                            valore = mID$(Controllo, i, 1)
                         Loop
                         i = i + 1
-                        valore = Mid$(Controllo, i, 1)
+                        valore = mID$(Controllo, i, 1)
                     End If
                     ValoreFinale = ValoreFinale & valore
                 End If
                 If valore = Chr$(40) Then
                     Do Until valore = Chr$(41)
                         i = i + 1
-                        valore = UCase(Mid$(Controllo, i, 1))
+                        valore = UCase(mID$(Controllo, i, 1))
                         Do While valore = Chr$(32)
                             i = i + 1
-                            valore = UCase(Mid$(Controllo, i, 1))
+                            valore = UCase(mID$(Controllo, i, 1))
                         Loop
                         ValoreFinale = ValoreFinale & valore
                     Loop
                 End If
             Next i
-            TABELLA.Edit
-            TABELLA!Atleta = ValoreFinale
-            TABELLA.Update
+            tabella.Edit
+            tabella!Atleta = ValoreFinale
+            tabella.Update
             ValoreFinale = ""
         End If
-        TABELLA.MoveNext
+        tabella.MoveNext
     Loop
 
 End Function
@@ -702,7 +702,7 @@ Function iscrizioni()
             FineDistanza = InStr(1, rcsIscrizioni!Gara, " ", 1) - 1
             If FineDistanza > 0 Then
                 rcsIscrizioni.Edit
-                rcsIscrizioni!Gara = Mid(rcsIscrizioni!Gara, 1, FineDistanza) & Mid(rcsIscrizioni!Gara, FineDistanza + 2, 2)
+                rcsIscrizioni!Gara = mID(rcsIscrizioni!Gara, 1, FineDistanza) & mID(rcsIscrizioni!Gara, FineDistanza + 2, 2)
                 rcsIscrizioni.Update
             End If
         End If
@@ -727,14 +727,14 @@ Function TempoIscrizione()
             lunghezza = Len(rcsIscrizioni!TempoIscrizione)
             FineMinuti = InStr(1, rcsIscrizioni!TempoIscrizione, "'", 1) - 1
             If FineMinuti > 0 Then
-                Minuti = Mid(rcsIscrizioni!TempoIscrizione, 1, FineMinuti)
+                Minuti = mID(rcsIscrizioni!TempoIscrizione, 1, FineMinuti)
             Else
                 Minuti = 0
             End If
             FineSecondi = InStr(1, rcsIscrizioni!TempoIscrizione, """", 1) - 1
             If FineSecondi > 0 Then
                 InizioSecondi = lunghezza - FineSecondi + 2
-                secondi = Mid(rcsIscrizioni!TempoIscrizione, InizioSecondi - 2, 2)
+                secondi = mID(rcsIscrizioni!TempoIscrizione, InizioSecondi - 2, 2)
             Else
                 secondi = 0
             End If
@@ -1097,70 +1097,70 @@ Sub InizialiMaiuscole()
     Set Controllo = Screen.ActiveControl
     If Not IsNull(Controllo) Then
         lunghezza = Len(Controllo)
-        valore = UCase(Mid$(Controllo, 1, 1))
+        valore = UCase(mID$(Controllo, 1, 1))
         ValoreFinale = ValoreFinale & valore
         For i = 2 To lunghezza
-            valore = Mid$(Controllo, i, 1)
+            valore = mID$(Controllo, i, 1)
 
             If valore = Chr$(39) Or valore = Chr$(146) Or valore = Chr$(46) Then 'Apostrofo o punto
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             End If
 
             If valore = Chr$(94) Then
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
                 Do Until valore = Chr$(94)
                     ValoreFinale = ValoreFinale & valore
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                 Loop
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             End If
 
             If valore = Chr$(146) Or valore = Chr$(46) Then
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             End If
 
             If valore <> Chr$(32) Then
-                valore = LCase(Mid$(Controllo, i, 1))
+                valore = LCase(mID$(Controllo, i, 1))
                 ValoreFinale = ValoreFinale & valore
             Else
                 ValoreFinale = ValoreFinale & valore
                 Do While valore = Chr$(32)
                     i = i + 1
-                    valore = UCase(Mid$(Controllo, i, 1))
+                    valore = UCase(mID$(Controllo, i, 1))
                 Loop
                 If valore = Chr$(94) Then
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                     Do Until valore = Chr$(94)
                         ValoreFinale = ValoreFinale & valore
                         i = i + 1
-                        valore = Mid$(Controllo, i, 1)
+                        valore = mID$(Controllo, i, 1)
                     Loop
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                 End If
                 ValoreFinale = ValoreFinale & valore
             End If
             If valore = Chr$(40) Then
                 Do Until valore = Chr$(41)
                     i = i + 1
-                    valore = UCase(Mid$(Controllo, i, 1))
+                    valore = UCase(mID$(Controllo, i, 1))
                     Do While valore = Chr$(32)
                         i = i + 1
-                        valore = UCase(Mid$(Controllo, i, 1))
+                        valore = UCase(mID$(Controllo, i, 1))
                     Loop
                     ValoreFinale = ValoreFinale & valore
                 Loop
@@ -1600,10 +1600,10 @@ Function CorreggiIMStringa(Stringa As String)
 
     Controllo = Stringa
     lunghezza = Len(Controllo)
-    valore = UCase(Mid$(Controllo, 1, 1))
+    valore = UCase(mID$(Controllo, 1, 1))
     ValoreFinale = ValoreFinale & valore
     For i = 2 To lunghezza
-        valore = Mid$(Controllo, i, 1)
+        valore = mID$(Controllo, i, 1)
 
         'If Valore = Chr$(39) Or Valore = Chr$(146) Or Valore = Chr$(46) Then 'Apostrofo o punto
             'ValoreFinale = ValoreFinale & Valore
@@ -1619,61 +1619,61 @@ Function CorreggiIMStringa(Stringa As String)
         If valore = Chr$(39) Or valore = Chr$(146) Or valore = Chr$(46) Then 'Apostrofo o punto
             ValoreFinale = ValoreFinale & valore
             i = i + 1
-            valore = Mid$(Controllo, i, 1)
+            valore = mID$(Controllo, i, 1)
             If valore <> Chr$(32) Then
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             Else
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             End If
         End If
         If valore = Chr$(94) Then
             i = i + 1
-            valore = Mid$(Controllo, i, 1)
+            valore = mID$(Controllo, i, 1)
             Do Until valore = Chr$(94)
                 ValoreFinale = ValoreFinale & valore
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             Loop
             i = i + 1
-            valore = Mid$(Controllo, i, 1)
+            valore = mID$(Controllo, i, 1)
         End If
         If valore <> Chr$(32) Then
-            valore = LCase(Mid$(Controllo, i, 1))
+            valore = LCase(mID$(Controllo, i, 1))
             ValoreFinale = ValoreFinale & valore
         Else
             ValoreFinale = ValoreFinale & valore
             Do While valore = Chr$(32)
                 i = i + 1
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
             Loop
             If valore = Chr$(94) Then
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
                 Do Until valore = Chr$(94)
                     ValoreFinale = ValoreFinale & valore
                     i = i + 1
-                    valore = Mid$(Controllo, i, 1)
+                    valore = mID$(Controllo, i, 1)
                 Loop
                 i = i + 1
-                valore = Mid$(Controllo, i, 1)
+                valore = mID$(Controllo, i, 1)
             End If
             ValoreFinale = ValoreFinale & valore
         End If
         If valore = Chr$(40) Then
             Do Until valore = Chr$(41)
                 i = i + 1
-                valore = UCase(Mid$(Controllo, i, 1))
+                valore = UCase(mID$(Controllo, i, 1))
                 Do While valore = Chr$(32)
                     i = i + 1
-                    valore = UCase(Mid$(Controllo, i, 1))
+                    valore = UCase(mID$(Controllo, i, 1))
                 Loop
                 ValoreFinale = ValoreFinale & valore
             Loop
@@ -1895,10 +1895,10 @@ On Error GoTo Error_StartList
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -2138,10 +2138,10 @@ On Error GoTo Err_Risultatitxt
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -3613,7 +3613,7 @@ Sub AggiungiIscrizioneDaRisultati(rcsIscrizioni As Object, CodiceAtleta As Strin
         On Error GoTo err_campogara
         DistanzaTxt = Left(Gara, Len(Gara) - 2)
         If InStr(1, DistanzaTxt, "X") > 0 Then
-            Distanza = CInt(Left(Gara, 1)) * CInt(Mid(Gara, 3, Len(Gara) - 4))
+            Distanza = CInt(Left(Gara, 1)) * CInt(mID(Gara, 3, Len(Gara) - 4))
         Else
             Distanza = CInt(DistanzaTxt)
         End If
@@ -3695,7 +3695,7 @@ Sub AggiungiIscrizione(rcsIscrizioni As Object, CodiceAtleta As String, Cognome 
         On Error GoTo err_campogara
         DistanzaTxt = Left(Gara, Len(Gara) - 2)
         If InStr(1, DistanzaTxt, "X") > 0 Then
-            Distanza = CInt(Left(Gara, 1)) * CInt(Mid(Gara, 3, Len(Gara) - 4))
+            Distanza = CInt(Left(Gara, 1)) * CInt(mID(Gara, 3, Len(Gara) - 4))
         Else
             Distanza = CInt(DistanzaTxt)
         End If
@@ -3774,7 +3774,7 @@ Sub AggiungiIscrizioneStaffettaXls(rcsIscrizioni As Object, Cognome1 As String, 
         On Error GoTo err_campogara
         DistanzaTxt = Left(Gara, Len(Gara) - 2)
         If InStr(1, DistanzaTxt, "X") > 0 Then
-            Distanza = CInt(Left(Gara, 1)) * CInt(Mid(Gara, 3, Len(Gara) - 4))
+            Distanza = CInt(Left(Gara, 1)) * CInt(mID(Gara, 3, Len(Gara) - 4))
         Else
             Distanza = CInt(DistanzaTxt)
         End If
@@ -3945,7 +3945,7 @@ Function VerificaCodiceAtleta(SiglaRegione As String)
             If Len(rcsIscrizioni!CodiceAtleta) <> LunghezzaCodiceAtleta Then
                 If Left(rcsIscrizioni!CodiceAtleta, 1) >= "A" And Left(rcsIscrizioni!CodiceAtleta, 1) <= "z" Then
                     i = 4
-                    TestRegione = Mid(rcsIscrizioni!CodiceAtleta, 1, 3)
+                    TestRegione = mID(rcsIscrizioni!CodiceAtleta, 1, 3)
                     If Not IsNull(DLookup("Regione", "Regioni", "Codice = '" & TestRegione & "'")) Then
                         SiglaRegione = TestRegione
                     End If
@@ -3953,10 +3953,10 @@ Function VerificaCodiceAtleta(SiglaRegione As String)
                     i = 1
                 End If
                 TestLunghezza = Len(rcsIscrizioni!CodiceAtleta)
-                Do While (i <= TestLunghezza And (Asc(Mid(rcsIscrizioni!CodiceAtleta, i, 1)) < Asc(1) Or Asc(Mid(rcsIscrizioni!CodiceAtleta, i, 1)) > Asc(9)))
+                Do While (i <= TestLunghezza And (Asc(mID(rcsIscrizioni!CodiceAtleta, i, 1)) < Asc(1) Or Asc(mID(rcsIscrizioni!CodiceAtleta, i, 1)) > Asc(9)))
                     i = i + 1
                 Loop
-                Codicetemp = Mid(rcsIscrizioni!CodiceAtleta, i)
+                Codicetemp = mID(rcsIscrizioni!CodiceAtleta, i)
                 Differenza = Forms!Parametri!LunghezzaProgressivo - Len(Codicetemp)
                 If Differenza > 0 Then
                     rcsIscrizioni!CodiceAtleta = SiglaRegione & String(Differenza, "0") & Codicetemp
@@ -3976,12 +3976,12 @@ Function TempoIsMin(Stringa, Optional Distanza As Integer = 0)
     valore = 1000
     lunghezza = Len(Stringa)
     For i = 1 To lunghezza
-        Test = Mid(Stringa, i, 1)
+        Test = mID(Stringa, i, 1)
         If Not IsNumeric(Test) Then
             valore = CInt(Left(Stringa, i - 1))
             Do While Not IsNumeric(Test) And i < lunghezza
                 i = i + 1
-                Test = Mid(Stringa, i, 1)
+                Test = mID(Stringa, i, 1)
             Loop
             Exit For
         End If
@@ -4015,12 +4015,12 @@ Function TempoIsSec(Stringa)
     valore = 1000
     lunghezza = Len(Stringa)
     For i = 1 To lunghezza
-        Test = Mid(Stringa, i, 1)
+        Test = mID(Stringa, i, 1)
         If Not IsNumeric(Test) Then
             valore = CInt(Left(Stringa, i - 1))
             Do While Not IsNumeric(Test) And i < lunghezza
                 i = i + 1
-                Test = Mid(Stringa, i, 1)
+                Test = mID(Stringa, i, 1)
             Loop
             Exit For
         End If
@@ -4040,10 +4040,10 @@ Function TempoIsCent(Stringa)
 
     lunghezza = Len(Stringa)
     i = 1
-    Test = Mid(Stringa, i, 1)
+    Test = mID(Stringa, i, 1)
     Do While IsNumeric(Test) And i < lunghezza
         i = i + 1
-        Test = Mid(Stringa, i, 1)
+        Test = mID(Stringa, i, 1)
     Loop
     Stringa = Left(Stringa, i)
     If IsNumeric(Stringa) Then
@@ -4087,7 +4087,7 @@ On Error Resume Next
     End If
 
     For Each vItem In oShell.SpecialFolders
-        If Mid(vItem, Len(vItem) - 6, 7) = "Desktop" And (InStr(1, vItem, "All Users") > 0 Or InStr(1, vItem, "Public") > 0) Then
+        If mID(vItem, Len(vItem) - 6, 7) = "Desktop" And (InStr(1, vItem, "All Users") > 0 Or InStr(1, vItem, "Public") > 0) Then
             Set oShortcut = oShell.CreateShortcut(vItem & "\" & strShortcutTitle & ".lnk")
             oShortcut.TargetPath = strTargetPath
             oShortcut.Arguments = strArgomenti
@@ -4133,18 +4133,18 @@ Err_percorsoapp:
     GestisciErrore "PercorsoApp"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_percorsoapp
 End Function
-Function CreaZip_old(ByVal destinazione As String, ParamArray ElencoFile())
+Function CreaZip_old(ByVal destinazione As String, ParamArray elencoFile())
 On Error GoTo err_CreaZip_old
     Dim objZip
     Dim intX As Integer
     Dim intLBound As Integer
     Dim intUBound As Integer
     Dim strElenco As String
-    intLBound = LBound(ElencoFile)
-    intUBound = UBound(ElencoFile)
+    intLBound = LBound(elencoFile)
+    intUBound = UBound(elencoFile)
     If intUBound >= intLBound Then
         For intX = intLBound To intUBound
-            strElenco = strElenco & ElencoFile(intX) & ","
+            strElenco = strElenco & elencoFile(intX) & ","
         Next
         strElenco = Left(strElenco, Len(strElenco) - 1)
         Set objZip = CreateObject("XStandard.Zip")
@@ -4407,7 +4407,7 @@ End Sub
 Private Function PercorsoTabellaDati(ByVal tbl As Object) As String
     Const prefisso As String = ";DATABASE="
     If StrComp(Left$(tbl.Connect, Len(prefisso)), prefisso, vbTextCompare) = 0 Then
-        PercorsoTabellaDati = Mid$(tbl.Connect, Len(prefisso) + 1)
+        PercorsoTabellaDati = mID$(tbl.Connect, Len(prefisso) + 1)
     End If
 End Function
 
@@ -4447,7 +4447,7 @@ On Error GoTo Error_SeparaCognomeNome
             End If
         End If
         If UltimaPosizione > 0 Then
-            Nome = Mid(Atleta, UltimaPosizione + 1)
+            Nome = mID(Atleta, UltimaPosizione + 1)
             Cognome = Left(Atleta, UltimaPosizione - 1)
         Else
             Cognome = Atleta
@@ -4738,10 +4738,10 @@ Function elaboraCombinata(Optional tipoClassifica As Integer = 1)
     DocName = "ReportRisultatiCombinata"
     DoCmd.OpenReport DocName, A_PREVIEW
 End Function
-Function resetCombinata(Optional avviso As Integer = 0)
+Function resetCombinata(Optional Avviso As Integer = 0)
     CurrentDb.Execute "delete * from CombinataDettaglio"
     CurrentDb.Execute "DELETE * FROM Combinata WHERE Combinata.IdLocalità=" & Forms!ImpostaLocalitàMeeting!CercaLocalità
-    If avviso = 0 Then
+    If Avviso = 0 Then
         MsgBox "AGGIORNAMENTO EFFETTUATO", , "Reset Risultati Combinata"
     End If
 End Function
@@ -5173,14 +5173,14 @@ err_RielaboraProgressivoStaffette:
     GestisciErrore "RielaboraProgressivoStaffette"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume exit_RielaboraProgressivoStaffette
 End Function
-Function AggAccentoAtleti(Optional TABELLA As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ò"",""o'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ù"",""u'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""à"",""a'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""è"",""e'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""é"",""e'"")"
-    CurrentDb.Execute "UPDATE " & TABELLA & " SET " & TABELLA & "." & nomeCampo & " = Replace([" & TABELLA & "]![" & nomeCampo & "],""ì"",""i'"")"
-    If TABELLA = "MeetingAtleti" Then
+Function AggAccentoAtleti(Optional tabella As String = "MeetingAtleti", Optional nomeCampo As String = "Atleta")
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ò"",""o'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ù"",""u'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""à"",""a'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""è"",""e'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""é"",""e'"")"
+    CurrentDb.Execute "UPDATE " & tabella & " SET " & tabella & "." & nomeCampo & " = Replace([" & tabella & "]![" & nomeCampo & "],""ì"",""i'"")"
+    If tabella = "MeetingAtleti" Then
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.Atleta = strconv([Atleta],3)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.cognome = strconv([cognome],1)"
         CurrentDb.Execute "UPDATE MeetingAtleti SET MeetingAtleti.nome = strconv([nome],1)"
@@ -6129,8 +6129,8 @@ Function AggFasceFINTabellaRif()
     DoCmd.SetWarnings False
     DoCmd.OpenQuery "cmdAtletiSocietaRegionaliFin"
 End Function
-Function ControlloDuplicati(filtro As String, TABELLA As String)
-    ControlloDuplicati = DCount("*", TABELLA, filtro)
+Function ControlloDuplicati(filtro As String, tabella As String)
+    ControlloDuplicati = DCount("*", tabella, filtro)
 End Function
 Function RiepilogoAtletiStaffette()
 On Error GoTo err_RiepilogoAtletiStaffette
@@ -6611,7 +6611,7 @@ Sub CollegaSingolaTabella(nomeTabella As String)
     Dim TestDatabase As String
 
     Set fs = CreateObject("scripting.filesystemobject")
-    TestDatabase = fs.GetFileName(Mid((CurrentDb.TableDefs(nomeTabella).Connect), 11))
+    TestDatabase = fs.GetFileName(mID((CurrentDb.TableDefs(nomeTabella).Connect), 11))
     CurrentDb.TableDefs(nomeTabella).Connect = ";database=" & PercorsoDatabase & TestDatabase
     CurrentDb.TableDefs(nomeTabella).RefreshLink
 End Sub
@@ -7255,10 +7255,10 @@ Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integ
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -7530,10 +7530,10 @@ On Error GoTo Err_Risultatitxt
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -8179,10 +8179,10 @@ Function ClassificaSocietaWeb(ByVal NomeFile As String, NomeFileLoc As String, p
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -9161,10 +9161,10 @@ Function ClassificaStaffettaVirtualeWeb(ByVal NomeFile As String, NomeFileLoc As
         DescLocalità1 = Left(DescLocalità, Riga1DescLocalità - 1)
         Riga2DescLocalità = InStr(Riga1DescLocalità + 1, DescLocalità, Chr(13))
         If Riga2DescLocalità <> 0 Then
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
-            DescLocalità3 = Mid(DescLocalità, Riga2DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2, (Riga2DescLocalità - (Riga1DescLocalità + 2)))
+            DescLocalità3 = mID(DescLocalità, Riga2DescLocalità + 2)
         Else
-            DescLocalità2 = Mid(DescLocalità, Riga1DescLocalità + 2)
+            DescLocalità2 = mID(DescLocalità, Riga1DescLocalità + 2)
             DescLocalità3 = ""
         End If
     Else
@@ -9229,7 +9229,7 @@ Function ClassificaStaffettaVirtualeWeb(ByVal NomeFile As String, NomeFileLoc As
                 PosizioneDesc = InStr(PosizioneDesc + 1, rcsStaffettaVirtuale!DescStaffetta, ",")
                 Print #numFile, ""
                 Print #numFile, "     " & Left(rcsStaffettaVirtuale!DescStaffetta, PosizioneDesc)
-                Print #numFile, "     " & Mid(rcsStaffettaVirtuale!DescStaffetta, PosizioneDesc + 2)
+                Print #numFile, "     " & mID(rcsStaffettaVirtuale!DescStaffetta, PosizioneDesc + 2)
                 Print #numFile, "----------------------------------------------------------------------------"
                 RecordGara = Null
                 rcsStaffettaVirtuale.MoveNext

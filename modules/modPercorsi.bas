@@ -138,12 +138,12 @@ End Sub
 Public Function PercorsoUNC(ByVal Percorso As String) As String
     Dim remoto As String, lunghezza As Long
     PercorsoUNC = Percorso
-    If Len(Percorso) < 2 Or Mid$(Percorso, 2, 1) <> ":" Then Exit Function
+    If Len(Percorso) < 2 Or mID$(Percorso, 2, 1) <> ":" Then Exit Function
     remoto = String$(512, vbNullChar)
     lunghezza = Len(remoto)
     If UncDaUnita(Left$(Percorso, 2), remoto, lunghezza) = 0 Then
         remoto = Left$(remoto, InStr(remoto, vbNullChar) - 1)
-        PercorsoUNC = remoto & Mid$(Percorso, 3)
+        PercorsoUNC = remoto & mID$(Percorso, 3)
     End If
 End Function
 
@@ -255,7 +255,7 @@ End Function
 ' -----------------------------------------------------------------------------
 Public Function PercorsoLogo(ByVal NomeFile As String, Optional ByVal Comitato As String = "") As String
     Dim candidato As String
-    If InStrRev(NomeFile, "\") > 0 Then NomeFile = Mid$(NomeFile, InStrRev(NomeFile, "\") + 1)
+    If InStrRev(NomeFile, "\") > 0 Then NomeFile = mID$(NomeFile, InStrRev(NomeFile, "\") + 1)
     If Len(NomeFile) = 0 Then Exit Function
     If Len(Comitato) = 0 Then Comitato = ComitatoCorrente()
     candidato = CartellaProgramma() & "Immagini\" & Comitato & "\" & NomeFile
