@@ -6474,13 +6474,6 @@ Sub AggPrimatoInMeetingIscrizioni()
     DoCmd.OpenQuery "cmdAggRecEu"
     DoCmd.OpenQuery "cmdAggRecIt"
 End Sub
-Function AggUltimoPassaggioParziali()
-    DoCmd.SetWarnings False
-    DoCmd.OpenQuery "cmdAggUltimoPassaggioReset"
-    DoCmd.OpenQuery "cmdAggUltimoPassaggio"
-    DoCmd.OpenQuery "cmdAggTempoUltimoPassaggio"
-    DoCmd.OpenQuery "cmdAggTempoUltimoPassaggio_Parziale"
-End Function
 Function CompilaProgrammaGare()
     Dim cmd As Object
     Dim RcsGareLocalità As Object

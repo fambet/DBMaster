@@ -5254,7 +5254,7 @@
     <CreaPopupSeMancante>0</CreaPopupSeMancante>
     <RibbonLabel>Aggiorna tempi passaggi finali</RibbonLabel>
     <RibbonOnAction>=AggUltimoPassaggioParziali()</RibbonOnAction>
-    <StatoVoce>ATTIVA</StatoVoce>
+    <StatoVoce>ELIMINATA</StatoVoce>
     <TagOriginale></TagOriginale>
     <TagNuovo>mnuDBN0120</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
@@ -5262,7 +5262,7 @@
     <OrdineVisualizzazione>6</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
-    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <AzioneManutenzione>NESSUNA</AzioneManutenzione>
     <PercorsoIndici>10.6</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
@@ -5273,7 +5273,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>7</Indice>
+    <Indice>6</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Aggiorna Accenti</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -5302,11 +5302,11 @@
     <TagNuovo>mnuDBN0121</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>7</OrdineVisualizzazione>
+    <OrdineVisualizzazione>6</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.7</PercorsoIndici>
+    <PercorsoIndici>10.6</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5316,7 +5316,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>8</Indice>
+    <Indice>7</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Aggiorna Cognome Nome Nulli</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -5345,11 +5345,11 @@
     <TagNuovo>mnuDBN0122</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>8</OrdineVisualizzazione>
+    <OrdineVisualizzazione>7</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.8</PercorsoIndici>
+    <PercorsoIndici>10.7</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5359,7 +5359,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>9</Indice>
+    <Indice>8</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Ripristino Fuori Gara</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -5388,11 +5388,11 @@
     <TagNuovo>mnuDBN0123</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>9</OrdineVisualizzazione>
+    <OrdineVisualizzazione>8</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.9</PercorsoIndici>
+    <PercorsoIndici>10.8</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5402,7 +5402,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>10</Indice>
+    <Indice>9</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Carica Tempi Gara da Iscrizioni</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -5431,11 +5431,11 @@
     <TagNuovo>mnuDBN0124</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>10</OrdineVisualizzazione>
+    <OrdineVisualizzazione>9</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.10</PercorsoIndici>
+    <PercorsoIndici>10.9</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5445,7 +5445,7 @@
     <DataEsportazione>2026-10-24 17:26:18</DataEsportazione>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>11</Indice>
+    <Indice>10</Indice>
     <IdControllo>1</IdControllo>
     <Caption>Apri Tabella staffette</Caption>
     <TipoControllo>Voce/Pulsante</TipoControllo>
@@ -5474,11 +5474,11 @@
     <TagNuovo>mnuDBN0125</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>11</OrdineVisualizzazione>
+    <OrdineVisualizzazione>10</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.11</PercorsoIndici>
+    <PercorsoIndici>10.10</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5739,7 +5739,7 @@
     <ID>136</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>12</Indice>
+    <Indice>11</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Esporta sorgenti VBA</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
@@ -5762,11 +5762,11 @@
     <TagNuovo>mnuDBN0128</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>12</OrdineVisualizzazione>
+    <OrdineVisualizzazione>11</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.12</PercorsoIndici>
+    <PercorsoIndici>10.11</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5774,7 +5774,7 @@
     <ID>137</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>1</Livello>
-    <Indice>13</Indice>
+    <Indice>12</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Esporta progetto completo</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
@@ -5797,11 +5797,11 @@
     <TagNuovo>mnuDBN0129</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <OrdineVisualizzazione>12</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.13</PercorsoIndici>
+    <PercorsoIndici>10.12</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>
@@ -5912,7 +5912,7 @@
     <ID>141</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>0</Livello>
-    <Indice>14</Indice>
+    <Indice>13</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Gestione menu</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
@@ -5934,11 +5934,11 @@
     <TagNuovo>DBM_GestioneMenu</TagNuovo>
     <RichiedeManifestazione>0</RichiedeManifestazione>
     <IdPadre>112</IdPadre>
-    <OrdineVisualizzazione>14</OrdineVisualizzazione>
+    <OrdineVisualizzazione>13</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
-    <PercorsoIndici>10.14</PercorsoIndici>
+    <PercorsoIndici>10.13</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>

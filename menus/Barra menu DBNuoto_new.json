@@ -2035,26 +2035,6 @@
           {
             "BeginGroup": false,
             "BuiltIn": false,
-            "Caption": "Aggiorna tempi passaggi finali",
-            "DescriptionText": "",
-            "Enabled": true,
-            "HelpContextId": 0,
-            "HelpFile": "",
-            "HyperlinkType": 0,
-            "OLEUsage": 1,
-            "OnAction": "=AggUltimoPassaggioParziali()",
-            "Parameter": "",
-            "ShortcutText": "",
-            "Style": 1,
-            "Tag": "mnuDBN0120",
-            "TooltipText": "Aggiorna tempi passaggi finali",
-            "Type": 1,
-            "Visible": true,
-            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Aggiorna tempi passaggi finali"
-          },
-          {
-            "BeginGroup": false,
-            "BuiltIn": false,
             "Caption": "Aggiorna Accenti",
             "DescriptionText": "",
             "Enabled": true,
@@ -2113,7 +2093,7 @@
             "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Ripristino Fuori Gara"
           },
           {
-            "BeginGroup": true,
+            "BeginGroup": false,
             "BuiltIn": false,
             "Caption": "Carica Tempi Gara da Iscrizioni",
             "DescriptionText": "",
@@ -2133,7 +2113,7 @@
             "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Carica Tempi Gara da Iscrizioni"
           },
           {
-            "BeginGroup": true,
+            "BeginGroup": false,
             "BuiltIn": false,
             "Caption": "Apri Tabella staffette",
             "DescriptionText": "",
@@ -2153,7 +2133,7 @@
             "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Apri Tabella staffette"
           },
           {
-            "BeginGroup": true,
+            "BeginGroup": false,
             "BuiltIn": false,
             "Caption": "Esporta sorgenti VBA",
             "DescriptionText": "",
@@ -2193,7 +2173,7 @@
             "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Esporta progetto completo"
           },
           {
-            "BeginGroup": true,
+            "BeginGroup": false,
             "BuiltIn": false,
             "Caption": "Gestione menu",
             "DescriptionText": "",
