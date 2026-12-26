@@ -24,6 +24,7 @@ Option Explicit
 '     <cartella gara>\index.htm               /dbmaster/<cartella gara>/index.htm
 '     <cartella gara>\meeting.js              titolo, turni, elenco gare
 '     <cartella gara>\tTT-gGG-....js          risultati di una gara (un file per sesso)
+'     <cartella gara>\cl_combinataN.js        classifiche combinate a punti (N = 1-5)
 '     <cartella gara>\cl_societa.js           classifica societa'
 ' I tre file di asset_risultati_v2 sono GLI STESSI di DBMeeting (stessa
 ' pagina, stesso motore ris.js): se si aggiornano, copiarli in tutte e due.
@@ -826,7 +827,7 @@ End Function
 Private Function ScriviMeetingJs() As Boolean
     Dim rs As Object
     Dim cartella As String
-    Dim testo As String, turni As String, gare As String
+    Dim testo As String, turni As String, Gare As String
     Dim TurnoCorrente As Long
     Dim Id As String, Intestazione As String, Titolo As String
     Dim primo As Boolean
@@ -842,41 +843,41 @@ Private Function ScriviMeetingJs() As Boolean
     primo = True
     Do Until rs.EOF
         If rs!Turno <> TurnoCorrente Then
-            If TurnoCorrente >= 0 Then turni = turni & gare & vbCrLf & "]}"
+            If TurnoCorrente >= 0 Then turni = turni & Gare & vbCrLf & "]}"
             turni = turni & IIf(primo, "", "," & vbCrLf) & "{""n"":" & rs!Turno & "," & _
                     CoppiaJson("data", DataJson(rs!DataTurno)) & "," & _
                     CoppiaJson("periodo", PeriodoTxt(Nz(rs!Periodo, ""))) & "," & _
                     CoppiaJson("titolo", Nz(rs!DescTurno, "")) & OrariTurnoJson(rs!Turno) & ",""gare"":["
-            gare = ""
+            Gare = ""
             TurnoCorrente = rs!Turno
             primo = False
         End If
 
         Id = IdGaraV2(Nz(rs!idLink, ""))
-        gare = gare & IIf(Len(gare) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("id", Id) & _
+        Gare = Gare & IIf(Len(Gare) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("id", Id) & _
                ",""gara"":" & Nz(rs!GaraNum, 0) & "," & CoppiaJson("sesso", Nz(rs!Sesso, "")) & "," & _
                CoppiaJson("specialita", Nz(rs!Gara, "")) & "," & _
                CoppiaJson("breve", BreveGara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, "")))
         If orariGare.Exists(CStr(Nz(rs!IdGaraLocalità, 0))) Then
-            gare = gare & "," & CoppiaJson("orario", orariGare(CStr(rs!IdGaraLocalità)))
+            Gare = Gare & "," & CoppiaJson("orario", orariGare(CStr(rs!IdGaraLocalità)))
         End If
         If Dir(cartella & Id & ".js") <> "" Then
             ' pubblicata: riassunto dalla prima riga del file dati
             Intestazione = PrimaRigaFile(cartella & Id & ".js")
             Titolo = ValoreJson(Intestazione, "titolo")
             If Len(Titolo) = 0 Then Titolo = Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))
-            gare = gare & "," & CoppiaJson("titolo", Titolo) & "," & CoppiaJson("stato", "ufficiale") & _
+            Gare = Gare & "," & CoppiaJson("titolo", Titolo) & "," & CoppiaJson("stato", "ufficiale") & _
                    "," & CoppiaJson("aggiornato", ValoreJson(Intestazione, "aggiornato")) & _
                    ",""atleti"":" & Val(ValoreJson(Intestazione, "atleti")) & _
                    ",""batterie"":" & Val(ValoreJson(Intestazione, "batterie")) & _
                    ",""staffetta"":" & IIf(ValoreJson(Intestazione, "staffetta") = "true", "true", "false") & "}"
         Else
-            gare = gare & "," & CoppiaJson("titolo", Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))) & _
+            Gare = Gare & "," & CoppiaJson("titolo", Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))) & _
                    "," & CoppiaJson("stato", "attesa") & "}"
         End If
         rs.MoveNext
     Loop
-    If TurnoCorrente >= 0 Then turni = turni & gare & vbCrLf & "]}"
+    If TurnoCorrente >= 0 Then turni = turni & Gare & vbCrLf & "]}"
     rs.Close
     Set rs = Nothing
 
@@ -1006,9 +1007,106 @@ Fine:
 End Function
 
 Private Function ClassificheJson(ByVal cartella As String) As String
+    Dim rs As Object, testo As String, NomeFile As String
+    On Error GoTo Fine
     If Dir(cartella & "cl_societa.js") <> "" Then
-        ClassificheJson = "{""id"":""societa"",""titolo"":""Classifica società""}"
+        testo = "{""id"":""societa"",""titolo"":""Classifica società""}"
     End If
+    ' 26/12/2026: classifiche combinate a punti pubblicate, se il loro file e'
+    ' stato scritto (PubblicaClassificheCombinateV2, qui sotto)
+    Set rs = CurrentDb.OpenRecordset("SELECT Numero, Descrizione FROM ClassificheCombinate WHERE Pubblicata=True AND IdLocalità=" & _
+                                     Forms!LocalitàDati!IdLocalità & " ORDER BY Numero", dbOpenSnapshot)
+    Do Until rs.EOF
+        NomeFile = "combinata" & rs!Numero
+        If Dir(cartella & "cl_" & NomeFile & ".js") <> "" Then
+            testo = testo & IIf(Len(testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", Nz(rs!Descrizione, "")) & "}"
+        End If
+        rs.MoveNext
+    Loop
+Fine:
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.ClassificheJson", Err.Description
+    On Error Resume Next
+    If Not rs Is Nothing Then rs.Close
+    ClassificheJson = testo
+End Function
+
+
+' =============================================================================
+'  CLASSIFICHE COMBINATE A PUNTI (26/12/2026, modClassificheCombinate)
+' =============================================================================
+
+' Chiamata da ClCombPubblicaOnline (creazione dell'indice online): scrive e
+' carica un file cl_combinataN.js per ogni definizione con "Pubblicata" = Si'.
+' La pagina (ris.js) le mostra come la classifica societa', con una scheda per
+' sesso. L'indice meeting.js lo riscrive subito dopo PreparaPubblicazioneV2.
+Public Function PubblicaClassificheCombinateV2(ByVal idLoc As Long) As Boolean
+    Dim cartella As String, NomeFile As String, n As Integer, canale As Integer
+    Dim nomi() As String, quanti As Integer
+    On Error GoTo errore
+
+    If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    cartella = CartellaDatiLocale()
+    CreaCartella cartella
+    For n = 1 To CLCOMB_MAX
+        NomeFile = "cl_combinata" & n & ".js"
+        If Dir(cartella & NomeFile) <> "" Then Kill cartella & NomeFile
+        If ClCombDaPubblicare(idLoc, n) Then
+            If ClCombCalcola(idLoc, n) Then
+                canale = FreeFile
+                Open cartella & NomeFile For Output As #canale
+                Print #canale, "RIS.classifica({" & CoppiaJson("id", "combinata" & n) & "," & CoppiaJson("titolo", ClCombDescrizione()) & "," & _
+                               CoppiaJson("sottotitolo", ClCombElencoGare()) & "," & CoppiaJson("aggiornato", OraJson()) & "," & vbCrLf & _
+                               """colonne"":[" & ColonneCombinataJson() & "]," & vbCrLf & _
+                               """gruppi"":[" & GruppiCombinataJson() & "]});"
+                Close #canale
+                canale = 0
+                ReDim Preserve nomi(0 To quanti)
+                nomi(quanti) = NomeFile
+                quanti = quanti + 1
+            End If
+        End If
+    Next n
+    If quanti > 0 Then
+        If Not InviaFtp(cartella, nomi, CartellaDatiRemota()) Then Exit Function
+    End If
+    PubblicaClassificheCombinateV2 = True
+    Exit Function
+errore:
+    If canale <> 0 Then Close #canale
+    SegnalaErrore "PubblicaClassificheCombinateV2", Err.Description
+End Function
+
+' Colonne della tabella: [campo, etichetta, nascosta sul telefono].
+' Una colonna per gara, con punti e tempo.
+Private Function ColonneCombinataJson() As String
+    Dim g As Integer
+    ColonneCombinataJson = "[""pos"",""Pos."",false],[""atleta"",""Atleta"",false],[""anno"",""Anno"",false]," & _
+                           "[""cat"",""Cat."",false],[""soc"",""Società"",false]"
+    For g = 1 To ClCombNumGare()
+        ColonneCombinataJson = ColonneCombinataJson & ",[""g" & g & """," & TestoJson(ClCombNomeGara(g)) & ",false]"
+    Next g
+    ColonneCombinataJson = ColonneCombinataJson & ",[""tot"",""Totale"",false]"
+End Function
+
+' Un gruppo (scheda) per ogni sesso con atleti in classifica.
+Private Function GruppiCombinataJson() As String
+    Dim Sesso As Variant, k As Long, g As Integer, riga As String, righe As String
+    For Each Sesso In Array("F", "M")
+        If ClCombQuanti(Sesso) > 0 Then
+            righe = ""
+            For k = 1 To ClCombQuanti(Sesso)
+                riga = CoppiaJson("pos", ClCombCampo(Sesso, k, "pos")) & "," & CoppiaJson("atleta", ClCombCampo(Sesso, k, "atleta")) & "," & _
+                       CoppiaJson("anno", ClCombCampo(Sesso, k, "anno")) & "," & CoppiaJson("cat", ClCombCampo(Sesso, k, "cat")) & "," & _
+                       CoppiaJson("soc", ClCombCampo(Sesso, k, "soc"))
+                For g = 1 To ClCombNumGare()
+                    riga = riga & "," & CoppiaJson("g" & g, ClCombCampo(Sesso, k, "g" & g))
+                Next g
+                righe = righe & IIf(k > 1, ",", "") & vbCrLf & "{" & riga & "," & CoppiaJson("tot", ClCombCampo(Sesso, k, "tot")) & "}"
+            Next k
+            GruppiCombinataJson = GruppiCombinataJson & IIf(Len(GruppiCombinataJson) > 0, ",", "") & vbCrLf & _
+                                  "{" & CoppiaJson("titolo", IIf(Sesso = "F", "Femmine", "Maschi")) & ",""righe"":[" & righe & "]}"
+        End If
+    Next Sesso
 End Function
 
 

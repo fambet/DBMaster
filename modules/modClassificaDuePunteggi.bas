@@ -17,7 +17,7 @@ Public Function ClassificaDuePunteggiTab(Optional ByVal massimoAtleti As Variant
     Dim idLocalita As Long, nomeLocalita As String, fase As String
     Dim cartella As String, nomeBase As String, Denominazione As String
     Dim destinazione As String, temporaneo As String, Numero As Long
-    Dim dettaglio As String, testoLimite As String, limite As Long
+    Dim Dettaglio As String, testoLimite As String, limite As Long
 
     On Error GoTo Fallita
     fase = "Selezione della manifestazione"
@@ -108,7 +108,7 @@ Public Function ClassificaDuePunteggiTab(Optional ByVal massimoAtleti As Variant
     Exit Function
 
 Fallita:
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If Not libro Is Nothing Then libro.Close False
@@ -117,7 +117,7 @@ Fallita:
         If fs.FileExists(temporaneo) Then fs.DeleteFile temporaneo
     End If
     On Error GoTo 0
-    MsgBox fase & vbCrLf & dettaglio, vbExclamation, Titolo
+    MsgBox fase & vbCrLf & Dettaglio, vbExclamation, Titolo
 End Function
 
 Private Function SqlRisultati(ByVal idLocalita As Long) As String
@@ -215,26 +215,26 @@ Private Function SelezionaPrimi(ByVal foglio As Object, ByVal classifica As Coll
     Next i
 End Function
 
-Private Sub AccodaColonneGara(ByVal classifica As Collection, ByVal gare As Object)
+Private Sub AccodaColonneGara(ByVal classifica As Collection, ByVal Gare As Object)
     Dim riga As Variant
     For Each riga In classifica
-        If Not gare.Exists(riga(4)) Then gare.Add riga(4), 0
-        If Not gare.Exists(riga(6)) Then gare.Add riga(6), 0
+        If Not Gare.Exists(riga(4)) Then Gare.Add riga(4), 0
+        If Not Gare.Exists(riga(6)) Then Gare.Add riga(6), 0
     Next riga
 End Sub
 
 Private Sub ScriviFoglio(ByVal foglio As Object, ByVal Denominazione As String, _
         ByVal femmine As Collection, ByVal maschi As Collection)
     Dim colonne As Long, rigaMaschi As Long, ultimaRiga As Long
-    Dim Gara As Variant, colonna As Long
+    Dim Gara As Variant, Colonna As Long
     Dim intestazioni() As Variant
-    Dim titoloDocumento As Object, area As Object, gare As Object
+    Dim titoloDocumento As Object, area As Object, Gare As Object
 
-    Set gare = CreateObject("Scripting.Dictionary")
-    gare.CompareMode = vbTextCompare
-    AccodaColonneGara femmine, gare
-    AccodaColonneGara maschi, gare
-    colonne = 5 + gare.Count
+    Set Gare = CreateObject("Scripting.Dictionary")
+    Gare.CompareMode = vbTextCompare
+    AccodaColonneGara femmine, Gare
+    AccodaColonneGara maschi, Gare
+    colonne = 5 + Gare.Count
     rigaMaschi = 4 + femmine.Count
     ultimaRiga = rigaMaschi + maschi.Count
     If ultimaRiga > 65536 Or colonne > 256 Then
@@ -275,25 +275,25 @@ Private Sub ScriviFoglio(ByVal foglio As Object, ByVal Denominazione As String, 
     intestazioni(1, 3) = "Società"
     intestazioni(1, 4) = "Atleta"
     intestazioni(1, 5) = "Totale"
-    colonna = 5
-    For Each Gara In gare.Keys
-        colonna = colonna + 1
-        gare(Gara) = colonna
-        intestazioni(1, colonna) = Gara
+    Colonna = 5
+    For Each Gara In Gare.Keys
+        Colonna = Colonna + 1
+        Gare(Gara) = Colonna
+        intestazioni(1, Colonna) = Gara
     Next Gara
 
-    ScriviSezione foglio, 2, femmine, gare, intestazioni
+    ScriviSezione foglio, 2, femmine, Gare, intestazioni
     foglio.Rows(rigaMaschi - 1).RowHeight = 12.75
-    ScriviSezione foglio, rigaMaschi, maschi, gare, intestazioni
+    ScriviSezione foglio, rigaMaschi, maschi, Gare, intestazioni
     ImpostaStampa foglio, area
 End Sub
 
 Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long, _
-        ByVal classifica As Collection, ByVal gare As Object, ByRef intestazioni() As Variant)
+        ByVal classifica As Collection, ByVal Gare As Object, ByRef intestazioni() As Variant)
     Dim Intestazione As Object, Corpo As Object
     Dim dati() As Variant, riga As Variant
     Dim primaRiga As Long, ultimaRiga As Long, colonne As Long
-    Dim i As Long, colonnaUno As Long, colonnaDue As Long, posizione As Long
+    Dim i As Long, colonnaUno As Long, colonnaDue As Long, Posizione As Long
     Dim Totale As Currency, precedente As Currency
 
     colonne = UBound(intestazioni, 2)
@@ -317,15 +317,15 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
     For Each riga In classifica
         i = i + 1
         Totale = riga(3)
-        If Totale <> precedente Then posizione = i
-        dati(i, 1) = posizione
+        If Totale <> precedente Then Posizione = i
+        dati(i, 1) = Posizione
         precedente = Totale
         dati(i, 2) = riga(0)
         dati(i, 3) = riga(1)
         dati(i, 4) = riga(2)
         dati(i, 5) = CDbl(riga(3))
-        colonnaUno = gare(riga(4))
-        colonnaDue = gare(riga(6))
+        colonnaUno = Gare(riga(4))
+        colonnaDue = Gare(riga(6))
         dati(i, colonnaUno) = CDbl(riga(5))
         dati(i, colonnaDue) = dati(i, colonnaDue) + CDbl(riga(7))
     Next riga

@@ -432,7 +432,7 @@ End Sub
 
 Private Sub MostraOrdine(ByVal padre As Long, ByVal barra As String)
     Dim sql As String, db As Object, rs As Object, ctl As Object, esito As String
-    Dim Titolo As String, posizione As String, selezionataInVista As Boolean
+    Dim Titolo As String, Posizione As String, selezionataInVista As Boolean
     mPadreVista = padre
     mBarraVista = barra
     Titolo = barra
@@ -460,20 +460,20 @@ Private Sub MostraOrdine(ByVal padre As Long, ByVal barra As String)
         Set db = CurrentDb
         Set rs = db.OpenRecordset("SELECT * FROM TabMenuLegacyConfig WHERE ID=" & mID, 4)
         If Not rs.EOF Then
-            posizione = "Proposta: " & rs!OrdineVisualizzazione
+            Posizione = "Proposta: " & rs!OrdineVisualizzazione
             If CStr(rs!StatoVoce) = "NUOVA" Then
-                posizione = posizione & " | Barra: da creare"
+                Posizione = Posizione & " | Barra: da creare"
             ElseIf CStr(rs!StatoVoce) = "ELIMINATA" Then
-                posizione = posizione & " | Barra: eliminata"
+                Posizione = Posizione & " | Barra: eliminata"
             Else
                 Set ctl = DBMMenuRisolvi(rs, esito)
                 If ctl Is Nothing Then
-                    posizione = posizione & " | Barra: non risolta"
+                    Posizione = Posizione & " | Barra: non risolta"
                 Else
-                    posizione = posizione & " | Indice attuale: " & ctl.index
+                    Posizione = Posizione & " | Indice attuale: " & ctl.index
                 End If
             End If
-            Me!lblPosizione.Caption = posizione
+            Me!lblPosizione.Caption = Posizione
         End If
         rs.Close
     End If

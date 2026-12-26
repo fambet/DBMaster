@@ -1017,6 +1017,26 @@
             "Type": 1,
             "Visible": true,
             "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Trasferisci Risorse Online"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Classifiche combinate a punti",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=ApriForm(\"ClassificheCombinateDef\")",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_146",
+            "TooltipText": "Premiazioni per somma dei punti tabellari di piu' gare",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Classifiche combinate a punti"
           }
         ]
       },
@@ -2008,7 +2028,7 @@
                 "TooltipText": "Gare",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_86"
+                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_87"
               },
               {
                 "BeginGroup": false,
@@ -2028,7 +2048,7 @@
                 "TooltipText": "Staffette",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_87"
+                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_88"
               }
             ]
           },

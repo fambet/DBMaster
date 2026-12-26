@@ -18,5 +18,5 @@ Private Sub PièDiPaginaGruppo1_Format(Cancel As Integer, FormatCount As Integer
     Else
         Me.Note = Forms!Ricevute!Note
     End If
-    Me.NumRicevuta = "RICEVUTA N. " & Me!progressivo & " DEL " & Me!DataManifestazione
+    Me.NumRicevuta = "RICEVUTA N. " & Me!Progressivo & " DEL " & Me!DataManifestazione
 End Sub

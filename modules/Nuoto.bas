@@ -55,7 +55,7 @@ Err_btnFile_Click:
 End Function
 Public Function ShowFile(frm As Form, fb As OPENFILENAME, Optional NomeFile As String, Optional estensione As String)
     Dim fName As String
-    Dim posizione As Integer
+    Dim Posizione As Integer
     Dim result As Long
     Dim path As String
     path = PercorsoDatabase
@@ -993,7 +993,7 @@ Sub OrdinamentoClassificaSocieta(Optional Punteggio = 1)
 On Error GoTo err_OrdinamentoClassificaSocieta
     Dim fascia As Variant
     Dim fasciaPrecedente As Variant
-    Dim posizione As Long
+    Dim Posizione As Long
     Dim qdfClassifica As Object
     Dim rcsClassifica As Object
 
@@ -1005,12 +1005,12 @@ On Error GoTo err_OrdinamentoClassificaSocieta
     Do Until rcsClassifica.EOF
         fascia = Nz(rcsClassifica!IdFascia, 0)
         If IsEmpty(fasciaPrecedente) Or fascia <> fasciaPrecedente Then
-            posizione = 0
+            Posizione = 0
             fasciaPrecedente = fascia
         End If
-        posizione = posizione + 1
+        Posizione = Posizione + 1
         rcsClassifica.Edit
-        rcsClassifica!Piazzamento = posizione
+        rcsClassifica!Piazzamento = Posizione
         rcsClassifica.Update
         rcsClassifica.MoveNext
     Loop
@@ -4300,7 +4300,7 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
     Dim percorsoTempi As String
     Dim percorsoNuovo As String
     Dim Nome As Variant
-    Dim dettaglio As String
+    Dim Dettaglio As String
     Dim erroreRipristino As String
 
     On Error GoTo errore
@@ -4340,7 +4340,8 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
                         percorsoNuovo = percorsoDati
                         If prechiamata <> 0 Then
                             Select Case LCase$(tbl.Name)
-                                Case "meetingiscritti", "meetingiscrizioni", "località", "meetingatleti", "staffette", "passaggi", "combinata"
+                                Case "meetingiscritti", "meetingiscrizioni", "località", "meetingatleti", "staffette", "passaggi", "combinata", _
+                                     "classifichecombinate", "classifichecombinategare"
                                 Case Else: percorsoNuovo = percorsoLocale
                             End Select
                         End If
@@ -4373,11 +4374,18 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
             tbl.RefreshLink
         End If
     Next
+    ' 26/12/2026: le tabelle delle classifiche combinate a punti nascono con
+    ' l'aggiornamento dell'archivio (Utility.CreaClassificheCombinate, appena
+    ' eseguito). Al primo avvio della nuova versione il collegamento nel
+    ' programma non c'e' ancora: si crea qui. Dalle volte successive le due
+    ' tabelle seguono le altre nel giro qui sopra.
+    CollegaTabellaMancante db, "ClassificheCombinate", percorsoDati
+    CollegaTabellaMancante db, "ClassificheCombinateGare", percorsoDati
     CollegaTabelle = True
     Exit Function
 
 errore:
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not precedenti Is Nothing Then
         For Each Nome In precedenti.Keys
@@ -4388,8 +4396,18 @@ errore:
             If Err.Number <> 0 Then erroreRipristino = vbCrLf & "Chiudere Access e verificare i collegamenti prima di riaprire."
         Next
     End If
-    MsgBox "Collegamento archivi interrotto." & vbCrLf & dettaglio & erroreRipristino, vbExclamation
+    MsgBox "Collegamento archivi interrotto." & vbCrLf & Dettaglio & erroreRipristino, vbExclamation
 End Function
+
+' Crea il collegamento a una tabella dell'archivio, se nel programma manca.
+Private Sub CollegaTabellaMancante(ByVal db As Object, ByVal Nome As String, ByVal percorsoArchivio As String)
+    Dim tbl As Object
+    For Each tbl In db.TableDefs
+        If StrComp(tbl.Name, Nome, vbTextCompare) = 0 Then Exit Sub
+    Next
+    Call ConnectOutput(db, Nome, ";DATABASE=" & percorsoArchivio, Nome)
+    db.TableDefs.Refresh
+End Sub
 
 Public Sub SalvaConfigurazioneCollegamento(ByVal percorsoRete As String, ByVal prechiamata As Integer)
     Dim Comitato As String
@@ -5226,7 +5244,7 @@ Function PrevisioneTempi_old()
     Dim sqlTxt As String
     Dim rcs As Object
     Set rcs = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
-    Dim progressivo As Single
+    Dim Progressivo As Single
     Dim cmd As Object
     Set cmd = CreateObject("ADODB.Command")   ' late binding (era: As New ADODB.Command)
     Dim conn As Object
@@ -5250,7 +5268,7 @@ Function PrevisioneTempi_old()
     FileCopy NomeFileModello, NomeFile
     rcsTurni.Open "SELECT LocalitàTurni.Turno, LocalitàTurni.InizioGare FROM LocalitàTurni WHERE LocalitàTurni.IdLocalità=" & Forms!LocalitàDati!IdLocalità, CurrentProject.Connection
     Do Until rcsTurni.EOF
-        progressivo = 0
+        Progressivo = 0
         Set conn = CurrentProject.Connection
         NomeTab = "T" & rcsTurni!Turno
         sqlTxt = "SELECT qryCalcoloTempiPerGara.N_G, qryCalcoloTempiPerGara.Gara, qryCalcoloTempiPerGara.Sesso, qryCalcoloTempiPerGara.TMedio, qryCalcoloTempiPerGara.Intervallo, qryCalcoloTempiPerGara.Batterie,qryCalcoloTempiPerGara.[Ora Inizio] INTO " & NomeTab
@@ -5258,7 +5276,7 @@ Function PrevisioneTempi_old()
         cmd.CommandText = sqlTxt
         cmd.Name = "Tempi"
         cmd.ActiveConnection = conn
-        conn.tempi Forms!ImpostaLocalitàMeeting!CercaLocalità, rcsTurni!Turno
+        conn.Tempi Forms!ImpostaLocalitàMeeting!CercaLocalità, rcsTurni!Turno
         conn.Close
         DoCmd.TransferSpreadsheet acExport, acSpreadsheetTypeExcel9, NomeTab, NomeFile
         DoCmd.DeleteObject acTable, NomeTab
@@ -5280,10 +5298,10 @@ err_PrevisioneTempi_fileAperto:
     Resume exit_PrevisioneTempi
 End Function
 Public Function PrevisioneTempi() As Boolean
-    Dim IdManifestazione As Long
+    Dim idManifestazione As Long
     On Error GoTo Fallita
-    IdManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
-    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, IdManifestazione, _
+    idManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
+    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, idManifestazione, _
         Nz(Forms!LocalitàDati!Località, ""))
     Exit Function
 
@@ -6029,7 +6047,7 @@ Sub ProgressivoRicevute()
         societaTemp = rcsRicevute!Società
         Do While societaTemp = rcsRicevute!Società
             rcsRicevute.Edit
-            rcsRicevute!progressivo = NumeriLiberi(i) 'I + Forms!LocalitàDati!OffsetRicevute
+            rcsRicevute!Progressivo = NumeriLiberi(i) 'I + Forms!LocalitàDati!OffsetRicevute
             rcsRicevute.Update
             rcsRicevute.MoveNext
             If rcsRicevute.EOF Then
@@ -6486,7 +6504,7 @@ Function CompilaProgrammaGare()
     Dim Staffetta As Boolean
     Dim Sesso As String
     Dim SessoTxt As String
-    Dim progressivo As Integer
+    Dim Progressivo As Integer
     Dim IdGaraTemp As String
     Dim Categoria As String
     Dim DescCategorieRaggruppate As String
@@ -6497,7 +6515,7 @@ Function CompilaProgrammaGare()
     cmd.Parameters("Forms!ImpostaLocalitàMeeting!CercaLocalità") = Forms!ImpostaLocalitàMeeting!CercaLocalità
     Set RcsGareLocalità = cmd.OpenRecordset()
     CurrentDb.Execute "delete * from programmaGare;"
-    progressivo = 1
+    Progressivo = 1
     Do Until RcsGareLocalità.EOF
         IdGaraTemp = RcsGareLocalità!IdGara
         Turno = RcsGareLocalità!Turno
@@ -6529,12 +6547,12 @@ Function CompilaProgrammaGare()
         End If
         RcsProgrammaG.AddNew
         RcsProgrammaG!Turno = Turno
-        RcsProgrammaG!GaraNum = progressivo
+        RcsProgrammaG!GaraNum = Progressivo
         RcsProgrammaG!Staffetta = Staffetta
         RcsProgrammaG!Descgara = Gara & SessoTxt
         RcsProgrammaG!IdGara = IdGaraTemp
         RcsProgrammaG.Update
-        progressivo = progressivo + 1
+        Progressivo = Progressivo + 1
     Loop
     RcsGareLocalità.Close
     RcsProgrammaG.Close
@@ -6552,7 +6570,7 @@ Function CompilaProgrammaGareOld()
     Dim Staffetta As Boolean
     Dim Sesso As String
     Dim SessoTxt As String
-    Dim progressivo As Integer
+    Dim Progressivo As Integer
     Dim IdGaraTemp As String
     Dim Categoria As String
     Dim DescCategorieRaggruppate As String
@@ -6563,7 +6581,7 @@ Function CompilaProgrammaGareOld()
     cmd.Parameters("Forms!ImpostaLocalitàMeeting!CercaLocalità") = Forms!ImpostaLocalitàMeeting!CercaLocalità
     Set RcsGareLocalità = cmd.OpenRecordset()
     CurrentDb.Execute "delete * from programmaGare;"
-    progressivo = 1
+    Progressivo = 1
     Do Until RcsGareLocalità.EOF
         IdGaraTemp = RcsGareLocalità!IdGara
         Turno = RcsGareLocalità!Turno
@@ -6585,12 +6603,12 @@ Function CompilaProgrammaGareOld()
         Loop
         RcsProgrammaG.AddNew
         RcsProgrammaG!Turno = Turno
-        RcsProgrammaG!GaraNum = progressivo
+        RcsProgrammaG!GaraNum = Progressivo
         RcsProgrammaG!Staffetta = Staffetta
         RcsProgrammaG!Descgara = Gara & SessoTxt
         RcsProgrammaG!IdGara = IdGaraTemp
         RcsProgrammaG.Update
-        progressivo = progressivo + 1
+        Progressivo = Progressivo + 1
     Loop
     RcsGareLocalità.Close
     RcsProgrammaG.Close
@@ -7049,6 +7067,9 @@ Sub CreaIndiceGare()
     If Dir(nomeFileIndiceTurni) = "" Then
         flagUpload = 1
     End If
+    ' 26/12/2026: classifiche combinate a punti con "Pubblicata" = Si'. Prima
+    ' dell'indice, che collega solo le pagine appena scritte.
+    Call ClCombPubblicaOnline(percorsoWeb, NomeFileLoc)
     Call IndiceTurniHtml(nomeFileIndiceTurni, percorsoWeb)
     'If flagUpload = 1 Then
     nomeFileFineCorpo = "1000_fine_corpo.txt"
@@ -8135,6 +8156,8 @@ On Error GoTo err_IndiceTurniHtml
         If Forms!LocalitàDati!CLSocietaWeb Then
             Print #numFile, linkClassificaSocieta & vbCrLf
         End If
+        ' 26/12/2026: classifiche combinate a punti pubblicate (vuoto se non ce ne sono)
+        Print #numFile, ClCombLinkHtml(percorsoWeb, NomeFileLoc)
 
         Set qdfLinkWebEsterni = CurrentDb.QueryDefs("qryLinkWebAggiuntivi")
         qdfLinkWebEsterni.Parameters("[forms]![LocalitàDati]![IdLocalità]") = Forms!LocalitàDati!IdLocalità
@@ -9143,12 +9166,12 @@ Sub OrdinamentoClassificaStaffettaVirtuale()
                 If classificaStaffettaVirtualeQ!puntiTabellari < Temp Then
                     x = i
                     classificaStaffettaVirtualeQ.Edit
-                    classificaStaffettaVirtualeQ!posizione = x
+                    classificaStaffettaVirtualeQ!Posizione = x
                     classificaStaffettaVirtualeQ.Update
                     Temp = classificaStaffettaVirtualeQ!puntiTabellari
                 Else
                     classificaStaffettaVirtualeQ.Edit
-                    classificaStaffettaVirtualeQ!posizione = x
+                    classificaStaffettaVirtualeQ!Posizione = x
                     classificaStaffettaVirtualeQ.Update
                 End If
                 i = i + 1
@@ -9251,9 +9274,9 @@ Function ClassificaStaffettaVirtualeWeb(ByVal NomeFile As String, NomeFileLoc As
                     Print #numFile, ""
                 End If
                 RecordGara = RecordGara & " "
-                lunghezza = Len(rcsStaffettaVirtuale!posizione)
+                lunghezza = Len(rcsStaffettaVirtuale!Posizione)
                 Differenza = 3 - lunghezza
-                RecordGara = RecordGara & rcsStaffettaVirtuale!posizione & String(Differenza, " ") & " "
+                RecordGara = RecordGara & rcsStaffettaVirtuale!Posizione & String(Differenza, " ") & " "
 
                 lunghezza = Len(rcsStaffettaVirtuale!Categoria)
                 Differenza = 4 - lunghezza

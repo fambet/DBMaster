@@ -44,12 +44,12 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     ByVal Turno As Long, ByVal modo As Long, ByVal settore As String)
 
     Dim db As Object, ws As Object, rs As Object, meeting As Object
-    Dim Societa As Object, atleti As Object, gare As Object, iscrizioni As Object
+    Dim Societa As Object, atleti As Object, Gare As Object, iscrizioni As Object
     Dim societaScritte As Object, atletiScritti As Object
     Dim regioni As Object, distanze As Object, classi As Object, codCategorie As Object
     Dim tipiCsv As Object, tipiIndividuali As Object
     Dim carico As Long, filtro As String, annoMeeting As Long, transazione As Boolean
-    Dim riga As Long, nota As String, esito As Long, Messaggio As String
+    Dim riga As Long, Nota As String, esito As Long, Messaggio As String
     Dim nGare As Long, nStaff As Long, nInd As Long, nRel As Long, nScarti As Long
     Dim k As Variant, a As Variant, s As Variant
     Dim statiGare As Object, avvisiSerie As Object, individualiCsv As Object
@@ -96,27 +96,27 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     fase = "Lettura DescCategorie"
     LeggiCodCategorie db, codCategorie, tipiCsv
     fase = "Lettura programma gare"
-    Set gare = CaricaGare(db, idMeeting, Turno)
+    Set Gare = CaricaGare(db, idMeeting, Turno)
     Set rs = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE " & filtro & " ORDER BY [RigaCsv]", DINAMICO)
 
     If fin Then
         If Turno > 0 Then Set tutteGare = CaricaGare(db, idMeeting, 0)
         fase = "Normalizzazione individuali FIN"
         NormalizzaPassataFin rs, False, indiciFin, Societa, atleti, regioni, distanze, _
-            classi, codCategorie, gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
+            classi, codCategorie, Gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
         fase = "Normalizzazione staffette FIN"
         NormalizzaPassataFin rs, True, indiciFin, Societa, atleti, regioni, distanze, _
-            classi, codCategorie, gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
+            classi, codCategorie, Gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
     Else
         ' Prima le individuali: le relative anagrafiche servono anche alle staffette.
         fase = "Lettura tipi atleta dal CSV"
         Set tipiIndividuali = LeggiTipiIndividuali(rs, tipiCsv)
         fase = "Normalizzazione individuali"
         NormalizzaPassata db, rs, False, Societa, atleti, _
-            regioni, distanze, classi, codCategorie, gare, iscrizioni, tipiCsv, tipiIndividuali, rigaNormalizzazione
+            regioni, distanze, classi, codCategorie, Gare, iscrizioni, tipiCsv, tipiIndividuali, rigaNormalizzazione
         fase = "Normalizzazione staffette"
         NormalizzaPassata db, rs, True, Societa, atleti, _
-            regioni, distanze, classi, codCategorie, gare, iscrizioni, tipiCsv, tipiIndividuali, rigaNormalizzazione
+            regioni, distanze, classi, codCategorie, Gare, iscrizioni, tipiCsv, tipiIndividuali, rigaNormalizzazione
     End If
     fase = "Riepilogo anteprima"
     rs.Close
@@ -220,9 +220,9 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
             motivoVariazione = ""
             If StatoGaraUisp(statiGare, CLng(rs!NormIdGara.Value)) <> 2 Then _
                 AccodaIscritto db, idMeeting, CStr(rs!NormAtleta.Value)
-            nota = SalvaIndividuale(db, rs, idMeeting, modo, nGare, statiGare, avvisiSerie, motivoVariazione, fin)
+            Nota = SalvaIndividuale(db, rs, idMeeting, modo, nGare, statiGare, avvisiSerie, motivoVariazione, fin)
             rs.Edit
-            rs!stato = nota
+            rs!stato = Nota
             If Len(motivoVariazione) > 0 Then rs!motivo = motivoVariazione
             rs.Update
         End If
@@ -234,11 +234,11 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
             riga = rs!RigaCsv
             chiave = GruppoStaffCsvUisp(rs)
             motivoVariazione = ""
-            nota = SalvaStaffetta(db, rs, idMeeting, annoMeeting, modo, nStaff, atleti, limiteStaff, _
+            Nota = SalvaStaffetta(db, rs, idMeeting, annoMeeting, modo, nStaff, atleti, limiteStaff, _
                 staffCsv, CLng(gruppiStaffCsv(chiave)), statiGare, avvisiSerie, motivoVariazione, fin)
-            If nota = "DA VERIFICARE" Then gruppiSospesi(chiave) = True
+            If Nota = "DA VERIFICARE" Then gruppiSospesi(chiave) = True
             rs.Edit
-            rs!stato = nota
+            rs!stato = Nota
             If Len(motivoVariazione) > 0 Then rs!motivo = motivoVariazione
             rs.Update
         End If
@@ -277,15 +277,15 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Exit Sub
 errore:
     esito = Err.Number
-    nota = Err.Description
+    Nota = Err.Description
     On Error Resume Next
     If transazione Then ws.Rollback
     DoCmd.Hourglass False
     If fase = "Esito finale" Then
         Messaggio = "Carico " & settore & " " & carico & " scritto nel backend." & vbCrLf _
-            & "Riepilogo non disponibile (" & esito & "). " & nota
+            & "Riepilogo non disponibile (" & esito & "). " & Nota
     Else
-        Messaggio = "Importazione " & settore & " interrotta (" & esito & "). " & nota & vbCrLf _
+        Messaggio = "Importazione " & settore & " interrotta (" & esito & "). " & Nota & vbCrLf _
             & "Carico: " & carico & vbCrLf & "Fase: " & fase
     End If
     If Left$(fase, 15) = "Normalizzazione" And rigaNormalizzazione > 0 Then _
@@ -712,24 +712,24 @@ Private Function CaricaGare(ByVal db As Object, ByVal idMeeting As Long, ByVal T
     Set CaricaGare = d
 End Function
 
-Private Function RisolviGara(ByVal gare As Object, ByVal Codice As String, _
+Private Function RisolviGara(ByVal Gare As Object, ByVal Codice As String, _
     ByVal Sesso As String, ByVal Categoria As String, _
     Optional ByVal assenzaConsentita As Boolean = False) As Variant
-    Dim g As Variant, scelta As Variant, valore As Long, migliore As Long, n As Long
-    If Not gare.Exists(Codice) Then
+    Dim g As Variant, scelta As Variant, valore As Long, Migliore As Long, n As Long
+    If Not Gare.Exists(Codice) Then
         If assenzaConsentita Then Exit Function
         Scarta "Gara assente dal programma selezionato: " & Codice
     End If
-    For Each g In gare(Codice)
+    For Each g In Gare(Codice)
         If (g(1) = Sesso Or g(1) = "Z") And (g(2) = Categoria Or g(2) = "D") Then
             valore = 1
             If g(1) = Sesso Then valore = valore + 2
             If g(2) = Categoria Then valore = valore + 1
-            If valore > migliore Then
-                migliore = valore
+            If valore > Migliore Then
+                Migliore = valore
                 scelta = g
                 n = 1
-            ElseIf valore = migliore Then
+            ElseIf valore = Migliore Then
                 n = n + 1
             End If
         End If
@@ -745,7 +745,7 @@ End Function
 Private Sub NormalizzaPassata(ByVal db As Object, ByVal rs As Object, ByVal seconda As Boolean, _
     ByVal Societa As Object, _
     ByVal atleti As Object, ByVal regioni As Object, ByVal distanze As Object, _
-    ByVal classi As Object, ByVal codCategorie As Object, ByVal gare As Object, ByVal iscrizioni As Object, _
+    ByVal classi As Object, ByVal codCategorie As Object, ByVal Gare As Object, ByVal iscrizioni As Object, _
     ByVal tipiCsv As Object, ByVal tipiIndividuali As Object, ByRef numeroRiga As Long)
     numeroRiga = 0
     If rs.EOF And rs.BOF Then Exit Sub
@@ -755,7 +755,7 @@ Private Sub NormalizzaPassata(ByVal db As Object, ByVal rs As Object, ByVal seco
             If seconda = RigaStaffettaUisp(rs) Then
                 numeroRiga = CLng(rs!RigaCsv.Value)
                 NormalizzaRiga db, rs, seconda, Societa, atleti, regioni, _
-                    distanze, classi, codCategorie, gare, iscrizioni, tipiCsv, tipiIndividuali
+                    distanze, classi, codCategorie, Gare, iscrizioni, tipiCsv, tipiIndividuali
             End If
         End If
         rs.MoveNext
@@ -765,11 +765,11 @@ End Sub
 Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff As Boolean, _
     ByVal Societa As Object, _
     ByVal atleti As Object, ByVal regioni As Object, ByVal distanze As Object, _
-    ByVal classi As Object, ByVal codCategorie As Object, ByVal gare As Object, ByVal iscrizioni As Object, _
+    ByVal classi As Object, ByVal codCategorie As Object, ByVal Gare As Object, ByVal iscrizioni As Object, _
     ByVal tipiCsv As Object, ByVal tipiIndividuali As Object)
     Dim cf As String, club As String, nomClub As String, Reg As String, Gara As String
     Dim Cognome As String, Nome As String, Sesso As String, nascita As Date, Tipo As String, Categoria As String
-    Dim componenti As Variant, tempi As Variant, dati As Variant, g As Variant, team As Variant
+    Dim componenti As Variant, Tempi As Variant, dati As Variant, g As Variant, team As Variant
     Dim i As Long, p As Long, k As String, errore As String, Numero As Long
     Dim dicitura As String, chiave As String, cartellino As String, assenza As Boolean
     Dim datiComponenti As Variant, nominativi As Variant, componente As Variant
@@ -803,7 +803,7 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
     If Not distanze.Exists(Gara) Then Scarta "Gara non riconosciuta: " & Gara
     Gara = distanze(Gara)
     If Len(Gara) = 0 Then Scarta "Descrizione gara ambigua in Distanze."
-    tempi = LeggiTempo(Trim$(Nz(rs!TempoCsv, "")))
+    Tempi = LeggiTempo(Trim$(Nz(rs!TempoCsv, "")))
     If Staff Then
         If Len(Trim$(Nz(rs!CFAtleta, ""))) > 0 Then Scarta "Riga con codice individuale e componenti."
         Set team = Dizionario()
@@ -853,7 +853,7 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
         dati = CategoriaStaffettaCalcolata(team, componenti, classi, codCategorie, Tipo)
         Sesso = dati(0)
         Categoria = dati(1)
-        g = RisolviGara(gare, Gara, Sesso, Categoria)
+        g = RisolviGara(Gare, Gara, Sesso, Categoria)
         k = g(0) & "|" & club & "|" & Join(componenti, ",")
     Else
         cf = UCase$(Trim$(Nz(rs!CFAtleta, "")))
@@ -878,7 +878,7 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
             dati = classi(chiave)
             Categoria = dati(0)
         End If
-        g = RisolviGara(gare, Gara, Sesso, Categoria)
+        g = RisolviGara(Gare, Gara, Sesso, Categoria)
         k = g(0) & "|" & cf
     End If
     If iscrizioni.Exists(k) Then Scarta "Iscrizione ripetuta nel CSV (prima riga " & iscrizioni(k) & ")."
@@ -890,9 +890,9 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
     rs!NormSesso = Sesso
     If Len(Tipo) > 0 Then rs!NormTipo = Tipo
     rs!NormCategoria = Categoria
-    rs!NormMin = tempi(0)
-    rs!NormSec = tempi(1)
-    rs!NormCent = tempi(2)
+    rs!NormMin = Tempi(0)
+    rs!NormSec = Tempi(1)
+    rs!NormCent = Tempi(2)
     rs!NormAssenza = assenza
     If Staff Then
         rs!NormComponenti = Join(componenti, ",")
@@ -1328,7 +1328,7 @@ Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal
     ByVal programma As String, ByVal tabella As String, ByVal chiavi As Object, _
     ByVal gruppiSospesi As Object, ByVal stati As Object, ByVal avvisi As Object, ByVal settore As String, _
     Optional ByVal atletiCsv As Object = Nothing)
-    Dim r As Object, IdGara As Long, chiave As String, gruppoStaff As String, dettaglio As String
+    Dim r As Object, IdGara As Long, chiave As String, gruppoStaff As String, Dettaglio As String
     Dim Staff As Boolean, motivo As String, applica As Boolean, origine As String
     Dim nominativo As String, societaDesc As String, componenti As String
     Staff = (tabella = "Staffette")
@@ -1342,7 +1342,7 @@ Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal
         If Staff Then
             gruppoStaff = GruppoStaffDbUisp(r)
             chiave = gruppoStaff & "|" & MembriStaffDbUisp(r)
-            dettaglio = "Staffetta società " & Nz(r!CodSocietà.Value, "") & " (" _
+            Dettaglio = "Staffetta società " & Nz(r!CodSocietà.Value, "") & " (" _
                 & Nz(r!Sesso.Value, "") & " " & Nz(r!CategoriaStaffetta.Value, "") & "), componenti " & MembriStaffDbUisp(r)
             ' rev. 19/12/2026: nomi in chiaro per l'elenco degli esiti.
             nominativo = ""
@@ -1350,7 +1350,7 @@ Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal
             societaDesc = DescrizioneSocietaDb(Nz(r!CodSocietà.Value, ""))
         Else
             chiave = IdGara & "|" & r!CodiceAtleta.Value
-            dettaglio = "Codice atleta " & r!CodiceAtleta.Value
+            Dettaglio = "Codice atleta " & r!CodiceAtleta.Value
             nominativo = NominativoAtletaDb(Nz(r!CodiceAtleta.Value, ""), societaDesc)
             componenti = ""
             If Not atletiCsv Is Nothing Then applica = atletiCsv.Exists(Trim$(Nz(r!CodiceAtleta.Value, "")))
@@ -1363,12 +1363,12 @@ Private Sub RitiraAssentiUisp(ByVal db As Object, ByVal idMeeting As Long, ByVal
             End If
             If Len(motivo) > 0 Then
                 RegistraVariazioneUisp db, carico, idMeeting, IdGara, "DA VERIFICARE", _
-                    dettaglio & ": assente dal CSV, ritiro non applicato (" & motivo & ").", settore, _
+                    Dettaglio & ": assente dal CSV, ritiro non applicato (" & motivo & ").", settore, _
                     nominativo, societaDesc, componenti
             Else
                 r.Delete
                 SegnaSerieUisp avvisi, stati, IdGara
-                RegistraVariazioneUisp db, carico, idMeeting, IdGara, "RITIRATA", dettaglio & ": assente dal " & origine & ".", settore, _
+                RegistraVariazioneUisp db, carico, idMeeting, IdGara, "RITIRATA", Dettaglio & ": assente dal " & origine & ".", settore, _
                     nominativo, societaDesc, componenti
             End If
         End If
@@ -1426,7 +1426,7 @@ End Function
 
 Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal carico As Long, _
     ByVal fin As Boolean, ByVal indiciFin As Object, ByVal distanze As Object, _
-    ByRef nota As String) As Object
+    ByRef Nota As String) As Object
 
     Dim pronti As Object, sospesi As Object, r As Object, valori As Collection
     Dim Codice As String, codiceGara As String, stato As String, pos As Long
@@ -1480,7 +1480,7 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
     If pronti.Count = 0 Then Exit Function
     If nonIdentificato Then
         pronti.RemoveAll
-        nota = "Ritiri individuali sospesi per questo carico: almeno una riga scartata " & _
+        Nota = "Ritiri individuali sospesi per questo carico: almeno una riga scartata " & _
             "non è riconducibile con certezza a un atleta o a una staffetta."
         Exit Function
     End If
@@ -1490,7 +1490,7 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
             esclusi = esclusi + 1
         End If
     Next chiave
-    If esclusi > 0 Then nota = "Ritiri sospesi per " & esclusi & _
+    If esclusi > 0 Then Nota = "Ritiri sospesi per " & esclusi & _
         " atleti con una riga scartata o da verificare."
 End Function
 
@@ -1526,7 +1526,7 @@ Private Function LeggiLimiteStaffUisp(ByRef limite As Long, ByVal settore As Str
 End Function
 
 Private Function SalvaIndividuale(ByVal db As Object, ByVal riga As Object, ByVal idMeeting As Long, _
-    ByVal modo As Long, ByRef progressivo As Long, ByVal stati As Object, ByVal avvisi As Object, _
+    ByVal modo As Long, ByRef Progressivo As Long, ByVal stati As Object, ByVal avvisi As Object, _
     ByRef motivo As String, ByVal fin As Boolean) As String
     Dim r As Object, filtro As String, nuovo As Boolean, IdGara As Long, uguale As Boolean
     IdGara = CLng(riga!NormIdGara.Value)
@@ -1572,8 +1572,8 @@ Private Function SalvaIndividuale(ByVal db As Object, ByVal riga As Object, ByVa
         r!IdGaraLocalità = IdGara
         r!IdGara = riga!NormGara.Value
         r!CodiceAtleta = riga!NormAtleta.Value
-        progressivo = progressivo + 1
-        r!Registrazione = progressivo
+        Progressivo = Progressivo + 1
+        r!Registrazione = Progressivo
         r!OnLine = True
         r!EsitoGara = 2
         r!GaraValida = True
@@ -1598,7 +1598,7 @@ Private Function SalvaIndividuale(ByVal db As Object, ByVal riga As Object, ByVa
 End Function
 
 Private Function SalvaStaffetta(ByVal db As Object, ByVal riga As Object, ByVal idMeeting As Long, _
-    ByVal annoMeeting As Long, ByVal modo As Long, ByRef progressivo As Long, ByVal atleti As Object, _
+    ByVal annoMeeting As Long, ByVal modo As Long, ByRef Progressivo As Long, ByVal atleti As Object, _
     ByVal limite As Long, ByVal formazioni As Object, ByVal nGruppoCsv As Long, _
     ByVal stati As Object, ByVal avvisi As Object, ByRef motivo As String, ByVal fin As Boolean) As String
     Dim r As Object, condizione As String, gruppoStaff As String, membri As Variant, voce As Variant
@@ -1678,8 +1678,8 @@ Private Function SalvaStaffetta(ByVal db As Object, ByVal riga As Object, ByVal 
         r!CategoriaStaffetta = riga!NormCategoria.Value
         r!Stagione = annoMeeting
         r!ProgressivoSocietà = nSoc + 1
-        progressivo = progressivo + 1
-        r!Registrazione = progressivo
+        Progressivo = Progressivo + 1
+        r!Registrazione = Progressivo
         r!OnLine = True
         r!EsitoGara = 2
         r!Valida = True
@@ -2052,7 +2052,7 @@ End Function
 
 Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByVal indici As Object, _
     ByVal Societa As Object, ByVal atleti As Object, ByVal regioni As Object, ByVal distanze As Object, _
-    ByVal classi As Object, ByVal categorie As Object, ByVal gare As Object, ByVal tutteGare As Object, _
+    ByVal classi As Object, ByVal categorie As Object, ByVal Gare As Object, ByVal tutteGare As Object, _
     ByVal iscrizioni As Object, ByVal annoMeeting As Long, ByRef numeroRiga As Long)
     Dim riga As Collection, pos As Long, Gruppo As Variant, Codice As String
     numeroRiga = 0
@@ -2073,7 +2073,7 @@ Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByV
             ElseIf CBool(Gruppo(1)) = Staff Then
                 numeroRiga = CLng(rs!RigaCsv.Value)
                 NormalizzaRigaFin rs, riga, indici, Staff, CStr(Gruppo(0)), Societa, atleti, regioni, _
-                    classi, categorie, gare, tutteGare, iscrizioni, annoMeeting
+                    classi, categorie, Gare, tutteGare, iscrizioni, annoMeeting
             End If
         End If
         rs.MoveNext
@@ -2082,11 +2082,11 @@ End Sub
 
 Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVal indici As Object, _
     ByVal Staff As Boolean, ByVal Gara As String, ByVal Societa As Object, ByVal atleti As Object, _
-    ByVal regioni As Object, ByVal classi As Object, ByVal categorie As Object, ByVal gare As Object, _
+    ByVal regioni As Object, ByVal classi As Object, ByVal categorie As Object, ByVal Gare As Object, _
     ByVal tutteGare As Object, ByVal iscrizioni As Object, ByVal annoMeeting As Long)
     Dim club As String, nomClub As String, Reg As String, Tipo As String, Categoria As String
     Dim Atleta As String, Sesso As String, SessoGara As String, cartellino As String, chiave As String
-    Dim progressivo As String, prefisso As String, Tempo As Variant, g As Variant, dati As Variant, membro As Variant
+    Dim Progressivo As String, prefisso As String, Tempo As Variant, g As Variant, dati As Variant, membro As Variant
     Dim componenti(0 To 3) As String, anagrafiche As Object, i As Long, eta As Long, femmine As Long
     Dim Numero As Long, motivo As String, assenza As Variant
     On Error GoTo anomalia
@@ -2106,12 +2106,12 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
     If Tipo <> "A" And Tipo <> "M" Then Scarta "Tipo atleta FIN mancante o non riconosciuto."
     Tempo = TempoFin(ValoreFin(riga, indici, "Tempo_Iscrizione"))
     SessoGara = SessoProgrammaFin(ValoreFin(riga, indici, "Sesso_Gara_Programma"))
-    progressivo = ValoreFin(riga, indici, "Progressivo_Squadra_Staffetta")
+    Progressivo = ValoreFin(riga, indici, "Progressivo_Squadra_Staffetta")
     Atleta = ValoreFin(riga, indici, "Codice_Atleta")
     Set anagrafiche = Dizionario()
     If Staff Then
         If Len(Atleta) > 0 Then Scarta "Riga staffetta con codice atleta individuale."
-        If Len(progressivo) > 0 Then ControllaCodiceNumericoFin progressivo, 5, "Progressivo squadra"
+        If Len(Progressivo) > 0 Then ControllaCodiceNumericoFin Progressivo, 5, "Progressivo squadra"
         For i = 0 To 3
             prefisso = CStr(i + 1) & "_"
             componenti(i) = ValoreFin(riga, indici, prefisso & "Codice_Alteta_Staff")
@@ -2136,7 +2136,7 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
         Categoria = CStr(Nz(catStaffetta(CInt(eta)), ""))
         If Not categorie.Exists(Categoria) Then Scarta "Fascia della staffetta FIN non configurata per età totale " & eta & "."
     Else
-        If Len(progressivo) > 0 Then Scarta "Progressivo squadra presente su una gara individuale."
+        If Len(Progressivo) > 0 Then Scarta "Progressivo squadra presente su una gara individuale."
         dati = AnagraficaFin(Atleta, ValoreFin(riga, indici, "Cognome_Atleta"), _
             ValoreFin(riga, indici, "Nome_Atleta"), ValoreFin(riga, indici, "Sesso_Atleta"), _
             ValoreFin(riga, indici, "Data_Nascita_Atleta"), club, Reg, Tipo, classi)
@@ -2154,7 +2154,7 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
             If CDbl(cartellino) > 2147483647# Then Scarta "Numero cartellino oltre il limite previsto."
         End If
     End If
-    g = RisolviGara(gare, Gara, Sesso, Categoria, True)
+    g = RisolviGara(Gare, Gara, Sesso, Categoria, True)
     If IsEmpty(g) Then
         If Not tutteGare Is Nothing Then
             g = RisolviGara(tutteGare, Gara, Sesso, Categoria, True)
@@ -2234,14 +2234,14 @@ Private Function AnagraficaFin(ByVal Codice As String, ByVal Cognome As String, 
 End Function
 
 Private Sub VerificaAnagraficaFin(ByVal atleti As Object, ByVal Codice As String, ByVal dati As Variant)
-    Dim nota As Variant, i As Long
+    Dim Nota As Variant, i As Long
     If Not atleti.Exists(Codice) Then Exit Sub
-    nota = atleti(Codice)
+    Nota = atleti(Codice)
     For i = 0 To 6
         If i < 2 Then
-            If StrComp(CStr(nota(i)), CStr(dati(i)), vbTextCompare) <> 0 Then _
+            If StrComp(CStr(Nota(i)), CStr(dati(i)), vbTextCompare) <> 0 Then _
                 Scarta "Nome o cognome discordante per il codice atleta FIN: " & Codice
-        ElseIf nota(i) <> dati(i) Then
+        ElseIf Nota(i) <> dati(i) Then
             Scarta "Dati discordanti per lo stesso codice atleta FIN: " & Codice
         End If
     Next i

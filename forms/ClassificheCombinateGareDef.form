@@ -1,0 +1,74 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    NavigationButtons = NotDefault
+    DefaultView =2
+    ScrollBars =2
+    ViewsAllowed =2
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    GridY =10
+    Width =4500
+    DatasheetFontHeight =10
+    ItemSuffix =3
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0xaa493f3bdda5e640
+    End
+    RecordSource ="ClassificheCombinateGare"
+    Caption ="Gare da sommare"
+    BeforeInsert ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    OnError ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+        End
+        Begin Section
+            Height =500
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    Left =1000
+                    Top =113
+                    Width =3300
+                    Height =285
+                    ColumnWidth =3900
+                    Name ="IdGara"
+                    ControlSource ="IdGara"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="0;3600"
+                    StatusBarText ="Gare individuali della manifestazione"
+                    Begin
+                        Begin Label
+                            OverlapFlags =85
+                            Left =113
+                            Top =113
+                            Width =800
+                            Height =240
+                            Name ="EtIdGara"
+                            Caption ="Gara"
+                        End
+                    End
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificheCombinateGareDef.cls"

@@ -1,0 +1,421 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    AutoCenter = NotDefault
+    MaxButton = NotDefault
+    ScrollBars =0
+    BorderStyle =1
+    PictureAlignment =2
+    DatasheetGridlinesBehavior =3
+    Cycle =1
+    GridY =10
+    Width =10320
+    DatasheetFontHeight =10
+    ItemSuffix =30
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecordSource ="SELECT ClassificheCombinate.* FROM ClassificheCombinate WHERE ClassificheCombinat"
+        "e.IdLocalità=0;"
+    Caption ="Classifiche combinate a punti"
+    OnCurrent ="[Event Procedure]"
+    BeforeInsert ="[Event Procedure]"
+    BeforeUpdate ="[Event Procedure]"
+    AfterInsert ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    DatasheetFontName ="Arial"
+    Begin
+        Begin Label
+            BackStyle =0
+            BackColor =-2147483633
+            ForeColor =-2147483630
+        End
+        Begin Rectangle
+            SpecialEffect =3
+            BackStyle =0
+            BorderLineStyle =0
+            Width =850
+            Height =850
+        End
+        Begin Line
+            BorderLineStyle =0
+            Width =1701
+        End
+        Begin Image
+            BackStyle =0
+            OldBorderStyle =0
+            BorderLineStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin CommandButton
+            Width =1701
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin OptionButton
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin OptionGroup
+            SpecialEffect =3
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =0
+            BorderLineStyle =0
+            BackStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            FELineBreak = NotDefault
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ListBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin ComboBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            BackColor =-2147483643
+            ForeColor =-2147483640
+        End
+        Begin Subform
+            SpecialEffect =2
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin UnboundObjectFrame
+            SpecialEffect =2
+            OldBorderStyle =1
+            Width =4536
+            Height =2835
+        End
+        Begin ToggleButton
+            Width =283
+            Height =283
+            FontSize =8
+            FontWeight =400
+            FontName ="MS Sans Serif"
+        End
+        Begin Tab
+            BackStyle =0
+            Width =5100
+            Height =3420
+        End
+        Begin FormHeader
+            Height =680
+            BackColor =9868950
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =93
+                    TextAlign =1
+                    Left =150
+                    Top =90
+                    Width =6000
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    ForeColor =0
+                    Name ="Testo12"
+                    Caption ="Classifiche combinate a punti"
+                End
+                Begin Label
+                    OverlapFlags =215
+                    TextAlign =1
+                    Left =120
+                    Top =60
+                    Width =6000
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="Testo13"
+                    Caption ="Classifiche combinate a punti"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =2
+                    Left =9637
+                    Top =56
+                    Width =576
+                    Height =576
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =0
+                    Name ="Esci"
+                    Caption ="Comando30"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad
+                    End
+                    FontName ="System"
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiudi maschera"
+                End
+            End
+        End
+        Begin Section
+            Height =5000
+            BackColor =-2147483633
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =170
+                    Width =1500
+                    Height =285
+                    Name ="EtNumero"
+                    Caption ="Numero"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    TextAlign =2
+                    Left =1750
+                    Top =170
+                    Width =500
+                    Height =285
+                    Name ="Numero"
+                    ControlSource ="Numero"
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    StatusBarText ="Numero della classifica (1-5), assegnato dal programma"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =570
+                    Width =1500
+                    Height =285
+                    Name ="EtDescrizione"
+                    Caption ="Descrizione"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    Left =1750
+                    Top =570
+                    Width =8380
+                    Height =285
+                    TabIndex =1
+                    Name ="Descrizione"
+                    ControlSource ="Descrizione"
+                    StatusBarText ="Titolo della classifica, su stampa e pagina online"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =170
+                    Top =970
+                    Width =1500
+                    Height =285
+                    Name ="EtSesso"
+                    Caption ="Vale per"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    ColumnCount =2
+                    ListWidth =3600
+                    Left =1750
+                    Top =970
+                    Width =3600
+                    Height =285
+                    TabIndex =2
+                    Name ="Sesso"
+                    ControlSource ="Sesso"
+                    RowSourceType ="Value List"
+                    RowSource ="E;\"Femmine e maschi (due classifiche)\";F;\"Solo femmine\";M;\"Solo maschi\""
+                    ColumnWidths ="0;3600"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5700
+                    Top =970
+                    Width =1700
+                    Height =285
+                    Name ="EtAtleti"
+                    Caption ="Atleti da stampare"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    IMESentenceMode =3
+                    TextAlign =2
+                    Left =7450
+                    Top =970
+                    Width =600
+                    Height =285
+                    TabIndex =3
+                    Name ="AtletiDaStampare"
+                    ControlSource ="AtletiDaStampare"
+                    StatusBarText ="Primi classificati da stampare e pubblicare, per ogni sesso"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =8300
+                    Top =970
+                    Width =1500
+                    Height =285
+                    Name ="EtPubblicata"
+                    Caption ="Pubblicata online"
+                End
+                Begin CheckBox
+                    OverlapFlags =85
+                    Left =9850
+                    Top =1000
+                    TabIndex =4
+                    Name ="Pubblicata"
+                    ControlSource ="Pubblicata"
+                    StatusBarText ="Dopo il cambio premere AGGIORNA PUBBLICAZIONE WEB"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    FontWeight =700
+                    Left =170
+                    Top =1430
+                    Width =3200
+                    Height =240
+                    Name ="EtGare"
+                    Caption ="Gare da sommare (almeno 2)"
+                End
+                Begin Subform
+                    OverlapFlags =85
+                    Left =170
+                    Top =1700
+                    Width =4700
+                    Height =2500
+                    TabIndex =5
+                    Name ="Gare"
+                    SourceObject ="Form.ClassificheCombinateGareDef"
+                    LinkChildFields ="IdLocalità;Numero"
+                    LinkMasterFields ="IdLocalità;Numero"
+                    OnEnter ="[Event Procedure]"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5150
+                    Top =1700
+                    Width =4980
+                    Height =1100
+                    Name ="Nota"
+                    Caption ="Somma dei punti tabellari delle gare scelte. In classifica solo gli atleti maste"
+                        "r, non fuori gara, che le hanno disputate tutte. A pari punti vale il miglior pu"
+                        "nteggio singolo."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    Left =5150
+                    Top =2900
+                    Width =4980
+                    Height =600
+                    Name ="NotaMax"
+                    Caption ="Al massimo 5 classifiche per manifestazione: si scorrono e si aggiungono con i p"
+                        "ulsanti in basso."
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =170
+                    Top =4370
+                    Width =1900
+                    Height =480
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="Anteprima"
+                    Caption ="ANTEPRIMA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Anteprima di stampa della classifica"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =2200
+                    Top =4370
+                    Width =1900
+                    Height =480
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="Pdf"
+                    Caption ="CREA PDF"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Salva il PDF in AppoggioFile\\ClassificheCombinate e lo apre"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =4230
+                    Top =4370
+                    Width =1900
+                    Height =480
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="Elimina"
+                    Caption ="ELIMINA"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Elimina questa definizione (non i risultati)"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =6900
+                    Top =4370
+                    Width =3230
+                    Height =480
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="AggiornaWeb"
+                    Caption ="AGGIORNA PUBBLICAZIONE WEB"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Mette online le classifiche segnate come pubblicate e toglie le altre"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =0
+            BackColor =-2147483633
+            Name ="PièDiPaginaMaschera"
+        End
+    End
+End
+CodeBehindForm
+' See "ClassificheCombinateDef.cls"

@@ -305,7 +305,7 @@ End Sub
 
 Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object, ByVal Percorso As String, _
                                       ByVal Comitato As String, ByVal modello As Boolean)
-    Const versioneFront As String = "DBMEETING_11_22_2026_R6"
+    Const versioneFront As String = "DBMEETING_12_26_2026_R1"
     Const errStruttura As Long = vbObjectError + 1850
     Dim db As Object
     Dim versione As Date
@@ -314,7 +314,7 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
     Dim revisioneFront As Long
     Dim transazione As Boolean
     Dim numErrore As Long
-    Dim dettaglio As String
+    Dim Dettaglio As String
 
     On Error GoTo errore
     dataFront = DataVersioneArchivio(versioneFront, revisioneFront)
@@ -348,6 +348,9 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
         End If
         DismettiGruppiManifestazione db
         AllineaCampiIscrizione db, modello
+        ' 26/12/2026: tabelle delle classifiche combinate a punti. Solo negli
+        ' archivi di gara: il modello EspMeetingmaster_ori non le trasferisce.
+        If Not modello Then CreaClassificheCombinate db
         ScriviVersioneArchivio db, versioneFront
     End If
     area.CommitTrans
@@ -357,12 +360,12 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
 
 errore:
     numErrore = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If transazione Then area.Rollback
     If Not db Is Nothing Then db.Close
     On Error GoTo 0
-    Err.Raise numErrore, "Aggiornamento", Percorso & vbCrLf & dettaglio
+    Err.Raise numErrore, "Aggiornamento", Percorso & vbCrLf & Dettaglio
 End Sub
 
 Private Sub AggiornaSchemaCodiceAtleta(ByVal db As Object, ByVal modello As Boolean)
@@ -414,6 +417,54 @@ Private Sub DismettiGruppiManifestazione(ByVal db As Object)
             End If
         End If
     Next
+End Sub
+
+' -----------------------------------------------------------------------------
+' CreaClassificheCombinate (26/12/2026)
+'   Tabelle delle classifiche combinate a punti (modClassificheCombinate):
+'     ClassificheCombinate      una riga per definizione, al massimo 5 per
+'                               manifestazione. Chiave IdLocalità + Numero.
+'     ClassificheCombinateGare  le gare da sommare. Chiave IdLocalità +
+'                               Numero + IdGara (una gara compare una volta
+'                               sola nella stessa definizione).
+'   Relazioni con integrita' referenziale, a catena: cancellando la
+'   manifestazione spariscono le sue definizioni, cancellando la definizione
+'   spariscono le sue gare; IdGara deve esistere in Distanze.
+'   Si puo' rilanciare: crea solo quello che manca. Se qualcosa non riesce
+'   l'errore annulla tutto l'aggiornamento dell'archivio (transazione in
+'   AggiornaArchivioSuDisco) e la versione resta quella di prima.
+' -----------------------------------------------------------------------------
+Private Sub CreaClassificheCombinate(ByVal db As Object)
+    If Not EsisteTabellaGruppiDaDismettere(db, "ClassificheCombinate") Then
+        db.Execute "CREATE TABLE [ClassificheCombinate] ([IdLocalità] LONG NOT NULL, [Numero] SHORT NOT NULL, " & _
+            "[Descrizione] TEXT(100) NOT NULL, [Sesso] TEXT(1) NOT NULL, [AtletiDaStampare] SHORT NOT NULL, " & _
+            "[Pubblicata] YESNO, CONSTRAINT [PrimaryKey] PRIMARY KEY ([IdLocalità], [Numero]))", DbFailOnError
+        db.TableDefs.Refresh
+    End If
+    ' Valori iniziali e regole di validita': valgono anche per chi scrive
+    ' nella tabella senza passare dalla maschera.
+    With db.TableDefs("ClassificheCombinate")
+        .Fields("Numero").ValidationRule = "Between 1 And 5"
+        .Fields("Numero").ValidationText = "Le classifiche combinate sono al massimo 5 per manifestazione."
+        .Fields("Descrizione").AllowZeroLength = False
+        .Fields("Sesso").DefaultValue = """E"""
+        .Fields("Sesso").ValidationRule = "In ('E','F','M')"
+        .Fields("Sesso").ValidationText = "Sesso: E = entrambi, F = femmine, M = maschi."
+        .Fields("AtletiDaStampare").DefaultValue = "3"
+        .Fields("AtletiDaStampare").ValidationRule = ">0"
+        .Fields("AtletiDaStampare").ValidationText = "Indicare quanti atleti stampare (almeno 1)."
+        .Fields("Pubblicata").DefaultValue = "No"
+    End With
+
+    If Not EsisteTabellaGruppiDaDismettere(db, "ClassificheCombinateGare") Then
+        db.Execute "CREATE TABLE [ClassificheCombinateGare] ([IdLocalità] LONG NOT NULL, [Numero] SHORT NOT NULL, " & _
+            "[IdGara] TEXT(7) NOT NULL, CONSTRAINT [PrimaryKey] PRIMARY KEY ([IdLocalità], [Numero], [IdGara]))", DbFailOnError
+        db.TableDefs.Refresh
+    End If
+
+    Call CreaRelazioneStorica(db, "Località", "ClassificheCombinate", "IdLocalità:IdLocalità")
+    Call CreaRelazioneStorica(db, "ClassificheCombinate", "ClassificheCombinateGare", "IdLocalità:IdLocalità", "Numero:Numero")
+    Call CreaRelazioneStorica(db, "Distanze", "ClassificheCombinateGare", "IdGara:IdGara")
 End Sub
 
 Private Function EsisteTabellaGruppiDaDismettere(ByVal db As Object, ByVal Nome As String) As Boolean
@@ -505,15 +556,15 @@ Private Function AggiungiCampoStorico(ByVal db As Object, ByVal tabella As Strin
 End Function
 
 Private Sub CompletaRelazioniAtletiStaffette(ByVal db As Object)
-    Dim posizione As Long
+    Dim Posizione As Long
     Dim campo As String
     Dim relazione As Object
     Dim campoRelazione As Object
     Dim presente As Boolean
     Dim rs As Object
 
-    For posizione = 1 To 4
-        campo = "CodiceAtleta" & posizione
+    For Posizione = 1 To 4
+        campo = "CodiceAtleta" & Posizione
         presente = False
         For Each relazione In db.Relations
             If relazione.Table = "MeetingAtleti" And relazione.ForeignTable = "Staffette" Then

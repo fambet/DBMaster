@@ -162,7 +162,7 @@ End Sub
 
 Private Sub Form_Open(Cancel As Integer)
 On Error GoTo Err_Form_Open
-    Dim posizione As Integer
+    Dim Posizione As Integer
     Dim FileAggiornamento As String
     Dim rcsTabelle As Object
     Set rcsTabelle = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)

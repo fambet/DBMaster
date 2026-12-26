@@ -46,23 +46,23 @@ Public Sub PTAllineaModello(ByVal db As Object)
         db.Execute "CREATE TABLE PTExportManifestazione (IdManifestazione LONG PRIMARY KEY, Formato LONG NOT NULL)", FAIL_ON_ERROR
 End Sub
 
-Public Sub PTEsportaArchivio(ByVal Percorso As String, ByVal IdManifestazione As Long)
+Public Sub PTEsportaArchivio(ByVal Percorso As String, ByVal idManifestazione As Long)
     Dim ws As Object, db As Object, archivio As Object, destinazione As Object, transazione As Boolean
-    Dim Numero As Long, dettaglio As String
+    Dim Numero As Long, Dettaglio As String
     On Error GoTo errore
     Set ws = DBEngine.Workspaces(0)
     Set db = CurrentDb
-    If IdManifestazione <= 0 Then Err.Raise ERR_PT, , "Manifestazione di esportazione non valida."
+    If idManifestazione <= 0 Then Err.Raise ERR_PT, , "Manifestazione di esportazione non valida."
     Set archivio = PTOpenBackend(db, ws)
     Set destinazione = ws.OpenDatabase(Percorso)
     PTVerificaArchivio archivio
     PTVerificaArchivio destinazione
     ws.BeginTrans
     transazione = True
-    PTCopiaManifestazione archivio, destinazione, IdManifestazione, IdManifestazione, Nothing
+    PTCopiaManifestazione archivio, destinazione, idManifestazione, idManifestazione, Nothing
     destinazione.Execute "DELETE FROM PTExportManifestazione", FAIL_ON_ERROR
     destinazione.Execute "INSERT INTO PTExportManifestazione (IdManifestazione, Formato) VALUES (" & _
-        IdManifestazione & ",1)", FAIL_ON_ERROR
+        idManifestazione & ",1)", FAIL_ON_ERROR
     ws.CommitTrans
     transazione = False
     destinazione.Close
@@ -70,19 +70,19 @@ Public Sub PTEsportaArchivio(ByVal Percorso As String, ByVal IdManifestazione As
     Exit Sub
 errore:
     Numero = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If transazione Then ws.Rollback
     If Not destinazione Is Nothing Then destinazione.Close
     If Not archivio Is Nothing Then archivio.Close
     On Error GoTo 0
-    Err.Raise Numero, "Esportazione previsione tempi", dettaglio
+    Err.Raise Numero, "Esportazione previsione tempi", Dettaglio
 End Sub
 
 Public Sub PTImportaArchivio(ByVal Percorso As String)
-    Dim ws As Object, db As Object, archivio As Object, origine As Object, r As Object, gare As Object
+    Dim ws As Object, db As Object, archivio As Object, origine As Object, r As Object, Gare As Object
     Dim transazione As Boolean
-    Dim idDestinazione As Long, idOrigine As Long, chiave As String, Numero As Long, dettaglio As String
+    Dim idDestinazione As Long, idOrigine As Long, chiave As String, Numero As Long, Dettaglio As String
     On Error GoTo errore
     Set ws = DBEngine.Workspaces(0)
     Set db = CurrentDb
@@ -97,7 +97,7 @@ Public Sub PTImportaArchivio(ByVal Percorso As String)
         origine.Close
         Exit Sub
     End If
-    idOrigine = CLng(r!IdManifestazione.Value)
+    idOrigine = CLng(r!idManifestazione.Value)
     If r!formato.Value <> 1 Or idOrigine <= 0 Then Err.Raise ERR_PT, , "Formato di previsione incompatibile."
     r.MoveNext
     If Not r.EOF Then Err.Raise ERR_PT, , "Il file contiene più manifestazioni di previsione."
@@ -113,14 +113,14 @@ Public Sub PTImportaArchivio(ByVal Percorso As String)
     r.MoveNext
     If Not r.EOF Or idDestinazione <= 0 Then Err.Raise ERR_PT, , "Manifestazione di destinazione non univoca."
     r.Close
-    Set gare = CreateObject("Scripting.Dictionary")
+    Set Gare = CreateObject("Scripting.Dictionary")
     Set r = db.OpenRecordset("SELECT G.[IdGaraLocalitàOld], G.[IdGaraLocalità], G.Turno " & _
         "FROM [GareLocalità] AS G INNER JOIN [GareLocalitàImp] AS I ON G.[IdGaraLocalità]=I.[IdGaraLocalità] " & _
         "WHERE G.[IdLocalità]=" & idDestinazione & " AND G.[IdGaraLocalitàOld]>0", SNAPSHOT_DAO)
     Do Until r.EOF
         chiave = r!Turno.Value & ":" & r!IdGaraLocalitàOld.Value
-        If gare.Exists(chiave) Then Err.Raise ERR_PT, , "Identificativo gara di origine non univoco: " & chiave
-        gare.Add chiave, CLng(r!IdGaraLocalità.Value)
+        If Gare.Exists(chiave) Then Err.Raise ERR_PT, , "Identificativo gara di origine non univoco: " & chiave
+        Gare.Add chiave, CLng(r!IdGaraLocalità.Value)
         r.MoveNext
     Loop
     r.Close
@@ -128,7 +128,7 @@ Public Sub PTImportaArchivio(ByVal Percorso As String)
 
     ws.BeginTrans
     transazione = True
-    PTCopiaManifestazione origine, archivio, idOrigine, idDestinazione, gare
+    PTCopiaManifestazione origine, archivio, idOrigine, idDestinazione, Gare
     ws.CommitTrans
     transazione = False
     archivio.Close
@@ -136,14 +136,14 @@ Public Sub PTImportaArchivio(ByVal Percorso As String)
     Exit Sub
 errore:
     Numero = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not r Is Nothing Then r.Close
     If transazione Then ws.Rollback
     If Not archivio Is Nothing Then archivio.Close
     If Not origine Is Nothing Then origine.Close
     On Error GoTo 0
-    Err.Raise Numero, "Importazione previsione tempi", dettaglio
+    Err.Raise Numero, "Importazione previsione tempi", Dettaglio
 End Sub
 
 Private Function PTOpenBackend(ByVal db As Object, ByVal ws As Object) As Object
@@ -163,7 +163,7 @@ Private Sub PTVerificaArchivio(ByVal db As Object)
 End Sub
 
 Private Sub PTCopiaManifestazione(ByVal origine As Object, ByVal destinazione As Object, _
-        ByVal idOrigine As Long, ByVal idDestinazione As Long, ByVal gare As Object)
+        ByVal idOrigine As Long, ByVal idDestinazione As Long, ByVal Gare As Object)
     Dim Nome As Variant, r As Object, nuovo As Object, f As Object, pause As Object
     Dim chiave As String, valore As Variant, filtro As String
     If StrComp(origine.Name, destinazione.Name, vbTextCompare) = 0 Then _
@@ -185,11 +185,11 @@ Private Sub PTCopiaManifestazione(ByVal origine As Object, ByVal destinazione As
                 Select Case f.Name
                     Case "IdManifestazione": valore = idDestinazione
                     Case "IdGara"
-                        If Not gare Is Nothing Then
+                        If Not Gare Is Nothing Then
                             chiave = r!Turno.Value & ":" & valore
-                            If Not gare.Exists(chiave) Then _
+                            If Not Gare.Exists(chiave) Then _
                                 Err.Raise ERR_PT, , "Gara di previsione priva di corrispondenza: " & chiave
-                            valore = gare(chiave)
+                            valore = Gare(chiave)
                         End If
                     Case "IdPausa"
                         If Nome = "PTPause" Then GoTo CampoSuccessivo

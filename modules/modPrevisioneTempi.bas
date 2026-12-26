@@ -62,8 +62,8 @@ Private Sub PTCreaArchivioPause(ByVal db As Object)
     db.Execute "CREATE INDEX IX_PTPauseTurno ON PTPause (IdManifestazione, Turno)", FailOnError
 End Sub
 
-Private Function PTFiltro(ByVal IdManifestazione As Long, ByVal Turno As Long) As String
-    PTFiltro = "IdManifestazione=" & IdManifestazione & " AND Turno=" & Turno
+Private Function PTFiltro(ByVal idManifestazione As Long, ByVal Turno As Long) As String
+    PTFiltro = "IdManifestazione=" & idManifestazione & " AND Turno=" & Turno
 End Function
 
 Private Function PTGareJoinSQL() As String
@@ -82,51 +82,51 @@ Private Function PTVoceGaraSQL() As String
         "' - ' & Nz(D.[Descrizione],Nz(G.[IdGara],''))"
 End Function
 
-Private Function PTDescrizioniGare(ByVal db As Object, ByVal IdManifestazione As Long, _
+Private Function PTDescrizioniGare(ByVal db As Object, ByVal idManifestazione As Long, _
         ByVal Turno As Long) As Object
-    Dim gare As Object, descrizioni As Object
+    Dim Gare As Object, descrizioni As Object
     Set descrizioni = CreateObject("Scripting.Dictionary")
-    Set gare = db.OpenRecordset("SELECT G.[IdGaraLocalità], " & PTVoceGaraSQL() & _
+    Set Gare = db.OpenRecordset("SELECT G.[IdGaraLocalità], " & PTVoceGaraSQL() & _
         " AS VoceGara FROM " & PTGareJoinSQL() & _
-        " WHERE G.[IdLocalità]=" & IdManifestazione & " AND G.[Turno]=" & Turno, SnapshotDAO)
-    Do Until gare.EOF
-        descrizioni.Add CLng(gare.Fields("IdGaraLocalità").Value), CStr(gare.Fields("VoceGara").Value)
-        gare.MoveNext
+        " WHERE G.[IdLocalità]=" & idManifestazione & " AND G.[Turno]=" & Turno, SnapshotDAO)
+    Do Until Gare.EOF
+        descrizioni.Add CLng(Gare.Fields("IdGaraLocalità").Value), CStr(Gare.Fields("VoceGara").Value)
+        Gare.MoveNext
     Loop
-    gare.Close
+    Gare.Close
     Set PTDescrizioniGare = descrizioni
 End Function
 
-Public Sub PTAggiornaPrevisione(ByVal IdManifestazione As Long, Optional ByVal Turno As Variant)
+Public Sub PTAggiornaPrevisione(ByVal idManifestazione As Long, Optional ByVal Turno As Variant)
     Dim turni As Object, db As Object
     Set db = CurrentDb
     If IsMissing(Turno) Then
         Set turni = db.OpenRecordset("SELECT DISTINCT Turno FROM [LocalitàTurni] WHERE " & _
-            "[IdLocalità]=" & IdManifestazione & " AND Turno Is Not Null ORDER BY Turno", SnapshotDAO)
+            "[IdLocalità]=" & idManifestazione & " AND Turno Is Not Null ORDER BY Turno", SnapshotDAO)
         Do Until turni.EOF
-            PTApplica IdManifestazione, CLng(turni!Turno)
+            PTApplica idManifestazione, CLng(turni!Turno)
             turni.MoveNext
         Loop
         turni.Close
     Else
-        PTApplica IdManifestazione, CLng(Turno)
+        PTApplica idManifestazione, CLng(Turno)
     End If
 End Sub
 
 ' Le modifiche e la proiezione locale vengono confermate nella stessa transazione DAO.
-Private Sub PTApplica(ByVal IdManifestazione As Long, ByVal Turno As Long, _
+Private Sub PTApplica(ByVal idManifestazione As Long, ByVal Turno As Long, _
         Optional ByVal azione As String = "", Optional ByVal Id As Long = 0, _
-        Optional ByVal IdGara As Long = 0, Optional ByVal posizione As Long = 1, _
+        Optional ByVal IdGara As Long = 0, Optional ByVal Posizione As Long = 1, _
         Optional ByVal Descrizione As String = "", Optional ByVal secondi As Long = 0, _
         Optional ByVal fineFissa As Variant)
     Dim db As Object, dati As Object, ws As Object, rs As Object
-    Dim filtro As String, aperta As Boolean, errore As Long, dettaglio As String
+    Dim filtro As String, aperta As Boolean, errore As Long, Dettaglio As String
 
     On Error GoTo Fallita
     Set db = CurrentDb
     Set ws = Application.DBEngine.Workspaces(0)
     Set dati = PTBackend(db, ws)
-    filtro = PTFiltro(IdManifestazione, Turno)
+    filtro = PTFiltro(idManifestazione, Turno)
     If azione = "pausa" Then PTCreaArchivioPause dati
 
     ws.BeginTrans
@@ -135,25 +135,25 @@ Private Sub PTApplica(ByVal IdManifestazione As Long, ByVal Turno As Long, _
         Case "intervallo"
             db.Execute "UPDATE [GareLocalità] SET intervalloGara=" & secondi & _
                 " WHERE [IdGaraLocalità]=" & IdGara & " AND [IdLocalità]=" & _
-                IdManifestazione & " AND Turno=" & Turno, FailOnError
+                idManifestazione & " AND Turno=" & Turno, FailOnError
             If db.RecordsAffected <> 1 Then Err.Raise vbObjectError + 611, , "Gara non disponibile."
         Case "pausa"
             If DCount("*", "GareLocalità", "[IdGaraLocalità]=" & IdGara & _
-                    " AND [IdLocalità]=" & IdManifestazione & " AND Turno=" & Turno) <> 1 Then
+                    " AND [IdLocalità]=" & idManifestazione & " AND Turno=" & Turno) <> 1 Then
                 Err.Raise vbObjectError + 611, , "Selezionare una gara del turno."
             End If
             Set rs = dati.OpenRecordset("SELECT * FROM PTPause WHERE " & filtro & _
                 " AND IdPausa=" & Id, DynasetDAO)
             If Id = 0 Then
                 rs.AddNew
-                rs!IdManifestazione = IdManifestazione
+                rs!idManifestazione = idManifestazione
                 rs!Turno = Turno
             Else
                 If rs.EOF Then Err.Raise vbObjectError + 612, , "Pausa non più disponibile."
                 rs.Edit
             End If
             rs!IdGara = IdGara
-            rs!PosizioneGara = posizione
+            rs!PosizioneGara = Posizione
             rs!Descrizione = Descrizione
             rs!DurataSec = secondi
             rs!fineFissa = fineFissa
@@ -165,10 +165,10 @@ Private Sub PTApplica(ByVal IdManifestazione As Long, ByVal Turno As Long, _
             dati.Execute "DELETE FROM PTPause WHERE " & filtro & " AND IdPausa=" & Id, FailOnError
             If dati.RecordsAffected <> 1 Then Err.Raise vbObjectError + 612, , "Pausa non più disponibile."
     End Select
-    PTCalcolaTurno db, dati, IdManifestazione, Turno
+    PTCalcolaTurno db, dati, idManifestazione, Turno
     If azione = "pausa" Then
         Set rs = db.OpenRecordset("SELECT PosizioneGara FROM PTPosizioni WHERE " & filtro & _
-            " AND IdGara=" & IdGara & " AND PosizioneGara=" & posizione, SnapshotDAO)
+            " AND IdGara=" & IdGara & " AND PosizioneGara=" & Posizione, SnapshotDAO)
         If rs.EOF Then
             Err.Raise vbObjectError + 613, , "La serie di riferimento non è più disponibile. Ricalcolare il turno."
         End If
@@ -182,7 +182,7 @@ Private Sub PTApplica(ByVal IdManifestazione As Long, ByVal Turno As Long, _
 
 Fallita:
     errore = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If aperta Then ws.Rollback
@@ -190,28 +190,28 @@ Fallita:
         If Not dati Is db Then dati.Close
     End If
     On Error GoTo 0
-    Err.Raise errore, "Previsione tempi", dettaglio
+    Err.Raise errore, "Previsione tempi", Dettaglio
 End Sub
 
 Private Sub PTCalcolaTurno(ByVal db As Object, ByVal dati As Object, _
-        ByVal IdManifestazione As Long, ByVal Turno As Long)
+        ByVal idManifestazione As Long, ByVal Turno As Long)
     Dim fonte As Object, orari As Object, seq As Object, posizioni As Object, pause As Object
     Dim riferimenti As Object, conteggi As Object, gruppi As Object, descrizioni As Object
     Dim elenco As Collection
     Dim filtro As String, crono As Long, IdGara As Long, indiceGara As Long, Ordine As Long
     Dim secSerie As Long, maxNuoto As Long, maxIntervallo As Long, Metri As Long
     Dim secRiga As Long, durata As Variant, orario As Variant, Fine As Variant, giorno As Variant
-    Dim voce As String, nota As String, chiave As String, datiPausa As Variant
-    Dim errore As Long, dettaglio As String
+    Dim voce As String, Nota As String, chiave As String, datiPausa As Variant
+    Dim errore As Long, Dettaglio As String
 
     On Error GoTo Fallita
-    filtro = PTFiltro(IdManifestazione, Turno)
+    filtro = PTFiltro(idManifestazione, Turno)
     Set riferimenti = CreateObject("Scripting.Dictionary")
     Set conteggi = CreateObject("Scripting.Dictionary")
     Set gruppi = CreateObject("Scripting.Dictionary")
-    Set descrizioni = PTDescrizioniGare(db, IdManifestazione, Turno)
+    Set descrizioni = PTDescrizioniGare(db, idManifestazione, Turno)
     Set orari = db.OpenRecordset("SELECT DataI, InizioGare FROM [LocalitàTurni] WHERE " & _
-        "[IdLocalità]=" & IdManifestazione & " AND Turno=" & Turno, SnapshotDAO)
+        "[IdLocalità]=" & idManifestazione & " AND Turno=" & Turno, SnapshotDAO)
     orario = Null
     giorno = Null
     If Not orari.EOF Then
@@ -227,7 +227,7 @@ Private Sub PTCalcolaTurno(ByVal db As Object, ByVal dati As Object, _
     Set fonte = db.OpenRecordset("SELECT S.SerieCrono, S.IdGara, S.GaraNum, S.CodGara, " & _
         "S.NuotoSec, S.TempoCentesimi, D.Metri, D.Descrizione, S.IntervalloSec " & _
         "FROM qryPTFonteSerie AS S LEFT JOIN Distanze AS D ON S.CodGara=D.IdGara " & _
-        "WHERE S.IdManifestazione=" & IdManifestazione & " AND S.Turno=" & Turno & _
+        "WHERE S.IdManifestazione=" & idManifestazione & " AND S.Turno=" & Turno & _
         " ORDER BY S.SerieCrono, S.GaraNum, S.IdGara", SnapshotDAO)
 
     db.Execute "DELETE FROM PTSequenza WHERE " & filtro, FailOnError
@@ -247,7 +247,7 @@ Private Sub PTCalcolaTurno(ByVal db As Object, ByVal dati As Object, _
             conteggi(IdGara) = indiceGara
             riferimenti.Add "G" & IdGara & ":" & indiceGara, crono
             posizioni.AddNew
-            posizioni!IdManifestazione = IdManifestazione
+            posizioni!idManifestazione = idManifestazione
             posizioni!Turno = Turno
             posizioni!IdGara = IdGara
             posizioni!PosizioneGara = indiceGara
@@ -308,36 +308,36 @@ Private Sub PTCalcolaTurno(ByVal db As Object, ByVal dati As Object, _
         If gruppi.Exists(crono) Then
             Set elenco = gruppi(crono)
             For Each datiPausa In elenco
-                nota = vbNullString
-                Fine = PTFinePausa(orario, datiPausa(2), datiPausa(3), giorno, nota)
+                Nota = vbNullString
+                Fine = PTFinePausa(orario, datiPausa(2), datiPausa(3), giorno, Nota)
                 durata = datiPausa(2)
                 If Not IsNull(orario) And Not IsNull(Fine) Then durata = DateDiff("s", orario, Fine)
-                PTAggiungiRiga seq, IdManifestazione, Turno, Ordine, crono, datiPausa(0), _
-                    "Pausa", CStr(datiPausa(1)), orario, Fine, durata, nota
+                PTAggiungiRiga seq, idManifestazione, Turno, Ordine, crono, datiPausa(0), _
+                    "Pausa", CStr(datiPausa(1)), orario, Fine, durata, Nota
                 orario = Fine
             Next datiPausa
         End If
 
-        nota = vbNullString
+        Nota = vbNullString
         durata = secSerie
         If maxNuoto = 0 Then
             durata = PTStimaSenzaTempo(Metri)
             If IsNull(durata) Then
-                nota = "Stima per distanza assente"
+                Nota = "Stima per distanza assente"
             Else
                 durata = durata + maxIntervallo
             End If
         End If
         Fine = Null
         If Not IsNull(orario) And Not IsNull(durata) Then Fine = DateAdd("s", durata, orario)
-        If IsNull(orario) And Len(nota) = 0 Then nota = "Orario di partenza non disponibile"
-        PTAggiungiRiga seq, IdManifestazione, Turno, Ordine, crono, 0, "Serie", voce, orario, Fine, durata, nota
+        If IsNull(orario) And Len(Nota) = 0 Then Nota = "Orario di partenza non disponibile"
+        PTAggiungiRiga seq, idManifestazione, Turno, Ordine, crono, 0, "Serie", voce, orario, Fine, durata, Nota
         orario = Fine
     Loop
     If gruppi.Exists(0&) Then
         Set elenco = gruppi(0&)
         For Each datiPausa In elenco
-            PTAggiungiRiga seq, IdManifestazione, Turno, Ordine, 0, datiPausa(0), "Pausa", _
+            PTAggiungiRiga seq, idManifestazione, Turno, Ordine, 0, datiPausa(0), "Pausa", _
                 CStr(datiPausa(1)), Null, Null, datiPausa(2), "Da riposizionare"
         Next datiPausa
     End If
@@ -349,7 +349,7 @@ Private Sub PTCalcolaTurno(ByVal db As Object, ByVal dati As Object, _
 
 Fallita:
     errore = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not fonte Is Nothing Then fonte.Close
     If Not orari Is Nothing Then orari.Close
@@ -357,7 +357,7 @@ Fallita:
     If Not posizioni Is Nothing Then posizioni.Close
     If Not pause Is Nothing Then pause.Close
     On Error GoTo 0
-    Err.Raise errore, "PTCalcolaTurno", dettaglio
+    Err.Raise errore, "PTCalcolaTurno", Dettaglio
 End Sub
 
 Private Function PTStimaSenzaTempo(ByVal Metri As Long) As Variant
@@ -373,11 +373,11 @@ Private Function PTStimaSenzaTempo(ByVal Metri As Long) As Variant
 End Function
 
 Private Function PTFinePausa(ByVal inizio As Variant, ByVal secondi As Long, _
-        ByVal fineFissa As Variant, ByVal giorno As Variant, ByRef nota As String) As Variant
+        ByVal fineFissa As Variant, ByVal giorno As Variant, ByRef Nota As String) As Variant
     Dim Fine As Date
     PTFinePausa = Null
     If IsNull(inizio) Then
-        nota = "Inizio pausa non disponibile"
+        Nota = "Inizio pausa non disponibile"
         Exit Function
     End If
     If IsNull(fineFissa) Then
@@ -392,26 +392,26 @@ Private Function PTFinePausa(ByVal inizio As Variant, ByVal secondi As Long, _
             Fine = DateValue(giorno) + TimeValue(Fine)
         End If
     ElseIf CDbl(inizio) < 1 And IsNull(giorno) Then
-        nota = "Data del turno assente: usata la durata"
+        Nota = "Data del turno assente: usata la durata"
         PTFinePausa = DateAdd("s", secondi, inizio)
         Exit Function
     End If
     If DateDiff("s", inizio, Fine) < 0 Then
-        nota = "Fine fissa già superata: usata la durata"
+        Nota = "Fine fissa già superata: usata la durata"
         PTFinePausa = DateAdd("s", secondi, inizio)
     Else
-        nota = "Fine pausa fissata"
+        Nota = "Fine pausa fissata"
         PTFinePausa = Fine
     End If
 End Function
 
-Private Sub PTAggiungiRiga(ByVal rs As Object, ByVal IdManifestazione As Long, _
+Private Sub PTAggiungiRiga(ByVal rs As Object, ByVal idManifestazione As Long, _
         ByVal Turno As Long, ByRef Ordine As Long, ByVal crono As Long, ByVal idPausa As Long, _
         ByVal Tipo As String, ByVal voce As String, ByVal inizio As Variant, ByVal Fine As Variant, _
-        ByVal durata As Variant, ByVal nota As String)
+        ByVal durata As Variant, ByVal Nota As String)
     Ordine = Ordine + 1
     rs.AddNew
-    rs!IdManifestazione = IdManifestazione
+    rs!idManifestazione = idManifestazione
     rs!Turno = Turno
     rs!Ordine = Ordine
     If crono > 0 Then rs!SerieCrono = crono
@@ -421,28 +421,28 @@ Private Sub PTAggiungiRiga(ByVal rs As Object, ByVal IdManifestazione As Long, _
     rs!InizioPrevisto = inizio
     rs!FinePrevista = Fine
     rs!DurataSec = durata
-    If Len(nota) > 0 Then rs!nota = nota
+    If Len(Nota) > 0 Then rs!Nota = Nota
     rs.Update
 End Sub
 
 Public Function ApriPrevisioneTempi() As Boolean
-    Dim IdManifestazione As Long, frm As Object
+    Dim idManifestazione As Long, frm As Object
     On Error GoTo Fallita
     If Not CurrentProject.AllForms("LocalitàDati").IsLoaded Then
         MsgBox "Selezionare una manifestazione prima di aprire la previsione.", vbInformation
         Exit Function
     End If
-    IdManifestazione = Nz(Forms("LocalitàDati").Controls("IdLocalità").Value, 0)
-    If IdManifestazione <= 0 Then
+    idManifestazione = Nz(Forms("LocalitàDati").Controls("IdLocalità").Value, 0)
+    If idManifestazione <= 0 Then
         MsgBox "Selezionare una manifestazione prima di aprire la previsione.", vbInformation
         Exit Function
     End If
 
     DoCmd.OpenForm NomeMaschera
     Set frm = Forms(NomeMaschera)
-    frm!txtManifestazione = IdManifestazione
+    frm!txtManifestazione = idManifestazione
     frm!cboTurno.RowSource = "SELECT DISTINCT Turno FROM [LocalitàTurni] WHERE [IdLocalità]=" & _
-        IdManifestazione & " AND Turno Is Not Null ORDER BY Turno"
+        idManifestazione & " AND Turno Is Not Null ORDER BY Turno"
     frm!cboTurno.Requery
     frm!cboTurno = Null
     If frm!cboTurno.ListCount > 0 Then frm!cboTurno = frm!cboTurno.ItemData(0)
@@ -455,8 +455,8 @@ Fallita:
 End Function
 
 Public Function PTComando(ByVal comando As String) As Boolean
-    Dim frm As Object, IdManifestazione As Long, Turno As Long
-    Dim IdGara As Long, posizione As Long, secondi As Long, Id As Long
+    Dim frm As Object, idManifestazione As Long, Turno As Long
+    Dim IdGara As Long, Posizione As Long, secondi As Long, Id As Long
     Dim Descrizione As String, fineFissa As Variant
 
     On Error GoTo Fallita
@@ -467,7 +467,7 @@ Public Function PTComando(ByVal comando As String) As Boolean
         Exit Function
     End If
     If IsNull(frm!cboTurno.Value) Then Exit Function
-    IdManifestazione = CLng(frm!txtManifestazione.Value)
+    idManifestazione = CLng(frm!txtManifestazione.Value)
     Turno = CLng(frm!cboTurno.Value)
     IdGara = PTIdentificativo(frm!cboGara.Value)
     Id = PTIdentificativo(frm!txtIdPausa.Value)
@@ -476,19 +476,19 @@ Public Function PTComando(ByVal comando As String) As Boolean
         Case "gara"
             PTMostraIntervallo frm
         Case "selezione"
-            PTSelezionaRiga frm, IdManifestazione, Turno
+            PTSelezionaRiga frm, idManifestazione, Turno
         Case "nuova"
             PTSvuotaPausa frm
         Case "intervallo"
             If IdGara <= 0 Then Err.Raise vbObjectError + 620, , "Selezionare la gara."
             secondi = PTIntero(Nz(frm!txtIntervallo, 0), 0, 32767, "Intervallo in secondi")
-            PTApplica IdManifestazione, Turno, "intervallo", 0, IdGara, 1, "", secondi
+            PTApplica idManifestazione, Turno, "intervallo", 0, IdGara, 1, "", secondi
             PTAggiornaMaschera frm, False
         Case "pausa"
             If IdGara <= 0 Then Err.Raise vbObjectError + 620, , "Selezionare la gara."
-            posizione = PTIntero(frm!txtPosizione.Value, 1, 32767, "Numero della partenza")
-            If DCount("*", TabPosizioni, PTFiltro(IdManifestazione, Turno) & _
-                    " AND IdGara=" & IdGara & " AND PosizioneGara=" & posizione) = 0 Then
+            Posizione = PTIntero(frm!txtPosizione.Value, 1, 32767, "Numero della partenza")
+            If DCount("*", TabPosizioni, PTFiltro(idManifestazione, Turno) & _
+                    " AND IdGara=" & IdGara & " AND PosizioneGara=" & Posizione) = 0 Then
                 Err.Raise vbObjectError + 621, , "La partenza indicata non è presente nella gara selezionata."
             End If
             Descrizione = Trim$(Nz(frm!txtDescrizione, ""))
@@ -503,12 +503,12 @@ Public Function PTComando(ByVal comando As String) As Boolean
                 End If
                 fineFissa = CDate(frm!txtFineFissa)
             End If
-            PTApplica IdManifestazione, Turno, "pausa", Id, IdGara, posizione, Descrizione, secondi, fineFissa
+            PTApplica idManifestazione, Turno, "pausa", Id, IdGara, Posizione, Descrizione, secondi, fineFissa
             PTAggiornaMaschera frm, False
         Case "elimina"
             If Id <= 0 Then Err.Raise vbObjectError + 624, , "Selezionare la riga della pausa da eliminare."
             If MsgBox("Eliminare la pausa selezionata?", vbQuestion + vbYesNo + vbDefaultButton2) = vbYes Then
-                PTApplica IdManifestazione, Turno, "elimina", Id
+                PTApplica idManifestazione, Turno, "elimina", Id
                 PTAggiornaMaschera frm, False
             End If
     End Select
@@ -520,21 +520,21 @@ End Function
 
 Public Function PTIntervalloIndividuali() As Boolean
     Dim frm As Object, db As Object, ws As Object, dati As Object, rs As Object
-    Dim IdManifestazione As Long, secondi As Long, numeroGare As Long
+    Dim idManifestazione As Long, secondi As Long, numeroGare As Long
     Dim risposta As String, origine As String, criteri As String, valore As String
     Dim manifestazione As String, fase As String, transazione As Boolean
-    Dim numeroErrore As Long, dettaglio As String
+    Dim numeroErrore As Long, Dettaglio As String
 
     On Error GoTo Fallita
     fase = "selezione della manifestazione"
     Set frm = Forms(NomeMaschera)
-    IdManifestazione = PTIdentificativo(frm!txtManifestazione.Value)
-    If IdManifestazione <= 0 Then
+    idManifestazione = PTIdentificativo(frm!txtManifestazione.Value)
+    If idManifestazione <= 0 Then
         MsgBox "Aprire Previsione tempi per la manifestazione interessata.", vbInformation, "Previsione tempi"
         Exit Function
     End If
-    manifestazione = Nz(DLookup("[Descrizione]", "[Località]", "[IdLocalità]=" & IdManifestazione), "")
-    If Len(manifestazione) = 0 Then manifestazione = "Manifestazione " & IdManifestazione
+    manifestazione = Nz(DLookup("[Descrizione]", "[Località]", "[IdLocalità]=" & idManifestazione), "")
+    If Len(manifestazione) = 0 Then manifestazione = "Manifestazione " & idManifestazione
 
     fase = "lettura del nuovo intervallo"
     risposta = Trim$(InputBox("Manifestazione: " & manifestazione & vbCrLf & _
@@ -546,7 +546,7 @@ Public Function PTIntervalloIndividuali() As Boolean
     fase = "conteggio delle gare da aggiornare"
     Set db = CurrentDb
     origine = "[GareLocalità] AS G INNER JOIN [Distanze] AS D ON G.[IdGara]=D.[IdGara]"
-    criteri = " WHERE G.[IdLocalità]=" & IdManifestazione & " AND D.[Staffetta]=False" & _
+    criteri = " WHERE G.[IdLocalità]=" & idManifestazione & " AND D.[Staffetta]=False" & _
         " AND (G.[intervalloGara] Is Null OR G.[intervalloGara]<>" & secondi & ")"
     Set rs = db.OpenRecordset("SELECT Count(*) AS DaAggiornare FROM " & origine & criteri, SnapshotDAO)
     numeroGare = CLng(rs.Fields("DaAggiornare").Value)
@@ -577,9 +577,9 @@ Public Function PTIntervalloIndividuali() As Boolean
 
     fase = "ricalcolo dei turni"
     Set rs = db.OpenRecordset("SELECT DISTINCT [Turno] FROM [LocalitàTurni] WHERE " & _
-        "[IdLocalità]=" & IdManifestazione & " AND [Turno] Is Not Null ORDER BY [Turno]", SnapshotDAO)
+        "[IdLocalità]=" & idManifestazione & " AND [Turno] Is Not Null ORDER BY [Turno]", SnapshotDAO)
     Do Until rs.EOF
-        PTCalcolaTurno db, dati, IdManifestazione, CLng(rs.Fields("Turno").Value)
+        PTCalcolaTurno db, dati, idManifestazione, CLng(rs.Fields("Turno").Value)
         rs.MoveNext
     Loop
     rs.Close
@@ -597,7 +597,7 @@ Public Function PTIntervalloIndividuali() As Boolean
 
 Fallita:
     numeroErrore = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If transazione Then ws.Rollback
@@ -605,7 +605,7 @@ Fallita:
         If Not dati Is db Then dati.Close
     End If
     On Error GoTo 0
-    MsgBox numeroErrore & " - " & fase & ": " & dettaglio, vbExclamation, "Previsione tempi"
+    MsgBox numeroErrore & " - " & fase & ": " & Dettaglio, vbExclamation, "Previsione tempi"
 End Function
 
 Private Function PTIdentificativo(ByVal valore As Variant) As Long
@@ -626,7 +626,7 @@ Private Function PTIntero(ByVal valore As Variant, ByVal minimo As Long, _
 End Function
 
 Private Sub PTAggiornaMaschera(ByVal frm As Object, ByVal ricalcola As Boolean)
-    Dim IdManifestazione As Long, Turno As Long, IdGara As Long, filtro As String
+    Dim idManifestazione As Long, Turno As Long, IdGara As Long, filtro As String
     Dim db As Object, rs As Object
     Dim numeroSerie As Long, avvisi As Long, inizio As Variant, Fine As Variant, inizioTurno As Variant
 
@@ -643,10 +643,10 @@ Private Sub PTAggiornaMaschera(ByVal frm As Object, ByVal ricalcola As Boolean)
         Exit Sub
     End If
 
-    IdManifestazione = frm!txtManifestazione
+    idManifestazione = frm!txtManifestazione
     Turno = frm!cboTurno
-    filtro = PTFiltro(IdManifestazione, Turno)
-    If ricalcola Then PTAggiornaPrevisione IdManifestazione, Turno
+    filtro = PTFiltro(idManifestazione, Turno)
+    If ricalcola Then PTAggiornaPrevisione idManifestazione, Turno
 
     frm!lstSequenza.RowSource = "SELECT Ordine, IdPausa, Tipo, SerieCrono, Voce, " & _
         "Format(InizioPrevisto,'hh:nn:ss') AS [Inizio], Format(FinePrevista,'hh:nn:ss') AS [Fine], " & _
@@ -657,13 +657,13 @@ Private Sub PTAggiornaMaschera(ByVal frm As Object, ByVal ricalcola As Boolean)
         "FROM (" & PTGareJoinSQL() & ") " & _
         "LEFT JOIN qryPTInizioGara AS P ON (G.[IdGaraLocalità]=P.IdGara) AND " & _
         "(G.[IdLocalità]=P.IdManifestazione) AND (G.Turno=P.Turno) " & _
-        "WHERE G.[IdLocalità]=" & IdManifestazione & " AND G.Turno=" & Turno & _
+        "WHERE G.[IdLocalità]=" & idManifestazione & " AND G.Turno=" & Turno & _
         " ORDER BY G.GaraNum, G.[IdGaraLocalità]"
     frm!lstSequenza.Requery
     frm!cboGara.Requery
     If IdGara > 0 Then
         If DCount("*", "GareLocalità", "[IdGaraLocalità]=" & IdGara & _
-                " AND [IdLocalità]=" & IdManifestazione & " AND Turno=" & Turno) > 0 Then
+                " AND [IdLocalità]=" & idManifestazione & " AND Turno=" & Turno) > 0 Then
             frm!cboGara = IdGara
             PTMostraIntervallo frm
         End If
@@ -732,18 +732,18 @@ Private Sub PTSvuotaPausa(ByVal frm As Object)
     frm!lblPausa.Caption = "Nuova pausa"
 End Sub
 
-Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long, ByVal Turno As Long)
+Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal idManifestazione As Long, ByVal Turno As Long)
     Dim elenco As Access.ListBox
     Dim ws As Object, db As Object, dati As Object, rs As Object
     Dim Ordine As Long, Id As Long, crono As Long, IdGara As Long, filtro As String
-    Dim fase As String, Numero As Long, dettaglio As String
+    Dim fase As String, Numero As Long, Dettaglio As String
 
     On Error GoTo Fallita
     fase = "lettura della riga selezionata"
     Set elenco = frm.Controls("lstSequenza")
     Ordine = PTIdentificativo(elenco.Value)
     If Ordine <= 0 Then Exit Sub
-    filtro = PTFiltro(IdManifestazione, Turno)
+    filtro = PTFiltro(idManifestazione, Turno)
     Set db = CurrentDb
     Set rs = db.OpenRecordset("SELECT Tipo, SerieCrono, IdPausa, Voce FROM PTSequenza WHERE " & _
         filtro & " AND Ordine=" & Ordine, SnapshotDAO)
@@ -788,7 +788,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
         IdGara = CLng(rs.Fields("IdGara").Value)
         frm!cboGara.Value = Null
         If DCount("*", "GareLocalità", "[IdGaraLocalità]=" & IdGara & _
-                " AND [IdLocalità]=" & IdManifestazione & " AND Turno=" & Turno) > 0 Then
+                " AND [IdLocalità]=" & idManifestazione & " AND Turno=" & Turno) > 0 Then
             frm!cboGara.Value = IdGara
         End If
         PTMostraIntervallo frm
@@ -812,12 +812,12 @@ Uscita:
         If Not dati Is db Then dati.Close
     End If
     On Error GoTo 0
-    If Numero <> 0 Then Err.Raise Numero, "PTSelezionaRiga", fase & ": " & dettaglio
+    If Numero <> 0 Then Err.Raise Numero, "PTSelezionaRiga", fase & ": " & Dettaglio
     Exit Sub
 
 Fallita:
     Numero = Err.Number
-    dettaglio = Err.Description
+    Dettaglio = Err.Description
     Resume Uscita
 End Sub
 
@@ -827,13 +827,13 @@ Public Function PTChiudi() As Boolean
 End Function
 
 Public Function PTPrimaDiStampareSerie() As Boolean
-    Dim IdManifestazione As Long
+    Dim idManifestazione As Long
     On Error GoTo Fallita
-    IdManifestazione = PTIdentificativo(Forms("ImpostaLocalitàMeeting").Controls("CercaLocalità").Value)
-    If IdManifestazione <= 0 Then
+    idManifestazione = PTIdentificativo(Forms("ImpostaLocalitàMeeting").Controls("CercaLocalità").Value)
+    If idManifestazione <= 0 Then
         Err.Raise vbObjectError + 633, , "Selezionare la manifestazione da stampare."
     End If
-    PTAggiornaPrevisione IdManifestazione
+    PTAggiornaPrevisione idManifestazione
     PTPrimaDiStampareSerie = True
     Exit Function
 Fallita:

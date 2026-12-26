@@ -2,7 +2,6 @@
 VersionRequired =19
 Begin Report
     LayoutForPrint = NotDefault
-    FilterOn = NotDefault
     DateGrouping =1
     GridY =10
     Width =10722
@@ -23,10 +22,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -34,6 +35,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -42,6 +44,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -49,6 +52,7 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Subform
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -121,6 +125,7 @@ Begin Report
                     Height =375
                     FontSize =14
                     FontWeight =700
+                    TabIndex =1
                     Name ="DescRicevuta"
                     ControlSource ="DescRicevuta"
                     FontName ="Arial"
@@ -212,7 +217,7 @@ Begin Report
                     Height =576
                     FontSize =11
                     FontWeight =700
-                    TabIndex =1
+                    TabIndex =3
                     Name ="Testo50"
                     ControlSource ="DescLocalità"
                     FontName ="Arial"
@@ -235,7 +240,7 @@ Begin Report
                     Height =240
                     FontSize =9
                     FontWeight =700
-                    TabIndex =2
+                    TabIndex =4
                     Name ="IntestazioneRicevuta"
                 End
             End

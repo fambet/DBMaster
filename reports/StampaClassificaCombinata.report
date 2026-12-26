@@ -1,0 +1,358 @@
+﻿Version =19
+VersionRequired =19
+Begin Report
+    LayoutForPrint = NotDefault
+    DateGrouping =1
+    GridY =10
+    Width =10714
+    ItemSuffix =206
+    Left =1200
+    Top =75
+    Toolbar ="Stampa"
+    RecordSource ="SELECT a.CodiceAtleta, a.Atleta, a.Sesso, a.AnnoNascita, s.Società AS Societa,"
+        " ClCombPosizione([a].[CodiceAtleta]) AS Posizione FROM Società AS s INNER JOIN"
+        " MeetingAtleti AS a ON s.CodSocietà = a.CodSocietà WHERE ClCombPosizione([a].["
+        "CodiceAtleta])>0;"
+    Caption ="Classifica combinata a punti"
+    OnOpen ="[Event Procedure]"
+    OnNoData ="[Event Procedure]"
+    MenuBar ="Vuota"
+    Begin
+        Begin Label
+            TextFontFamily =18
+            FontSize =10
+            FontWeight =700
+            FontName ="Times New Roman"
+        End
+        Begin Line
+            Width =1701
+        End
+        Begin Image
+            OldBorderStyle =0
+            PictureAlignment =2
+            Width =1701
+            Height =1701
+        End
+        Begin BoundObjectFrame
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            Width =4536
+            Height =2835
+            LabelX =-1701
+        End
+        Begin TextBox
+            AutoLabel = NotDefault
+            OldBorderStyle =0
+            TextFontFamily =18
+            Width =1701
+            Height =336
+            LabelX =-1701
+            FontSize =10
+            FontName ="Times New Roman"
+        End
+        Begin Subform
+            OldBorderStyle =0
+            Width =1701
+            Height =1701
+        End
+        Begin PageBreak
+            Width =283
+        End
+        Begin BreakLevel
+            GroupHeader = NotDefault
+            KeepTogether =2
+            ControlSource ="Sesso"
+        End
+        Begin BreakLevel
+            ControlSource ="Posizione"
+        End
+        Begin BreakLevel
+            ControlSource ="Atleta"
+        End
+        Begin PageHeader
+            Height =2100
+            Name ="IntestazionePagina0"
+            Begin
+                Begin TextBox
+                    TextAlign =3
+                    Left =3975
+                    Width =6675
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    Name ="Testo137"
+                    ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
+                        " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+                End
+                Begin TextBox
+                    TextAlign =1
+                    Width =3975
+                    Height =240
+                    FontSize =8
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Campo93"
+                    ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =9411
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaDs"
+                    Picture ="LogoStampaDs.jpg"
+                End
+                Begin Image
+                    SizeMode =1
+                    PictureType =1
+                    Left =226
+                    Top =283
+                    Width =1095
+                    Height =1065
+                    Name ="LogoPaginaSn"
+                    Picture ="LogoStampaSn.jpg"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =1417
+                    Top =1246
+                    Width =7770
+                    Height =516
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Titolo2"
+                    ControlSource ="=ClCombManifestazione()"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Left =3854
+                    Top =340
+                    Width =2895
+                    Height =330
+                    FontWeight =700
+                    TabIndex =3
+                    BackColor =12632256
+                    Name ="ComunicatoTxt"
+                    ControlSource ="=\"Pagina \" & [page] & \" di \" & [Pages]"
+                End
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =4
+                    OldBorderStyle =1
+                    BorderWidth =3
+                    TextAlign =2
+                    Left =1417
+                    Top =793
+                    Width =7770
+                    Height =375
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =4
+                    Name ="Titolo1"
+                    ControlSource ="=ClCombDescrizione()"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    FontItalic = NotDefault
+                    TextAlign =2
+                    Left =0
+                    Top =1780
+                    Width =10713
+                    Height =283
+                    TabIndex =5
+                    Name ="ElencoGare"
+                    ControlSource ="=ClCombElencoGare()"
+                End
+            End
+        End
+        Begin BreakHeader
+            KeepTogether = NotDefault
+            RepeatSection = NotDefault
+            Height =850
+            Name ="IntestazioneSesso"
+            Begin
+                Begin TextBox
+                    FontItalic = NotDefault
+                    SpecialEffect =1
+                    TextAlign =2
+                    Left =0
+                    Top =113
+                    Width =10713
+                    Height =330
+                    FontSize =12
+                    FontWeight =700
+                    BackColor =12632256
+                    Name ="TitoloSesso"
+                    ControlSource ="=IIf([Sesso]=\"F\",\"Femmine\",\"Maschi\")"
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =0
+                    Top =511
+                    Width =500
+                    Height =283
+                    Name ="EtPos"
+                    Caption ="Pos."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =510
+                    Top =511
+                    Width =3300
+                    Height =283
+                    Name ="EtAtleta"
+                    Caption ="Atleta"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =3820
+                    Top =511
+                    Width =600
+                    Height =283
+                    Name ="EtAnno"
+                    Caption ="Anno"
+                End
+                Begin Label
+                    TextAlign =2
+                    Left =4430
+                    Top =511
+                    Width =600
+                    Height =283
+                    Name ="EtCat"
+                    Caption ="Cat."
+                End
+                Begin Label
+                    TextAlign =1
+                    Left =5040
+                    Top =511
+                    Width =4300
+                    Height =283
+                    Name ="EtSocieta"
+                    Caption ="Società"
+                End
+                Begin Label
+                    TextAlign =3
+                    Left =9350
+                    Top =511
+                    Width =1360
+                    Height =283
+                    Name ="EtTotale"
+                    Caption ="Totale"
+                End
+            End
+        End
+        Begin Section
+            KeepTogether = NotDefault
+            CanGrow = NotDefault
+            Height =660
+            Name ="Detail1"
+            Begin
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =0
+                    Top =0
+                    Width =500
+                    Height =283
+                    FontWeight =700
+                    Name ="Posizione"
+                    ControlSource ="Posizione"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =510
+                    Top =0
+                    Width =3300
+                    Height =283
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Atleta"
+                    ControlSource ="Atleta"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =3820
+                    Top =0
+                    Width =600
+                    Height =283
+                    TabIndex =2
+                    Name ="AnnoNascita"
+                    ControlSource ="AnnoNascita"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =2
+                    Left =4430
+                    Top =0
+                    Width =600
+                    Height =283
+                    TabIndex =3
+                    Name ="Categoria"
+                    ControlSource ="=ClCombCategoria([CodiceAtleta])"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =1
+                    Left =5040
+                    Top =0
+                    Width =4300
+                    Height =283
+                    TabIndex =4
+                    Name ="Societa"
+                    ControlSource ="Societa"
+                    Format =">"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    TextAlign =3
+                    Left =9350
+                    Top =0
+                    Width =1360
+                    Height =283
+                    FontWeight =700
+                    TabIndex =5
+                    Name ="Totale"
+                    ControlSource ="=ClCombTotale([CodiceAtleta])"
+                    Format ="Standard"
+                End
+                Begin TextBox
+                    CanGrow = NotDefault
+                    FontItalic = NotDefault
+                    TextAlign =1
+                    Left =510
+                    Top =300
+                    Width =10200
+                    Height =283
+                    TabIndex =6
+                    Name ="Dettaglio"
+                    ControlSource ="=ClCombDettaglio([CodiceAtleta])"
+                End
+                Begin TextBox
+                    Visible = NotDefault
+                    Left =9350
+                    Top =300
+                    Width =500
+                    Height =283
+                    TabIndex =7
+                    Name ="CodiceAtleta"
+                    ControlSource ="CodiceAtleta"
+                End
+            End
+        End
+        Begin PageFooter
+            Height =0
+            Name ="PièPaginaPagina2"
+        End
+    End
+End
+CodeBehindForm
+' See "StampaClassificaCombinata.cls"
