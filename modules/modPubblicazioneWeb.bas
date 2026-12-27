@@ -439,9 +439,11 @@ End Function
 ' True se si puo' pubblicare. Di solito costa pochissimo: una lettura
 ' dell'elenco e la verifica che il file meeting.js locale ci sia.
 Private Function DatiLocaliPronti() As Boolean
-    If Not ElencoGareValido() Then
+    ' elenco vuoto o di un'altra manifestazione, oppure gare, iscritti o squadre
+    ' cambiati dall'ultima volta (Nuoto.ElencoGareCambiato)
+    If Not ElencoGareValido() Or ElencoGareCambiato() Then
         RiempiElencoGare                   ' Nuoto: rilegge le gare dall'archivio
-        RegistraEvento "modPubblicazioneWeb.DatiLocaliPronti", "Elenco gare online ricreato per la manifestazione aperta"
+        RegistraEvento "modPubblicazioneWeb.DatiLocaliPronti", "Elenco gare online ricreato dall'archivio"
     End If
     DatiLocaliPronti = RecuperaDalSito()
 End Function

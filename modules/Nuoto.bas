@@ -12,6 +12,8 @@ Public Premiazioni As Boolean
 Public StampaPassaggi As Boolean
 Public flgStampaClGruppiCat As Boolean
 Public provinceToscane As String
+' 27/12/2026: gare, iscritti e squadre all'ultimo riempimento di IndiceGare (vedi FirmaElencoGare)
+Private mFirmaElencoGare As String
 
 'Public Type ultimadatalocalita
     'UltimaDataStagione As String
@@ -7054,7 +7056,105 @@ Public Sub RiempiElencoGare()
         prm.Value = Eval(prm.Name)
     Next prm
     qdf.Execute
+    Call TogliGareSenzaIscritti                   ' le gare che nessuno disputera' non compaiono
     CurrentDb.Execute "cmdIndiceGare_03"          ' identificativo della gara (IdLink)
+    mFirmaElencoGare = FirmaElencoGare()          ' per accorgersi dei cambiamenti successivi
+End Sub
+
+' Toglie da IndiceGare le gare che nessuno disputera' (27/12/2026).
+'   1. Gare senza nessun iscritto (individuali) e senza nessuna squadra
+'      (staffette): non compaiono online.
+'   2. Gare individuali miste (GareLocalità.Sesso = "Z"): entrano nell'elenco con
+'      due righe, F e M; se si e' iscritto un solo sesso si toglie l'altra.
+' Restano sempre le finali e le semifinali (GareLocalità.Livello = F o S), che si
+' riempiono solo dopo le eliminatorie.
+' Finche' la manifestazione non ha nessun iscritto non si toglie niente: il
+' programma si puo' pubblicare anche prima di caricare le iscrizioni.
+' Se poi arriva un iscritto, la gara torna da sola alla pubblicazione successiva
+' (vedi ElencoGareCambiato).
+' Un errore qui non ferma la pubblicazione: si annota nel registro e l'elenco
+' resta com'e'. Per escludere questa regola in emergenza commentare la riga
+' "Call TogliGareSenzaIscritti" in RiempiElencoGare.
+Private Sub TogliGareSenzaIscritti()
+    Dim db As Object, rs As Object, gareLoc As String, iscritti As Long
+    On Error GoTo errore
+    Set db = CurrentDb
+    ' gare della manifestazione aperta che seguono la regola (non finali ne' semifinali)
+    gareLoc = "SELECT G.[IdGaraLocalità] FROM [GareLocalità] AS G WHERE G.[IdLocalità] = " & Forms![LocalitàDati]![IdLocalità] & _
+              " AND (G.Livello Is Null OR G.Livello Not In ('F','S'))"
+
+    ' nessun iscritto in tutta la manifestazione: iscrizioni ancora da caricare
+    Set rs = db.OpenRecordset("SELECT Count(*) AS N FROM MeetingIscrizioni AS M INNER JOIN [GareLocalità] AS G " & _
+             "ON M.[IdGaraLocalità] = G.[IdGaraLocalità] WHERE G.[IdLocalità] = " & Forms![LocalitàDati]![IdLocalità], 4)   ' 4 = sola lettura
+    iscritti = Nz(rs!n, 0)
+    rs.Close
+    If iscritti = 0 Then Exit Sub
+
+    ' 1. gare senza iscritti e senza squadre            (128 = dbFailOnError: tutto o niente)
+    db.Execute "DELETE * FROM IndiceGare WHERE IndiceGare.[IdGaraLocalità] IN (" & gareLoc & ") " & _
+               "AND NOT EXISTS (SELECT M.CodiceAtleta FROM MeetingIscrizioni AS M WHERE M.[IdGaraLocalità] = IndiceGare.[IdGaraLocalità]) " & _
+               "AND NOT EXISTS (SELECT S.Registrazione FROM Staffette AS S WHERE S.[IdGaraLocalità] = IndiceGare.[IdGaraLocalità])", 128
+
+    ' 2. gare individuali miste: riga F o M senza iscritti di quel sesso
+    db.Execute "DELETE * FROM IndiceGare WHERE IndiceGare.Sesso In ('F','M') " & _
+               "AND IndiceGare.[IdGaraLocalità] IN (" & gareLoc & " AND G.Sesso = 'Z' " & _
+               "AND G.IdGara IN (SELECT D.IdGara FROM Distanze AS D WHERE D.Staffetta = False)) " & _
+               "AND NOT EXISTS (SELECT M.CodiceAtleta FROM MeetingIscrizioni AS M INNER JOIN MeetingAtleti AS A ON M.CodiceAtleta = A.CodiceAtleta " & _
+               "WHERE M.[IdGaraLocalità] = IndiceGare.[IdGaraLocalità] AND A.Sesso = IndiceGare.Sesso)", 128
+    Exit Sub
+errore:
+    RegistraEvento "Nuoto.TogliGareSenzaIscritti", "Gare senza iscritti lasciate nell'elenco: " & Err.Description
+End Sub
+
+' "Firma" di gare, iscritti e squadre della manifestazione aperta: conteggi e
+' somme che cambiano se si aggiunge, toglie o sposta una gara, un iscritto o una
+' squadra (per le squadre anche se cambia la categoria). Non serve a leggere i
+' dati, solo a capire se dall'ultima volta e' cambiato qualcosa. In caso di errore
+' resta vuota (si annota nel registro).
+Private Function FirmaElencoGare() As String
+    Dim db As Object, rs As Object, condizione As String, sql(1 To 3) As String, i As Integer, j As Integer, testo As String
+    On Error GoTo errore
+    Set db = CurrentDb
+    condizione = " WHERE G.[IdLocalità] = " & Forms![LocalitàDati]![IdLocalità]
+    testo = Forms![LocalitàDati]![IdLocalità]
+    sql(1) = "SELECT Count(*) AS N, Sum(G.Turno) AS A, Sum(G.Turno * G.GaraNum) AS B, Sum(Asc(G.Livello & ' ')) AS C " & _
+             "FROM [GareLocalità] AS G" & condizione
+    sql(2) = "SELECT Count(*) AS N, Sum(M.[IdGaraLocalità]) AS A, Sum(M.Registrazione) AS B " & _
+             "FROM [GareLocalità] AS G INNER JOIN MeetingIscrizioni AS M ON G.[IdGaraLocalità] = M.[IdGaraLocalità]" & condizione
+    sql(3) = "SELECT Count(*) AS N, Sum(S.[IdGaraLocalità]) AS A, Sum(S.Registrazione) AS B, " & _
+             "Sum(Asc(S.CategoriaStaffetta & ' ') * 100 + Asc(Mid(S.CategoriaStaffetta & '  ', 2, 1))) AS C " & _
+             "FROM [GareLocalità] AS G INNER JOIN Staffette AS S ON G.[IdGaraLocalità] = S.[IdGaraLocalità]" & condizione
+    For i = 1 To 3
+        Set rs = db.OpenRecordset(sql(i), 4)
+        For j = 0 To rs.Fields.Count - 1
+            testo = testo & "|" & Nz(rs.Fields(j).Value, 0)
+        Next j
+        rs.Close
+    Next i
+    FirmaElencoGare = testo
+    Exit Function
+errore:
+    RegistraEvento "Nuoto.FirmaElencoGare", "Controllo dei cambiamenti non riuscito: " & Err.Description
+End Function
+
+' True se gare, iscritti o squadre sono cambiati dall'ultima volta che
+' l'elenco e' stato riempito (o se in questa sessione non lo e' ancora stato).
+' La usano la pubblicazione classica (AggiornaElencoGare) e quella nuova
+' (modPubblicazioneWeb.DatiLocaliPronti). Se il controllo non riesce (firma vuota)
+' risponde False: si continua con l'elenco che c'e'.
+Public Function ElencoGareCambiato() As Boolean
+    Dim firma As String
+    firma = FirmaElencoGare()
+    ElencoGareCambiato = (Len(firma) > 0 And firma <> mFirmaElencoGare)
+End Function
+
+' Rifa' l'elenco delle gare solo se serve. Un errore non ferma la stampa.
+Private Sub AggiornaElencoGare()
+    On Error GoTo errore
+    If ElencoGareCambiato() Then Call RiempiElencoGare
+    Exit Sub
+errore:
+    RegistraEvento "Nuoto.AggiornaElencoGare", "Elenco gare online non aggiornato: " & Err.Description
 End Sub
 
 Sub CreaIndiceGare()
@@ -7117,6 +7217,9 @@ Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
     Dim risposta As Integer
 
     Percorso = PercorsoDatabase & "AppoggioFile\web\" & NomefileLocalita & "\"
+    ' rev. 27/12/2026: se e' cambiato un iscritto, una squadra o una gara l'elenco
+    ' va rifatto prima di leggere i risultati, che si uniscono a IndiceGare.
+    Call AggiornaElencoGare
     ' rev. 27/12/2026: con la nuova pubblicazione (v2) accesa le pagine dei turni
     ' nel vecchio formato non si creano ne' si caricano piu', per FIN e UISP
     ' (modPubblicazioneWeb.SoloPubblicazioneV2). Con la v2 spenta: come sempre.

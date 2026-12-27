@@ -57,7 +57,7 @@
         "BeginGroup": false,
         "BuiltIn": true,
         "Type": 1,
-        "Visible": true,
+        "Visible": false,
         "Id": 4
       },
       {
