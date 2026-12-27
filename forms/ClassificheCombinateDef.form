@@ -1,8 +1,8 @@
 ﻿Version =19
 VersionRequired =19
 Begin Form
-    AutoCenter = NotDefault
     MaxButton = NotDefault
+    AutoCenter = NotDefault
     ScrollBars =0
     BorderStyle =1
     PictureAlignment =2
@@ -15,13 +15,16 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    RecordSource ="SELECT ClassificheCombinate.* FROM ClassificheCombinate WHERE ClassificheCombinat"
-        "e.IdLocalità=0;"
+    AfterInsert ="[Event Procedure]"
+    RecSrcDt = Begin
+        0x194dcb86dda5e640
+    End
+    RecordSource ="SELECT ClassificheCombinate.* FROM ClassificheCombinate WHERE ClassificheCombina"
+        "te.IdLocalità=0;"
     Caption ="Classifiche combinate a punti"
     OnCurrent ="[Event Procedure]"
     BeforeInsert ="[Event Procedure]"
     BeforeUpdate ="[Event Procedure]"
-    AfterInsert ="[Event Procedure]"
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
@@ -174,7 +177,6 @@ Begin Form
                     Height =576
                     FontSize =10
                     FontWeight =700
-                    ForeColor =0
                     Name ="Esci"
                     Caption ="Comando30"
                     OnClick ="[Event Procedure]"
@@ -211,17 +213,17 @@ Begin Form
                     Caption ="Numero"
                 End
                 Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
                     OverlapFlags =85
-                    IMESentenceMode =3
                     TextAlign =2
+                    IMESentenceMode =3
                     Left =1750
                     Top =170
                     Width =500
                     Height =285
                     Name ="Numero"
                     ControlSource ="Numero"
-                    Locked = NotDefault
-                    TabStop = NotDefault
                     StatusBarText ="Numero della classifica (1-5), assegnato dal programma"
                 End
                 Begin Label
@@ -283,8 +285,8 @@ Begin Form
                 End
                 Begin TextBox
                     OverlapFlags =85
-                    IMESentenceMode =3
                     TextAlign =2
+                    IMESentenceMode =3
                     Left =7450
                     Top =970
                     Width =600
@@ -314,11 +316,11 @@ Begin Form
                 End
                 Begin Label
                     OverlapFlags =85
-                    FontWeight =700
                     Left =170
                     Top =1430
                     Width =3200
                     Height =240
+                    FontWeight =700
                     Name ="EtGare"
                     Caption ="Gare da sommare (almeno 2)"
                 End

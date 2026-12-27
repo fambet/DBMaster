@@ -37,9 +37,9 @@ Option Explicit
 '        (per codice atleta, usate nella query e nelle caselle del report);
 '      - pagine online: ClCombQuanti e ClCombCampo (per sesso e numero di riga).
 '
-' ONLINE: Nuoto.CreaIndiceGare chiama ClCombPubblicaOnline, che scrive una
-' pagina classica <localita'>_combinataN.htm e, se la nuova pubblicazione e'
-' accesa, il file cl_combinataN.js (modPubblicazioneWeb). Il PDF non va online.
+' ONLINE: Nuoto.CreaIndiceGare chiama ClCombPubblicaOnline. Se la nuova
+' pubblicazione e' accesa scrive il file cl_combinataN.js (modPubblicazioneWeb),
+' altrimenti la pagina classica <localita'>_combinataN.htm. Il PDF non va online.
 '
 ' Solo late binding. Errori: modErrori.GestisciErrore / RegistraEvento.
 ' =============================================================================
@@ -446,11 +446,15 @@ Public Sub ClCombPubblicaOnline(ByVal percorsoWeb As String, ByVal NomeFileLoc A
     For n = 1 To CLCOMB_MAX
         If Dir(percorsoWeb & NomePagina(NomeFileLoc, n)) <> "" Then Kill percorsoWeb & NomePagina(NomeFileLoc, n)
         If ClCombDaPubblicare(idLoc, n) Then
+            ' il calcolo si fa sempre: serve anche ad avvisare se non riesce
             If ClCombCalcola(idLoc, n, motivo) Then
-                ScriviPagina percorsoWeb & NomePagina(NomeFileLoc, n), NomeFileLoc
-                ReDim Preserve nomi(0 To quanti)
-                nomi(quanti) = NomePagina(NomeFileLoc, n)
-                quanti = quanti + 1
+                ' rev. 27/12/2026: pagina classica solo con la v2 spenta
+                If Not SoloPubblicazioneV2() Then
+                    ScriviPagina percorsoWeb & NomePagina(NomeFileLoc, n), NomeFileLoc
+                    ReDim Preserve nomi(0 To quanti)
+                    nomi(quanti) = NomePagina(NomeFileLoc, n)
+                    quanti = quanti + 1
+                End If
             Else
                 avvisi = avvisi & vbCrLf & motivo
             End If

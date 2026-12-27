@@ -5298,10 +5298,10 @@ err_PrevisioneTempi_fileAperto:
     Resume exit_PrevisioneTempi
 End Function
 Public Function PrevisioneTempi() As Boolean
-    Dim idManifestazione As Long
+    Dim IdManifestazione As Long
     On Error GoTo Fallita
-    idManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
-    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, idManifestazione, _
+    IdManifestazione = Nz(Forms!LocalitàDati!IdLocalità, 0)
+    PrevisioneTempi = EsportaPrevisioneTempi(PercorsoDatabase, IdManifestazione, _
         Nz(Forms!LocalitàDati!Località, ""))
     Exit Function
 
@@ -7097,11 +7097,14 @@ Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
     Dim risposta As Integer
 
     Percorso = PercorsoDatabase & "AppoggioFile\web\" & NomefileLocalita & "\"
-    risposta = risultatiWeb(Percorso, Passaggi)
+    ' rev. 27/12/2026: con la nuova pubblicazione (v2) accesa le pagine dei turni
+    ' nel vecchio formato non si creano ne' si caricano piu', per FIN e UISP
+    ' (modPubblicazioneWeb.SoloPubblicazioneV2). Con la v2 spenta: come sempre.
+    If Not SoloPubblicazioneV2() Then risposta = risultatiWeb(Percorso, Passaggi)
 
     ' rev. 19/12/2026: nuova pubblicazione risultati (v2, file dati + pagina
-    ' fissa), in aggiunta alla classica qui sopra. Solo se accesa per la
-    ' manifestazione aperta; i suoi errori non fermano nulla (modPubblicazioneWeb).
+    ' fissa). Solo se accesa per la manifestazione aperta; i suoi errori non
+    ' fermano nulla (modPubblicazioneWeb).
     If PubblicazioneV2Attiva() Then Call PubblicaGareV2(Passaggi)
 End Sub
 Sub IndiceGareHtml(ByVal percorsoTurno As String, ByVal nomeFileIndice As String, ByVal nomeFileFineCorpo As String, ByVal TurnoImp As Integer, ByVal percorsoWeb As String)
@@ -8105,6 +8108,15 @@ On Error GoTo err_IndiceTurniHtml
     Dim rcsLinkWebEsterni As Object
     Dim linkClassificaStaffettaVirtuale As String
     Dim nomeFileClassificaStaffettaVirtualeWeb As String
+    Dim soloV2 As Boolean                  ' True = pagina con il solo link alla nuova pubblicazione
+
+    ' rev. 27/12/2026 (Fabio): con la nuova pubblicazione (v2) accesa questa
+    ' pagina, che ha l'indirizzo standard usato dal comitato, contiene SOLO il
+    ' collegamento alla nuova pagina: niente turni, classifiche e link aggiuntivi,
+    ' che si trovano gia' tutti di la'. Unica eccezione la classifica della
+    ' staffetta virtuale (solo se prevista), che nella nuova pagina non c'e'.
+    ' Per tornare indietro: vedi EMERGENZA in modPubblicazioneWeb.SoloPubblicazioneV2.
+    soloV2 = SoloPubblicazioneV2()
 
     NomeFileLoc = NomefileLocalita()
     nomeFileClassificaSocietaWeb = NomeFileLoc & "_classificasocieta.htm"
@@ -8130,7 +8142,7 @@ On Error GoTo err_IndiceTurniHtml
         Print #numFile, inizioCorpo
         ' rev. 19/12/2026: link alla nuova pagina risultati (v2), in cima all'elenco
         If PubblicazioneV2Attiva() Then Print #numFile, LinkPubblicazioneV2Html()
-        Do Until rcsTurni.EOF
+        Do Until rcsTurni.EOF Or soloV2     ' solo v2: elenco dei turni saltato
             Turno = rcsTurni!Turno
             PercorsoTurnoGareWeb = percorsoWeb & "t" & Format(Turno, "00") & "\"
             If Dir(PercorsoTurnoGareWeb, vbDirectory) = "" Then
@@ -8153,19 +8165,21 @@ On Error GoTo err_IndiceTurniHtml
             Print #numFile, linkClassificaStaffettaVirtuale & vbCrLf
         End If
 
-        If Forms!LocalitàDati!CLSocietaWeb Then
-            Print #numFile, linkClassificaSocieta & vbCrLf
-        End If
-        ' 26/12/2026: classifiche combinate a punti pubblicate (vuoto se non ce ne sono)
-        Print #numFile, ClCombLinkHtml(percorsoWeb, NomeFileLoc)
+        If Not soloV2 Then
+            If Forms!LocalitàDati!CLSocietaWeb Then
+                Print #numFile, linkClassificaSocieta & vbCrLf
+            End If
+            ' 26/12/2026: classifiche combinate a punti pubblicate (vuoto se non ce ne sono)
+            Print #numFile, ClCombLinkHtml(percorsoWeb, NomeFileLoc)
 
-        Set qdfLinkWebEsterni = CurrentDb.QueryDefs("qryLinkWebAggiuntivi")
-        qdfLinkWebEsterni.Parameters("[forms]![LocalitàDati]![IdLocalità]") = Forms!LocalitàDati!IdLocalità
-        Set rcsLinkWebEsterni = qdfLinkWebEsterni.OpenRecordset
-        Do Until rcsLinkWebEsterni.EOF
-            Print #numFile, "<a class='list-group-item list-group-item-action list-group-item-success' href=" & rcsLinkWebEsterni!LinkPath & " target=""_blank""><i class='icon-file-text2'></i>&nbsp;&nbsp;&nbsp;" & rcsLinkWebEsterni!LinkDesc & "</a>" & vbCrLf
-            rcsLinkWebEsterni.MoveNext
-        Loop
+            Set qdfLinkWebEsterni = CurrentDb.QueryDefs("qryLinkWebAggiuntivi")
+            qdfLinkWebEsterni.Parameters("[forms]![LocalitàDati]![IdLocalità]") = Forms!LocalitàDati!IdLocalità
+            Set rcsLinkWebEsterni = qdfLinkWebEsterni.OpenRecordset
+            Do Until rcsLinkWebEsterni.EOF
+                Print #numFile, "<a class='list-group-item list-group-item-action list-group-item-success' href=" & rcsLinkWebEsterni!LinkPath & " target=""_blank""><i class='icon-file-text2'></i>&nbsp;&nbsp;&nbsp;" & rcsLinkWebEsterni!LinkDesc & "</a>" & vbCrLf
+                rcsLinkWebEsterni.MoveNext
+            Loop
+        End If
         Print #numFile, fineTestata & vbCrLf
         Print #numFile, fineCorpo
     End If
@@ -8357,10 +8371,17 @@ Function ClassificaSocietaWeb(ByVal NomeFile As String, NomeFileLoc As String, p
             nomeFileClassificaStaffettaVirtualeWeb = NomeFileLoc & "_classificastaffettavirtuale.htm"
             Call ClassificaStaffettaVirtualeWeb(nomeFileClassificaStaffettaVirtualeWeb, NomeFileLoc, percorsoWeb)
         End If
-        Call UnisciFileweb(nomeFileClSocieta, PercorsoWebClSocieta, percorsoWeb)
-        Call UploadFTP(percorsoWeb, nomeFileClSocieta, 0)
-        ' rev. 19/12/2026: stessa classifica anche nella nuova pubblicazione (v2)
-        If PubblicazioneV2Attiva() Then Call PubblicaClassificaSocietaV2(Trim$(Descreport & " " & DettaglioTitolo))
+        ' rev. 27/12/2026: con la v2 accesa la pagina nel vecchio formato non si
+        ' compone e non si carica (il testo scritto qui sopra resta solo sul PC)
+        If Not SoloPubblicazioneV2() Then
+            Call UnisciFileweb(nomeFileClSocieta, PercorsoWebClSocieta, percorsoWeb)
+            Call UploadFTP(percorsoWeb, nomeFileClSocieta, 0)
+        End If
+        ' rev. 19/12/2026: classifica nella nuova pubblicazione (v2). Il numero con
+        ' cui inizia NomeFile dice quale classifica e' (vedi ReportClassificaSocieta):
+        ' 01 = master, 02 = agonisti, 03 = performance. Ognuna ha il suo file, cosi'
+        ' una non cancella l'altra (la vecchia pagina le mostrava una sotto l'altra).
+        If PubblicazioneV2Attiva() Then Call PubblicaClassificaSocietaV2(Trim$(Descreport & " " & DettaglioTitolo), Left$(NomeFile, 2))
     End If
 
 Exit_ClassificaSocietaHtml:

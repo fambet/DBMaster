@@ -5,13 +5,16 @@ Option Explicit
 ' modPubblicazioneWeb  (DBMaster, creato il 19/12/2026 come copia adattata
 ' del modulo omonimo di DBMeeting, collaudato per la Coppa Brema)
 '
-' NUOVA PUBBLICAZIONE DEI RISULTATI ONLINE (v2), in parallelo a quella classica
+' NUOVA PUBBLICAZIONE DEI RISULTATI ONLINE (v2), al posto di quella classica
 ' -----------------------------------------------------------------------------
-' La pubblicazione classica (pagine <codice>.htm, <codice>_tNN.htm e
-' <codice>_classificasocieta.htm fatte di testo a colonne) NON viene toccata:
-' continua a funzionare come prima.
+' rev. 27/12/2026 (Fabio), FIN e UISP: con la v2 accesa della pubblicazione
+' classica resta SOLO la pagina <codice>.htm (indirizzo standard del comitato),
+' con il collegamento alla nuova pagina. Le altre pagine classiche
+' (<codice>_tNN.htm, <codice>_classificasocieta.htm, ..._combinataN.htm) non si
+' creano ne' si caricano piu': vedi SoloPubblicazioneV2 qui sotto.
+' Con la v2 spenta la pubblicazione classica funziona come prima.
 ' Quando la v2 e' accesa per la manifestazione aperta, a ogni stampa dei
-' risultati questo modulo scrive ANCHE dei piccoli file di dati e li carica
+' risultati questo modulo scrive dei piccoli file di dati e li carica
 ' via FTP in una cartella SOLO di DBMaster, con una sottocartella per ogni
 ' manifestazione (nome scelto all'accensione, es. livorno-12-12-2026): cosi'
 ' le gare successive nello stesso luogo NON sovrascrivono le precedenti, e
@@ -25,7 +28,8 @@ Option Explicit
 '     <cartella gara>\meeting.js              titolo, turni, elenco gare
 '     <cartella gara>\tTT-gGG-....js          risultati di una gara (un file per sesso)
 '     <cartella gara>\cl_combinataN.js        classifiche combinate a punti (N = 1-5)
-'     <cartella gara>\cl_societa.js           classifica societa'
+'     <cartella gara>\cl_societa.js           classifica societa' (master)
+'     <cartella gara>\cl_societa_agonisti.js, cl_societa_performance.js
 ' I tre file di asset_risultati_v2 sono GLI STESSI di DBMeeting (stessa
 ' pagina, stesso motore ris.js): se si aggiornano, copiarli in tutte e due.
 '
@@ -74,15 +78,17 @@ Option Explicit
 ' -> CreaIndiceOnline -> gestione normale (le caselle "risultati web" delle
 ' maschere dei risultati decidono, come prima, se si pubblica ogni stampa).
 '
-' AGGANCI NEL RESTO DEL PROGRAMMA (tutti con "If PubblicazioneV2Attiva()")
+' AGGANCI NEL RESTO DEL PROGRAMMA (tutti con "If PubblicazioneV2Attiva()";
+' dove c'e' "If Not SoloPubblicazioneV2()" si salta la parte classica)
 '   Nuoto.trasferisciRisultatiWeb -> PubblicaGareV2      (stampa risultati)
 '   Nuoto.CreaIndiceGare          -> PreparaPubblicazioneV2 (indice online)
 '   Nuoto.IndiceTurniHtml         -> LinkPubblicazioneV2Html (link nell'indice classico)
 '   Nuoto.ClassificaSocietaWeb    -> PubblicaClassificaSocietaV2
 '
 ' ERRORI: un problema della v2 non deve mai fermare la gara. Ogni errore va
-' nel registro (modErrori.RegistraEvento) e solo il PRIMO della sessione
-' mostra un messaggio; la pubblicazione classica prosegue comunque.
+' nel registro (modErrori.RegistraEvento) e in un messaggio. Dal 27/12/2026 il
+' messaggio compare OGNI volta: non essendoci piu' le pagine classiche, un
+' invio non riuscito va ripetuto (ristampare la gara o rifare l'indice).
 '
 ' Codifica: i file dati sono scritti con Print # (ANSI, windows-1252); la
 ' pagina lo dichiara (charsetDati) e gli accenti restano giusti.
@@ -136,6 +142,18 @@ Public Function PubblicazioneV2Attiva() As Boolean
     PubblicazioneV2Attiva = (Len(CartellaGara()) > 0)
 End Function
 
+' True se online va SOLO la nuova pubblicazione (v2), senza le pagine del
+' vecchio formato (decisione di Fabio, 27/12/2026). In DBMaster vale per FIN e
+' UISP ogni volta che la v2 e' accesa per la manifestazione aperta.
+' (In DBMeeting la funzione omonima vale solo per la UISP: per gli agonisti FIN
+' c'e' un applicativo esterno che legge ancora il vecchio formato.)
+' EMERGENZA: per tornare a pubblicare vecchio e nuovo insieme basta scrivere
+'     SoloPubblicazioneV2 = False
+' al posto della riga qui sotto e rifare l'indice online.
+Public Function SoloPubblicazioneV2() As Boolean
+    SoloPubblicazioneV2 = PubblicazioneV2Attiva()
+End Function
+
 ' Funzione da menu: accende o spegne la nuova pubblicazione per la
 ' manifestazione aperta. All'accensione chiede il nome della cartella sul
 ' sito, poi propone di inviare subito risorse fisse, pagina e indice.
@@ -154,11 +172,14 @@ Public Function AttivaDisattivaPubblicazioneWebV2()
     If Len(attuale) > 0 Then
         If MsgBox("La nuova pubblicazione dei risultati (v2) e' ACCESA per questa manifestazione." & vbCrLf & _
                   "Cartella sul sito: /" & CARTELLA_PROGRAMMA & "/" & attuale & "/" & vbCrLf & vbCrLf & _
-                  "Vuoi spegnerla? La pubblicazione classica continua a funzionare;" & vbCrLf & _
+                  "Vuoi spegnerla? Si torna alla pubblicazione classica (pagine dei turni);" & vbCrLf & _
                   "le pagine gia' caricate restano sul sito.", _
                   vbQuestion + vbYesNo + vbDefaultButton2, "Pubblicazione risultati v2") = vbYes Then
             SalvaImpostazione idLoc, attuale, False
-            MsgBox "Nuova pubblicazione spenta.", vbInformation, "Pubblicazione risultati v2"
+            ' l'indice va rifatto: ricrea la pagina con i turni e le cartelle tNN
+            ' in cui la pubblicazione classica scrive i risultati
+            MsgBox "Nuova pubblicazione spenta." & vbCrLf & _
+                   "Rifare adesso l'indice online, per ricreare le pagine classiche dei turni.", vbInformation, "Pubblicazione risultati v2"
         End If
         Exit Function
     End If
@@ -372,7 +393,7 @@ errore:
 End Function
 
 ' Funzione da menu (stessa voce di prima): AZZERA i risultati pubblicati,
-' sia nella pubblicazione CLASSICA sia nella v2 (se accesa), per tutta la
+' nella v2 se e' accesa, altrimenti nella pubblicazione CLASSICA, per tutta la
 ' manifestazione oppure per una sola gara.
 '   - Si scrive turno-gara (es. 2-15 = gara 15 del turno 2) oppure TUTTE.
 '   - Classica: cancella i file della gara (o di tutte le gare) nelle
@@ -391,7 +412,7 @@ Public Function AzzeraPubblicazioneWebV2()
     Dim numTurno As Integer, numGara As Integer
     Dim Descrizione As String
     Dim nClassica As Long, nV2 As Long
-    Dim esitoV2 As String
+    Dim esitoClassica As String, esitoV2 As String
     On Error GoTo errore
 
     If Not ManifestazioneAperta() Then
@@ -402,14 +423,14 @@ Public Function AzzeraPubblicazioneWebV2()
     scelta = InputBox("Quali risultati online vuoi azzerare?" & vbCrLf & vbCrLf & _
                       "Una gara: scrivi turno-gara, es. 2-15 (gara 15 del turno 2)" & vbCrLf & _
                       "Tutta la manifestazione: scrivi TUTTE" & vbCrLf & vbCrLf & _
-                      "Vale per la pubblicazione classica e per la nuova (v2).", _
+                      "Vale per la " & IIf(SoloPubblicazioneV2(), "nuova pubblicazione (v2).", "pubblicazione classica."), _
                       "Azzera pubblicazione online")
     scelta = UCase$(Trim$(scelta))
     If Len(scelta) = 0 Then Exit Function                ' Annulla
 
     If Left$(scelta, 4) = "TUTT" Then
         If MsgBox("Cancello TUTTI i risultati online della manifestazione" & vbCrLf & _
-                  "(pubblicazione classica" & IIf(PubblicazioneV2Attiva(), " e nuova v2", "") & ")?" & vbCrLf & vbCrLf & _
+                  "(" & IIf(SoloPubblicazioneV2(), "nuova pubblicazione v2", "pubblicazione classica") & ")?" & vbCrLf & vbCrLf & _
                   "Le pagine sul sito torneranno senza risultati.", _
                   vbQuestion + vbYesNo + vbDefaultButton2, "Azzera pubblicazione online") <> vbYes Then Exit Function
         numTurno = 0: numGara = 0
@@ -428,13 +449,18 @@ Public Function AzzeraPubblicazioneWebV2()
             Exit Function
         End If
         If MsgBox("Cancello i risultati online di:" & vbCrLf & vbCrLf & Descrizione & vbCrLf & vbCrLf & _
-                  "(pubblicazione classica" & IIf(PubblicazioneV2Attiva(), " e nuova v2", "") & ")?", _
+                  "(" & IIf(SoloPubblicazioneV2(), "nuova pubblicazione v2", "pubblicazione classica") & ")?", _
                   vbQuestion + vbYesNo + vbDefaultButton2, "Azzera pubblicazione online") <> vbYes Then Exit Function
     End If
 
     DoCmd.Hourglass True
     mErroreGiaSegnalato = False
-    nClassica = AzzeraClassica(numTurno, numGara)
+    ' rev. 27/12/2026: con la sola v2 le pagine classiche dei turni non si
+    ' toccano (AzzeraClassica le ricaricherebbe sul sito)
+    If Not SoloPubblicazioneV2() Then
+        nClassica = AzzeraClassica(numTurno, numGara)
+        esitoClassica = vbCrLf & "Pubblicazione classica: " & nClassica & " file cancellati, pagine dei turni ricaricate."
+    End If
     If PubblicazioneV2Attiva() Then
         nV2 = AzzeraFileV2(numTurno, numGara)
         If PreparaPubblicazioneV2() Then
@@ -445,8 +471,7 @@ Public Function AzzeraPubblicazioneWebV2()
     End If
     DoCmd.Hourglass False
 
-    MsgBox "Azzerati i risultati online di " & Descrizione & "." & vbCrLf & vbCrLf & _
-           "Pubblicazione classica: " & nClassica & " file cancellati, pagine dei turni ricaricate." & esitoV2, _
+    MsgBox "Azzerati i risultati online di " & Descrizione & "." & vbCrLf & esitoClassica & esitoV2, _
            vbInformation, "Azzera pubblicazione online"
     Exit Function
 
@@ -1007,11 +1032,15 @@ Fine:
 End Function
 
 Private Function ClassificheJson(ByVal cartella As String) As String
-    Dim rs As Object, testo As String, NomeFile As String
+    Dim rs As Object, testo As String, NomeFile As String, Codice As Variant
     On Error GoTo Fine
-    If Dir(cartella & "cl_societa.js") <> "" Then
-        testo = "{""id"":""societa"",""titolo"":""Classifica società""}"
-    End If
+    ' classifiche societa' gia' pubblicate: master, agonisti, performance
+    For Each Codice In Array("01", "02", "03")
+        NomeFile = IdClassificaSocieta(Codice)
+        If Dir(cartella & "cl_" & NomeFile & ".js") <> "" Then
+            testo = testo & IIf(Len(testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", TitoloClassificaSocieta(Codice)) & "}"
+        End If
+    Next Codice
     ' 26/12/2026: classifiche combinate a punti pubblicate, se il loro file e'
     ' stato scritto (PubblicaClassificheCombinateV2, qui sotto)
     Set rs = CurrentDb.OpenRecordset("SELECT Numero, Descrizione FROM ClassificheCombinate WHERE Pubblicata=True AND IdLocalità=" & _
@@ -1121,17 +1150,21 @@ End Function
 ' piazzamento, divise per fascia quando le fasce sono usate (IdFascia > 0).
 '   Titolo = tipo di classifica e momento, come la classica
 '            (es. "PUNTI TABELLARI dopo 100 SL M ...", "... FINALE")
-Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = "") As Boolean
+'   codice = quale classifica: "01" master, "02" agonisti, "03" performance
+'            (le prime due cifre del file della classica). Ognuna ha il suo
+'            file e la sua voce nella pagina.
+Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = "", Optional ByVal Codice As String = "01") As Boolean
     Dim qdf As Object, prm As Object, rs As Object
     Dim gruppi As String, righe As String
     Dim fasciaCorrente As Variant, titoloGruppo As String
     Dim primoGruppo As Boolean, gruppoAperto As Boolean
-    Dim cartella As String, canale As Integer
+    Dim cartella As String, NomeFile As String, canale As Integer
     On Error GoTo errore
 
     If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
     cartella = CartellaDatiLocale()
     CreaCartella cartella
+    NomeFile = "cl_" & IdClassificaSocieta(Codice) & ".js"
     primoGruppo = True
 
     If DCount("Società", "QryClassificaSocietà", "Punteggio > 0") > 0 Then
@@ -1164,8 +1197,8 @@ Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = ""
     Set rs = Nothing
 
     canale = FreeFile
-    Open cartella & "cl_societa.js" For Output As #canale
-    Print #canale, "RIS.classifica({" & CoppiaJson("id", "societa") & "," & CoppiaJson("titolo", "Classifica società") & "," & _
+    Open cartella & NomeFile For Output As #canale
+    Print #canale, "RIS.classifica({" & CoppiaJson("id", IdClassificaSocieta(Codice)) & "," & CoppiaJson("titolo", TitoloClassificaSocieta(Codice)) & "," & _
                    CoppiaJson("sottotitolo", Trim$(Titolo)) & "," & CoppiaJson("aggiornato", OraJson()) & "," & vbCrLf & _
                    """colonne"":[[""pos"",""Pos."",false],[""soc"",""Società"",false],[""reg"",""Reg."",true]," & _
                    "[""punti"",""Punti"",false],[""oro"",""Oro"",true],[""arg"",""Arg."",true],[""bro"",""Bro."",true]," & _
@@ -1175,12 +1208,31 @@ Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = ""
     canale = 0
 
     If Not ScriviMeetingJs() Then Exit Function
-    If Not InviaFtp(cartella, Array("cl_societa.js", "meeting.js"), CartellaDatiRemota()) Then Exit Function
+    If Not InviaFtp(cartella, Array(NomeFile, "meeting.js"), CartellaDatiRemota()) Then Exit Function
     PubblicaClassificaSocietaV2 = True
     Exit Function
 errore:
     If canale <> 0 Then Close #canale
     SegnalaErrore "PubblicaClassificaSocietaV2", Err.Description
+End Function
+
+' Nome interno (id nella pagina e nome del file cl_<id>.js) della classifica
+' societa' con quel codice. Il master resta "societa", come prima.
+Private Function IdClassificaSocieta(ByVal Codice As String) As String
+    Select Case Codice
+        Case "02": IdClassificaSocieta = "societa_agonisti"
+        Case "03": IdClassificaSocieta = "societa_performance"
+        Case Else: IdClassificaSocieta = "societa"
+    End Select
+End Function
+
+' Titolo mostrato nella nuova pagina per la classifica con quel codice.
+Private Function TitoloClassificaSocieta(ByVal Codice As String) As String
+    Select Case Codice
+        Case "02": TitoloClassificaSocieta = "Classifica società agonisti"
+        Case "03": TitoloClassificaSocieta = "Classifica società performance"
+        Case Else: TitoloClassificaSocieta = "Classifica società"
+    End Select
 End Function
 
 ' Una riga della classifica societa' (campi di QryClassificaSocietà).
@@ -1203,7 +1255,7 @@ End Function
 ' =============================================================================
 
 ' Riga HTML con il link alla nuova pagina, stampata da Nuoto.IndiceTurniHtml
-' in cima all'elenco dei turni della pagina classica <codice>.htm
+' nella pagina classica <codice>.htm, di cui e' l'unica voce
 ' (che sta nella radice del sito, quindi il link parte da dbmaster/...).
 Public Function LinkPubblicazioneV2Html() As String
     LinkPubblicazioneV2Html = "<a class='list-group-item list-group-item-action list-group-item-success' href='" & _
@@ -1431,17 +1483,18 @@ Private Function ManifestazioneAperta() As Boolean
     ManifestazioneAperta = CurrentProject.AllForms("LocalitàDati").IsLoaded
 End Function
 
-' Errore della v2: sempre nel registro; messaggio solo la prima volta nella
-' sessione (o sempre, se "sempre" = True, per le funzioni lanciate da menu).
+' Errore della v2: sempre nel registro. Il messaggio compare ogni volta quando
+' online c'e' solo la v2 (o con "sempre" = True, funzioni lanciate da menu);
+' negli altri casi solo la prima volta nella sessione.
 Private Sub SegnalaErrore(ByVal procedura As String, ByVal Descrizione As String, Optional ByVal sempre As Boolean = False)
     On Error Resume Next
     RegistraEvento "modPubblicazioneWeb." & procedura, Descrizione
-    If sempre Or Not mErroreGiaSegnalato Then
+    If sempre Or SoloPubblicazioneV2() Or Not mErroreGiaSegnalato Then
         mErroreGiaSegnalato = True
         MsgBox "Nuova pubblicazione risultati (v2): problema in " & procedura & "." & vbCrLf & vbCrLf & _
                Descrizione & vbCrLf & vbCrLf & _
-               "La pubblicazione classica NON e' interessata. Gli errori successivi della v2" & vbCrLf & _
-               "vanno solo nel registro (cartella Log), senza altri messaggi.", _
+               "La gestione della gara prosegue. Se l'invio online non e' riuscito va ripetuto:" & vbCrLf & _
+               "ristampare la gara con la pubblicazione sul web, o rifare l'indice online.", _
                vbExclamation, "Pubblicazione risultati v2"
     End If
 End Sub

@@ -17,7 +17,7 @@ Option Explicit
 ' =============================================================================
 
 Private Const TITOLO_MSG As String = "Classifiche combinate a punti"
-Private idManifestazione As Long
+Private IdManifestazione As Long
 
 Private Sub Form_Open(Cancel As Integer)
     If SysCmd(acSysCmdGetObjectState, acForm, "LocalitàDati") = 0 Then
@@ -25,16 +25,16 @@ Private Sub Form_Open(Cancel As Integer)
         Cancel = True
         Exit Sub
     End If
-    idManifestazione = Forms!LocalitàDati!IdLocalità
+    IdManifestazione = Forms!LocalitàDati!IdLocalità
     Me.RecordSource = "SELECT ClassificheCombinate.* FROM ClassificheCombinate WHERE ClassificheCombinate.[IdLocalità]=" & _
-                      idManifestazione & " ORDER BY ClassificheCombinate.Numero;"
+                      IdManifestazione & " ORDER BY ClassificheCombinate.Numero;"
     Me.Caption = TITOLO_MSG & " - " & Nz(Forms!LocalitàDati!Località, "")
     LimitaDefinizioni
 End Sub
 
 ' Arrivati al massimo non si possono aggiungere altre definizioni.
 Private Sub LimitaDefinizioni()
-    Me.AllowAdditions = (DCount("*", "ClassificheCombinate", "[IdLocalità]=" & idManifestazione) < CLCOMB_MAX)
+    Me.AllowAdditions = (DCount("*", "ClassificheCombinate", "[IdLocalità]=" & IdManifestazione) < CLCOMB_MAX)
 End Sub
 
 ' Senza una definizione registrata i pulsanti non hanno su che cosa lavorare.
@@ -53,8 +53,8 @@ End Sub
 Private Sub Form_BeforeInsert(Cancel As Integer)
     Dim n As Integer
     For n = 1 To CLCOMB_MAX
-        If DCount("*", "ClassificheCombinate", "[IdLocalità]=" & idManifestazione & " AND Numero=" & n) = 0 Then
-            Me!IdLocalità = idManifestazione
+        If DCount("*", "ClassificheCombinate", "[IdLocalità]=" & IdManifestazione & " AND Numero=" & n) = 0 Then
+            Me!IdLocalità = IdManifestazione
             Me!Numero = n
             Exit Sub
         End If
@@ -110,7 +110,7 @@ End Sub
 Private Sub Anteprima_Click()
 On Error GoTo errore
     If Not Registrata() Then Exit Sub
-    ClCombAnteprima idManifestazione, Me!Numero
+    ClCombAnteprima IdManifestazione, Me!Numero
     Exit Sub
 errore:
     GestisciErrore "ClassificheCombinateDef.Anteprima_Click"
@@ -119,7 +119,7 @@ End Sub
 Private Sub Pdf_Click()
 On Error GoTo errore
     If Not Registrata() Then Exit Sub
-    ClCombPdf idManifestazione, Me!Numero
+    ClCombPdf IdManifestazione, Me!Numero
     Exit Sub
 errore:
     GestisciErrore "ClassificheCombinateDef.Pdf_Click", "se il PDF e' aperto chiuderlo e riprovare"
@@ -134,7 +134,7 @@ On Error GoTo errore
     If MsgBox("Eliminare la classifica """ & Me!Descrizione & """?" & vbCrLf & "I risultati delle gare non si toccano." & avviso, _
               vbQuestion + vbYesNo + vbDefaultButton2, TITOLO_MSG) <> vbYes Then Exit Sub
     If Me.Dirty Then Me.Undo
-    CurrentDb.Execute "DELETE FROM ClassificheCombinate WHERE [IdLocalità]=" & idManifestazione & " AND Numero=" & Me!Numero, DbFailOnError
+    CurrentDb.Execute "DELETE FROM ClassificheCombinate WHERE [IdLocalità]=" & IdManifestazione & " AND Numero=" & Me!Numero, DbFailOnError
     LimitaDefinizioni
     Me.Requery
     Exit Sub
