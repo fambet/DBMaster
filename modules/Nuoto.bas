@@ -7039,6 +7039,24 @@ err_EsportaFedernuoto:
     End If
     Resume exit_EsportaFedernuoto
 End Function
+' Riempie la tabella locale IndiceGare con le gare della manifestazione aperta.
+' (27/12/2026: separata da CreaIndiceGare, cosi' la nuova pubblicazione la
+' chiama anche da sola se l'elenco e' vuoto o di un'altra manifestazione: vedi
+' modPubblicazioneWeb.DatiLocaliPronti). Non invia niente sul sito e non tocca
+' gli avvisi di Access (SetWarnings), perche' puo' partire durante una stampa.
+Public Sub RiempiElencoGare()
+    Dim qdf As Object, prm As Object
+    CurrentDb.Execute "delete * from IndiceGare"
+    ' la query legge la manifestazione dalla maschera LocalitàDati: il
+    ' riferimento si risolve con Eval, come in PubblicaGareV2
+    Set qdf = CurrentDb.QueryDefs("cmdIndiceGare_01")
+    For Each prm In qdf.Parameters
+        prm.Value = Eval(prm.Name)
+    Next prm
+    qdf.Execute
+    CurrentDb.Execute "cmdIndiceGare_03"          ' identificativo della gara (IdLink)
+End Sub
+
 Sub CreaIndiceGare()
     Dim risposta As Integer
     DoCmd.SetWarnings False
@@ -7059,9 +7077,7 @@ Sub CreaIndiceGare()
         Call DeleteFileweb
     End If
 
-    CurrentDb.Execute "delete * from IndiceGare"
-    DoCmd.OpenQuery "cmdIndiceGare_01"
-    DoCmd.OpenQuery "cmdIndiceGare_03"
+    Call RiempiElencoGare           ' elenco delle gare online (tabella IndiceGare)
 
     nomeFileIndiceTurni = percorsoWeb & NomeFileLoc & ".htm"
     If Dir(nomeFileIndiceTurni) = "" Then

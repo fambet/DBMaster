@@ -143,13 +143,13 @@ Public Function TakeTimeAttivo() As Boolean
     On Error GoTo Fine
     If IdLocalitaAperta() = 0 Then Exit Function
     If LeggiIni("Manifestazione", "Attiva") <> "1" Then Exit Function
-    TakeTimeAttivo = (LeggiIni("Manifestazione", "PrimoGiorno") = PrimoGiorno())
+    TakeTimeAttivo = (LeggiIni("Manifestazione", "PrimoGiorno") = primoGiorno())
 Fine:
 End Function
 
 ' Funzione da menu: accende o spegne l'invio per la manifestazione aperta.
 Public Function TakeTimeAttivaDisattiva()
-    Dim Nome As String, Luogo As String
+    Dim Nome As String, luogo As String
     On Error GoTo errore
 
     ' solo gare FIN: per inviare anche la UISP basta togliere questo controllo
@@ -171,12 +171,12 @@ Public Function TakeTimeAttivaDisattiva()
         Exit Function
     End If
 
-    If Len(PrimoGiorno()) = 0 Then
+    If Len(primoGiorno()) = 0 Then
         MsgBox "La manifestazione non ha turni con la data: completare prima i turni.", vbExclamation, "Take Time"
         Exit Function
     End If
     ' dati rimasti di un'altra manifestazione con lo stesso numero: si mettono da parte
-    If Len(LeggiIni("Manifestazione", "PrimoGiorno")) > 0 And LeggiIni("Manifestazione", "PrimoGiorno") <> PrimoGiorno() Then
+    If Len(LeggiIni("Manifestazione", "PrimoGiorno")) > 0 And LeggiIni("Manifestazione", "PrimoGiorno") <> primoGiorno() Then
         If MsgBox("Per questo numero di manifestazione ci sono gia' dati di invio con un'altra data (" & _
                   LeggiIni("Manifestazione", "PrimoGiorno") & ")." & vbCrLf & vbCrLf & _
                   "Li metto da parte e ricomincio da zero?", vbQuestion + vbYesNo, "Take Time") <> vbYes Then Exit Function
@@ -184,15 +184,15 @@ Public Function TakeTimeAttivaDisattiva()
     End If
 
     Nome = LeggiIni("Manifestazione", "Nome")
-    Luogo = LeggiIni("Manifestazione", "Luogo")
+    luogo = LeggiIni("Manifestazione", "Luogo")
     If Len(Nome) = 0 Then
         Nome = InputBox("Nome della manifestazione nell'app." & vbCrLf & vbCrLf & _
                         "Attenzione: dopo il primo invio non si puo' piu' cambiare.", "Take Time", PrimaRiga(DatoLocalita("Descrizione")))
         If Len(PulisciNome(Nome)) = 0 Then Exit Function
-        Luogo = InputBox("Citta' della manifestazione nell'app (es. Livorno):", "Take Time", DatoLocalita("Località"))
-        If Len(PulisciNome(Luogo)) = 0 Then Exit Function
+        luogo = InputBox("Citta' della manifestazione nell'app (es. Livorno):", "Take Time", DatoLocalita("Località"))
+        If Len(PulisciNome(luogo)) = 0 Then Exit Function
     End If
-    If Not TakeTimeAccendi(Nome, Luogo) Then Exit Function
+    If Not TakeTimeAccendi(Nome, luogo) Then Exit Function
     If MsgBox("Invio a Take Time acceso." & vbCrLf & vbCrLf & "Mando adesso il programma gare?" & vbCrLf & _
               "(meglio dopo aver calcolato la previsione tempi: gli orari inviati non cambiano piu')", _
               vbQuestion + vbYesNo, "Take Time") = vbYes Then TakeTimeInviaProgramma
@@ -202,12 +202,12 @@ errore:
 End Function
 
 ' Accende l'invio con nome e luogo indicati (nessuna domanda).
-Public Function TakeTimeAccendi(ByVal Nome As String, ByVal Luogo As String) As Boolean
-    If IdLocalitaAperta() = 0 Or Len(PrimoGiorno()) = 0 Then Exit Function
+Public Function TakeTimeAccendi(ByVal Nome As String, ByVal luogo As String) As Boolean
+    If IdLocalitaAperta() = 0 Or Len(primoGiorno()) = 0 Then Exit Function
     CreaCartellaTT CartellaTT()
     ScriviIni "Manifestazione", "Nome", PulisciNome(Nome)
-    ScriviIni "Manifestazione", "Luogo", PulisciNome(Luogo)
-    ScriviIni "Manifestazione", "PrimoGiorno", PrimoGiorno()
+    ScriviIni "Manifestazione", "Luogo", PulisciNome(luogo)
+    ScriviIni "Manifestazione", "PrimoGiorno", primoGiorno()
     ScriviIni "Manifestazione", "Attiva", "1"
     mErroreGiaSegnalato = False
     TakeTimeAccendi = True
@@ -1184,10 +1184,10 @@ Private Function DatoLocalita(ByVal campo As String) As String
 End Function
 
 ' Data del primo turno, "" se non ci sono turni con data.
-Private Function PrimoGiorno() As String
+Private Function primoGiorno() As String
     Dim d As Variant
     d = DMin("DataI", "[LocalitàTurni]", "[IdLocalità]=" & IdLocalitaAperta())
-    If IsDate(d) Then PrimoGiorno = Format$(d, "yyyy\-mm\-dd")
+    If IsDate(d) Then primoGiorno = Format$(d, "yyyy\-mm\-dd")
 End Function
 
 Private Function PrimaRiga(ByVal s As String) As String

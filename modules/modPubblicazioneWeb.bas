@@ -53,7 +53,8 @@ Option Explicit
 ' INTERRUTTORE E NOME DELLA CARTELLA (per manifestazione)
 '   File di testo AppoggioFile\web\dbmaster\pubblicazioni_v2.ini, una
 '   sezione per manifestazione:
-'       [Localita_123]          (123 = IdLocalità della manifestazione)
+'       [FIN_123]               (comitato + IdLocalità: FIN e UISP hanno archivi
+'                               distinti e possono usare gli stessi numeri)
 '       Cartella=livorno-12-12-2026
 '       Attiva=1                (1 = accesa, 0 = spenta)
 '       Modificata=19/12/2026 10:45:00
@@ -79,9 +80,16 @@ Option Explicit
 '                                       27/12/2026; per la sola gara aperta c'e' il
 '                                       pulsante "Batterie online" delle maschere)
 '
-' SEQUENZA IN GARA: aprire la manifestazione -> AttivaDisattivaPubblicazioneWebV2
-' -> CreaIndiceOnline -> gestione normale (le caselle "risultati web" delle
-' maschere dei risultati decidono, come prima, se si pubblica ogni stampa).
+' SEQUENZA IN GARA (27/12/2026): aprire la manifestazione, accendere la
+' pubblicazione (AttivaDisattivaPubblicazioneWebV2: invia da sola grafica e
+' indice), poi solo batterie e stampe. CreaIndiceOnline si rilancia quando
+' cambiano il programma gare o la previsione tempi. Le caselle "risultati web"
+' delle maschere decidono, come prima, se si pubblica ogni stampa.
+'
+' CAMBIO DI PC: sul nuovo PC, collegato allo stesso archivio, basta accendere la
+' pubblicazione con LO STESSO nome di cartella: i file delle gare gia' online si
+' riprendono dal sito (sezione DATI LOCALI). Si pubblica da un PC per volta; per
+' tornare al primo, li' spegnere e riaccendere.
 '
 ' AGGANCI NEL RESTO DEL PROGRAMMA (tutti con "If PubblicazioneV2Attiva()";
 ' dove c'e' "If Not SoloPubblicazioneV2()" si salta la parte classica)
@@ -125,6 +133,12 @@ Private Const ATLETA_NON_INDICATO As String = "000000"
 ' True dopo il primo messaggio d'errore della sessione: i successivi vanno
 ' solo nel registro, per non interrompere di continuo chi stampa i risultati.
 Private mErroreGiaSegnalato As Boolean
+
+' Recupero dei file dal sito (sezione DATI LOCALI, 27/12/2026).
+Private mSitoControllato As String     ' cartella gia' confrontata col sito in questa sessione
+Private mRiallinea As Boolean          ' True = appena accesa: riprendere i file dal sito anche se ci sono
+Private mRecuperoRinviato As Date      ' ultima volta che si e' risposto No (non richiedere subito)
+Private mIndiceInviato As Boolean      ' True se l'ultimo indice v2 e' arrivato sul sito
 
 ' Funzioni di Windows per leggere e scrivere i file .ini (come modPercorsi).
 ' Private: non si scontrano con altre dichiarazioni.
@@ -225,21 +239,35 @@ Public Function AttivaDisattivaPubblicazioneWebV2()
 
     SalvaImpostazione idLoc, scelta, True
     mErroreGiaSegnalato = False
-    If MsgBox("Nuova pubblicazione accesa." & vbCrLf & "Cartella sul sito: /" & CARTELLA_PROGRAMMA & "/" & scelta & "/" & vbCrLf & vbCrLf & _
-              "Invio adesso le risorse fisse (ris.css, ris.js), la pagina e l'indice?" & vbCrLf & _
-              "(serve aver gia' creato l'indice online della manifestazione)", _
-              vbQuestion + vbYesNo, "Pubblicazione risultati v2") = vbYes Then
-        If InviaRisorseWebV2(True) Then
-            If PreparaPubblicazioneV2() Then
-                MsgBox "Fatto. Indirizzo della nuova pagina sul sito:" & vbCrLf & vbCrLf & _
-                       "/" & CARTELLA_PROGRAMMA & "/" & scelta & "/" & vbCrLf & vbCrLf & _
-                       "Anteprima locale: " & CartellaDatiLocale() & "index.htm", _
-                       vbInformation, "Pubblicazione risultati v2"
-            End If
-        End If
+    ' 27/12/2026: niente piu' domanda sull'invio. All'accensione si controlla
+    ' sempre che cosa c'e' gia' sul sito in quella cartella (cambio di PC), si
+    ' invia la grafica se serve e si crea l'indice online.
+    mRiallinea = True
+    mSitoControllato = ""
+    mRecuperoRinviato = 0
+    If Not MascheraImpostaAperta() Then
+        MsgBox "Nuova pubblicazione accesa." & vbCrLf & _
+               "Aprire la manifestazione dalla maschera di scelta e lanciare Crea indice online.", _
+               vbInformation, "Pubblicazione risultati v2"
+        Exit Function
+    End If
+    DoCmd.Hourglass True
+    If GraficaDaInviare() Then InviaRisorseWebV2 True, True
+    If EseguiIndiceOnline() Then
+        DoCmd.Hourglass False
+        MsgBox "Pubblicazione accesa e indice online inviato." & vbCrLf & vbCrLf & _
+               "Indirizzo della pagina sul sito:" & vbCrLf & _
+               "/" & CARTELLA_PROGRAMMA & "/" & scelta & "/" & vbCrLf & vbCrLf & _
+               "Anteprima locale: " & CartellaDatiLocale() & "index.htm", _
+               vbInformation, "Pubblicazione risultati v2"
+    Else
+        DoCmd.Hourglass False
+        MsgBox "Pubblicazione accesa, ma l'indice NON e' stato inviato (vedi il registro, cartella Log)." & vbCrLf & _
+               "Riprovare con Crea indice online.", vbExclamation, "Pubblicazione risultati v2"
     End If
     Exit Function
 errore:
+    DoCmd.Hourglass False
     SegnalaErrore "AttivaDisattivaPubblicazioneWebV2", Err.Description, True
 End Function
 
@@ -253,11 +281,11 @@ End Function
 
 ' Proposta: nome del luogo + data del primo turno, es. livorno-12-12-2026.
 Private Function CartellaProposta(ByVal idLoc As Long) As String
-    Dim PrimoGiorno As Variant
+    Dim primoGiorno As Variant
     On Error Resume Next
-    PrimoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
+    primoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
     CartellaProposta = NomefileLocalita()
-    If IsDate(PrimoGiorno) Then CartellaProposta = CartellaProposta & "-" & Format$(PrimoGiorno, "dd\-mm\-yyyy")
+    If IsDate(primoGiorno) Then CartellaProposta = CartellaProposta & "-" & Format$(primoGiorno, "dd\-mm\-yyyy")
 End Function
 
 ' Minuscole, spazi -> trattini, solo a-z 0-9 e "-" (IIS non distingue le maiuscole).
@@ -289,21 +317,62 @@ Private Function FileImpostazioni() As String
     FileImpostazioni = CartellaProgrammaLocale() & FILE_IMPOSTAZIONI
 End Function
 
-' Legge un valore ("Cartella" o "Attiva") della manifestazione idLoc
-' dal file delle impostazioni ("" se manca).
+' Legge un valore ("Cartella" o "Attiva") della manifestazione idLoc dal file
+' delle impostazioni ("" se manca). Se la manifestazione era registrata nel
+' vecchio modo (senza comitato), prima la passa nel nuovo.
 Private Function LeggiImpostazione(ByVal idLoc As Long, ByVal chiave As String) As String
+    LeggiImpostazione = LeggiValoreIni(SezioneGara(idLoc), chiave)
+    If Len(LeggiImpostazione) = 0 Then
+        If AdottaVecchiaSezione(idLoc) Then LeggiImpostazione = LeggiValoreIni(SezioneGara(idLoc), chiave)
+    End If
+End Function
+
+' Sezione del file per la manifestazione, es. FIN_9 oppure UISP_9. Il comitato
+' serve perche' FIN e UISP hanno archivi distinti con gli stessi IdLocalità
+' (27/12/2026: prima era solo Localita_9 e una gara poteva risultare accesa
+' con la cartella di una gara dell'altro comitato).
+Private Function SezioneGara(ByVal idLoc As Long) As String
+    SezioneGara = UCase$(Trim$(Nz(Forms!inizio!Comitato, ""))) & "_" & idLoc
+End Function
+
+Private Function LeggiValoreIni(ByVal sezione As String, ByVal chiave As String) As String
     Dim buffer As String
     Dim n As Long
     buffer = String$(512, vbNullChar)
-    n = IniLeggiV2("Localita_" & idLoc, chiave, "", buffer, Len(buffer), FileImpostazioni())
-    LeggiImpostazione = Trim$(Left$(buffer, n))
+    n = IniLeggiV2(sezione, chiave, "", buffer, Len(buffer), FileImpostazioni())
+    LeggiValoreIni = Trim$(Left$(buffer, n))
+End Function
+
+' Accensioni registrate prima del 27/12/2026 nella sezione [Localita_N], senza
+' comitato. Si prendono solo se la cartella e' proprio di questa manifestazione:
+' deve cominciare col nome della localita' e, se contiene una data, deve essere
+' quella del primo turno. La vecchia sezione si cancella, cosi' non la prende
+' anche l'altro comitato. Se non corrisponde si lascia dov'e' e la
+' manifestazione risulta spenta: basta accenderla dal menu.
+Private Function AdottaVecchiaSezione(ByVal idLoc As Long) As Boolean
+    Dim vecchia As String, cartella As String, luogo As String
+    Dim primoGiorno As Variant
+    vecchia = "Localita_" & idLoc
+    cartella = LeggiValoreIni(vecchia, "Cartella")
+    If Len(cartella) = 0 Then Exit Function
+    luogo = PulisciNomeCartella(NomefileLocalita())
+    If Len(luogo) = 0 Then Exit Function
+    If StrComp(Left$(cartella, Len(luogo)), luogo, vbTextCompare) <> 0 Then Exit Function
+    If cartella Like "*##-##-####*" Then
+        primoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
+        If Not IsDate(primoGiorno) Then Exit Function
+        If InStr(cartella, Format$(primoGiorno, "dd\-mm\-yyyy")) = 0 Then Exit Function
+    End If
+    SalvaImpostazione idLoc, cartella, (LeggiValoreIni(vecchia, "Attiva") = "1")
+    IniScriviV2 vecchia, vbNullString, vbNullString, FileImpostazioni()     ' chiave nulla = toglie la sezione
+    AdottaVecchiaSezione = True
 End Function
 
 ' Scrive cartella e interruttore della manifestazione (crea il file e la
 ' cartella se mancano).
 Private Sub SalvaImpostazione(ByVal idLoc As Long, ByVal cartella As String, ByVal attiva As Boolean)
     Dim sezione As String
-    sezione = "Localita_" & idLoc
+    sezione = SezioneGara(idLoc)
     CreaCartella CartellaProgrammaLocale()
     If IniScriviV2(sezione, "Cartella", cartella, FileImpostazioni()) = 0 Then
         Err.Raise vbObjectError + 513, , "Impossibile scrivere il file " & FileImpostazioni()
@@ -321,20 +390,205 @@ End Sub
 ' Usa i turni "dal/al" impostati nella maschera ImpostaLocalitàMeeting, che
 ' quindi deve essere aperta (anche nascosta).
 Public Function CreaIndiceOnline()
+    Dim inviato As Boolean
     On Error GoTo errore
-    If Not ManifestazioneAperta() Or Not CurrentProject.AllForms("ImpostaLocalitàMeeting").IsLoaded Then
+    If Not ManifestazioneAperta() Or Not MascheraImpostaAperta() Then
         MsgBox "Aprire prima la manifestazione.", vbExclamation, "Indice online"
         Exit Function
     End If
-    Forms!LocalitàDati!risultatiWeb = 1
-    Call CreaIndiceGare
-    MsgBox "Indice online creato e inviato." & _
-           IIf(PubblicazioneV2Attiva(), vbCrLf & "Aggiornato anche l'indice della nuova pubblicazione (v2).", ""), _
-           vbInformation, "Indice online"
+    inviato = EseguiIndiceOnline()
+    If PubblicazioneV2Attiva() And Not inviato Then
+        MsgBox "L'indice della nuova pubblicazione (v2) NON e' stato inviato (vedi il registro, cartella Log)." & vbCrLf & _
+               "Riprovare con Crea indice online.", vbExclamation, "Indice online"
+    Else
+        MsgBox "Indice online creato e inviato." & _
+               IIf(PubblicazioneV2Attiva(), vbCrLf & "Aggiornato anche l'indice della nuova pubblicazione (v2).", ""), _
+               vbInformation, "Indice online"
+    End If
     Exit Function
 errore:
     GestisciErrore "modPubblicazioneWeb.CreaIndiceOnline"
 End Function
+
+' Crea e invia l'indice online senza messaggi finali (menu e accensione).
+' True se l'indice della nuova pubblicazione e' arrivato sul sito.
+Private Function EseguiIndiceOnline() As Boolean
+    mIndiceInviato = False                 ' lo accende PreparaPubblicazioneV2 se tutto va bene
+    Forms!LocalitàDati!risultatiWeb = 1
+    Call CreaIndiceGare
+    EseguiIndiceOnline = mIndiceInviato
+End Function
+
+' La maschera ImpostaLocalitàMeeting serve a CreaIndiceGare (turni e classifiche).
+Private Function MascheraImpostaAperta() As Boolean
+    On Error Resume Next
+    MascheraImpostaAperta = CurrentProject.AllForms("ImpostaLocalitàMeeting").IsLoaded
+End Function
+
+
+' =============================================================================
+'  DATI LOCALI: elenco delle gare e file delle gare gia' online (27/12/2026)
+' =============================================================================
+' L'indice meeting.js viene riscritto per intero a ogni pubblicazione, usando
+' due cose che stanno su questo PC: la tabella IndiceGare (elenco delle gare) e
+' i file delle gare gia' pubblicate. Su un PC nuovo l'elenco e' vuoto (o di
+' un'altra manifestazione) e i file mancano: senza questi controlli l'indice
+' buono sul sito verrebbe sostituito con uno vuoto, o con tutte le gare "in
+' attesa". Ogni funzione che scrive meeting.js chiama prima DatiLocaliPronti.
+
+' True se si puo' pubblicare. Di solito costa pochissimo: una lettura
+' dell'elenco e la verifica che il file meeting.js locale ci sia.
+Private Function DatiLocaliPronti() As Boolean
+    If Not ElencoGareValido() Then
+        RiempiElencoGare                   ' Nuoto: rilegge le gare dall'archivio
+        RegistraEvento "modPubblicazioneWeb.DatiLocaliPronti", "Elenco gare online ricreato per la manifestazione aperta"
+    End If
+    DatiLocaliPronti = RecuperaDalSito()
+End Function
+
+' True se IndiceGare contiene solo gare della manifestazione aperta. Oltre al
+' numero della gara si confronta la data del turno, perche' gli archivi FIN e
+' UISP possono avere gli stessi numeri.
+Private Function ElencoGareValido() As Boolean
+    Dim rs As Object, Tutte As Long
+    Tutte = Nz(DCount("*", "IndiceGare"), 0)
+    If Tutte = 0 Then Exit Function
+    Set rs = CurrentDb.OpenRecordset("SELECT Count(*) AS N FROM IndiceGare AS I INNER JOIN " & _
+             "([GareLocalità] AS G INNER JOIN [LocalitàTurni] AS T ON (G.[IdLocalità] = T.[IdLocalità]) AND (G.Turno = T.Turno)) " & _
+             "ON I.[IdGaraLocalità] = G.[IdGaraLocalità] WHERE G.[IdLocalità] = " & Forms!LocalitàDati!IdLocalità & _
+             " AND (I.DataTurno = T.DataI OR (I.DataTurno Is Null AND T.DataI Is Null))", 4)      ' 4 = sola lettura (snapshot)
+    ElencoGareValido = (rs!n = Tutte)
+    rs.Close
+End Function
+
+' Se su questo PC manca l'indice della manifestazione (PC nuovo), o se la
+' pubblicazione e' stata appena accesa, riprende dal sito l'indice e i file
+' delle gare e delle classifiche che li' risultano pubblicate. Prima si scarica
+' tutto in una cartella temporanea, poi si sostituisce: se la rete cade a meta'
+' i file locali restano com'erano.
+' Restituisce False solo se il sito non si riesce a leggere e l'operatore
+' sceglie di non pubblicare.
+Private Function RecuperaDalSito() As Boolean
+    Dim cartella As String, temporanea As String, motivo As String, testo As String
+    Dim indice As Object, scaricati As Object, nomi As Collection
+    Dim elenco() As String, voce As Variant, i As Long
+
+    cartella = CartellaDatiLocale()
+    If Not mRiallinea And Dir(cartella & "meeting.js") <> "" Then RecuperaDalSito = True: Exit Function
+    If mSitoControllato = cartella Then RecuperaDalSito = True: Exit Function
+    ' appena risposto No: non rifare la domanda per le altre parti dello stesso invio
+    If mRecuperoRinviato > 0 Then
+        If DateDiff("s", mRecuperoRinviato, Now) < 30 Then Exit Function
+    End If
+
+    On Error GoTo errore
+    temporanea = Environ$("TEMP") & "\ris_v2_" & Format$(Now, "yyyymmddhhnnss") & "\"
+    CreaCartella temporanea
+    If Not ScaricaFTPElenco(CartellaDatiRemota(), Array("meeting.js"), temporanea, indice, motivo) Then GoTo nonLetto
+
+    If indice.Count > 0 Then               ' 0 = sul sito non c'e' ancora: prima pubblicazione
+        testo = LeggiFileTesto(temporanea & "meeting.js")
+        If InStr(testo, "RIS.meeting(") = 0 Then motivo = "L'indice sul sito non e' leggibile.": GoTo nonLetto
+        Set nomi = NomiPubblicati(testo)
+        Set scaricati = CreateObject("Scripting.Dictionary")
+        If nomi.Count > 0 Then
+            ReDim elenco(0 To nomi.Count - 1)
+            For Each voce In nomi
+                elenco(i) = voce
+                i = i + 1
+            Next voce
+            If Not ScaricaFTPElenco(CartellaDatiRemota(), elenco, temporanea, scaricati, motivo) Then GoTo nonLetto
+        End If
+        ' tutto scaricato: i file di questo PC diventano uguali a quelli del sito
+        CreaCartella cartella
+        TogliFileSuperati cartella, nomi
+        For Each voce In scaricati.Keys
+            FileCopy temporanea & voce, cartella & voce
+        Next voce
+        FileCopy temporanea & "meeting.js", cartella & "meeting.js"
+        RegistraEvento "modPubblicazioneWeb.RecuperaDalSito", "Ripresi dal sito " & scaricati.Count & " file su " & _
+                       nomi.Count & " (" & CartellaDatiRemota() & ")"
+    End If
+    mSitoControllato = cartella
+    mRiallinea = False
+    RecuperaDalSito = True
+
+Fine:
+    On Error Resume Next                   ' pulizia della cartella temporanea
+    Kill temporanea & "*.*"
+    RmDir Left$(temporanea, Len(temporanea) - 1)
+    Exit Function
+
+nonLetto:
+    RegistraEvento "modPubblicazioneWeb.RecuperaDalSito", "Sito non letto: " & motivo
+    DoCmd.Hourglass False
+    If MsgBox("Non riesco a leggere dal sito quali gare sono gia' pubblicate." & vbCrLf & motivo & vbCrLf & vbCrLf & _
+              "Se la manifestazione e' gia' stata pubblicata da un altro PC, continuando" & vbCrLf & _
+              "le gare che mancano su questo PC tornerebbero ""in attesa"" (si rimediano ristampandole)." & vbCrLf & vbCrLf & _
+              "Continuo lo stesso? (Si' se e' la prima pubblicazione)", _
+              vbQuestion + vbYesNo + vbDefaultButton2, "Pubblicazione risultati v2") = vbYes Then
+        mSitoControllato = cartella
+        mRiallinea = False
+        RecuperaDalSito = True
+    Else
+        mRecuperoRinviato = Now
+    End If
+    GoTo Fine
+
+errore:
+    motivo = Err.Description
+    Resume nonLetto
+End Function
+
+' Nomi dei file da riprendere, letti dal meeting.js del sito: le gare con stato
+' diverso da "attesa" (una per riga, come le scrive ScriviMeetingJs) e le
+' classifiche (tutte nella riga "classifiche").
+Private Function NomiPubblicati(ByVal testo As String) As Collection
+    Dim nomi As New Collection, riga As Variant, parti() As String, i As Long
+    Set NomiPubblicati = nomi
+    For Each riga In Split(Replace(testo, vbCr, ""), vbLf)
+        If InStr(riga, """classifiche"":[") > 0 Then
+            parti = Split(riga, """id"":""")
+            For i = 1 To UBound(parti)
+                AggiungiNome nomi, "cl_", Left$(parti(i), InStr(parti(i) & """", """") - 1)
+            Next i
+        ElseIf InStr(riga, """stato"":") > 0 Then
+            If ValoreJson(CStr(riga), "stato") <> "attesa" Then AggiungiNome nomi, "", ValoreJson(CStr(riga), "id")
+        End If
+    Next riga
+End Function
+
+' Accetta solo nomi semplici (lettere, cifre, "-" e "_"): il testo arriva dal
+' sito e diventa il nome di un file di questo PC.
+Private Sub AggiungiNome(ByVal nomi As Collection, ByVal prefisso As String, ByVal Id As String)
+    Dim i As Long
+    If Len(Id) = 0 Then Exit Sub
+    For i = 1 To Len(Id)
+        If Not (mID$(Id, i, 1) Like "[0-9A-Za-z_-]") Then Exit Sub
+    Next i
+    nomi.Add prefisso & Id & ".js"
+End Sub
+
+' Cancella dalla cartella locale i file dati che sul sito non risultano
+' pubblicati (es. gara azzerata dall'altro PC). Un file che sul sito risulta
+' pubblicato ma non si e' potuto scaricare resta quello locale. Se sul sito non
+' risulta pubblicato niente non si cancella nulla: meglio un file in piu'.
+Private Sub TogliFileSuperati(ByVal cartella As String, ByVal nomi As Collection)
+    Dim buoni As Object, locali As New Collection, Nome As String, voce As Variant
+    If nomi.Count = 0 Then Exit Sub
+    Set buoni = CreateObject("Scripting.Dictionary")
+    For Each voce In nomi
+        buoni(LCase$(voce)) = True
+    Next voce
+    Nome = Dir(cartella & "*.js")
+    Do While Len(Nome) > 0
+        locali.Add Nome
+        Nome = Dir()
+    Loop
+    For Each voce In locali
+        If LCase$(voce) <> "meeting.js" And Not buoni.Exists(LCase$(voce)) Then Kill cartella & voce
+    Next voce
+End Sub
 
 
 ' =============================================================================
@@ -353,6 +607,7 @@ Public Function PreparaPubblicazioneV2() As Boolean
     On Error GoTo errore
 
     If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    If Not DatiLocaliPronti() Then Exit Function          ' elenco gare e file delle gare gia' online
     CreaCartella CartellaDatiLocale()
 
     ' 1. pagina index.htm: copia identica del modello (e' uguale per tutte le gare)
@@ -378,6 +633,7 @@ Public Function PreparaPubblicazioneV2() As Boolean
     ' 3. invio di pagina e indice nella cartella della gara (creata se manca)
     If Not InviaFtp(CartellaDatiLocale(), Array("index.htm", "meeting.js"), CartellaDatiRemota()) Then Exit Function
 
+    mIndiceInviato = True
     PreparaPubblicazioneV2 = True
     Exit Function
 errore:
@@ -387,9 +643,14 @@ End Function
 
 ' Funzione da menu (e chiamata all'accensione): carica sul sito ris.css e
 ' ris.js nella cartella /dbmaster/asset_risultati_v2/, comune a tutte le
-' manifestazioni. Serve una volta sola, o quando si aggiornano quei due file.
-Public Function InviaRisorseWebV2(Optional ByVal silenzioso As Boolean = False) As Boolean
-    Dim cartella As String
+' manifestazioni. Dal menu si usa solo quando si aggiornano quei due file.
+' Insieme parte versione.txt, con la data del piu' recente dei due: serve a
+' GraficaDaInviare per non sostituire una grafica piu' nuova.
+'   soloGrafica = True: non rimanda la pagina della manifestazione (lo fa
+'   subito dopo la creazione dell'indice).
+Public Function InviaRisorseWebV2(Optional ByVal silenzioso As Boolean = False, _
+                                  Optional ByVal soloGrafica As Boolean = False) As Boolean
+    Dim cartella As String, canale As Integer
     On Error GoTo errore
 
     cartella = CartellaRisorseLocale()
@@ -397,14 +658,47 @@ Public Function InviaRisorseWebV2(Optional ByVal silenzioso As Boolean = False) 
         SegnalaErrore "InviaRisorseWebV2", "Mancano ris.css o ris.js in " & cartella, True
         Exit Function
     End If
-    If Not InviaFtp(cartella, Array("ris.css", "ris.js"), CARTELLA_PROGRAMMA & "/" & CARTELLA_RISORSE) Then Exit Function
+    canale = FreeFile
+    Open cartella & "versione.txt" For Output As #canale
+    Print #canale, VersioneGrafica()
+    Close #canale
+    canale = 0
+    If Not InviaFtp(cartella, Array("ris.css", "ris.js", "versione.txt"), CARTELLA_PROGRAMMA & "/" & CARTELLA_RISORSE) Then Exit Function
     ' pagina della manifestazione aperta con la nuova versione di ris.js
-    If Len(CartellaGara()) > 0 Then PreparaPubblicazioneV2
+    If Not soloGrafica And Len(CartellaGara()) > 0 Then PreparaPubblicazioneV2
     If Not silenzioso Then MsgBox "Risorse inviate (ris.css, ris.js).", vbInformation, "Pubblicazione risultati v2"
     InviaRisorseWebV2 = True
     Exit Function
 errore:
+    If canale <> 0 Then Close #canale
     SegnalaErrore "InviaRisorseWebV2", Err.Description, True
+End Function
+
+' Data e ora del piu' recente fra ris.css e ris.js di questo PC, es. 20261221093000.
+Private Function VersioneGrafica() As String
+    Dim d As Date
+    d = FileDateTime(CartellaRisorseLocale() & "ris.js")
+    If FileDateTime(CartellaRisorseLocale() & "ris.css") > d Then d = FileDateTime(CartellaRisorseLocale() & "ris.css")
+    VersioneGrafica = Format$(d, "yyyymmddhhnnss")
+End Function
+
+' All'accensione: True se la grafica del sito manca o e' piu' vecchia di quella
+' di questo PC. Cosi' un PC non aggiornato non rimette online la grafica
+' vecchia. Se il sito non si legge, nel dubbio si invia.
+Private Function GraficaDaInviare() As Boolean
+    Dim scaricati As Object, versioneSito As String, temporanea As String
+    GraficaDaInviare = True
+    On Error GoTo Fine
+    temporanea = Environ$("TEMP") & "\ris_v2_grafica\"
+    CreaCartella temporanea
+    If Dir(temporanea & "versione.txt") <> "" Then Kill temporanea & "versione.txt"
+    If ScaricaFTPElenco(CARTELLA_PROGRAMMA & "/" & CARTELLA_RISORSE, Array("versione.txt"), temporanea, scaricati) Then
+        If scaricati.Count > 0 Then
+            versioneSito = Trim$(PrimaRigaFile(temporanea & "versione.txt"))
+            If versioneSito Like "##############" Then GraficaDaInviare = (VersioneGrafica() > versioneSito)
+        End If
+    End If
+Fine:
 End Function
 
 ' Funzione da menu (stessa voce di prima): AZZERA i risultati pubblicati,
@@ -433,6 +727,12 @@ Public Function AzzeraPubblicazioneWebV2()
     If Not ManifestazioneAperta() Then
         MsgBox "Aprire prima la manifestazione.", vbExclamation, "Azzera pubblicazione online"
         Exit Function
+    End If
+
+    ' su un PC nuovo prima si recuperano i file dal sito, altrimenti la gara
+    ' azzerata tornerebbe online insieme alle altre (27/12/2026)
+    If PubblicazioneV2Attiva() Then
+        If Not DatiLocaliPronti() Then Exit Function
     End If
 
     scelta = InputBox("Quali risultati online vuoi azzerare?" & vbCrLf & vbCrLf & _
@@ -604,8 +904,12 @@ Private Function AzzeraFileV2(ByVal numTurno As Integer, ByVal numGara As Intege
         Nome = Dir()
     Loop
     For Each voce In elenco
-        Kill cartella & voce
-        AzzeraFileV2 = AzzeraFileV2 + 1
+        ' meeting.js non si cancella: viene riscritto subito dopo, e se mancasse
+        ' il programma riprenderebbe dal sito i risultati appena azzerati
+        If LCase$(voce) <> "meeting.js" Then
+            Kill cartella & voce
+            AzzeraFileV2 = AzzeraFileV2 + 1
+        End If
     Next voce
 End Function
 
@@ -639,6 +943,7 @@ Public Function PubblicaGareV2(Optional ByVal Passaggi As Integer = 0) As Boolea
     On Error GoTo errore
 
     If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    If Not DatiLocaliPronti() Then Exit Function          ' elenco gare e file delle gare gia' online
     fase = "preparazione"
     cartella = CartellaDatiLocale()
     CreaCartella cartella
@@ -1114,6 +1419,7 @@ Public Function PubblicaClassificheCombinateV2(ByVal idLoc As Long) As Boolean
     On Error GoTo errore
 
     If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    If Not DatiLocaliPronti() Then Exit Function          ' elenco gare e file delle gare gia' online
     cartella = CartellaDatiLocale()
     CreaCartella cartella
     For n = 1 To CLCOMB_MAX
@@ -1202,6 +1508,7 @@ Public Function PubblicaClassificaSocietaV2(Optional ByVal Titolo As String = ""
     On Error GoTo errore
 
     If Len(CartellaGara()) = 0 Then Exit Function         ' v2 spenta per questa manifestazione
+    If Not DatiLocaliPronti() Then Exit Function          ' elenco gare e file delle gare gia' online
     cartella = CartellaDatiLocale()
     CreaCartella cartella
     NomeFile = "cl_" & IdClassificaSocieta(Codice) & ".js"
@@ -1403,11 +1710,12 @@ Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As
     If TakeTimeAttivo() Then Call TakeTimeSincronizza(soloIdGaraLocalita, True)
     If Len(CartellaGara()) = 0 Then
         MsgBox "La pubblicazione online (v2) non e' accesa per questa manifestazione." & vbCrLf & _
-               "Accenderla con AttivaDisattivaPubblicazioneWebV2, poi CreaIndiceOnline.", _
+               "Accenderla dal menu (AttivaDisattivaPubblicazioneWebV2): prepara e invia anche l'indice.", _
                vbExclamation, "Batterie provvisorie"
         Exit Function
     End If
     Set db = CurrentDb                       ' tenuto in una variabile (vedi errore DAO 3420)
+    If Not DatiLocaliPronti() Then Exit Function          ' elenco gare e file delle gare gia' online
     If Nz(DCount("*", "IndiceGare"), 0) = 0 Then
         MsgBox "L'indice online e' vuoto: lanciare prima CreaIndiceOnline.", vbExclamation, "Batterie provvisorie"
         Exit Function

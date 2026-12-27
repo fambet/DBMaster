@@ -44,6 +44,9 @@ Option Explicit
 '   19/12/2026  Aggiunta UploadFTPElenco (piu' file, sottocartella remota,
 '               nessun messaggio): la usa la pubblicazione risultati v2.
 '               UploadFTP non e' cambiata.
+'   27/12/2026  Aggiunta ScaricaFTPElenco: legge file DAL sito (funzioni FTP di
+'               Windows, nessun programma esterno). La usa la pubblicazione v2
+'               per ricostruire i file locali quando si cambia PC.
 ' =============================================================================
 
 ' La frase di cifratura NON sta qui: la restituisce FraseOscuramento()
@@ -106,6 +109,38 @@ Private Const LUNGHEZZA_CHIAVE_256 As Long = &H1000000   ' 256 bit nella parte a
         ByRef pbData As Byte, ByRef pdwDataLen As Long) As Long
     Private Declare Function CryptDestroyKey Lib "advapi32.dll" (ByVal hKey As Long) As Long
     Private Declare Function CryptDestroyHash Lib "advapi32.dll" (ByVal hHash As Long) As Long
+#End If
+
+' Funzioni FTP di Windows (wininet.dll), usate solo da ScaricaFTPElenco: nella
+' cartella del programma c'e' ncftpput (invio) ma non il programma per ricevere.
+#If VBA7 Then
+    Private Declare PtrSafe Function NetApri Lib "wininet.dll" Alias "InternetOpenA" ( _
+        ByVal sAgente As String, ByVal lTipo As Long, ByVal sProxy As String, ByVal sEsclusi As String, ByVal lFlag As Long) As LongPtr
+    Private Declare PtrSafe Function NetCollega Lib "wininet.dll" Alias "InternetConnectA" ( _
+        ByVal hNet As LongPtr, ByVal sServer As String, ByVal nPorta As Integer, ByVal sUtente As String, ByVal sPassword As String, _
+        ByVal lServizio As Long, ByVal lFlag As Long, ByVal lContesto As LongPtr) As LongPtr
+    Private Declare PtrSafe Function NetOpzione Lib "wininet.dll" Alias "InternetSetOptionA" ( _
+        ByVal hNet As LongPtr, ByVal lOpzione As Long, ByRef lValore As Long, ByVal lLunghezza As Long) As Long
+    Private Declare PtrSafe Function NetScarica Lib "wininet.dll" Alias "FtpGetFileA" ( _
+        ByVal hFtp As LongPtr, ByVal sRemoto As String, ByVal sLocale As String, ByVal lNonSovrascrivere As Long, _
+        ByVal lAttributi As Long, ByVal lFlag As Long, ByVal lContesto As LongPtr) As Long
+    Private Declare PtrSafe Function NetRisposta Lib "wininet.dll" Alias "InternetGetLastResponseInfoA" ( _
+        ByRef lErrore As Long, ByVal sTesto As String, ByRef lLunghezza As Long) As Long
+    Private Declare PtrSafe Function NetChiudi Lib "wininet.dll" Alias "InternetCloseHandle" (ByVal hNet As LongPtr) As Long
+#Else
+    Private Declare Function NetApri Lib "wininet.dll" Alias "InternetOpenA" ( _
+        ByVal sAgente As String, ByVal lTipo As Long, ByVal sProxy As String, ByVal sEsclusi As String, ByVal lFlag As Long) As Long
+    Private Declare Function NetCollega Lib "wininet.dll" Alias "InternetConnectA" ( _
+        ByVal hNet As Long, ByVal sServer As String, ByVal nPorta As Integer, ByVal sUtente As String, ByVal sPassword As String, _
+        ByVal lServizio As Long, ByVal lFlag As Long, ByVal lContesto As Long) As Long
+    Private Declare Function NetOpzione Lib "wininet.dll" Alias "InternetSetOptionA" ( _
+        ByVal hNet As Long, ByVal lOpzione As Long, ByRef lValore As Long, ByVal lLunghezza As Long) As Long
+    Private Declare Function NetScarica Lib "wininet.dll" Alias "FtpGetFileA" ( _
+        ByVal hFtp As Long, ByVal sRemoto As String, ByVal sLocale As String, ByVal lNonSovrascrivere As Long, _
+        ByVal lAttributi As Long, ByVal lFlag As Long, ByVal lContesto As Long) As Long
+    Private Declare Function NetRisposta Lib "wininet.dll" Alias "InternetGetLastResponseInfoA" ( _
+        ByRef lErrore As Long, ByVal sTesto As String, ByRef lLunghezza As Long) As Long
+    Private Declare Function NetChiudi Lib "wininet.dll" Alias "InternetCloseHandle" (ByVal hNet As Long) As Long
 #End If
 
 ' -----------------------------------------------------------------------------
@@ -373,6 +408,113 @@ fallito:
 errore:
     motivo = "Pubblicazione FTP interrotta: " & Err.Description
     Resume fallito
+End Function
+
+' -----------------------------------------------------------------------------
+' ScaricaFTPElenco  (aggiunta il 27/12/2026 per la pubblicazione risultati v2)
+'   Legge uno o piu' file dal sito, con le stesse credenziali e la stessa
+'   cartella di UploadFTPElenco, e li mette in cartellaLocale con lo stesso
+'   nome. Nessun messaggio a video.
+'   Un file che sul sito non esiste NON e' un errore: semplicemente non entra in
+'   "scaricati" (es. la prima pubblicazione di una manifestazione).
+'
+'   Parametri
+'     SottoCartellaRemota  come in UploadFTPElenco, es. "dbmeeting/livorno-12-12-2026"
+'     nomiFile             Array di nomi
+'     cartellaLocale       deve esistere, con "\" finale
+'     scaricati            (uscita) dizionario con i nomi dei file ricevuti
+'     motivo               (uscita) descrizione dell'errore
+'   Restituisce False se il sito non risponde, rifiuta l'accesso o la rete cade:
+'   in quel caso non ci si deve fidare di cio' che e' stato scaricato.
+' -----------------------------------------------------------------------------
+Public Function ScaricaFTPElenco(ByVal SottoCartellaRemota As String, ByVal nomiFile As Variant, _
+                                 ByVal cartellaLocale As String, ByRef scaricati As Object, _
+                                 Optional ByRef motivo As String = "") As Boolean
+    Const ERR_RISPOSTA_SERVER As Long = 12003      ' il server ha risposto con un errore (testo in NetRisposta)
+    Const FTP_PASSIVO As Long = &H8000000          ' collegamento passivo, come ncftpput
+    Const FTP_BINARIO_FRESCO As Long = &H80000002  ' copia esatta, senza usare la memoria di Windows
+    Dim profilo As String, server As String, utente As String, password As String, cartellaRemota As String
+    Dim voce As Variant, modo As Integer, Codice As Long, risposta As String, riuscito As Boolean
+    #If VBA7 Then
+        Dim hNet As LongPtr, hFtp As LongPtr
+    #Else
+        Dim hNet As Long, hFtp As Long
+    #End If
+
+    On Error GoTo errore
+    motivo = ""
+    Set scaricati = CreateObject("Scripting.Dictionary")
+
+    profilo = ProfiloFtpApplicativo(motivo)
+    If Len(profilo) = 0 Then Exit Function
+    If Not LeggiCredenzialiFtp(profilo, server, utente, password, cartellaRemota) Then
+        motivo = "Credenziali FTP del profilo " & profilo & " non configurate."
+        Exit Function
+    End If
+    If Len(cartellaRemota) = 0 Then cartellaRemota = "/"
+    If Right$(cartellaRemota, 1) <> "/" Then cartellaRemota = cartellaRemota & "/"
+    cartellaRemota = cartellaRemota & SottoCartellaRemota & "/"
+
+    hNet = NetApri("Risultati", 1, vbNullString, vbNullString, 0)     ' 1 = collegamento diretto
+    If hNet = 0 Then motivo = "Collegamento a Internet non disponibile.": GoTo Fine
+    NetOpzione hNet, 2, 15000, 4                   ' attesa massima per collegarsi (millisecondi)
+    NetOpzione hNet, 3, 1, 4                       ' un solo tentativo
+    NetOpzione hNet, 6, 20000, 4                   ' attesa massima per ricevere
+
+    ' prima in modo passivo, poi (se non riesce) in modo attivo, come ncftpput
+    For modo = 1 To 2
+        riuscito = False
+        Codice = 0: risposta = ""
+        scaricati.RemoveAll
+        hFtp = NetCollega(hNet, server, 21, utente, password, 1, IIf(modo = 1, FTP_PASSIVO, 0&), 0)
+        If hFtp = 0 Then
+            Codice = Err.LastDllError
+            If Codice = ERR_RISPOSTA_SERVER Then risposta = TestoRispostaFtp()
+        Else
+            riuscito = True
+            For Each voce In nomiFile
+                If NetScarica(hFtp, cartellaRemota & voce, cartellaLocale & voce, 0, 128, FTP_BINARIO_FRESCO, 0) <> 0 Then
+                    scaricati(CStr(voce)) = True
+                Else
+                    Codice = Err.LastDllError
+                    risposta = ""
+                    If Codice = ERR_RISPOSTA_SERVER Then risposta = TestoRispostaFtp()
+                    If Dir(cartellaLocale & voce) <> "" Then Kill cartellaLocale & voce     ' resto incompleto
+                    ' 550 = il file (o la cartella) non c'e': si passa al successivo
+                    If InStr(risposta, "550") = 0 Then riuscito = False: Exit For
+                End If
+            Next voce
+            NetChiudi hFtp
+            hFtp = 0
+        End If
+        If riuscito Then Exit For
+    Next modo
+
+    If riuscito Then
+        ScaricaFTPElenco = True
+    Else
+        motivo = "Lettura dal sito non riuscita (codice " & Codice & ")." & _
+                 IIf(Len(risposta) > 0, " " & Left$(Replace(Replace(risposta, vbCr, " "), vbLf, " "), 200), "")
+    End If
+
+Fine:
+    On Error Resume Next
+    password = vbNullString
+    If hFtp <> 0 Then NetChiudi hFtp
+    If hNet <> 0 Then NetChiudi hNet
+    Exit Function
+
+errore:
+    motivo = "Lettura dal sito interrotta: " & Err.Description
+    Resume Fine
+End Function
+
+' Ultima risposta scritta dal server FTP (es. "550 The system cannot find the file").
+Private Function TestoRispostaFtp() As String
+    Dim testo As String, lunghezza As Long, Codice As Long
+    lunghezza = 4096
+    testo = String$(lunghezza, vbNullChar)
+    If NetRisposta(Codice, testo, lunghezza) <> 0 Then TestoRispostaFtp = Left$(testo, lunghezza)
 End Function
 
 ' ----------------------------- funzioni interne ------------------------------
