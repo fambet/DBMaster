@@ -1799,7 +1799,7 @@ errore:
 End Function
 
 Private Sub CaricaElencoEsitoUisp(ByVal frm As Access.Form, ByVal soloScarti As Boolean)
-    Dim sql As String, db As Object, rs As Object, primaRiga As Variant
+    Dim sql As String, db As Object, rs As Object, PrimaRiga As Variant
     frm!txtMotivo = Null
     frm!lstRighe.Value = Null
     If caricoEsitoUisp = 0 Then Exit Sub
@@ -1823,8 +1823,8 @@ Private Sub CaricaElencoEsitoUisp(ByVal frm As Access.Form, ByVal soloScarti As 
     ' Esegue la query anche via DAO per intercettare errori che la lista può mostrare come vuoto.
     Set db = CurrentDb
     Set rs = db.OpenRecordset(sql, ISTANTANEA)
-    primaRiga = Null
-    If Not rs.EOF Then primaRiga = rs!idRiga.Value
+    PrimaRiga = Null
+    If Not rs.EOF Then PrimaRiga = rs!idRiga.Value
     rs.Close
     ' Colonne impostate qui, così non serve modificare la maschera:
     ' IdRiga nascosta; larghezze in twip (totale = larghezza della lista, 11200).
@@ -1834,14 +1834,14 @@ Private Sub CaricaElencoEsitoUisp(ByVal frm As Access.Form, ByVal soloScarti As 
     frm!lstRighe.RowSource = sql
     frm!lstRighe.Requery
 
-    If IsNull(primaRiga) Then
+    If IsNull(PrimaRiga) Then
         If soloScarti Then
             frm!txtMotivo = "Nessuna segnalazione per questo carico."
         Else
             frm!txtMotivo = "Nessuna riga disponibile per questo carico."
         End If
     Else
-        frm!lstRighe.Value = primaRiga
+        frm!lstRighe.Value = PrimaRiga
         Call UispEsitoLeggiRiga
     End If
 End Sub

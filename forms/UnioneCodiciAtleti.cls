@@ -20,7 +20,7 @@ On Error GoTo Err_AbilitaModifiche_Click
         SqlAggIscritti = "UPDATE MeetingIscritti SET MeetingIscritti.CodiceAtleta = """ & [Forms]![UnioneCodiciAtleti]![AtletaDest] & """"
         SqlAggIscritti = SqlAggIscritti & " WHERE MeetingIscritti.CodiceAtleta = """ & [Forms]![UnioneCodiciAtleti]![AtletaOrig] & """;"
         SqlAggSocietaDest = "UPDATE MeetingAtleti SET MeetingAtleti.CodSocietà = """ & Forms!UnioneCodiciAtleti!SocietàOrig & """"
-        SqlAggSocietaDest = SqlAggSocietaDest & " WHERE MeetingAtleti.CodiceAtleta=""" & Forms!UnioneCodiciAtleti!AtletaDest & """ AND MeetingAtleti.CodSocietà=""" & Forms!Parametri!Fittizio & """"
+        SqlAggSocietaDest = SqlAggSocietaDest & " WHERE MeetingAtleti.CodiceAtleta=""" & Forms!UnioneCodiciAtleti!AtletaDest & """ AND MeetingAtleti.CodSocietà=""" & Forms!Parametri!fittizio & """"
 
         SqlAggStaffette = "UPDATE Staffette SET Staffette.CodiceAtleta1 = IIf([CodiceAtleta1]= """ & AtletaOrig & """,""" & AtletaDest & """,[Staffette]![CodiceAtleta1]), Staffette.CodiceAtleta2 = IIf([CodiceAtleta2]= """ & AtletaOrig & """,""" & AtletaDest & """,[Staffette]![CodiceAtleta2]), Staffette.CodiceAtleta3 = IIf([CodiceAtleta3]= """ & AtletaOrig & """,""" & AtletaDest & """,[Staffette]![CodiceAtleta3]), Staffette.CodiceAtleta4 = IIf([CodiceAtleta4]= """ & AtletaOrig & """,""" & AtletaDest & """,[Staffette]![CodiceAtleta4]);"
 

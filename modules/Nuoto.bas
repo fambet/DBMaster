@@ -7091,6 +7091,10 @@ Sub CreaIndiceGare()
     ' rev. 19/12/2026: nuova pubblicazione (v2): pagina index.htm e indice
     ' meeting.js nella cartella /dbmaster/<cartella gara>/ (modPubblicazioneWeb)
     If PubblicazioneV2Attiva() Then Call PreparaPubblicazioneV2
+
+    ' rev. 27/12/2026: programma gare all'app Take Time (modTakeTime). Parte solo
+    ' se l'invio e' acceso per la manifestazione; per escluderlo commentare la riga.
+    If TakeTimeAttivo() Then Call TakeTimeInviaProgramma(True)
 End Sub
 Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
     Dim Percorso As String
@@ -7106,6 +7110,10 @@ Sub trasferisciRisultatiWeb(Optional Passaggi As Integer = 0)
     ' fissa). Solo se accesa per la manifestazione aperta; i suoi errori non
     ' fermano nulla (modPubblicazioneWeb).
     If PubblicazioneV2Attiva() Then Call PubblicaGareV2(Passaggi)
+
+    ' rev. 27/12/2026: risultati delle gare appena stampate all'app Take Time
+    ' (modTakeTime). Solo se l'invio e' acceso; i suoi errori non fermano nulla.
+    If TakeTimeAttivo() Then Call TakeTimeInviaGareStampate
 End Sub
 Sub IndiceGareHtml(ByVal percorsoTurno As String, ByVal nomeFileIndice As String, ByVal nomeFileFineCorpo As String, ByVal TurnoImp As Integer, ByVal percorsoWeb As String)
 On Error GoTo Err_IndiceGareHtml

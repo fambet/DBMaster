@@ -1019,7 +1019,67 @@
             "ImagePath": "rel:Barra menu DBNuoto_Images\\Trasferisci Risorse Online"
           },
           {
+            "BeginGroup": true,
+            "BuiltIn": false,
+            "Caption": "Take Time: accendi/spegni",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=TakeTimeAttivaDisattiva()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_147",
+            "TooltipText": "Take Time: accendi/spegni",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Take Time%3A accendi%2Fspegni"
+          },
+          {
             "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Take Time: reinvia tutto",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=TakeTimeReinviaTutto()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_148",
+            "TooltipText": "Take Time: reinvia tutto",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Take Time%3A reinvia tutto"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
+            "Caption": "Take Time: prova collegamento",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=TakeTimeProvaCollegamento()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_149",
+            "TooltipText": "Take Time: prova collegamento",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_Images\\Take Time%3A prova collegamento"
+          },
+          {
+            "BeginGroup": true,
             "BuiltIn": false,
             "Caption": "Classifiche combinate a punti",
             "DescriptionText": "",
@@ -2446,7 +2506,7 @@
                 "TooltipText": "Gare",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_Images\\Gare_106"
+                "ImagePath": "rel:Barra menu DBNuoto_Images\\Gare_109"
               },
               {
                 "BeginGroup": false,
@@ -2466,7 +2526,7 @@
                 "TooltipText": "Staffette",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_Images\\Staffette_107"
+                "ImagePath": "rel:Barra menu DBNuoto_Images\\Staffette_110"
               }
             ]
           },

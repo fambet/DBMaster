@@ -292,7 +292,7 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
         ByVal classifica As Collection, ByVal Gare As Object, ByRef intestazioni() As Variant)
     Dim Intestazione As Object, Corpo As Object
     Dim dati() As Variant, riga As Variant
-    Dim primaRiga As Long, ultimaRiga As Long, colonne As Long
+    Dim PrimaRiga As Long, ultimaRiga As Long, colonne As Long
     Dim i As Long, colonnaUno As Long, colonnaDue As Long, Posizione As Long
     Dim Totale As Currency, precedente As Currency
 
@@ -310,7 +310,7 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
     ApplicaBordi Intestazione, 11
 
     If classifica.Count = 0 Then Exit Sub
-    primaRiga = rigaIntestazione + 1
+    PrimaRiga = rigaIntestazione + 1
     ultimaRiga = rigaIntestazione + classifica.Count
     ReDim dati(1 To classifica.Count, 1 To colonne)
     precedente = -1
@@ -330,7 +330,7 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
         dati(i, colonnaDue) = dati(i, colonnaDue) + CDbl(riga(7))
     Next riga
 
-    Set Corpo = foglio.Range(foglio.Cells(primaRiga, 1), foglio.Cells(ultimaRiga, colonne))
+    Set Corpo = foglio.Range(foglio.Cells(PrimaRiga, 1), foglio.Cells(ultimaRiga, colonne))
     With Corpo
         .Columns(1).NumberFormat = "0"
         .Columns(2).HorizontalAlignment = AllineamentoCentro
@@ -339,9 +339,9 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
         .Columns(3).WrapText = True
         .Columns(4).WrapText = True
     End With
-    foglio.Range(foglio.Cells(primaRiga, 2), foglio.Cells(ultimaRiga, 4)).NumberFormat = "@"
-    foglio.Range(foglio.Cells(primaRiga, 4), foglio.Cells(ultimaRiga, 5)).Font.Bold = True
-    foglio.Range(foglio.Cells(primaRiga, 5), foglio.Cells(ultimaRiga, colonne)).NumberFormat = "0.00"
+    foglio.Range(foglio.Cells(PrimaRiga, 2), foglio.Cells(ultimaRiga, 4)).NumberFormat = "@"
+    foglio.Range(foglio.Cells(PrimaRiga, 4), foglio.Cells(ultimaRiga, 5)).Font.Bold = True
+    foglio.Range(foglio.Cells(PrimaRiga, 5), foglio.Cells(ultimaRiga, colonne)).NumberFormat = "0.00"
     Corpo.Columns(5).NumberFormat = "#,##0.00"
     Corpo.Value2 = dati
     If classifica.Count = 1 Then

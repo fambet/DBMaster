@@ -6082,7 +6082,7 @@
     <ID>146</ID>
     <NomeBarra>Barra menu DBNuoto</NomeBarra>
     <Livello>0</Livello>
-    <Indice>13</Indice>
+    <Indice>16</Indice>
     <IdControllo>0</IdControllo>
     <Caption>Classifiche combinate a punti</Caption>
     <TipoControlloCodice>1</TipoControlloCodice>
@@ -6091,7 +6091,7 @@
     <TagVoce>DBM_Voce_146</TagVoce>
     <Visible>0</Visible>
     <Enabled>0</Enabled>
-    <BeginGroup>0</BeginGroup>
+    <BeginGroup>1</BeginGroup>
     <TooltipText>Premiazioni per somma dei punti tabellari di piu' gare</TooltipText>
     <FaceId>0</FaceId>
     <DaEsportazione>0</DaEsportazione>
@@ -6103,12 +6103,114 @@
     <TagNuovo>DBM_Voce_146</TagNuovo>
     <RichiedeManifestazione>1</RichiedeManifestazione>
     <IdPadre>40</IdPadre>
-    <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <OrdineVisualizzazione>16</OrdineVisualizzazione>
     <VisibileRilevato>1</VisibileRilevato>
     <AbilitatoRilevato>1</AbilitatoRilevato>
     <AzioneManutenzione>STATO</AzioneManutenzione>
     <CaptionNuova>Classifiche combinate a punti</CaptionNuova>
+    <PercorsoIndici>6.16</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>147</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>13</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Take Time: accendi/spegni</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=TakeTimeAttivaDisattiva()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_147</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>1</BeginGroup>
+    <TooltipText></TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>0</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_147</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>13</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Take Time: accendi/spegni</CaptionNuova>
     <PercorsoIndici>6.13</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>148</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>14</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Take Time: reinvia tutto</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=TakeTimeReinviaTutto()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_148</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>0</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_148</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>14</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Take Time: reinvia tutto</CaptionNuova>
+    <PercorsoIndici>6.14</PercorsoIndici>
+    <VisibileBase>1</VisibileBase>
+    <AbilitatoBase>1</AbilitatoBase>
+  </TabMenuLegacyConfig>
+  <TabMenuLegacyConfig>
+    <ID>149</ID>
+    <NomeBarra>Barra menu DBNuoto</NomeBarra>
+    <Livello>0</Livello>
+    <Indice>15</Indice>
+    <IdControllo>0</IdControllo>
+    <Caption>Take Time: prova collegamento</Caption>
+    <TipoControlloCodice>1</TipoControlloCodice>
+    <OnAction>=TakeTimeProvaCollegamento()</OnAction>
+    <PercorsoPopup>Risultati</PercorsoPopup>
+    <TagVoce>DBM_Voce_149</TagVoce>
+    <Visible>0</Visible>
+    <Enabled>0</Enabled>
+    <BeginGroup>0</BeginGroup>
+    <TooltipText></TooltipText>
+    <FaceId>0</FaceId>
+    <DaEsportazione>0</DaEsportazione>
+    <DaGestire>1</DaGestire>
+    <SoloInManutenzione>1</SoloInManutenzione>
+    <NascondiSeNonAbilitata>1</NascondiSeNonAbilitata>
+    <CreaPopupSeMancante>0</CreaPopupSeMancante>
+    <StatoVoce>ATTIVA</StatoVoce>
+    <TagNuovo>DBM_Voce_149</TagNuovo>
+    <RichiedeManifestazione>1</RichiedeManifestazione>
+    <IdPadre>40</IdPadre>
+    <OrdineVisualizzazione>15</OrdineVisualizzazione>
+    <VisibileRilevato>1</VisibileRilevato>
+    <AbilitatoRilevato>1</AbilitatoRilevato>
+    <AzioneManutenzione>STATO</AzioneManutenzione>
+    <CaptionNuova>Take Time: prova collegamento</CaptionNuova>
+    <PercorsoIndici>6.15</PercorsoIndici>
     <VisibileBase>1</VisibileBase>
     <AbilitatoBase>1</AbilitatoBase>
   </TabMenuLegacyConfig>

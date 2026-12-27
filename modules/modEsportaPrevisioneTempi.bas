@@ -32,7 +32,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
     Dim suffisso As String, estensione As String, prossimoFoglio As Long
     Dim nomeBase As String, copia As Long
     Dim inizioTurno As Variant, giorno As Variant, AperturaVasca As Variant
-    Dim primaRiga As Long, ultimaRiga As Long
+    Dim PrimaRiga As Long, ultimaRiga As Long
 
     On Error GoTo Fallita
     fase = "Verifica della manifestazione e del modello"
@@ -110,9 +110,9 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
             Turno = CLng(turni.Fields("Turno").Value)
             fase = "Timing del turno " & Turno
             If formato = vbYes Then
-                primaRiga = ultimaRiga + 2
+                PrimaRiga = ultimaRiga + 2
             Else
-                primaRiga = 1
+                PrimaRiga = 1
                 If prossimoFoglio = 0 Then
                     Set foglio = libro.Worksheets(1)
                 Else
@@ -129,10 +129,10 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
             If turniElaborati.Exists(Turno) Then
                 PTAggiornaPrevisione IdManifestazione, Turno
                 ScriviTimingTurno foglio, db, IdManifestazione, Turno, localita, giorno, inizioTurno, AperturaVasca, _
-                    mancanti, (formato = vbNo), primaRiga, ultimaRiga
+                    mancanti, (formato = vbNo), PrimaRiga, ultimaRiga
             ElseIf formato = vbYes Then
-                ScriviTestataTurnoPDF foglio, primaRiga, Turno, giorno, AperturaVasca
-                ultimaRiga = primaRiga + 1
+                ScriviTestataTurnoPDF foglio, PrimaRiga, Turno, giorno, AperturaVasca
+                ultimaRiga = PrimaRiga + 1
                 RigaEstesa foglio, ultimaRiga, "Turno da elaborare. Nessuna serie cronologica assegnata.", 15
             Else
                 PreparaTiming foglio, Turno, localita, giorno, AperturaVasca
@@ -333,7 +333,7 @@ End Function
 Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal IdManifestazione As Long, _
         ByVal Turno As Long, ByVal localita As String, ByVal giorno As Variant, _
         ByVal inizioTurno As Variant, ByVal AperturaVasca As Variant, _
-        ByRef mancanti As Long, ByVal modificabile As Boolean, ByVal primaRiga As Long, ByRef ultimaRiga As Long)
+        ByRef mancanti As Long, ByVal modificabile As Boolean, ByVal PrimaRiga As Long, ByRef ultimaRiga As Long)
     Dim rs As Object, filtro As String, riga As Long, primaPausa As Long
     Dim fineTurno As Variant, inizioGara As Variant, fineGara As Variant, durata As String, Stato As String
     Dim nSerie As Long, nGare As Long, nPause As Long, nDaRiposizionare As Long, mancantiTurno As Long
@@ -351,8 +351,8 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
         altezzaRiga = 21
         ultimaColonna = "N"
     Else
-        ScriviTestataTurnoPDF foglio, primaRiga, Turno, giorno, AperturaVasca
-        rigaIntestazione = primaRiga + 3
+        ScriviTestataTurnoPDF foglio, PrimaRiga, Turno, giorno, AperturaVasca
+        rigaIntestazione = PrimaRiga + 3
         altezzaIntestazione = 17
         altezzaRiga = 14
         ultimaColonna = "G"
@@ -422,7 +422,7 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
     Else
         If Not IsNull(inizioTurno) And Not IsNull(fineTurno) Then _
             durata = "   |   Durata " & DurataTiming(DateDiff("s", inizioTurno, fineTurno))
-        RigaEstesa foglio, primaRiga + 1, "Inizio turno " & OrarioTiming(inizioTurno, inizioTurno) & _
+        RigaEstesa foglio, PrimaRiga + 1, "Inizio turno " & OrarioTiming(inizioTurno, inizioTurno) & _
             "   |   Fine prevista " & OrarioTiming(fineTurno, inizioTurno) & durata, 15
     End If
     Stato = nGare & " gare   |   " & nSerie & " serie cronologiche   |   " & nPause & " pause"
@@ -431,9 +431,9 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
     If modificabile Then
         RigaEstesa foglio, 4, "All'esportazione   |   " & Stato
     ElseIf mancantiTurno > 0 And nDaRiposizionare > 0 Then
-        RigaEstesa foglio, primaRiga + 2, Stato, 28, True
+        RigaEstesa foglio, PrimaRiga + 2, Stato, 28, True
     Else
-        RigaEstesa foglio, primaRiga + 2, Stato, 15
+        RigaEstesa foglio, PrimaRiga + 2, Stato, 15
     End If
     If nGare > 0 Then
         StileRigheTiming foglio, rigaIntestazione + 1, riga - 1, ultimaColonna, altezzaRiga

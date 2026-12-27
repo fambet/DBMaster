@@ -253,11 +253,11 @@ End Function
 
 ' Proposta: nome del luogo + data del primo turno, es. livorno-12-12-2026.
 Private Function CartellaProposta(ByVal idLoc As Long) As String
-    Dim primoGiorno As Variant
+    Dim PrimoGiorno As Variant
     On Error Resume Next
-    primoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
+    PrimoGiorno = DMin("DataI", "LocalitàTurni", "IdLocalità=" & idLoc)
     CartellaProposta = NomefileLocalita()
-    If IsDate(primoGiorno) Then CartellaProposta = CartellaProposta & "-" & Format$(primoGiorno, "dd\-mm\-yyyy")
+    If IsDate(PrimoGiorno) Then CartellaProposta = CartellaProposta & "-" & Format$(PrimoGiorno, "dd\-mm\-yyyy")
 End Function
 
 ' Minuscole, spazi -> trattini, solo a-z 0-9 e "-" (IIS non distingue le maiuscole).
@@ -1034,7 +1034,7 @@ Private Function OrariPrevistiGare() As Object
           "GROUP BY X.IdGaraLocalità"
     Set rs = CurrentDb.OpenRecordset(sql, dbOpenSnapshot)
     Do Until rs.EOF
-        If IsDate(rs!Ora) Then d(CStr(rs!IdGaraLocalità)) = Format$(rs!Ora, "hh\:nn")
+        If IsDate(rs!ora) Then d(CStr(rs!IdGaraLocalità)) = Format$(rs!ora, "hh\:nn")
         rs.MoveNext
     Loop
 Fine:
@@ -1395,6 +1395,12 @@ Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As
         MsgBox "Aprire prima la manifestazione.", vbExclamation, "Batterie provvisorie"
         Exit Function
     End If
+
+    ' rev. 27/12/2026: le stesse batterie all'app Take Time (modTakeTime), solo se
+    ' l'invio e' acceso. Sta qui, prima dei controlli della nostra pagina, perche'
+    ' deve partire anche se la v2 e' spenta o il sito non risponde. Vale per il
+    ' pulsante "Batterie online" (una gara) e per la voce di menu (tutte).
+    If TakeTimeAttivo() Then Call TakeTimeSincronizza(soloIdGaraLocalita, True)
     If Len(CartellaGara()) = 0 Then
         MsgBox "La pubblicazione online (v2) non e' accesa per questa manifestazione." & vbCrLf & _
                "Accenderla con AttivaDisattivaPubblicazioneWebV2, poi CreaIndiceOnline.", _
