@@ -151,7 +151,7 @@ End Sub
 
 ' Riempie il pannello con la voce mID e controlla se e' risolvibile nella barra.
 Private Sub CaricaDettaglio()
-    Dim db As Object, rs As Object, ctl As Object, esito As String, stato As String, protetta As Boolean
+    Dim db As Object, rs As Object, ctl As Object, esito As String, Stato As String, protetta As Boolean
     Dim Numero As Long, Descrizione As String
     On Error GoTo errore
     SvuotaDettaglio
@@ -164,7 +164,7 @@ Private Sub CaricaDettaglio()
     If rs.EOF Then Err.Raise 5, , "Voce non trovata."
     mBarra = CStr(rs!nomeBarra)
     mTipo = CLng(rs!TipoControlloCodice)
-    stato = CStr(rs!StatoVoce)
+    Stato = CStr(rs!StatoVoce)
     protetta = DBMMenuVoceProtetta(rs)
     Me!txtOriginale = Nz(rs!Caption, "")
     Me!txtPercorso = mBarra & " > " & DBMMenuPercorsoVoce(mID)
@@ -182,13 +182,13 @@ Private Sub CaricaDettaglio()
     CaricaPadri
     Me!cboPadre = rs!IdPadre
     mFirma = DBMMenuFirmaRiga(rs)
-    esito = stato
-    If stato = "ATTIVA" Or (stato = "DA_ELIMINARE" And Len(CStr(Nz(rs!PercorsoIndici, ""))) > 0) Then
+    esito = Stato
+    If Stato = "ATTIVA" Or (Stato = "DA_ELIMINARE" And Len(CStr(Nz(rs!PercorsoIndici, ""))) > 0) Then
         Set ctl = DBMMenuRisolvi(rs, esito)
     End If
-    Me!lblEsito.Caption = "ID " & mID & " - " & stato & " - " & esito & IIf(protetta, " - RISERVATA", "")
-    PulsantiVoce (Not protetta And (mTipo = 1 Or mTipo = 10) And (stato = "ATTIVA" Or stato = "NUOVA")), _
-        (Not protetta And stato = "DA_ELIMINARE")
+    Me!lblEsito.Caption = "ID " & mID & " - " & Stato & " - " & esito & IIf(protetta, " - RISERVATA", "")
+    PulsantiVoce (Not protetta And (mTipo = 1 Or mTipo = 10) And (Stato = "ATTIVA" Or Stato = "NUOVA")), _
+        (Not protetta And Stato = "DA_ELIMINARE")
     rs.Close
     CaricaOrdine
     Exit Sub

@@ -208,32 +208,10 @@ Begin Form
                     Name ="RitornoDaPassaggi"
                     DefaultValue ="False"
                 End
-                Begin CheckBox
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =6462
-                    Top =1016
-                    TabIndex =4
-                    Name ="risultatiWeb"
-                    DefaultValue ="False"
-                    Begin
-                        Begin Label
-                            OverlapFlags =85
-                            TextAlign =3
-                            Left =4988
-                            Top =971
-                            Width =1365
-                            Height =285
-                            BackColor =12632256
-                            Name ="Etichetta233"
-                            Caption ="Risultati Web"
-                        End
-                    End
-                End
             End
         End
         Begin Section
-            Height =4762
+            Height =4308
             BackColor =8421440
             Name ="Detail0"
             Begin
@@ -515,52 +493,6 @@ Begin Form
                         End
                     End
                 End
-                Begin CommandButton
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =2834
-                    Top =3063
-                    Width =1005
-                    Height =351
-                    TabIndex =19
-                    Name ="stampa"
-                    Caption ="Classifica individuale"
-                    OnClick ="[Event Procedure]"
-                    PictureData = Begin
-                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
-                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
-                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
-                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
-                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
-                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
-                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
-                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x00000000000000000000000000000000000000000000000000000000
-                    End
-                    ObjectPalette = Begin
-                        0x000301000000000000000000
-                    End
-                End
-                Begin Label
-                    OverlapFlags =85
-                    Left =2834
-                    Top =2723
-                    Width =1005
-                    Height =255
-                    BackColor =8421440
-                    ForeColor =16777215
-                    Name ="Etichetta144"
-                    Caption ="Classifica"
-                End
                 Begin TextBox
                     Enabled = NotDefault
                     Locked = NotDefault
@@ -591,7 +523,7 @@ Begin Form
                     Width =342
                     Height =180
                     FontSize =10
-                    TabIndex =20
+                    TabIndex =19
                     BackColor =16776960
                     Name ="TempoGara"
                     ControlSource ="TempoGara"
@@ -630,7 +562,7 @@ Begin Form
                     Width =342
                     Height =180
                     FontSize =10
-                    TabIndex =21
+                    TabIndex =20
                     BackColor =16776960
                     Name ="Id"
                     ControlSource ="Id"
@@ -794,7 +726,7 @@ Begin Form
                     Height =300
                     FontSize =9
                     FontWeight =700
-                    TabIndex =22
+                    TabIndex =21
                     BackColor =16776960
                     Name ="TempoIscrizioneTxt"
                     ControlSource ="TempoIscrizioneTxt"
@@ -810,60 +742,6 @@ Begin Form
                     ForeColor =16777215
                     Name ="LabelTIscrizione"
                     Caption ="Tempo Iscrizione"
-                End
-                Begin Label
-                    OverlapFlags =85
-                    Left =226
-                    Top =3546
-                    Width =600
-                    Height =285
-                    BackColor =8421440
-                    ForeColor =16777215
-                    Name ="Etichetta160"
-                    Caption =" Inser."
-                End
-                Begin Label
-                    OverlapFlags =85
-                    Left =1831
-                    Top =3546
-                    Width =690
-                    Height =285
-                    BackColor =8421440
-                    ForeColor =16777215
-                    Name ="Etichetta161"
-                    Caption ="Riman."
-                End
-                Begin TextBox
-                    Locked = NotDefault
-                    TabStop = NotDefault
-                    DecimalPlaces =0
-                    SpecialEffect =1
-                    OverlapFlags =85
-                    TextAlign =2
-                    Left =939
-                    Top =3546
-                    Width =675
-                    Height =285
-                    TabIndex =23
-                    BackColor =52377
-                    Name ="Inseriti"
-                    Format ="Fixed"
-                End
-                Begin TextBox
-                    Locked = NotDefault
-                    TabStop = NotDefault
-                    DecimalPlaces =0
-                    SpecialEffect =1
-                    OverlapFlags =85
-                    TextAlign =2
-                    Left =2624
-                    Top =3546
-                    Width =675
-                    Height =285
-                    TabIndex =24
-                    BackColor =255
-                    Name ="DaInserire"
-                    Format ="0"
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -934,7 +812,7 @@ Begin Form
                     Width =342
                     Height =180
                     FontSize =10
-                    TabIndex =25
+                    TabIndex =22
                     BackColor =16776960
                     Name ="Stampato"
                     ControlSource ="Stampato"
@@ -960,42 +838,6 @@ Begin Form
                     ForeColor =16777215
                     Name ="Etichetta177"
                     Caption ="Man"
-                End
-                Begin CommandButton
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =3930
-                    Top =3059
-                    Width =1080
-                    Height =351
-                    TabIndex =26
-                    Name ="StampaPremiazioni"
-                    Caption ="Classifica individuale"
-                    OnClick ="[Event Procedure]"
-                    PictureData = Begin
-                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
-                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
-                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
-                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
-                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
-                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
-                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
-                        0xadadadadadadadad
-                    End
-                    ObjectPalette = Begin
-                        0x000301000000000000000000
-                    End
-                End
-                Begin Label
-                    OverlapFlags =85
-                    Left =3930
-                    Top =2721
-                    Width =1080
-                    Height =285
-                    BackColor =8421440
-                    ForeColor =16777215
-                    Name ="Etichetta179"
-                    Caption ="Premiazioni"
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1043,7 +885,7 @@ Begin Form
                     Top =1700
                     Width =1365
                     Height =315
-                    TabIndex =27
+                    TabIndex =23
                     BackColor =255
                     Name ="DescPrimatoTxt"
                     ControlSource ="DescPrimatoTxt"
@@ -1096,7 +938,7 @@ Begin Form
                     OverlapFlags =85
                     Left =2040
                     Top =1247
-                    TabIndex =28
+                    TabIndex =24
                     Name ="AbilitaTabBatteria"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
@@ -1114,7 +956,7 @@ Begin Form
                     Width =7253
                     Height =615
                     FontSize =20
-                    TabIndex =29
+                    TabIndex =25
                     ForeColor =255
                     Name ="FiltroAttivo"
                     FontName ="Comic Sans MS"
@@ -1132,83 +974,11 @@ Begin Form
                     Height =300
                     FontSize =9
                     FontWeight =700
-                    TabIndex =30
+                    TabIndex =26
                     BackColor =16776960
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
                     FontName ="Times New Roman"
-                End
-                Begin CheckBox
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =3417
-                    Top =3569
-                    TabIndex =31
-                    Name ="StPassaggi"
-                    DefaultValue ="False"
-                    Begin
-                        Begin Label
-                            SpecialEffect =0
-                            OverlapFlags =85
-                            TextAlign =1
-                            Left =3704
-                            Top =3517
-                            Width =690
-                            Height =315
-                            FontSize =9
-                            BackColor =8421440
-                            Name ="Etichetta202"
-                            Caption ="Passaggi"
-                        End
-                    End
-                End
-                Begin CheckBox
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =4533
-                    Top =3569
-                    TabIndex =32
-                    Name ="StIntestazione"
-                    DefaultValue ="False"
-                    Begin
-                        Begin Label
-                            SpecialEffect =0
-                            OverlapFlags =119
-                            TextAlign =1
-                            Left =4790
-                            Top =3521
-                            Width =1020
-                            Height =285
-                            FontSize =9
-                            BackColor =8421440
-                            Name ="Etichetta205"
-                            Caption ="Intestazione"
-                        End
-                    End
-                End
-                Begin CheckBox
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =5853
-                    Top =3569
-                    TabIndex =33
-                    Name ="StSaltoPagSesso"
-                    DefaultValue ="False"
-                    Begin
-                        Begin Label
-                            SpecialEffect =0
-                            OverlapFlags =119
-                            TextAlign =0
-                            Left =6110
-                            Top =3536
-                            Width =1275
-                            Height =315
-                            FontSize =9
-                            BackColor =8421440
-                            Name ="Etichetta207"
-                            Caption ="Salto Pag. Sesso"
-                        End
-                    End
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1225,7 +995,7 @@ Begin Form
                     Height =285
                     FontSize =9
                     FontWeight =700
-                    TabIndex =34
+                    TabIndex =27
                     BackColor =16776960
                     Name ="Punteggio2"
                     ControlSource ="Punteggio2"
@@ -1237,10 +1007,10 @@ Begin Form
                     SpecialEffect =3
                     OverlapFlags =93
                     Left =113
-                    Top =3968
+                    Top =3514
                     Width =7592
                     Height =688
-                    TabIndex =35
+                    TabIndex =28
                     Name ="Squalifica"
                     ControlSource ="CodiceSqualifica"
                     DefaultValue ="0"
@@ -1249,7 +1019,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =227
-                            Top =4229
+                            Top =3775
                             OptionValue =1
                             Name ="Opzione239"
                             Begin
@@ -1259,7 +1029,7 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =457
-                                    Top =4201
+                                    Top =3747
                                     Width =720
                                     Height =315
                                     ForeColor =16777215
@@ -1272,7 +1042,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =1247
-                            Top =4229
+                            Top =3775
                             OptionValue =2
                             Name ="Opzione241"
                             Begin
@@ -1282,7 +1052,7 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =1477
-                                    Top =4201
+                                    Top =3747
                                     Width =795
                                     Height =315
                                     ForeColor =16777215
@@ -1295,7 +1065,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =2381
-                            Top =4229
+                            Top =3775
                             OptionValue =4
                             Name ="Opzione245"
                             Begin
@@ -1305,7 +1075,7 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =2611
-                                    Top =4201
+                                    Top =3747
                                     Width =780
                                     Height =315
                                     ForeColor =16777215
@@ -1318,7 +1088,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =3515
-                            Top =4229
+                            Top =3775
                             OptionValue =5
                             Name ="Opzione247"
                             Begin
@@ -1328,7 +1098,7 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =3745
-                                    Top =4201
+                                    Top =3747
                                     Width =885
                                     Height =315
                                     ForeColor =16777215
@@ -1341,7 +1111,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =4762
-                            Top =4229
+                            Top =3775
                             OptionValue =6
                             Name ="Opzione249"
                             Begin
@@ -1351,7 +1121,7 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =4992
-                                    Top =4201
+                                    Top =3747
                                     Width =1230
                                     Height =315
                                     ForeColor =16777215
@@ -1369,12 +1139,12 @@ Begin Form
                     TextAlign =2
                     TextFontFamily =18
                     Left =6463
-                    Top =4316
+                    Top =3862
                     Width =930
                     Height =300
                     FontSize =9
                     FontWeight =700
-                    TabIndex =36
+                    TabIndex =29
                     BackColor =16776960
                     Name ="SqualificaDalNumPassaggio"
                     ControlSource ="SqualificaDalNumPassaggio"
@@ -1386,7 +1156,7 @@ Begin Form
                             FontItalic = NotDefault
                             OverlapFlags =223
                             Left =6463
-                            Top =4086
+                            Top =3632
                             Width =930
                             Height =225
                             FontSize =8
@@ -1402,7 +1172,7 @@ Begin Form
                     OverlapFlags =85
                     Left =2267
                     Top =3174
-                    TabIndex =37
+                    TabIndex =30
                     Name ="PuntiJolly"
                     ControlSource ="PuntiJolly"
                     DefaultValue ="False"
@@ -1424,7 +1194,7 @@ Begin Form
             End
         End
         Begin FormFooter
-            Height =907
+            Height =1587
             BackColor =8421504
             Name ="PièPaginaScheda1"
             Begin
@@ -1517,6 +1287,72 @@ Begin Form
                     Name ="CercaBatteria"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =226
+                    Top =1050
+                    TabIndex =4
+                    Name ="risultatiWeb"
+                    DefaultValue ="False"
+                    ControlTipText ="Dopo la stampa pubblica i risultati online"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            TextAlign =1
+                            Left =456
+                            Top =1020
+                            Width =1300
+                            Height =450
+                            BackColor =8421504
+                            ForeColor =16777215
+                            Name ="lblRisultatiWeb"
+                            Caption ="Risultati web"
+                        End
+                    End
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =1927
+                    Top =1020
+                    Width =1700
+                    Height =450
+                    FontSize =9
+                    TabIndex =5
+                    Name ="BatterieOnline"
+                    Caption ="Batterie online"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate di questa gara"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =3798
+                    Top =1020
+                    Width =1700
+                    Height =450
+                    FontSize =9
+                    TabIndex =6
+                    Name ="stampa"
+                    Caption ="Stampa risultati"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Calcola la classifica, stampa e (con Risultati web) pubblica online"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =5669
+                    Top =1020
+                    Width =1716
+                    Height =450
+                    FontSize =9
+                    TabIndex =7
+                    Name ="StampaPremiazioni"
+                    Caption ="Premiazioni"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Anteprima dei soli premiati (se la gara non e' stampata, prima la elabora)"
                 End
             End
         End

@@ -9,6 +9,9 @@ Dim RecEu As Single
 Dim RecIt As Single
 Dim CategoriaTemp As Integer
 Dim mFiltroBatteria As Boolean
+' rev. 27/12/2026: True se il salvataggio in corso cambia davvero la staffetta
+' (calcolato in Form_BeforeUpdate, usato in Form_AfterUpdate).
+Private mStaffettaModificata As Boolean
 
 Sub LeggiRecordFin()
     On Error Resume Next
@@ -419,6 +422,49 @@ Private Sub Form_AfterUpdate()
 
     DoCmd.SetWarnings False
     EseguiQuery "cmdAggTempoUltimoPassaggio_Parziale_Staffetta"
+    ' rev. 27/12/2026 (come DBMeeting e come la maschera individuale): se il
+    ' risultato e' cambiato la gara torna "non stampata", cosi' Premiazioni la
+    ' rielabora prima di mostrare i premiati.
+    If mStaffettaModificata Then
+        Dim db As Object, qdf As Object
+        Set db = CurrentDb
+        Set qdf = db.QueryDefs("QCmdResetRistampa")
+        qdf.Parameters("GaraImp") = Me!IdGaraLocalità
+        qdf.Execute
+        qdf.Close
+    End If
+    mStaffettaModificata = False
+    DoCmd.SetWarnings True
+End Sub
+
+' True se almeno un controllo collegato ai dati ha un valore diverso da quello
+' salvato. Serve perche' Form_Current riassegna categoria e primati a ogni
+' staffetta visualizzata: Access la salva anche se non e' cambiato nulla, e
+' senza questo controllo basterebbe scorrere le staffette per far risultare
+' la gara non stampata. Si puo' chiamare solo da Form_BeforeUpdate (OldValue).
+Private Function StaffettaModificata() As Boolean
+    Dim ctl As Object, origine As String
+    If Me.NewRecord Then
+        StaffettaModificata = True
+        Exit Function
+    End If
+    On Error Resume Next                 ' etichette e pulsanti non hanno ControlSource
+    For Each ctl In Me.Controls
+        origine = ""
+        origine = ctl.ControlSource
+        If Len(origine) > 0 And Left$(origine, 1) <> "=" Then
+            ' confronto come testo: Null e "" sono uguali, "119" e 119 anche
+            If CStr(Nz(ctl.Value, "")) <> CStr(Nz(ctl.OldValue, "")) Then
+                StaffettaModificata = True
+                Exit Function
+            End If
+        End If
+    Next ctl
+End Function
+
+' rev. 27/12/2026: prepara la barra dei pulsanti (casella Risultati web).
+Private Sub Form_Open(Cancel As Integer)
+    PreparaBarraStampa Me        ' modAzioniRisultati
 End Sub
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
@@ -427,6 +473,7 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
     Dim RcsConteggioStaffette As Object
     Dim risposta As Integer
 
+    mStaffettaModificata = StaffettaModificata()   ' rev. 27/12/2026, vedi Form_AfterUpdate
     If Valida Then
         If Me.CodSocietà = "" Or IsNull(Me.CodSocietà) Then
             Cancel = True
@@ -710,72 +757,34 @@ Private Sub SelezionaAssenti_AfterUpdate()
     Me.FilterOn = True
 End Sub
 
-Private Sub Stampa_Click()
-On Error GoTo Err_Stampa_Click
-    Dim risposta As Integer
-    Dim Registrazione As Integer
-    Dim Messaggio As String
-    Dim rcsSelgare As Object
-    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
-    Dim DocName As String
-    DocName = "ReportStaffetteRisultati"
-
-    DoCmd.SetWarnings False
-    DoCmd.RunCommand acCmdSaveRecord
-    Call AggPuntiTabellari(1)
-    If Not IsNull(Me.CercaRegistrazione) And Me.CercaRegistrazione <> "" Then
-        Registrazione = CercaRegistrazione
-        Me.Requery
-        Me.RecordsetClone.FindFirst "[Registrazione] = " & Registrazione
-        Me.Bookmark = Me.RecordsetClone.Bookmark
-        'Risposta = StampaRisultatiStaffetta()
-        CurrentDb.Execute "Delete * From StampaRisultati"
-        rcsSelgare.Open "StampaRisultati", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
-        rcsSelgare.AddNew
-        rcsSelgare!IdGaraLocalità = Me!Id
-        rcsSelgare.Update
-        rcsSelgare.Close
-        'If DCount("CodSocietà", "QryStampaRisultatiStaffette") = 0 Then
-            'Beep
-            'Messaggio = "Nessuna Staffetta valida da stampare: inserire almeno un risultato ed il relativo tempo gara"
-            'MsgBox Messaggio
-            'Exit Sub
-        'End If
-        risposta = StampaRisultatiStaffetta(Me.IdGaraLocalità, Me!Id)
-        If Forms!LocalitàDati!GestioneRecord Then
-            DoCmd.SetWarnings False
-            EseguiQuery "cmdTempiRecordAggIdRecordInStaffette"
-            EseguiQuery "cmdTempiRecordResetPrimatoInStaffette"
-            EseguiQuery "cmdTempiRecordAggPrimatoInStaffette"
-            EseguiQuery "cmdTempiRecordAggPrimatoInStaffetteNuovi"
-        End If
-        Call AggStaffetteRigaAtleti
-        'DoCmd.OpenQuery "cmdAggStaffetteRigaAtleti"
-        DocName = "ReportStaffetteRisultati"
-        DoCmd.OpenReport DocName, A_PREVIEW
-    Else
-        Messaggio = "Nessun Risultato valido da stampare"
-        MsgBox Messaggio
-        Exit Sub
-    End If
-Exit_Stampa_Click:
-    On Error Resume Next
-    Set rcsSelgare = Nothing
-    DoCmd.SetWarnings True
-    DoCmd.Echo True
-    Exit Sub
-Err_Stampa_Click:
-    GestisciErrore "Stampa_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Error$)
-    Resume Exit_Stampa_Click
+' ---- Barra dei pulsanti nel piede (rev. 27/12/2026, come DBMeeting) ----
+' Tutto il lavoro e' in modAzioniRisultati, uguale per le due maschere dei
+' risultati: qui si passa solo la maschera. Sostituisce il pulsante Stampa che
+' era nel corpo (usava ReportStaffetteRisultati, senza i passaggi).
+Private Sub stampa_Click()
+    AzioneStampaStaffetta Me
 End Sub
+
+Private Sub StampaPremiazioni_Click()
+    AzionePremiazioniStaffetta Me
+End Sub
+
+Private Sub BatterieOnline_Click()
+    AzioneBatterieOnline Me
+End Sub
+
 Private Sub Elimina_Click()
 On Error GoTo Err_Elimina_Click
     If Not IsNull(CodSocietà) Then
         Dim risposta As Integer
+        Dim idGaraEliminata As Long          ' letta prima: dopo la cancellazione la maschera e' su un'altra riga
+        idGaraEliminata = Nz(Me!IdGaraLocalità, 0)
         risposta = MsgBox("Attenzione!!!" & vbCrLf & "Confermi l'eliminazione della staffetta", vbOKCancel + vbDefaultButton2 + vbInformation, "Cancellazione Staffetta")
         If risposta = vbOK Then
             DoCmd.SetWarnings False
             DoCmd.RunCommand acCmdDeleteRecord
+            ' rev. 27/12/2026: la classifica cambia, la gara va rielaborata
+            CurrentDb.Execute "UPDATE GareLocalità SET Stampato = False WHERE IdGaraLocalità = " & idGaraEliminata
             'DoCmd.DoMenuItem acFormBar, acEditMenu, 8, , acMenuVer70
             'DoCmd.DoMenuItem acFormBar, acEditMenu, 6, , acMenuVer70
             DoCmd.SetWarnings True

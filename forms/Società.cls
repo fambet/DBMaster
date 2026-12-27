@@ -193,7 +193,7 @@ Private Sub Società_AfterUpdate()
     If Me.DescRicevuta = "" Or IsNull(Me.DescRicevuta) Then Me.DescRicevuta = Me.Società
 End Sub
 
-Private Sub Stampa_Click()
+Private Sub stampa_Click()
 On Error GoTo Err_Stampa_Click
 
     Dim stDocName As String

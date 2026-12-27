@@ -8,26 +8,25 @@ Option Explicit
 Private Sub Cerca_Click()
 On Error GoTo Err_Cerca_Click
     DoCmd.SetWarnings False
-    Dim rcsSelgare As Object
-    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
     Dim VarTabella As Variant
     Dim risposta As Integer
     Dim DocName As String
     Dim Messaggio As String
     Dim QdfResetPiazzamento As Object
+    Dim conIndividuali As Boolean, conStaffette As Boolean   ' tipi di gara nella selezione
 
     If Me.Passaggi Then
         StampaPassaggi = True
     Else
         StampaPassaggi = False
     End If
-    CurrentDb.Execute "Delete * From StampaRisultati"
-    rcsSelgare.Open "StampaRisultati", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
-    For Each VarTabella In SelezioneGara.ItemsSelected
-        rcsSelgare.AddNew
-        rcsSelgare!IdGaraLocalità = SelezioneGara.Column(2, VarTabella)
-        rcsSelgare.Update
-    Next
+    ' rev. 27/12/2026 (Fabio, come DBMeeting): le gare gia' stampate non si
+    ' ricalcolano, a meno di spuntare Ricalcolo (vedi DaCalcolare). Le query dei
+    ' punti lavorano sulle gare elencate in StampaRisultati: per il calcolo ci
+    ' vanno SOLO quelle da calcolare, altrimenti punti e coefficienti delle
+    ' altre verrebbero azzerati e non rifatti. Prima della stampa la tabella
+    ' si riempie di nuovo con tutta la selezione.
+    Call RiempiStampaRisultati(True)
     Call AggPuntiTabellari(1)
     DoCmd.SetWarnings False
     DoCmd.OpenQuery "cmdResetPunteggi"
@@ -48,18 +47,26 @@ On Error GoTo Err_Cerca_Click
         CurrentDb.Execute "delete * from Coefficienti"
         DoCmd.OpenQuery "cmdAccodaCoefficienti"
     End If
+    ' Classifica assoluta e per gruppi di categorie: i passi qui sopra hanno
+    ' riscritto i punti di queste gare senza rifare la classifica per categoria.
+    ' Tornano "non stampate", cosi' la prossima stampa normale le ricalcola.
+    If Me.TipoRisultato <> 1 Then
+        CurrentDb.Execute "UPDATE GareLocalità SET Stampato = False " & _
+                          "WHERE IdGaraLocalità IN (SELECT IdGaraLocalità FROM StampaRisultati)"
+    End If
     Select Case Me.TipoRisultato
         Case 1
             For Each VarTabella In SelezioneGara.ItemsSelected
                 Forms!inizio!Turno = SelezioneGara.Column(0, VarTabella)
                 Forms!inizio!GaraNum = SelezioneGara.Column(1, VarTabella)
-                'rcsSelgare.AddNew
-                'rcsSelgare!IdGaraLocalità = SelezioneGara.Column(2, VarTabella)
-                'rcsSelgare.Update
-                If SelezioneGara.Column(9, VarTabella) = False Then
+                If Not DaCalcolare(VarTabella) Then
+                    ' gara gia' stampata: si usano classifica e punti salvati
+                ElseIf SelezioneGara.Column(9, VarTabella) = False Then
+                    conIndividuali = True
                     Call AggPrimatoInMeetingIscrizioni
                     risposta = StampaRisultati(SelezioneGara.Column(8, VarTabella), SelezioneGara.Column(2, VarTabella))
                 Else
+                    conStaffette = True
                     risposta = StampaRisultatiStaffetta(SelezioneGara.Column(8, VarTabella), SelezioneGara.Column(2, VarTabella))
                 End If
             Next
@@ -69,9 +76,13 @@ On Error GoTo Err_Cerca_Click
                 DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiMasterZ"
                 DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiAgonisti"
             End If
-            If SelezioneGara.Column(9, VarTabella) = False Then
-                Call OperazioniStampaRisultatiIndividuali
-            Else
+            ' rev. 27/12/2026 (come DBMeeting): si eseguono le operazioni delle gare
+            ' individuali E quelle delle staffette, secondo cosa c'e' nella
+            ' selezione. Prima si guardava SelezioneGara.Column(9, VarTabella) a
+            ' ciclo finito, quando VarTabella non indica piu' una gara scelta: per
+            ' le staffette potevano mancare nomi e parziali dei frazionisti e record.
+            If conIndividuali Then Call OperazioniStampaRisultatiIndividuali
+            If conStaffette Then
                 DoCmd.SetWarnings False
                 'Call AggStaffetteRigaAtleti 'eseguito in operazionistampastaffette
                 'DoCmd.OpenQuery "cmdAggStaffetteRigaAtleti" 'in presenza del dettaglio atleti aggiorna descstaffettone con nomi e tempi
@@ -86,6 +97,9 @@ On Error GoTo Err_Cerca_Click
             If Forms!LocalitàDati!PercentualepunteggiStaff <> 100 Then
                 Call AzzeraPunteggiClassificaProporzionaleStaffette
             End If
+
+            ' calcoli finiti: da qui in poi (stampa e web) tutte le gare scelte
+            Call RiempiStampaRisultati(False)
 
             If Not Me.StampaFin Then
                 DocName = "ReportRisultati"
@@ -108,7 +122,6 @@ On Error GoTo Err_Cerca_Click
             End If
 
             'DoCmd.OpenReport DocName, acViewPreview
-            Set rcsSelgare = Nothing
             DoCmd.Hourglass False
         Case 2
             For Each VarTabella In SelezioneGara.ItemsSelected
@@ -126,7 +139,6 @@ On Error GoTo Err_Cerca_Click
                     End If
                 End If
             Next
-            Set rcsSelgare = Nothing
             DoCmd.Hourglass False
             If DCount("CodiceAtleta", "QryStampaRisultatiClAssoluta") = 0 Then
                 Beep
@@ -144,7 +156,6 @@ On Error GoTo Err_Cerca_Click
                     risposta = ClassificaGruppiCatPunti(SelezioneGara.Column(2, VarTabella))
                 End If
             Next
-            Set rcsSelgare = Nothing
             DoCmd.Hourglass False
             If DCount("CodiceAtleta", "QryStampaRisultatiClGruppiCat") = 0 Then
                 Beep
@@ -166,9 +177,51 @@ Err_Cerca_Click:
     DoCmd.SetWarnings True
     DoCmd.Echo True
     MsgBox Error$
+    ' calcolo interrotto: punti forse incompleti (es. senza coefficienti). Le
+    ' gare in elaborazione tornano "non stampate" e si rifanno la volta dopo.
+    On Error Resume Next
+    CurrentDb.Execute "UPDATE GareLocalità SET Stampato = False " & _
+                      "WHERE IdGaraLocalità IN (SELECT IdGaraLocalità FROM StampaRisultati)"
     Resume Exit_Cerca_Click
 
 End Sub
+
+' Riempie StampaRisultati (elenco delle gare su cui lavorano query e report)
+' con le gare selezionate: solo quelle da calcolare, oppure tutte.
+Private Sub RiempiStampaRisultati(ByVal soloDaCalcolare As Boolean)
+    Dim riga As Variant
+    Dim aggiungi As Boolean
+    CurrentDb.Execute "Delete * From StampaRisultati"
+    For Each riga In SelezioneGara.ItemsSelected
+        aggiungi = True
+        If soloDaCalcolare Then aggiungi = DaCalcolare(riga)
+        If aggiungi Then
+            CurrentDb.Execute "INSERT INTO StampaRisultati (IdGaraLocalità) VALUES (" & SelezioneGara.Column(2, riga) & ")"
+        End If
+    Next riga
+End Sub
+
+' True se la gara di quella riga dell'elenco va calcolata.
+'   - Sempre con la casella Ricalcolo, e per le classifiche assoluta e per
+'     gruppi di categorie.
+'   - Sempre le staffette: il calcolo di UNA staffetta riscrive i punti di
+'     tutte quelle della manifestazione (QryCalcolaPunteggioStaffette), quindi
+'     quelli salvati potrebbero non essere piu' giusti.
+'   - Le gare individuali solo se non risultano stampate. Il segno Stampato
+'     torna a No quando si modifica un risultato o DBCrono trasferisce tempi;
+'     si legge dalla tabella e non dall'elenco, che puo' essere vecchio.
+' Se si cambiano punteggi, coefficienti o limiti in Località, le gare restano
+' "stampate": spuntare Ricalcolo.
+' Durante il calcolo StampaRisultati (Nuoto) segna la gara come stampata: non
+' chiamare questa funzione per la stessa gara dopo averla calcolata.
+Private Function DaCalcolare(ByVal riga As Variant) As Boolean
+    DaCalcolare = True
+    If Me.TipoRisultato <> 1 Then Exit Function
+    If Nz(Me.Ricalcolo, False) Then Exit Function
+    If SelezioneGara.Column(9, riga) <> False Then Exit Function
+    DaCalcolare = Not CBool(Nz(DLookup("Stampato", "GareLocalità", "IdGaraLocalità = " & SelezioneGara.Column(2, riga)), False))
+End Function
+
 Private Sub Deselezione_Click()
     Dim IntIndice As Variant
     For IntIndice = 0 To SelezioneGara.ListCount - 1
@@ -211,13 +264,11 @@ Private Sub Seleziona_Click()
     Me.Refresh
 End Sub
 Sub OperazioniStampaRisultatiIndividuali()
-    If Forms!LocalitàDati!coefficientePunti Then
-        DoCmd.SetWarnings False
-        CurrentDb.Execute "delete * from Coefficienti"
-        DoCmd.OpenQuery "cmdAccodaCoefficienti"
-        DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiMaster"
-        DoCmd.OpenQuery "QryCalcolaPunteggioCoefficientiAgonisti"
-    End If
+    ' rev. 27/12/2026: qui c'era una seconda applicazione dei coefficienti sui
+    ' punti, gia' applicati in Cerca_Click subito dopo la classifica. Le query
+    ' MOLTIPLICANO il punteggio: eseguite due volte, il coefficiente entrava due
+    ' volte (es. 1,2 diventava 1,44) e i punti erano diversi da quelli della
+    ' stampa dalla maschera dei risultati. Ora si applicano una volta sola.
     If Forms!LocalitàDati!GestioneRecord Then
         DoCmd.SetWarnings False
         DoCmd.OpenQuery "cmdTempiRecordAggIdRecordInGare"

@@ -74,6 +74,11 @@ Option Explicit
 '   CreaIndiceOnline                    come il pulsante "Risultati online" di
 '                                       ImpostaLocalitàMeeting (indice classico + v2)
 '
+'   PubblicaBatterieProvvisorie         pubblica come PROVVISORIE le batterie gia'
+'                                       disputate di tutte le gare in corso (dal
+'                                       27/12/2026; per la sola gara aperta c'e' il
+'                                       pulsante "Batterie online" delle maschere)
+'
 ' SEQUENZA IN GARA: aprire la manifestazione -> AttivaDisattivaPubblicazioneWebV2
 ' -> CreaIndiceOnline -> gestione normale (le caselle "risultati web" delle
 ' maschere dei risultati decidono, come prima, se si pubblica ogni stampa).
@@ -84,6 +89,8 @@ Option Explicit
 '   Nuoto.CreaIndiceGare          -> PreparaPubblicazioneV2 (indice online)
 '   Nuoto.IndiceTurniHtml         -> LinkPubblicazioneV2Html (link nell'indice classico)
 '   Nuoto.ClassificaSocietaWeb    -> PubblicaClassificaSocietaV2
+'
+'   modAzioniRisultati.AzioneBatterieOnline -> PubblicaBatterieProvvisorie
 '
 ' ERRORI: un problema della v2 non deve mai fermare la gara. Ogni errore va
 ' nel registro (modErrori.RegistraEvento) e in un messaggio. Dal 27/12/2026 il
@@ -106,6 +113,14 @@ Private Const CARTELLA_PROGRAMMA As String = "dbmaster"
 Private Const CARTELLA_RISORSE As String = "asset_risultati_v2"
 ' Modello della pagina guscio (dentro la cartella delle risorse locali).
 Private Const FILE_MODELLO_GUSCIO As String = "guscio.htm"
+' Codici di EsitoGara usati dalle batterie provvisorie. ATTENZIONE: in DBMaster
+' assente = 2 (1 valida, 2 assente, 3 squalificato, 4 ritirato, tabella
+' DescrizioneValidità); in DBMeeting assente = 4. Non copiare il valore
+' da un programma all'altro.
+Private Const ESITO_ASSENTE As Integer = 2
+Private Const ESITO_SQUALIFICATO As Integer = 3
+' Codice dell'atleta "non indicato" nelle staffette (come cmdCreaStaffetteRigaAtleti).
+Private Const ATLETA_NON_INDICATO As String = "000000"
 
 ' True dopo il primo messaggio d'errore della sessione: i successivi vanno
 ' solo nel registro, per non interrompere di continuo chi stampa i risultati.
@@ -668,8 +683,11 @@ Public Function PubblicaGareV2(Optional ByVal Passaggi As Integer = 0) As Boolea
             Else
                 Set Batterie = LeggiBatterie(rs!IdGaraLocalità)
             End If
-            ' passaggi: come la classica, solo se richiesti; non per l'australiana
-            conPassaggi = (Passaggi = 1) And Not Staffetta And (UCase$(Left$(IdGara, 3)) <> "AUS")
+            ' passaggi: come la classica, solo se richiesti; non per l'australiana.
+            ' Dal 27/12/2026 anche per le staffette (come DBMeeting): si leggono
+            ' con la Registrazione della squadra, vedi PassaggiJson. La pagina
+            ' web li raggruppa per frazione.
+            conPassaggi = (Passaggi = 1) And (UCase$(Left$(IdGara, 3)) <> "AUS")
         End If
 
         ' ---- una riga di risultato
@@ -694,6 +712,8 @@ Public Function PubblicaGareV2(Optional ByVal Passaggi As Integer = 0) As Boolea
         If Len(Trim$(Nz(rs!DescCategoria, ""))) > 0 Then riga = riga & "," & CoppiaJson("cat", Trim$(rs!DescCategoria))
         If Staffetta Then
             If Len(Nz(rs!DescRido, "")) > 0 Then riga = riga & "," & CoppiaJson("fraz", rs!DescRido)
+            ' tutti i passaggi della squadra, stesso formato delle individuali
+            If conPassaggi Then riga = riga & PassaggiJson(rs!IdGaraLocalità, "", Nz(rs!Registrazione, 0))
         Else
             If Batterie.Exists(CStr(Nz(rs!CodiceAtleta, ""))) Then
                 valori = Batterie(CStr(rs!CodiceAtleta))
@@ -741,16 +761,17 @@ End Function
 ' Scrive il file dati di una gara. La PRIMA riga contiene i dati riassuntivi
 ' (titolo, numero atleti, batterie, ora) che ScriviMeetingJs rilegge per
 ' costruire l'indice senza riaprire le query: non spostarli su piu' righe.
+' Stato: "ufficiale" (stampa risultati) o "provvisorio" (batterie online).
 Private Sub ScriviFileGara(ByVal cartella As String, ByVal Id As String, ByVal Titolo As String, _
                            ByVal Staffetta As Boolean, ByVal atleti As Long, ByVal numBatterie As Long, _
-                           ByVal righe As String)
+                           ByVal righe As String, Optional ByVal Stato As String = "ufficiale")
     Dim canale As Integer
     canale = FreeFile
     Open cartella & Id & ".js" For Output As #canale
     Print #canale, "RIS.gara({" & CoppiaJson("id", Id) & "," & CoppiaJson("titolo", Titolo) & _
                    ",""atleti"":" & atleti & ",""batterie"":" & numBatterie & _
                    ",""staffetta"":" & IIf(Staffetta, "true", "false") & _
-                   "," & CoppiaJson("aggiornato", OraJson()) & "," & CoppiaJson("stato", "ufficiale") & ","
+                   "," & CoppiaJson("aggiornato", OraJson()) & "," & CoppiaJson("stato", Stato) & ","
     Print #canale, """righe"":["
     Print #canale, righe
     Print #canale, "]});"
@@ -788,15 +809,29 @@ Fine:
 End Function
 
 ' Passaggi di un atleta come  ,"pass":[["50","00.27.92","27,92"],...]
-' (vuoto se non ce ne sono). Usa la stessa query della classica (qryPassaggio,
-' che in DBMaster ha solo i parametri gara e atleta).
-Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta As String) As String
-    Dim qdf As Object, rs As Object, testo As String
+' (vuoto se non ce ne sono).
+'   Gare individuali: stessa query della classica (qryPassaggio, che in
+'     DBMaster ha solo i parametri gara e atleta).
+'   Staffette: passare registrazioneSquadra (Staffette.Registrazione). Si legge
+'     la tabella Passaggi per gara e registrazione, come fa la stampa (il
+'     sottoreport Passaggi di ReportRisultati). Con qryPassaggio due squadre
+'     della stessa societa' nella stessa gara avrebbero i passaggi mescolati.
+Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta As String, _
+                              Optional ByVal registrazioneSquadra As Long = 0) As String
+    Dim db As Object, qdf As Object, rs As Object, testo As String
     On Error GoTo Fine
-    Set qdf = CurrentDb.QueryDefs("qryPassaggio")
-    qdf.Parameters("[IdGaraLocalitàImp]").Value = IdGaraLocalita
-    qdf.Parameters("[CodiceAtletaImp]").Value = CodiceAtleta
-    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+    Set db = CurrentDb                     ' tenuto in una variabile (errore DAO 3420)
+    If registrazioneSquadra <> 0 Then
+        Set rs = db.OpenRecordset("SELECT Distanza, Tempo, Parziale FROM Passaggi " & _
+                                  "WHERE IdGaraLocalità = " & IdGaraLocalita & _
+                                  " AND Registrazione = " & registrazioneSquadra & _
+                                  " ORDER BY Distanza", dbOpenSnapshot)
+    Else
+        Set qdf = db.QueryDefs("qryPassaggio")
+        qdf.Parameters("[IdGaraLocalitàImp]").Value = IdGaraLocalita
+        qdf.Parameters("[CodiceAtletaImp]").Value = CodiceAtleta
+        Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+    End If
     Do Until rs.EOF
         testo = testo & IIf(Len(testo) > 0, ",", "") & "[" & TestoJson(Nz(rs!Distanza, "")) & "," & _
                 TestoJson(Nz(rs!Tempo, "")) & "," & TestoJson(Nz(rs!Parziale, "")) & "]"
@@ -804,7 +839,7 @@ Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta A
     Loop
     If Len(testo) > 0 Then PassaggiJson = ",""pass"":[" & testo & "]"
 Fine:
-    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.PassaggiJson", "Gara " & IdGaraLocalita & " atleta " & CodiceAtleta & ": " & Err.Description
+    If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.PassaggiJson", "Gara " & IdGaraLocalita & " atleta " & CodiceAtleta & " registrazione " & registrazioneSquadra & ": " & Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
 End Function
@@ -857,6 +892,7 @@ Private Function ScriviMeetingJs() As Boolean
     Dim Id As String, Intestazione As String, Titolo As String
     Dim primo As Boolean
     Dim canale As Integer
+    Dim Stato As String                    ' "ufficiale" o "provvisorio" (dal file della gara)
     Dim orariGare As Object                ' IdGaraLocalità -> orario previsto (previsione tempi)
     Dim titoloMan As String, luogoMan As String
     On Error GoTo errore
@@ -891,7 +927,11 @@ Private Function ScriviMeetingJs() As Boolean
             Intestazione = PrimaRigaFile(cartella & Id & ".js")
             Titolo = ValoreJson(Intestazione, "titolo")
             If Len(Titolo) = 0 Then Titolo = Titologara(Nz(rs!Gara, ""), Nz(rs!Sesso, ""), Nz(rs!Categoria, ""))
-            Gare = Gare & "," & CoppiaJson("titolo", Titolo) & "," & CoppiaJson("stato", "ufficiale") & _
+            ' stato letto dal file (27/12/2026): "provvisorio" per le gare con
+            ' solo batterie pubblicate; i file senza stato contano come ufficiali
+            Stato = ValoreJson(Intestazione, "stato")
+            If Stato <> "provvisorio" Then Stato = "ufficiale"
+            Gare = Gare & "," & CoppiaJson("titolo", Titolo) & "," & CoppiaJson("stato", Stato) & _
                    "," & CoppiaJson("aggiornato", ValoreJson(Intestazione, "aggiornato")) & _
                    ",""atleti"":" & Val(ValoreJson(Intestazione, "atleti")) & _
                    ",""batterie"":" & Val(ValoreJson(Intestazione, "batterie")) & _
@@ -1278,6 +1318,421 @@ Private Function InviaFtp(ByVal cartellaLocale As String, ByVal nomiFile As Vari
     Else
         SegnalaErrore "InviaFtp", motivo
     End If
+End Function
+
+
+' =============================================================================
+'  RISULTATI PROVVISORI PER BATTERIA  (27/12/2026, da DBMeeting)
+' =============================================================================
+' Scopo (richiesta di Fabio): vedere online i risultati batteria per batteria
+' appena DBCrono li ha trasferiti, SENZA aspettare la fine della gara e la
+' Stampa risultati. La classifica progressiva della gara non serve: conta il
+' risultato della singola batteria.
+'
+' Come si usa: dopo aver trasferito da DBCrono una o piu' batterie,
+'   - dalle maschere dei risultati (individuali e staffette) il pulsante
+'     "Batterie online" pubblica SOLO la gara aperta nella maschera
+'     (modAzioniRisultati.AzioneBatterieOnline);
+'   - da menu la funzione PubblicaBatterieProvvisorie (Azione
+'     =PubblicaBatterieProvvisorie()) pubblica TUTTE le gare in corso.
+' Si sceglie quindi quando fare la ricognizione e la pubblicazione: niente
+' timer, niente automatismi.
+'
+' Cosa fa:
+'   1. cerca, tra le gare dell'indice online (tabella IndiceGare, preparata
+'      da CreaIndiceOnline), quelle NON ancora stampate (GareLocalità.Stampato
+'      = No) che hanno almeno un tempo (MeetingIscrizioni.TempoGara > 0);
+'   2. per ognuna scrive il file dati della gara (stesso nome del file della
+'      stampa ufficiale) con stato "provvisorio": solo le batterie gia'
+'      disputate (SerieCrono con almeno un tempo), con batteria, corsia,
+'      tempo (o descrizione della squalifica) e passaggi. Nessun piazzamento,
+'      punto o record: la posizione nella batteria la calcola la pagina web;
+'   3. se il file e' identico a quello gia' pubblicato non lo rimanda; se la
+'      gara e' gia' online come UFFICIALE non la tocca, anche se nel frattempo
+'      e' tornata "non stampata" (risultato modificato o ritrasferito da
+'      DBCrono): per aggiornarla si ristampa;
+'   4. riscrive meeting.js (la gara compare "in corso" nell'indice) e invia
+'      tutto con un solo collegamento FTP.
+' La Stampa risultati resta com'era: a gara finita scrive il file con stato
+' "ufficiale" e lo stesso nome, che prende il posto del provvisorio.
+'
+' Dati letti: QryRisultati (individuali) e MeetingStaffette (staffette),
+' filtrate sulla gara e sul sesso della riga di IndiceGare: in DBMaster ogni
+' file gara contiene tutte le categorie di un sesso, come i file ufficiali.
+' Si usa una query temporanea non salvata (CreateQueryDef ""): nessun oggetto
+' nuovo nel database, niente conflitti nel Merge build. Non si scrive NULLA nel
+' backend.
+'
+' Escluse: gare Giovanissimi e australiane. Assenti (EsitoGara = 2 in
+' DBMaster, che e' anche il valore di chi non ha ancora un risultato) esclusi
+' come nei file ufficiali.
+'
+' Errori: come il resto della v2, nel registro (cartella Log) e con un
+' messaggio, ma la gestione della gara non si ferma mai.
+
+' (Costanti ESITO_ASSENTE e ESITO_SQUALIFICATO: in testa al modulo, perche'
+' VBA ammette dichiarazioni solo prima della prima procedura.)
+
+' Funzione da menu (Azione  =PubblicaBatterieProvvisorie()): tutte le gare.
+' Con soloIdGaraLocalita (pulsante "Batterie online" delle maschere dei
+' risultati) pubblica solo quella gara (IdGaraLocalità).
+' Restituisce True se ha pubblicato almeno una gara.
+Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As Long = 0) As Boolean
+    Dim db As Object, rsGare As Object
+    Dim cartella As String, sql As String
+    Dim idGL As Long, Sesso As String, idLink As String, IdFile As String
+    Dim Staffetta As Boolean               ' gara a staffetta
+    Dim Titolo As String, righe As String
+    Dim nAtleti As Long, nBatterie As Long
+    Dim pubblicate As Collection, nomi() As String, voce As Variant
+    Dim elenco As String, invariate As Long, i As Long
+    Dim ufficiali As Long                  ' gare saltate perche' gia' online come ufficiali
+    Dim fase As String
+    On Error GoTo errore
+
+    ' ---- controlli iniziali (messaggi all'operatore, nessun errore)
+    If Not ManifestazioneAperta() Then
+        MsgBox "Aprire prima la manifestazione.", vbExclamation, "Batterie provvisorie"
+        Exit Function
+    End If
+    If Len(CartellaGara()) = 0 Then
+        MsgBox "La pubblicazione online (v2) non e' accesa per questa manifestazione." & vbCrLf & _
+               "Accenderla con AttivaDisattivaPubblicazioneWebV2, poi CreaIndiceOnline.", _
+               vbExclamation, "Batterie provvisorie"
+        Exit Function
+    End If
+    Set db = CurrentDb                       ' tenuto in una variabile (vedi errore DAO 3420)
+    If Nz(DCount("*", "IndiceGare"), 0) = 0 Then
+        MsgBox "L'indice online e' vuoto: lanciare prima CreaIndiceOnline.", vbExclamation, "Batterie provvisorie"
+        Exit Function
+    End If
+
+    DoCmd.Hourglass True
+    fase = "preparazione"
+    cartella = CartellaDatiLocale()
+    CreaCartella cartella
+    Set pubblicate = New Collection
+
+    ' ---- 1. gare candidate: nell'indice, non stampate, con almeno un tempo.
+    ' Una riga per gara e sesso (le gare individuali miste hanno due righe in
+    ' IndiceGare, F e M, ognuna col suo file, come nella stampa ufficiale).
+    fase = "ricerca delle gare"
+    ' Staffette: tempi in Staffette.TempoStaffetta invece che in
+    ' MeetingIscrizioni.TempoGara; Distanze.Staffetta dice di che gara si tratta.
+    sql = "SELECT I.IdGaraLocalità, I.Sesso, I.IdLink, I.Turno, I.GaraNum, D.Staffetta " & _
+          "FROM (IndiceGare AS I INNER JOIN GareLocalità AS G ON I.IdGaraLocalità = G.IdGaraLocalità) " & _
+          "INNER JOIN Distanze AS D ON G.IdGara = D.IdGara " & _
+          "WHERE (G.Stampato = False Or G.Stampato Is Null) " & _
+          "AND (G.Giovanissimi = False Or G.Giovanissimi Is Null) " & _
+          "AND Left(G.IdGara, 3) <> 'Aus' " & _
+          "AND (I.IdGaraLocalità IN (SELECT M.IdGaraLocalità FROM MeetingIscrizioni AS M WHERE M.TempoGara > 0) " & _
+          "Or I.IdGaraLocalità IN (SELECT S.IdGaraLocalità FROM Staffette AS S WHERE S.TempoStaffetta > 0)) "
+    ' solo la gara aperta nella maschera (pulsante "Batterie online")
+    If soloIdGaraLocalita <> 0 Then sql = sql & "AND I.IdGaraLocalità = " & soloIdGaraLocalita & " "
+    sql = sql & "ORDER BY I.Turno, I.GaraNum, I.Sesso"
+    Set rsGare = db.OpenRecordset(sql, dbOpenSnapshot)
+
+    Do Until rsGare.EOF
+        idGL = rsGare!IdGaraLocalità
+        Sesso = Nz(rsGare!Sesso, "")
+        idLink = Nz(rsGare!idLink, "")
+        IdFile = IdGaraV2(idLink)
+        fase = "gara " & idLink
+
+        ' ---- 2. righe delle batterie gia' disputate
+        Staffetta = (Nz(rsGare!Staffetta, 0) <> 0)
+        righe = RigheBatterieProvvisorie(db, idGL, Sesso, Staffetta, Titolo, nAtleti, nBatterie)
+
+        If nAtleti > 0 Then
+            ' ---- 3. invio solo se e' cambiato qualcosa rispetto al file gia' pubblicato,
+            '         e mai sopra un file ufficiale (vedi intestazione della sezione)
+            If FileGiaUfficiale(cartella & IdFile & ".js") Then
+                ufficiali = ufficiali + 1
+            ElseIf FileProvvisorioInvariato(cartella & IdFile & ".js", righe) Then
+                invariate = invariate + 1
+            Else
+                If Len(Titolo) = 0 Then Titolo = IdFile
+                ScriviFileGara cartella, IdFile, Titolo, Staffetta, nAtleti, nBatterie, righe, "provvisorio"
+                pubblicate.Add Array(IdFile, Titolo, nBatterie)
+            End If
+        End If
+        rsGare.MoveNext
+    Loop
+    rsGare.Close
+    Set rsGare = Nothing
+
+    ' ---- 4. indice e invio
+    If pubblicate.Count = 0 Then
+        DoCmd.Hourglass False
+        If soloIdGaraLocalita <> 0 Then
+            MsgBox MotivoGaraNonPubblicata(soloIdGaraLocalita, invariate, ufficiali), vbInformation, "Batterie online"
+        ElseIf invariate > 0 Or ufficiali > 0 Then
+            MsgBox "Le batterie disputate sono gia' tutte online.", vbInformation, "Batterie provvisorie"
+        Else
+            MsgBox "Nessuna batteria nuova da pubblicare." & vbCrLf & vbCrLf & _
+                   "(Si pubblicano le gare dell'indice online non ancora stampate che hanno almeno un tempo.)", _
+                   vbInformation, "Batterie provvisorie"
+        End If
+        Exit Function
+    End If
+
+    fase = "meeting.js"
+    If Not ScriviMeetingJs() Then GoTo Uscita
+    ReDim nomi(0 To pubblicate.Count)
+    i = 0
+    For Each voce In pubblicate
+        nomi(i) = voce(0) & ".js"
+        elenco = elenco & "- " & voce(1) & " (" & voce(2) & IIf(voce(2) = 1, " batteria", " batterie") & ")" & vbCrLf
+        i = i + 1
+    Next voce
+    nomi(i) = "meeting.js"
+    fase = "invio FTP"
+    If Not InviaFtp(cartella, nomi, CartellaDatiRemota()) Then GoTo Uscita
+
+    RegistraEvento "modPubblicazioneWeb.PubblicaBatterieProvvisorie", "Pubblicate " & pubblicate.Count & " gare provvisorie"
+    PubblicaBatterieProvvisorie = True
+    DoCmd.Hourglass False
+    MsgBox "Pubblicate online come PROVVISORIE:" & vbCrLf & vbCrLf & elenco & _
+           IIf(invariate > 0, vbCrLf & "Gia' aggiornate, non rimandate: " & invariate & vbCrLf, ""), _
+           vbInformation, "Batterie provvisorie"
+    Exit Function
+Uscita:
+    ' meeting.js o FTP non riusciti: il dettaglio e' gia' nel registro (SegnalaErrore).
+    ' Si cancellano i file locali appena scritti: cosi' la prossima pubblicazione
+    ' non li trova "invariati" e li riscrive e rimanda.
+    On Error Resume Next
+    For Each voce In pubblicate
+        Kill cartella & voce(0) & ".js"
+    Next voce
+    On Error GoTo 0
+    DoCmd.Hourglass False
+    MsgBox "Pubblicazione delle batterie NON completata (" & fase & ")." & vbCrLf & _
+           "Il dettaglio e' nel registro (cartella Log). Riprovare piu' tardi:" & vbCrLf & _
+           "le stesse batterie verranno riscritte e rimandate.", vbExclamation, "Batterie provvisorie"
+    Exit Function
+errore:
+    DoCmd.Hourglass False
+    SegnalaErrore "PubblicaBatterieProvvisorie", "(" & fase & ") " & Err.Description, True
+    On Error Resume Next
+    If Not rsGare Is Nothing Then rsGare.Close
+End Function
+
+' Righe JSON delle batterie gia' disputate di una gara (di un sesso).
+' Una batteria (SerieCrono) e' "disputata" se almeno un suo atleta (o una
+' sua squadra) ha un tempo: le batterie ancora da nuotare non compaiono.
+' Restituisce le righe gia' separate da "," + a capo, come ScriviFileGara
+' si aspetta; in uscita titolo, numero di righe e di batterie.
+' Nomi, societa', categoria e titolo sono scritti come nei file ufficiali
+' (PubblicaGareV2): la pagina riconosce "la mia societa'" dal testo.
+'
+' Colonne indicate una per una (non SELECT *): le due query hanno colonne
+' ripetute (EsitoGara, OnLine).
+Private Function RigheBatterieProvvisorie(ByVal db As Object, ByVal idGL As Long, ByVal Sesso As String, _
+                                         ByVal Staffetta As Boolean, _
+                                         ByRef Titolo As String, ByRef nAtleti As Long, ByRef nBatterie As Long) As String
+    Dim qdf As Object, prm As Object, rs As Object
+    Dim disputate As Object                ' Scripting.Dictionary SerieCrono -> True
+    Dim numSerie As Long, Corsia As Long, tempoRiga As String
+    Dim riga As String, testo As String, sql As String, fraz As String
+    Dim campoTempo As String               ' TempoGara (individuali) o TempoStaffetta (staffette)
+
+    Titolo = "": nAtleti = 0: nBatterie = 0
+    Set disputate = CreateObject("Scripting.Dictionary")
+
+    ' Query temporanea (non salvata). I parametri (riferimenti a maschere
+    ' aperte, es. la manifestazione scelta) si risolvono con Eval, come in
+    ' PubblicaGareV2.
+    If Staffetta Then
+        ' IndiceGare scrive "X" per le staffette miste, la tabella Staffette "Z"
+        If Sesso = "X" Then Sesso = "Z"
+        campoTempo = "TempoStaffetta"
+        sql = "SELECT SerieCrono, Corsia, EsitoGara, CodiceSqualifica, Sigla, TempoStaffetta, TempoGaraTxt, " & _
+              "GaraTxtRisultati, Società, DescCategoria, DescCategoria2, Registrazione, " & _
+              "CodiceAtleta1, CodiceAtleta2, CodiceAtleta3, CodiceAtleta4, " & _
+              "Atleta1Txt, Atleta2Txt, Atleta3Txt, Atleta4Txt, " & _
+              "Passaggio1, Passaggio2, Passaggio3, DescStaffettone " & _
+              "FROM MeetingStaffette WHERE IdGaraLocalità = " & idGL
+    Else
+        campoTempo = "TempoGara"
+        sql = "SELECT SerieCrono, Corsia, EsitoGara, CodiceSqualifica, TempoGara, TempoGaraTxt, " & _
+              "DescGara, DescSesso, Atleta, AnnoNascita, Società, DescCategoria, CodiceAtleta " & _
+              "FROM QryRisultati WHERE IdGaraLocalità = " & idGL
+    End If
+    sql = sql & " AND Sesso = '" & Replace(Sesso, "'", "''") & "'" & _
+          " AND SerieCrono > 0 AND EsitoGara <> " & ESITO_ASSENTE & _
+          " ORDER BY SerieCrono, Corsia"
+    Set qdf = db.CreateQueryDef("", sql)
+    For Each prm In qdf.Parameters
+        prm.Value = Eval(prm.Name)
+    Next prm
+    Set rs = qdf.OpenRecordset(dbOpenSnapshot)
+
+    ' primo giro: quali batterie hanno almeno un tempo
+    Do Until rs.EOF
+        If Nz(rs.Fields(campoTempo).Value, 0) > 0 Then
+            If Not disputate.Exists(CStr(rs!SerieCrono)) Then disputate.Add CStr(rs!SerieCrono), True
+        End If
+        rs.MoveNext
+    Loop
+    nBatterie = disputate.Count
+    If nBatterie = 0 Then GoTo chiudi
+
+    ' secondo giro: le righe delle batterie disputate
+    rs.MoveFirst
+    Do Until rs.EOF
+        numSerie = Nz(rs!SerieCrono, 0)
+        If disputate.Exists(CStr(numSerie)) Then
+            Corsia = Nz(rs!Corsia, 0)
+            If Corsia >= 98 Then Corsia = 0                 ' 98/99 = corsia non assegnata
+            ' QryRisultati scrive il tempo con gli spazi ("00 27 92"): sul web
+            ' si usano i punti. Se il tempo non c'e' resta la descrizione
+            ' dell'esito ("Ritirato"), che non va toccata.
+            tempoRiga = Trim$(Nz(rs!TempoGaraTxt, ""))
+            If Nz(rs.Fields(campoTempo).Value, 0) > 0 Then tempoRiga = Replace(tempoRiga, " ", ".")
+            If Nz(rs!EsitoGara, 0) = ESITO_SQUALIFICATO Then
+                tempoRiga = DescrizioneSqualifica(Nz(rs!CodiceSqualifica, 0), tempoRiga)
+            End If
+            If Staffetta Then
+                If Len(Titolo) = 0 Then Titolo = TitoloSenzaCategoria(Nz(rs!GaraTxtRisultati, ""))
+                If Len(tempoRiga) = 0 Then tempoRiga = Nz(rs!Sigla, "")      ' es. "Rit."
+                riga = "{" & CoppiaJson("pos", "") & _
+                       "," & CoppiaJson("atleta", Nz(rs!Società, "")) & _
+                       "," & CoppiaJson("soc", Nz(rs!Società, "")) & _
+                       "," & CoppiaJson("tempo", tempoRiga) & _
+                       "," & CoppiaJson("punti", "") & _
+                       "," & CoppiaJson("cat", Nz(rs!DescCategoria, "") & " (" & Nz(rs!DescCategoria2, "") & ")")
+                fraz = FrazionistiProvvisori(rs)
+                If Len(fraz) > 0 Then riga = riga & "," & CoppiaJson("fraz", fraz)
+                riga = riga & ",""batt"":" & numSerie & ",""corsia"":" & Corsia & _
+                       PassaggiJson(idGL, "", Nz(rs!Registrazione, 0)) & "}"
+            Else
+                If Len(Titolo) = 0 Then Titolo = Trim$(Nz(rs!Descgara, "") & " " & Nz(rs!DescSesso, ""))
+                riga = "{" & CoppiaJson("pos", "") & _
+                       "," & CoppiaJson("atleta", UCase$(Nz(rs!Atleta, ""))) & _
+                       "," & CoppiaJson("anno", Nz(rs!AnnoNascita, "")) & _
+                       "," & CoppiaJson("soc", Nz(rs!Società, "")) & _
+                       "," & CoppiaJson("tempo", tempoRiga) & _
+                       "," & CoppiaJson("punti", "") & _
+                       "," & CoppiaJson("cat", Trim$(Nz(rs!DescCategoria, ""))) & _
+                       ",""batt"":" & numSerie & ",""corsia"":" & Corsia & _
+                       PassaggiJson(idGL, Nz(rs!CodiceAtleta, "")) & "}"
+            End If
+            testo = testo & IIf(nAtleti > 0, "," & vbCrLf, "") & riga
+            nAtleti = nAtleti + 1
+        End If
+        rs.MoveNext
+    Loop
+
+chiudi:
+    rs.Close
+    Set rs = Nothing
+    Set qdf = Nothing
+    RigheBatterieProvvisorie = testo
+End Function
+
+' Titolo di una staffetta senza la categoria:
+'   "Mistaffetta 4x50 Stile Libero -- M120 (120-159)" -> "Mistaffetta 4x50 Stile Libero"
+Private Function TitoloSenzaCategoria(ByVal t As String) As String
+    If InStr(t, " -- ") > 0 Then t = Left$(t, InStr(t, " -- ") - 1)
+    TitoloSenzaCategoria = Trim$(t)
+End Function
+
+' Frazionisti della staffetta con i loro parziali, nello stesso formato del
+' campo Staffette.DescRido che la pagina sa leggere:
+'   "ROSSI ANNA(00 32 10)-BIANCHI UGO(00 29 85)-..."
+' DescRido pero' si aggiorna solo con la stampa (Nuoto.AggStaffetteRigaAtleti):
+' qui si costruisce dai dati della riga, cosi' e' giusto anche prima della
+' stampa e non si scrive nulla nel backend.
+Private Function FrazionistiProvvisori(ByVal rs As Object) As String
+    Dim i As Integer, testo As String
+    Dim inizio As Double, arrivo As Double  ' tempo progressivo a inizio e fine frazione
+
+    ' componenti non ancora indicati: la descrizione libera, se c'e'
+    If Nz(rs!CodiceAtleta1, ATLETA_NON_INDICATO) = ATLETA_NON_INDICATO Then
+        FrazionistiProvvisori = Nz(rs!DescStaffettone, "")
+        Exit Function
+    End If
+    For i = 1 To 4
+        If i = 4 Then
+            arrivo = Nz(rs!TempoStaffetta, 0)
+        Else
+            arrivo = Nz(rs.Fields("Passaggio" & i).Value, 0)
+        End If
+        testo = testo & IIf(i > 1, "-", "") & Trim$(Nz(rs.Fields("Atleta" & i & "Txt").Value, ""))
+        ' il parziale si scrive solo se ci sono tutti e due i tempi progressivi
+        If arrivo > inizio And (i = 1 Or inizio > 0) Then testo = testo & "(" & ParzialeTxt(arrivo - inizio) & ")"
+        inizio = arrivo
+    Next i
+    FrazionistiProvvisori = testo
+End Function
+
+' Secondi -> "mm ss cc" (es. 32.1 -> "00 32 10")
+Private Function ParzialeTxt(ByVal secondi As Double) As String
+    Dim c As Long
+    c = CLng(secondi * 100)
+    ParzialeTxt = Format$(c \ 6000, "00") & " " & Format$((c \ 100) Mod 60, "00") & " " & Format$(c Mod 100, "00")
+End Function
+
+' Motivo della squalifica (tabella Squalifiche) da mostrare al posto del
+' tempo, come fa la stampa; se manca, il testo del tempo.
+Private Function DescrizioneSqualifica(ByVal codSq As Long, ByVal altrimenti As String) As String
+    Dim d As Variant
+    On Error Resume Next
+    d = DLookup("Squalifica", "Squalifiche", "CodiceSqualifica=" & codSq)
+    If Len(Trim$(Nz(d, ""))) > 0 Then
+        DescrizioneSqualifica = Trim$(d)
+    ElseIf Len(Trim$(altrimenti)) > 0 Then
+        DescrizioneSqualifica = Trim$(altrimenti)
+    Else
+        DescrizioneSqualifica = "Squalificato"
+    End If
+End Function
+
+' True se il file della gara e' gia' un provvisorio con le stesse righe:
+' in quel caso non serve riscriverlo ne' rimandarlo. Un file "ufficiale"
+' (gara ristampata e poi ritrasferita da DBCrono, che rimette Stampato = No)
+' non e' mai considerato invariato: torna provvisorio fino alla ristampa.
+Private Function FileProvvisorioInvariato(ByVal NomeFile As String, ByVal righe As String) As Boolean
+    Dim contenuto As String
+    On Error GoTo Fine
+    If Dir(NomeFile) = "" Then Exit Function
+    If ValoreJson(PrimaRigaFile(NomeFile), "stato") <> "provvisorio" Then Exit Function
+    contenuto = LeggiFileTesto(NomeFile)
+    FileProvvisorioInvariato = (InStr(1, contenuto, vbCrLf & righe & vbCrLf, vbBinaryCompare) > 0)
+Fine:
+End Function
+
+' True se il file della gara esiste gia' ed e' UFFICIALE (scritto dalla Stampa
+' risultati). I file senza "stato" (prima del 27/12/2026) contano come
+' ufficiali. Un file ufficiale non va mai sostituito da un provvisorio: per
+' aggiornarlo si ristampa la gara (lo toglie anche AzzeraPubblicazioneWebV2).
+Private Function FileGiaUfficiale(ByVal NomeFile As String) As Boolean
+    On Error GoTo Fine
+    If Dir(NomeFile) = "" Then Exit Function
+    FileGiaUfficiale = (ValoreJson(PrimaRigaFile(NomeFile), "stato") <> "provvisorio")
+Fine:
+End Function
+
+' Messaggio del pulsante "Batterie online" quando la gara aperta nella
+' maschera non e' stata pubblicata: spiega il perche' all'operatore.
+Private Function MotivoGaraNonPubblicata(ByVal idGL As Long, ByVal invariate As Long, ByVal ufficiali As Long) As String
+    Dim m As String
+    On Error Resume Next
+    If ufficiali > 0 Then
+        m = "Questa gara e' gia' online con i risultati UFFICIALI." & vbCrLf & _
+            "Per aggiornarla usare Stampa risultati (con la casella Risultati web)."
+    ElseIf invariate > 0 Then
+        m = "Le batterie disputate di questa gara sono gia' tutte online."
+    ElseIf Nz(DCount("*", "IndiceGare", "IdGaraLocalità = " & idGL), 0) = 0 Then
+        m = "Questa gara non e' nell'indice online: lanciare prima CreaIndiceOnline."
+    ElseIf CBool(Nz(DLookup("Stampato", "GareLocalità", "IdGaraLocalità = " & idGL), False)) Then
+        m = "Questa gara risulta gia' stampata: per aggiornarla online usare Stampa risultati."
+    Else
+        m = "Nessuna batteria da pubblicare per questa gara." & vbCrLf & vbCrLf & _
+            "Servono almeno un tempo e il numero di batteria (Crono)." & vbCrLf & _
+            "Le gare Giovanissimi e le australiane non si pubblicano come provvisorie."
+    End If
+    MotivoGaraNonPubblicata = m
 End Function
 
 

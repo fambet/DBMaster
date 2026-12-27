@@ -26,6 +26,7 @@ Begin Form
     OnCurrent ="[Event Procedure]"
     BeforeUpdate ="[Event Procedure]"
     AfterUpdate ="[Event Procedure]"
+    OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     OnKeyDown ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
@@ -986,39 +987,6 @@ Begin Form
                     Name ="Punteggio"
                     ControlSource ="Punteggio"
                 End
-                Begin CommandButton
-                    TabStop = NotDefault
-                    OverlapFlags =85
-                    Left =6138
-                    Top =3748
-                    Width =1926
-                    Height =351
-                    TabIndex =47
-                    Name ="Stampa"
-                    Caption ="Pulsante113"
-                    OnClick ="[Event Procedure]"
-                    PictureData = Begin
-                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
-                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
-                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
-                        0xffff0000ffffff00dadadadadadadadaad00000000000dadd0888888888080da ,
-                        0x000000000000080d0888888bbb88000a088888877788080d0000000000000880 ,
-                        0x0888888888808080d000000000080800ad0ffffffff08080dad0f00000f0000a ,
-                        0xada0ffffffff0daddada0f00000f0adaadad0ffffffff0addadad000000000da ,
-                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
-                        0x0000000000000000
-                    End
-                    ObjectPalette = Begin
-                        0x000301000000000000000000
-                    End
-                End
                 Begin Label
                     OverlapFlags =85
                     Left =6138
@@ -1169,7 +1137,7 @@ Begin Form
                     Width =1035
                     Height =255
                     FontSize =8
-                    TabIndex =48
+                    TabIndex =47
                     BackColor =255
                     Name ="DescPrimatoTxt"
                     ControlSource ="DescPrimatoTxt"
@@ -1182,7 +1150,7 @@ Begin Form
                     Top =453
                     Width =460
                     Height =240
-                    TabIndex =49
+                    TabIndex =48
                     Name ="SessoImpostato"
                 End
                 Begin TextBox
@@ -1192,7 +1160,7 @@ Begin Form
                     Top =3174
                     Width =460
                     Height =240
-                    TabIndex =50
+                    TabIndex =49
                     Name ="Punteggio2"
                     ControlSource ="Punteggio2"
                 End
@@ -1203,7 +1171,7 @@ Begin Form
                     Top =3860
                     Width =540
                     FontWeight =700
-                    TabIndex =51
+                    TabIndex =50
                     Name ="SerieCrono"
                     ControlSource ="SerieCrono"
                 End
@@ -1225,7 +1193,7 @@ Begin Form
                     Top =3855
                     Width =540
                     FontWeight =700
-                    TabIndex =52
+                    TabIndex =51
                     Name ="Corsia"
                     ControlSource ="Corsia"
                 End
@@ -1248,7 +1216,7 @@ Begin Form
                     Top =4875
                     Width =7937
                     Height =463
-                    TabIndex =53
+                    TabIndex =52
                     Name ="Squalifica"
                     ControlSource ="CodiceSqualifica"
                     DefaultValue ="0"
@@ -1392,7 +1360,7 @@ Begin Form
                     OverlapFlags =85
                     Left =113
                     Top =2040
-                    TabIndex =54
+                    TabIndex =53
                     Name ="SqualificaAtleta1"
                     ControlSource ="SqualificaAtleta1"
                 End
@@ -1401,7 +1369,7 @@ Begin Form
                     OverlapFlags =85
                     Left =113
                     Top =2495
-                    TabIndex =55
+                    TabIndex =54
                     Name ="SqualificaAtleta2"
                     ControlSource ="SqualificaAtleta2"
                 End
@@ -1421,7 +1389,7 @@ Begin Form
                     OverlapFlags =85
                     Left =113
                     Top =2949
-                    TabIndex =56
+                    TabIndex =55
                     Name ="SqualificaAtleta3"
                     ControlSource ="SqualificaAtleta3"
                 End
@@ -1430,7 +1398,7 @@ Begin Form
                     OverlapFlags =85
                     Left =113
                     Top =3403
-                    TabIndex =57
+                    TabIndex =56
                     Name ="SqualificaAtleta4"
                     ControlSource ="SqualificaAtleta4"
                 End
@@ -1439,7 +1407,7 @@ Begin Form
                     OverlapFlags =85
                     Left =4535
                     Top =3855
-                    TabIndex =58
+                    TabIndex =57
                     Name ="PuntiJolly"
                     ControlSource ="PuntiJolly"
                     Begin
@@ -1460,7 +1428,7 @@ Begin Form
             End
         End
         Begin FormFooter
-            Height =1247
+            Height =1871
             BackColor =8421504
             Name ="PièPaginaScheda3"
             Begin
@@ -1604,6 +1572,72 @@ Begin Form
                     BackColor =12632256
                     Name ="CercaBatteria"
                     AfterUpdate ="[Event Procedure]"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =113
+                    Top =1334
+                    TabIndex =6
+                    Name ="risultatiWeb"
+                    DefaultValue ="False"
+                    ControlTipText ="Dopo la stampa pubblica i risultati online"
+                    Begin
+                        Begin Label
+                            OverlapFlags =247
+                            TextAlign =1
+                            Left =343
+                            Top =1304
+                            Width =1300
+                            Height =450
+                            BackColor =8421504
+                            ForeColor =16777215
+                            Name ="lblRisultatiWeb"
+                            Caption ="Risultati web"
+                        End
+                    End
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =1870
+                    Top =1304
+                    Width =1900
+                    Height =450
+                    FontSize =9
+                    TabIndex =7
+                    Name ="BatterieOnline"
+                    Caption ="Batterie online"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate di questa gara"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4025
+                    Top =1304
+                    Width =1900
+                    Height =450
+                    FontSize =9
+                    TabIndex =8
+                    Name ="stampa"
+                    Caption ="Stampa risultati"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Calcola la classifica, stampa e (con Risultati web) pubblica online"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =6180
+                    Top =1304
+                    Width =1870
+                    Height =450
+                    FontSize =9
+                    TabIndex =9
+                    Name ="StampaPremiazioni"
+                    Caption ="Premiazioni"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Anteprima dei soli premiati (se la gara non e' stampata, prima la elabora)"
                 End
             End
         End

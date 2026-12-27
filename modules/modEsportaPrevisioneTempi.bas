@@ -335,7 +335,7 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
         ByVal inizioTurno As Variant, ByVal AperturaVasca As Variant, _
         ByRef mancanti As Long, ByVal modificabile As Boolean, ByVal primaRiga As Long, ByRef ultimaRiga As Long)
     Dim rs As Object, filtro As String, riga As Long, primaPausa As Long
-    Dim fineTurno As Variant, inizioGara As Variant, fineGara As Variant, durata As String, stato As String
+    Dim fineTurno As Variant, inizioGara As Variant, fineGara As Variant, durata As String, Stato As String
     Dim nSerie As Long, nGare As Long, nPause As Long, nDaRiposizionare As Long, mancantiTurno As Long
     Dim ultimaColonna As String, rigaPrimaFine As Long, rigaUltimoInizio As Long
     Dim ultimaFine As Variant, ultimoInizio As Variant
@@ -425,15 +425,15 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
         RigaEstesa foglio, primaRiga + 1, "Inizio turno " & OrarioTiming(inizioTurno, inizioTurno) & _
             "   |   Fine prevista " & OrarioTiming(fineTurno, inizioTurno) & durata, 15
     End If
-    stato = nGare & " gare   |   " & nSerie & " serie cronologiche   |   " & nPause & " pause"
-    If mancantiTurno > 0 Then stato = stato & "   |   " & mancantiTurno & " gare senza fine prevista"
-    If nDaRiposizionare > 0 Then stato = stato & "   |   " & nDaRiposizionare & " pause da riposizionare"
+    Stato = nGare & " gare   |   " & nSerie & " serie cronologiche   |   " & nPause & " pause"
+    If mancantiTurno > 0 Then Stato = Stato & "   |   " & mancantiTurno & " gare senza fine prevista"
+    If nDaRiposizionare > 0 Then Stato = Stato & "   |   " & nDaRiposizionare & " pause da riposizionare"
     If modificabile Then
-        RigaEstesa foglio, 4, "All'esportazione   |   " & stato
+        RigaEstesa foglio, 4, "All'esportazione   |   " & Stato
     ElseIf mancantiTurno > 0 And nDaRiposizionare > 0 Then
-        RigaEstesa foglio, primaRiga + 2, stato, 28, True
+        RigaEstesa foglio, primaRiga + 2, Stato, 28, True
     Else
-        RigaEstesa foglio, primaRiga + 2, stato, 15
+        RigaEstesa foglio, primaRiga + 2, Stato, 15
     End If
     If nGare > 0 Then
         StileRigheTiming foglio, rigaIntestazione + 1, riga - 1, ultimaColonna, altezzaRiga
@@ -467,17 +467,17 @@ Private Sub ScriviTimingTurno(ByVal foglio As Object, ByVal db As Object, ByVal 
         riga = riga + 2
         primaPausa = riga
         Do Until rs.EOF
-            stato = Nz(rs.Fields("Voce").Value, "")
-            If Len(Nz(rs.Fields("Nota").Value, "")) > 0 Then stato = stato & " (" & rs.Fields("Nota").Value & ")"
+            Stato = Nz(rs.Fields("Voce").Value, "")
+            If Len(Nz(rs.Fields("Nota").Value, "")) > 0 Then Stato = Stato & " (" & rs.Fields("Nota").Value & ")"
             If modificabile Then
-                ScriviRigaTiming foglio, riga, "", stato, "", "", Empty, Empty, Empty
+                ScriviRigaTiming foglio, riga, "", Stato, "", "", Empty, Empty, Empty
                 foglio.Cells(riga, 5).NumberFormat = "[h]:mm:ss"
                 If Not IsNull(rs.Fields("DurataSec").Value) Then _
                     foglio.Cells(riga, 5).Value2 = CDbl(rs.Fields("DurataSec").Value) / 86400#
                 ScriviDataExcel foglio.Cells(riga, 6), rs.Fields("InizioPrevisto").Value
                 ScriviDataExcel foglio.Cells(riga, 7), rs.Fields("FinePrevista").Value
             Else
-                ScriviRigaTiming foglio, riga, "", stato, "", "", DurataTiming(rs.Fields("DurataSec").Value), _
+                ScriviRigaTiming foglio, riga, "", Stato, "", "", DurataTiming(rs.Fields("DurataSec").Value), _
                     OrarioTiming(rs.Fields("InizioPrevisto").Value, inizioTurno), _
                     OrarioTiming(rs.Fields("FinePrevista").Value, inizioTurno)
             End If

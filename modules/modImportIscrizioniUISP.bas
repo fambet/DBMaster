@@ -122,7 +122,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     rs.Close
     Set rs = db.OpenRecordset("SELECT [Stato],[NormStaffetta] FROM [UispIscrizioniCsv] WHERE " & filtro, ISTANTANEA)
     Do While Not rs.EOF
-        Select Case rs!stato
+        Select Case rs!Stato
             Case "SCARTATA": nScarti = nScarti + 1
             Case "ESCLUSA": nEscluse = nEscluse + 1
             Case "PRONTA"
@@ -190,7 +190,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     ' Si aggiornano solo anagrafiche richiamate da righe valide.
     Do While Not rs.EOF
         riga = rs!RigaCsv
-        If rs!stato = "PRONTA" Then
+        If rs!Stato = "PRONTA" Then
             chiave = CStr(rs!NormSoc.Value)
             If Not societaScritte.Exists(chiave) Then
                 s = Societa(chiave)
@@ -203,7 +203,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     rs.MoveFirst
     Do While Not rs.EOF
         riga = rs!RigaCsv
-        If rs!stato = "PRONTA" And IsNull(rs!NormStaffetta) Then
+        If rs!Stato = "PRONTA" And IsNull(rs!NormStaffetta) Then
             chiave = CStr(rs!NormAtleta.Value)
             If Not atletiScritti.Exists(chiave) Then
                 a = atleti(chiave)
@@ -216,13 +216,13 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     rs.MoveFirst
     Do While Not rs.EOF
         riga = rs!RigaCsv
-        If rs!stato = "PRONTA" And IsNull(rs!NormStaffetta) Then
+        If rs!Stato = "PRONTA" And IsNull(rs!NormStaffetta) Then
             motivoVariazione = ""
             If StatoGaraUisp(statiGare, CLng(rs!NormIdGara.Value)) <> 2 Then _
                 AccodaIscritto db, idMeeting, CStr(rs!NormAtleta.Value)
             Nota = SalvaIndividuale(db, rs, idMeeting, modo, nGare, statiGare, avvisiSerie, motivoVariazione, fin)
             rs.Edit
-            rs!stato = Nota
+            rs!Stato = Nota
             If Len(motivoVariazione) > 0 Then rs!motivo = motivoVariazione
             rs.Update
         End If
@@ -230,7 +230,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Loop
     rs.MoveFirst
     Do While Not rs.EOF
-        If rs!stato = "PRONTA" And Not IsNull(rs!NormStaffetta) Then
+        If rs!Stato = "PRONTA" And Not IsNull(rs!NormStaffetta) Then
             riga = rs!RigaCsv
             chiave = GruppoStaffCsvUisp(rs)
             motivoVariazione = ""
@@ -238,7 +238,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
                 staffCsv, CLng(gruppiStaffCsv(chiave)), statiGare, avvisiSerie, motivoVariazione, fin)
             If Nota = "DA VERIFICARE" Then gruppiSospesi(chiave) = True
             rs.Edit
-            rs!stato = Nota
+            rs!Stato = Nota
             If Len(motivoVariazione) > 0 Then rs!motivo = motivoVariazione
             rs.Update
         End If
@@ -410,7 +410,7 @@ Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
             rs!idMeeting = idMeeting
             rs!FileCsv = Percorso
             rs!RecordCsv = mID$(csv, inizio, pos - inizio)
-            rs!stato = "GREZZA"
+            rs!Stato = "GREZZA"
             rs!NormStaffetta = Null
             rs!SettoreCsv = settore
             If settore = "FIN" Then
@@ -751,7 +751,7 @@ Private Sub NormalizzaPassata(ByVal db As Object, ByVal rs As Object, ByVal seco
     If rs.EOF And rs.BOF Then Exit Sub
     rs.MoveFirst
     Do While Not rs.EOF
-        If rs!stato = "GREZZA" Then
+        If rs!Stato = "GREZZA" Then
             If seconda = RigaStaffettaUisp(rs) Then
                 numeroRiga = CLng(rs!RigaCsv.Value)
                 NormalizzaRiga db, rs, seconda, Societa, atleti, regioni, _
@@ -901,7 +901,7 @@ Private Sub NormalizzaRiga(ByVal db As Object, ByVal rs As Object, ByVal Staff A
         rs!NormAtleta = cf
         rs!NormData = nascita
     End If
-    rs!stato = "PRONTA"
+    rs!Stato = "PRONTA"
     rs.Update
     iscrizioni.Add k, rs!RigaCsv
     If Not Societa.Exists(club) Then Societa.Add club, Array(nomClub, Reg)
@@ -918,7 +918,7 @@ anomalia:
     errore = Err.Description
     If Numero <> ERRORE_RIGA Then Err.Raise Numero, , errore
     rs.Edit
-    rs!stato = "SCARTATA"
+    rs!Stato = "SCARTATA"
     rs!motivo = errore
     rs.Update
 End Sub
@@ -1205,7 +1205,7 @@ End Sub
 
 Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As String) As Object
     Dim r As Object, stati As Object, tabella As Variant, Tempo As String
-    Dim segnali As String, IdGara As String, stato As Long
+    Dim segnali As String, IdGara As String, Stato As Long
     Set stati = Dizionario()
     For Each tabella In Array("MeetingIscrizioni", "Staffette")
         If tabella = "Staffette" Then
@@ -1223,9 +1223,9 @@ Private Function LeggiStatoGareUisp(ByVal db As Object, ByVal programma As Strin
             " FROM [" & tabella & "] WHERE [IdGaraLocalità] IN (" & programma & ")", ISTANTANEA)
         Do While Not r.EOF
             IdGara = CStr(r!IdGaraLocalità.Value)
-            stato = CLng(r!StatoUisp.Value)
+            Stato = CLng(r!StatoUisp.Value)
             If Not stati.Exists(IdGara) Then stati.Add IdGara, 0
-            If stato > stati(IdGara) Then stati(IdGara) = stato
+            If Stato > stati(IdGara) Then stati(IdGara) = Stato
             r.MoveNext
         Loop
         r.Close
@@ -1278,7 +1278,7 @@ Private Sub LeggiChiaviCsvUisp(ByVal rs As Object, ByVal individuali As Object, 
     ByVal formazioni As Object, ByVal gruppiStaff As Object)
     Dim gruppoStaff As String
     Do While Not rs.EOF
-        If rs!stato.Value = "PRONTA" Then
+        If rs!Stato.Value = "PRONTA" Then
             If IsNull(rs!NormStaffetta.Value) Then
                 individuali(rs!NormIdGara.Value & "|" & rs!NormAtleta.Value) = True
             Else
@@ -1294,7 +1294,7 @@ Private Sub LeggiChiaviCsvUisp(ByVal rs As Object, ByVal individuali As Object, 
 End Sub
 
 Private Sub RegistraVariazioneUisp(ByVal db As Object, ByVal carico As Long, _
-    ByVal idMeeting As Long, ByVal IdGara As Long, ByVal stato As String, ByVal motivo As String, _
+    ByVal idMeeting As Long, ByVal IdGara As Long, ByVal Stato As String, ByVal motivo As String, _
     ByVal settore As String, Optional ByVal nominativo As String = "", Optional ByVal societaDesc As String = "", _
     Optional ByVal componenti As String = "")
     Dim r As Object, Gara As Object, testoGara As String
@@ -1314,7 +1314,7 @@ Private Sub RegistraVariazioneUisp(ByVal db As Object, ByVal carico As Long, _
     r!dataCarico = Now()
     r!NormIdGara = IdGara
     r!garaCsv = testoGara
-    r!stato = stato
+    r!Stato = Stato
     r!motivo = motivo
     ' rev. 19/12/2026: dati leggibili per l'elenco degli esiti.
     If Len(nominativo) > 0 Then r!CognomeCsv = nominativo
@@ -1429,7 +1429,7 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
     ByRef Nota As String) As Object
 
     Dim pronti As Object, sospesi As Object, r As Object, valori As Collection
-    Dim Codice As String, codiceGara As String, stato As String, pos As Long
+    Dim Codice As String, codiceGara As String, Stato As String, pos As Long
     Dim Distanza As Variant, chiave As Variant, nonIdentificato As Boolean, esclusi As Long
 
     Set pronti = Dizionario()
@@ -1437,9 +1437,9 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
     Set r = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE [IdCarico]=" & carico, ISTANTANEA)
     Do Until r.EOF
         If IsNull(r!NormStaffetta.Value) Then
-            stato = CStr(Nz(r!stato.Value, ""))
+            Stato = CStr(Nz(r!Stato.Value, ""))
             Codice = Trim$(Nz(r!NormAtleta.Value, ""))
-            Select Case stato
+            Select Case Stato
                 Case "INSERITA", "AGGIORNATA", "GIA PRESENTE"
                     If Len(Codice) > 0 Then pronti(Codice) = True
                 Case "DA VERIFICARE"
@@ -2059,7 +2059,7 @@ Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByV
     If rs.EOF And rs.BOF Then Exit Sub
     rs.MoveFirst
     Do Until rs.EOF
-        If rs!stato = "GREZZA" Then
+        If rs!Stato = "GREZZA" Then
             pos = 1
             Set riga = LeggiRecord(CStr(rs!RecordCsv.Value), pos)
             Codice = ValoreFin(riga, indici, "Codice_Gara")
@@ -2067,7 +2067,7 @@ Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByV
             If distanze.Exists(Codice) Then Gruppo = distanze(Codice)
             If IsEmpty(Gruppo) Then
                 rs.Edit
-                rs!stato = "SCARTATA"
+                rs!Stato = "SCARTATA"
                 rs!motivo = "Codice gara FIN sconosciuto o ambiguo in Distanze: " & Codice
                 rs.Update
             ElseIf CBool(Gruppo(1)) = Staff Then
@@ -2160,7 +2160,7 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
             g = RisolviGara(tutteGare, Gara, Sesso, Categoria, True)
             If Not IsEmpty(g) Then
                 rs.Edit
-                rs!stato = "ESCLUSA"
+                rs!Stato = "ESCLUSA"
                 rs!motivo = "Gara prevista in un altro turno."
                 rs.Update
                 Exit Sub
@@ -2198,7 +2198,7 @@ Private Sub NormalizzaRigaFin(ByVal rs As Object, ByVal riga As Collection, ByVa
             rs!AssenzaCsv = ValoreFin(riga, indici, "AssenzaGara_Atleta")
         End If
     End If
-    rs!stato = "PRONTA"
+    rs!Stato = "PRONTA"
     rs.Update
     iscrizioni.Add chiave, CLng(rs!RigaCsv.Value)
     If Not Societa.Exists(club) Then Societa.Add club, Array(nomClub, Reg)
@@ -2211,7 +2211,7 @@ anomalia:
     motivo = Err.Description
     If Numero <> ERRORE_RIGA Then Err.Raise Numero, , motivo
     rs.Edit
-    rs!stato = "SCARTATA"
+    rs!Stato = "SCARTATA"
     rs!motivo = motivo
     rs.Update
 End Sub

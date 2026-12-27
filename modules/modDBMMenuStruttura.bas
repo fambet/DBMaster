@@ -233,8 +233,8 @@ Public Function DBMMenuVoceProtetta(ByVal rs As Object) As Boolean
         StrComp(tag, DBM_TAG_EDITOR_MENU, vbTextCompare) = 0
 End Function
 
-Private Function stato(ByVal rs As Object) As String
-    stato = UCase$(CStr(Nz(rs!StatoVoce, "ATTIVA")))
+Private Function Stato(ByVal rs As Object) As String
+    Stato = UCase$(CStr(Nz(rs!StatoVoce, "ATTIVA")))
 End Function
 
 ' Identificativo della voce nella barra: TagNuovo, TagVoce, TagOriginale,
@@ -359,7 +359,7 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
         Set rsPadre = riga(db, padre)
         If CLng(rsPadre!TipoControlloCodice) <> 10 Then Err.Raise 5, , "Il padre deve essere un menu."
         If DBMMenuVoceProtetta(rsPadre) Then Err.Raise 5, , "Non si possono aggiungere o spostare voci in un menu riservato."
-        If stato(rsPadre) <> "ATTIVA" And stato(rsPadre) <> "NUOVA" Then Err.Raise 5, , "Il menu padre non e disponibile."
+        If Stato(rsPadre) <> "ATTIVA" And Stato(rsPadre) <> "NUOVA" Then Err.Raise 5, , "Il menu padre non e disponibile."
         If StrComp(CStr(rsPadre!nomeBarra), barra, vbTextCompare) <> 0 Then Err.Raise 5, , "Il padre appartiene a un'altra barra."
         rsPadre.Close
     End If
@@ -377,7 +377,7 @@ Public Function DBMMenuSalvaPannello(ByVal frm As Object, ByVal idVoce As Long, 
     Else
         Set rs = riga(db, idVoce, 2)
         If DBMMenuVoceProtetta(rs) Then Err.Raise 5, , "Voce riservata alla protezione."
-        If stato(rs) <> "ATTIVA" And stato(rs) <> "NUOVA" Then Err.Raise 5, , "Voce in rimozione o gia eliminata."
+        If Stato(rs) <> "ATTIVA" And Stato(rs) <> "NUOVA" Then Err.Raise 5, , "Voce in rimozione o gia eliminata."
         If DBMMenuFirmaRiga(rs) <> firmaPrecedente Then Err.Raise 5, , "Configurazione cambiata: annullare e ricaricare la voce."
         If CLng(rs!TipoControlloCodice) <> Tipo Then Err.Raise 5, , "Il tipo di una voce esistente non puo essere cambiato."
         rs.Edit
@@ -473,7 +473,7 @@ Public Function DBMMenuSpostaVoce( _
         Err.Raise 5, , "Voce riservata alla protezione."
     End If
 
-    If stato(rs) <> "ATTIVA" And stato(rs) <> "NUOVA" Then
+    If Stato(rs) <> "ATTIVA" And Stato(rs) <> "NUOVA" Then
         Err.Raise 5, , "Voce non spostabile."
     End If
 
@@ -550,7 +550,7 @@ Private Sub RaccogliRamo(ByVal db As Object, ByVal idVoce As Long, ByVal raccolt
     If raccolti.Exists(chiave) Then Err.Raise 5, , "Ciclo nel ramo selezionato."
     Set rs = riga(db, idVoce)
     If DBMMenuVoceProtetta(rs) Then Err.Raise 5, , "Il ramo contiene una voce riservata alla protezione o alla gestione menu."
-    raccolti.Add chiave, stato(rs)
+    raccolti.Add chiave, Stato(rs)
     rs.Close
     Set figli = db.OpenRecordset("SELECT ID FROM " & tabella & " WHERE IDPadre=" & idVoce & " AND StatoVoce<>'ELIMINATA'", 4)
     Do Until figli.EOF
@@ -618,12 +618,12 @@ Public Sub DBMMenuAnnullaRimozione(ByVal idVoce As Long)
     SospendiElenchi origini
     ApriArchivioMenu ws, db
     Set rs = riga(db, idVoce)
-    If stato(rs) <> "DA_ELIMINARE" Then Err.Raise 5, , "La voce non ha una rimozione pendente."
+    If Stato(rs) <> "DA_ELIMINARE" Then Err.Raise 5, , "La voce non ha una rimozione pendente."
     padre = CLng(Nz(rs!IdPadre, 0))
     rs.Close
     If padre > 0 Then
         Set rs = riga(db, padre)
-        If stato(rs) = "DA_ELIMINARE" Then Err.Raise 5, , "Annullare prima la rimozione del menu padre."
+        If Stato(rs) = "DA_ELIMINARE" Then Err.Raise 5, , "Annullare prima la rimozione del menu padre."
         rs.Close
     End If
     Set ramo = Dizionario()
@@ -632,7 +632,7 @@ Public Sub DBMMenuAnnullaRimozione(ByVal idVoce As Long)
     transazione = True
     For Each chiave In ramo.Keys
         Set rs = riga(db, CLng(chiave), 2)
-        If stato(rs) = "DA_ELIMINARE" Then
+        If Stato(rs) = "DA_ELIMINARE" Then
             rs.Edit
             rs!StatoVoce = IIf(Len(CStr(Nz(rs!PercorsoIndici, ""))) = 0, "NUOVA", "ATTIVA")
             rs.Update
@@ -671,7 +671,7 @@ Private Sub ValidaGerarchia(ByVal db As Object)
     Set rs = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE StatoVoce<>'ELIMINATA' ORDER BY ID", 4)
     Do Until rs.EOF
         FaseVerifica "Gerarchia: lettura voce", CLng(rs!Id)
-        t = stato(rs)
+        t = Stato(rs)
         If t <> "ATTIVA" And t <> "NUOVA" And t <> "DA_ELIMINARE" Then Err.Raise 5, , "Stato non valido, ID " & rs!Id
         padre = CLng(Nz(rs!IdPadre, 0))
         presenti.Add CStr(rs!Id), Array(padre, CStr(rs!nomeBarra), CLng(rs!TipoControlloCodice), t)
@@ -732,7 +732,7 @@ End Function
 ' interrotta a meta' in un tentativo precedente).
 Private Function RimozioneGiaAssente(ByVal rs As Object, ByVal barra As Object) As Boolean
     Dim tagStabile As String
-    If stato(rs) <> "DA_ELIMINARE" Then Exit Function
+    If Stato(rs) <> "DA_ELIMINARE" Then Exit Function
     tagStabile = CStr(Nz(rs!TagNuovo, ""))
     If Len(tagStabile) = 0 Then tagStabile = CStr(Nz(rs!tagVoce, ""))
     If Len(tagStabile) = 0 Then tagStabile = CStr(Nz(rs!TagOriginale, ""))
@@ -765,7 +765,7 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
             If RimozioneGiaAssente(rs, barra) Then
                 assenti.Add CStr(rs!Id), True
             Else
-                Err.Raise 5, , "ID " & rs!Id & " [" & stato(rs) & "]: " & esito
+                Err.Raise 5, , "ID " & rs!Id & " [" & Stato(rs) & "]: " & esito
             End If
         Else
             FaseVerifica "Inventario: confronto oggetti", CLng(rs!Id)
@@ -997,13 +997,13 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Do Until rs.EOF
         FaseVerifica "Piano: lettura voce", CLng(rs!Id)
         livelli.Add CStr(rs!Id), ProfonditaVoce(db, CLng(rs!Id))
-        operazione = stato(rs)
+        operazione = Stato(rs)
         If assenti.Exists(CStr(rs!Id)) Then operazione = "DA_ELIMINARE - controllo gia assente"
         If operazione = "ATTIVA" Then operazione = IIf(UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA", "AGGIORNA", "ORDINE/STATO")
         log.WriteLine rs!Id & " | " & operazione & " | " & DBMMenuPercorsoVoce(CLng(rs!Id)) & _
             " | Padre=" & Nz(rs!IdPadre, 0) & " | Ordine=" & rs!OrdineVisualizzazione
         If DBMMenuVoceProtetta(rs) And UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then Err.Raise 5, , "Modifica di una voce riservata."
-        If stato(rs) = "NUOVA" Or UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then
+        If Stato(rs) = "NUOVA" Or UCase$(Nz(rs!AzioneManutenzione, "")) = "AGGIORNA" Then
             If CLng(rs!TipoControlloCodice) <> 1 And CLng(rs!TipoControlloCodice) <> 10 Then Err.Raise 5, , "Tipo non modificabile, ID " & rs!Id
             If Len(CStr(Nz(rs!captionNuova, rs!Caption))) = 0 Then Err.Raise 5, , "Descrizione mancante."
             If Len(CStr(Nz(rs!captionNuova, ""))) > 255 Or Len(CStr(Nz(rs!TooltipText, ""))) > 255 Then Err.Raise 5, , "Testo oltre 255 caratteri."
@@ -1165,7 +1165,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     transazione = True
     Do Until rs.EOF
         idVoce = CStr(rs!Id)
-        statoCorrente = stato(rs)
+        statoCorrente = Stato(rs)
         FaseVerifica "Configurazione: preparazione riga", CLng(rs!Id)
         If statoCorrente <> "DA_ELIMINARE" Then
             If Not percorsi.Exists(idVoce) Then Err.Raise 5, , "Percorso non raccolto, ID " & idVoce

@@ -57,7 +57,7 @@ err_Società_NotInList:
     Resume exit_Società_NotInList
 End Sub
 
-Private Sub Stampa_Click()
+Private Sub stampa_Click()
 On Error GoTo Err_Stampa_Click
 
     Dim DocName As String

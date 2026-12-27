@@ -387,7 +387,10 @@ Private Sub FiltroMancanti_Click()
 On Error GoTo Err_FiltroMancanti_Click
 
     Dim FiltroTemp As String
-    If Me.DaInserire <> 0 Then
+    ' rev. 27/12/2026 (come DBMeeting): tolte le caselle Inseriti/Rimanenti; il
+    ' numero di atleti ancora da inserire si calcola qui, solo quando serve
+    ' (prima si ricalcolava a ogni cambio di record).
+    If AtletiDaInserire() <> 0 Then
         'FiltroTemp = Me.Filter
         mFiltroMancanti = True
         If Not IsNull(Me.Filter) Then
@@ -406,6 +409,12 @@ Err_FiltroMancanti_Click:
     GestisciErrore "FiltroMancanti_Click"   ' revisione: messaggio + registro + ripristino avvisi (era: MsgBox Err.Description)
     Resume Exit_FiltroMancanti_Click
 End Sub
+
+' Atleti presenti senza risultato nella gara aperta (stesse query delle
+' vecchie caselle Inseriti/Rimanenti).
+Private Function AtletiDaInserire() As Long
+    AtletiDaInserire = Nz(DLookup("Presenti", "QryRisultatiPresenti"), 0) - Nz(DLookup("RisultatiInseriti", "QryRisultatiInseriti"), 0)
+End Function
 
 Private Sub Form_Activate()
     'DoCmd.RunCommand acCmdSaveRecord
@@ -457,8 +466,6 @@ Private Sub Form_AfterUpdate()
     QdfResetRistampa.Execute
     QdfResetRistampa.Close
     DoCmd.SetWarnings True
-    Me.Inseriti = DLookup("RisultatiInseriti", "QryRisultatiInseriti")
-    Me.DaInserire = DLookup("Presenti", "QryRisultatiPresenti") - Me.Inseriti
 End Sub
 Private Sub Form_Close()
     DoCmd.SetWarnings False
@@ -503,8 +510,6 @@ Private Sub Form_Current()
         Me.PiazzManuale.TabStop = False
         Me.Piazzamento.TabStop = False
     End If
-    Me.Inseriti = DLookup("RisultatiInseriti", "QryRisultatiInseriti")
-    Me.DaInserire = DLookup("Presenti", "QryRisultatiPresenti") - Me.Inseriti
     CercaRegistrazione.SetFocus
     CentGTxt = Format(CentG, "00")
     CercaRegistrazione = ""
@@ -538,9 +543,7 @@ End Sub
 Private Sub Form_Open(Cancel As Integer)
     SelezioneGara = DLookup("IdGaraLocalità", "QGareLocalitàNoStaffette")
     SelezioneGara_AfterUpdate
-    If Forms!LocalitàDati!risultatiWeb = 1 Then
-        Me.risultatiWeb.Enabled = True
-    End If
+    PreparaBarraStampa Me        ' casella Risultati web (modAzioniRisultati)
 End Sub
 
 Private Sub MinG_AfterUpdate()
@@ -633,94 +636,21 @@ Private Sub SelezioneGara_Enter()
     SelezioneGara.Requery
     SelezioneGara = Me!IdGaraLocalità
 End Sub
-Private Sub Stampa_Click()
-On Error GoTo Err_Stampa_Click
-    Dim rcsSelgare As Object
-    Set rcsSelgare = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
-    DoCmd.RunCommand acCmdSaveRecord
-    CurrentDb.Execute "Delete * From StampaRisultati"
-    Me.CercaRegistrazione.SetFocus
-    Premiazioni = False
-    rcsSelgare.Open "StampaRisultati", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
-    rcsSelgare.AddNew
-    rcsSelgare!IdGaraLocalità = Me.IdGaraLocalità
-    rcsSelgare.Update
-    rcsSelgare.Close
-    Call AggPuntiTabellari(1)
-    DoCmd.SetWarnings False
-    EseguiQuery "cmdResetPunteggi"
-    If DCount("CodiceAtleta", "QryRisultati", "IdGaraLocalità = " & Me.IdGaraLocalità & " and Esitogara <> 2") = 0 Then
-        Dim Messaggio As String
-        If Me.risultatiWeb Then
-            Call trasferisciRisultatiWeb(Me.StPassaggi)
-        End If
-        Beep
-        Messaggio = "Nessun Risultato valido da stampare: inserire almeno un risultato ed il relativo tempo gara"
-        MsgBox Messaggio
-        Exit Sub
-    End If
-    'DoCmd.DoMenuItem acFormBar, acRecordsMenu, acSaveRecord, , acMenuVer70
-    Dim risposta As Integer
-    Dim RegistrazioneTemp As Integer
-    Dim DocName As String
-    DocName = "ReportRisultati"
-    'If Not Me.Stampato Then
-        risposta = StampaRisultati(Me.IdGaraLocalità, Me.Id)
-        If Forms!LocalitàDati!coefficientePunti Then
-            DoCmd.SetWarnings False
-            CurrentDb.Execute "delete * from Coefficienti"
-            EseguiQuery "cmdAccodaCoefficienti"
-            EseguiQuery "QryCalcolaPunteggioCoefficientiMaster"
-            EseguiQuery "QryCalcolaPunteggioCoefficientiAgonisti"
-        End If
-    'End If
-    If Forms!LocalitàDati!GestioneRecord Then
-        DoCmd.SetWarnings False
-        EseguiQuery "cmdTempiRecordAggIdRecordInGare"
-        EseguiQuery "cmdTempiRecordResetPrimatoInGare"
-        EseguiQuery "cmdTempiRecordAggPrimatoInGare"
-        EseguiQuery "cmdTempiRecordAggPrimatoInGareNuovi"
-    End If
-    StampaPassaggi = Me.StPassaggi
-    Forms!ImpostaLocalitàMeeting!StampaIntestazione = Me.StIntestazione
-    Forms!ImpostaLocalitàMeeting!SaltoPaginaSesso = Me.StSaltoPagSesso
-
-    If Forms!LocalitàDati!LimiteGareClMSocieta <> 100 Then
-        Call AzzeraPunteggiClassificaLimiteFisso 'azzera punteggi con limite classiffica fisso gara individuale e categoria
-    ElseIf Forms!LocalitàDati!Percentualepunteggi <> 100 Then
-        Call AzzeraPunteggiClassificaProporzionale 'azzera punteggi con limite classifica proporzionale gara individuale e categoria
-    End If
-
-    DoCmd.OpenReport DocName, A_PREVIEW
-    If Me.risultatiWeb Then
-        Call trasferisciRisultatiWeb(Me.StPassaggi)
-    End If
-Exit_Stampa_Click:
-    Exit Sub
-Err_Stampa_Click:
-    DoCmd.Echo True
-    DoCmd.SetWarnings True
-    MsgBox Error$
-    Resume Exit_Stampa_Click
+' ---- Barra dei pulsanti nel piede (rev. 27/12/2026, come DBMeeting) ----
+' Tutto il lavoro e' in modAzioniRisultati, uguale per le due maschere dei
+' risultati: qui si passa solo la maschera.
+Private Sub stampa_Click()
+    AzioneStampaIndividuale Me
 End Sub
 
 Private Sub StampaPremiazioni_Click()
-On Error GoTo Err_StampaPremiazioni_Click
-    Premiazioni = True
-    Dim DocName As String
-    Forms!ImpostaLocalitàMeeting!StampaIntestazione = Me.StIntestazione
-    Forms!ImpostaLocalitàMeeting!SaltoPaginaSesso = Me.StSaltoPagSesso
-    DocName = "ReportRisultati"
-    DoCmd.OpenReport DocName, A_PREVIEW
-
-Exit_StampaPremiazioni_Click:
-    Exit Sub
-Err_StampaPremiazioni_Click:
-    DoCmd.Echo True
-    DoCmd.SetWarnings True
-    MsgBox Error$
-    Resume Exit_StampaPremiazioni_Click
+    AzionePremiazioniIndividuale Me
 End Sub
+
+Private Sub BatterieOnline_Click()
+    AzioneBatterieOnline Me
+End Sub
+
 Sub LeggiRecordManifestazione()
     On Error Resume Next
     Dim FineAnnoN As Integer

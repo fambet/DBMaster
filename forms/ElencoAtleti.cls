@@ -40,7 +40,7 @@ Err_Form_Close:
     Resume Next
 End Sub
 
-Private Sub Stampa_Click()
+Private Sub stampa_Click()
 On Error GoTo Err_Stampa_Click
     Dim stDocName As String
     'If FileHtml Then

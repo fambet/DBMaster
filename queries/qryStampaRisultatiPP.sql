@@ -376,11 +376,7 @@ WHERE
       And (Staffette.EsitoGara) <> 2
     )
     AND (
-      (Staffette.Piazzamento) <= IIf(
-        [Forms]![Inizio]![Premiazioni],
-        [Forms]![Inizio]![NPremiazioni],
-        10000
-      )
+      (Staffette.Piazzamento) <= 10000
     )
     AND (
       (GareLocalità.IdLocalità) = [Forms]![ImpostaLocalitàMeeting]![CercaLocalità]
