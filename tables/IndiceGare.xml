@@ -361,18 +361,6 @@
     <OrdineCategorie>0</OrdineCategorie>
   </IndiceGare>
   <IndiceGare>
-    <IdLink>1-3-5-400MX-F</IdLink>
-    <OrdineImpianto>1</OrdineImpianto>
-    <Turno>3</Turno>
-    <DataTurno>2026-12-13T00:00:00</DataTurno>
-    <Periodo>P</Periodo>
-    <GaraNum>5</GaraNum>
-    <Gara>400MX</Gara>
-    <Sesso>F</Sesso>
-    <IdGaraLocalità>50</IdGaraLocalità>
-    <OrdineCategorie>0</OrdineCategorie>
-  </IndiceGare>
-  <IndiceGare>
     <IdLink>1-3-5-400MX-M</IdLink>
     <OrdineImpianto>1</OrdineImpianto>
     <Turno>3</Turno>

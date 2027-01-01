@@ -55,6 +55,8 @@ On Error GoTo Err_NuovaStagione_Click
     risposta = MsgBox("Confermi la cancellazione dei dati correnti?" & vbCr & vbLf & "Premere 'OK' per confermare", vbExclamation + vbOKCancel + vbDefaultButton1, "Avviso cancellazione dati correnti")
     If risposta = vbOK Then
         CurrentDb.Execute "DELETE Località.* FROM Località;"
+        ' 01/01/2027: con le manifestazioni si tolgono anche i carichi CSV delle iscrizioni.
+        CarichiCancellaOrfani
         CurrentDb.Execute "DELETE MiglioriGareStoria.* FROM MigliorigareStoria;"
         CurrentDb.Execute "DELETE MiglioriTempi.* FROM MiglioriTempi;"
         AggiornaStagione (Stagione)

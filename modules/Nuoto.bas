@@ -4343,7 +4343,7 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
                         If prechiamata <> 0 Then
                             Select Case LCase$(tbl.Name)
                                 Case "meetingiscritti", "meetingiscrizioni", "località", "meetingatleti", "staffette", "passaggi", "combinata", _
-                                     "classifichecombinate", "classifichecombinategare"
+                                     "classifichecombinate", "classifichecombinategare", "carichiiscrizioni"
                                 Case Else: percorsoNuovo = percorsoLocale
                             End Select
                         End If
@@ -4383,6 +4383,11 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
     ' tabelle seguono le altre nel giro qui sopra.
     CollegaTabellaMancante db, "ClassificheCombinate", percorsoDati
     CollegaTabellaMancante db, "ClassificheCombinateGare", percorsoDati
+    ' 01/01/2027: carichi CSV delle iscrizioni, nello stesso archivio delle
+    ' iscrizioni. CarichiAvvio recupera il carico rimasto nel programma e toglie
+    ' quelli delle manifestazioni concluse; non blocca mai l'avvio.
+    CollegaTabellaMancante db, TABELLA_CARICHI, percorsoDati
+    CarichiAvvio UCase$(cmd)
     CollegaTabelle = True
     Exit Function
 

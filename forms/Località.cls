@@ -22,6 +22,8 @@ Private Sub Cancella_Click()
     If ConfermaCanc = 1 Then
         DoCmd.DoMenuItem A_FORMBAR, A_EDITMENU, A_SELECTRECORD_V2, , A_MENU_VER20
         DoCmd.DoMenuItem A_FORMBAR, A_EDITMENU, A_DELETE_V2, , A_MENU_VER20
+        ' 01/01/2027: via anche il carico CSV della manifestazione cancellata.
+        CarichiCancellaOrfani
     Else
         Exit Sub
     End If

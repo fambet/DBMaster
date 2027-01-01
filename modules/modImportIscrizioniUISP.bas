@@ -7,7 +7,8 @@ Private Const azione As Long = 128 ' dbFailOnError
 Private Const ISTANTANEA As Long = 4 ' dbOpenSnapshot
 Private Const DINAMICO As Long = 2 ' dbOpenDynaset
 Private Const FORM_ESITO_UISP As String = "frmUispEsitoImportazione"
-Private Const TABELLA_CARICHI As String = "UispIscrizioniCsv"
+' 01/01/2027: i carichi stanno nel backend, tabella CarichiIscrizioni: la costante
+' TABELLA_CARICHI, la struttura e la pulizia automatica sono in modCarichiIscrizioni.
 
 Private caricoEsitoUisp As Long
 Private testoEsitoUisp As String
@@ -58,6 +59,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Dim programma As String, motivoVariazione As String, limiteStaff As Long
     Dim chiave As String, fase As String, rigaNormalizzazione As Long
     Dim indiciFin As Object, tutteGare As Object, fin As Boolean, nEscluse As Long
+    Dim righeFin As Object      ' FIN: righe originali del CSV, tenute in memoria (RigaCsv -> testo)
     On Error GoTo errore
     fin = (settore = "FIN")
     If StrComp(Nz(Forms!inizio!Comitato, ""), settore, vbTextCompare) <> 0 Then _
@@ -69,8 +71,13 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Set db = CurrentDb
     Set ws = DBEngine.Workspaces(0)
     fase = "Deposito CSV"
-    CreaAppoggio db
-    carico = DepositaCsv(db, ws, Percorso, idMeeting, settore, indiciFin)
+    CarichiVerificaCollegamento db
+    ' 01/01/2027: le righe del carico sono nello stesso file delle iscrizioni,
+    ' quindi una transazione blocca piu' pagine. Si alza il limite di Jet (9500
+    ' blocchi per file) solo per questa sessione: 62 = dbMaxLocksPerFile.
+    DBEngine.SetOption 62, 200000
+    Set righeFin = Dizionario()
+    carico = DepositaCsv(db, ws, Percorso, idMeeting, settore, indiciFin, righeFin)
     filtro = "[IdCarico]=" & carico
     fase = "Lettura manifestazione"
     Set meeting = db.OpenRecordset("SELECT * FROM [Località] WHERE [IdLocalità]=" & idMeeting, DINAMICO)
@@ -97,15 +104,15 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     LeggiCodCategorie db, codCategorie, tipiCsv
     fase = "Lettura programma gare"
     Set Gare = CaricaGare(db, idMeeting, Turno)
-    Set rs = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE " & filtro & " ORDER BY [RigaCsv]", DINAMICO)
+    Set rs = db.OpenRecordset("SELECT * FROM [CarichiIscrizioni] WHERE " & filtro & " ORDER BY [RigaCsv]", DINAMICO)
 
     If fin Then
         If Turno > 0 Then Set tutteGare = CaricaGare(db, idMeeting, 0)
         fase = "Normalizzazione individuali FIN"
-        NormalizzaPassataFin rs, False, indiciFin, Societa, atleti, regioni, distanze, _
+        NormalizzaPassataFin rs, False, indiciFin, righeFin, Societa, atleti, regioni, distanze, _
             classi, codCategorie, Gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
         fase = "Normalizzazione staffette FIN"
-        NormalizzaPassataFin rs, True, indiciFin, Societa, atleti, regioni, distanze, _
+        NormalizzaPassataFin rs, True, indiciFin, righeFin, Societa, atleti, regioni, distanze, _
             classi, codCategorie, Gare, tutteGare, iscrizioni, annoMeeting, rigaNormalizzazione
     Else
         ' Prima le individuali: le relative anagrafiche servono anche alle staffette.
@@ -120,7 +127,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     End If
     fase = "Riepilogo anteprima"
     rs.Close
-    Set rs = db.OpenRecordset("SELECT [Stato],[NormStaffetta] FROM [UispIscrizioniCsv] WHERE " & filtro, ISTANTANEA)
+    Set rs = db.OpenRecordset("SELECT [Stato],[NormStaffetta] FROM [CarichiIscrizioni] WHERE " & filtro, ISTANTANEA)
     Do While Not rs.EOF
         Select Case rs!Stato
             Case "SCARTATA": nScarti = nScarti + 1
@@ -184,7 +191,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Set gruppiSospesi = Dizionario()
     Set societaScritte = Dizionario()
     Set atletiScritti = Dizionario()
-    Set rs = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE " & filtro & _
+    Set rs = db.OpenRecordset("SELECT * FROM [CarichiIscrizioni] WHERE " & filtro & _
         " ORDER BY [RigaCsv]", DINAMICO)
     LeggiChiaviCsvUisp rs, individualiCsv, staffCsv, gruppiStaffCsv
     ' Si aggiornano solo anagrafiche richiamate da righe valide.
@@ -253,7 +260,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     End If
     If modo = 2 And nInd > 0 Then
         fase = "Ritiro gare individuali per atleta"
-        Set atletiRitiroCsv = AtletiPerRitiroAggiornamentoCsv(db, carico, fin, indiciFin, distanze, notaRitiriCsv)
+        Set atletiRitiroCsv = AtletiPerRitiroAggiornamentoCsv(db, carico, fin, indiciFin, righeFin, distanze, notaRitiriCsv)
         If atletiRitiroCsv.Count > 0 Then
             RitiraAssentiUisp db, idMeeting, carico, programma, "MeetingIscrizioni", individualiCsv, _
                 gruppiSospesi, statiGare, avvisiSerie, settore, atletiRitiroCsv
@@ -298,61 +305,13 @@ errore:
     End If
 End Sub
 
-Private Sub CreaAppoggio(ByVal db As Object)
-    Dim t As Object
-    For Each t In db.TableDefs
-        If StrComp(t.Name, "UispIscrizioniCsv", vbTextCompare) = 0 Then
-            If Len(t.Connect) > 0 Then Err.Raise 5, , "La tabella di appoggio del carico deve essere locale."
-            CompletaAppoggioUisp db, t
-            CompletaAppoggioFin db, t
-            Exit Sub
-        End If
-    Next t
-    db.Execute "CREATE TABLE [UispIscrizioniCsv] (" & _
-        "[IdRiga] COUNTER CONSTRAINT [PK_UispIscrizioniCsv] PRIMARY KEY, [IdCarico] LONG, [RigaCsv] LONG, " & _
-        "[DataCarico] DATETIME, [IdMeeting] LONG, [FileCsv] MEMO, [RecordCsv] MEMO, " & _
-        "[CFAtleta] MEMO, [CognomeCsv] MEMO, [NomeCsv] MEMO, [SessoCsv] MEMO, [NascitaCsv] MEMO, " & _
-        "[SocietaCsv] MEMO, [CFSocieta] MEMO, [GaraCsv] MEMO, [TempoCsv] MEMO, [CFComponenti] MEMO, " & _
-        "[ComponentiCsv] MEMO, [RegioneCsv] MEMO, [NormSoc] TEXT(16), [NormAtleta] TEXT(16), " & _
-        "[NormComponenti] TEXT(67), [NormRegione] TEXT(3), [NormGara] TEXT(7), [NormCategoria] TEXT(4), " & _
-        "[NormTipo] TEXT(1), [NormSesso] TEXT(1), [NormData] DATETIME, [NormIdGara] LONG, " & _
-        "[NormMin] INTEGER, [NormSec] INTEGER, [NormCent] INTEGER, [NormStaffetta] BYTE, " & _
-        "[Stato] TEXT(20), [Motivo] MEMO, [DatiComponentiCsv] MEMO, [CodiceIscrizioneCsv] MEMO, [AssenzaCsv] MEMO, [NormAssenza] YESNO)", azione
-    CompletaAppoggioFin db, db.TableDefs(TABELLA_CARICHI)
-    db.Execute "CREATE INDEX [IX_UispCarico] ON [UispIscrizioniCsv] ([IdCarico], [RigaCsv])", azione
-End Sub
-
-Private Sub CompletaAppoggioUisp(ByVal db As Object, ByVal t As Object)
-    Dim campo As Variant
-    For Each campo In Array("DatiComponentiCsv", "CodiceIscrizioneCsv", "AssenzaCsv")
-        If Not CampoPresenteScambio(t, CStr(campo)) Then _
-            db.Execute "ALTER TABLE [UispIscrizioniCsv] ADD COLUMN [" & campo & "] MEMO", azione
-    Next campo
-    If Not CampoPresenteScambio(t, "NormAssenza") Then _
-        db.Execute "ALTER TABLE [UispIscrizioniCsv] ADD COLUMN [NormAssenza] YESNO", azione
-End Sub
-
 Private Function IntestazioneComponentiUisp() As String
     IntestazioneComponentiUisp = "Componenti con i dati (codice fiscale - tipo atleta - sesso - data di nascita)"
 End Function
 
-Private Sub CompletaAppoggioFin(ByVal db As Object, ByVal tabella As Object)
-    Dim f As Object, Nome As Variant, Descrizione As Variant
-    Set f = Dizionario()
-    For Each Nome In tabella.Fields
-        f(Nome.Name) = True
-    Next Nome
-    For Each Descrizione In Array(Array("SettoreCsv", "TEXT(4)"), _
-        Array("FinCartellino", "TEXT(10)"), Array("FinSessoGara", "TEXT(1)"), _
-        Array("AssenzaCsv", "MEMO"), Array("NormAssenza", "YESNO"))
-        If Not f.Exists(Descrizione(0)) Then _
-            db.Execute "ALTER TABLE [UispIscrizioniCsv] ADD COLUMN [" & Descrizione(0) & "] " & Descrizione(1), azione
-    Next Descrizione
-End Sub
-
 Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
     ByVal Percorso As String, ByVal idMeeting As Long, ByVal settore As String, _
-    ByRef indiciFin As Object) As Long
+    ByRef indiciFin As Object, ByVal righeFin As Object) As Long
     Dim csv As String, pos As Long, inizio As Long, riga As Long, i As Long
     Dim Intestazione As Collection, valori As Collection, campo As Variant, nomi As Variant
     Dim destinazioni As Variant, indici(0 To 14) As Long, rs As Object, carico As Long
@@ -387,16 +346,12 @@ Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
     ws.BeginTrans
     tx = True
     ' rev. 19/12/2026 (richiesta Fabio): si conserva SOLO l'ultimo carico.
-    ' L'analisi degli scarti e l'esito servono subito dopo l'importazione;
-    ' tenere tutti i carichi faceva crescere il front-end di molti MB
-    ' (campo Memo RecordCsv con la riga originale). Lo svuotamento e' nella
-    ' stessa transazione del nuovo deposito: se il deposito fallisce
+    ' rev. 01/01/2027: nel backend, UNO PER MANIFESTAZIONE: il nuovo carico
+    ' sostituisce solo quello della stessa manifestazione. La cancellazione e'
+    ' nella stessa transazione del nuovo deposito: se il deposito fallisce
     ' (Rollback) il carico precedente resta intatto.
-    ' Nota: i ritiri da "aggiornamento CSV" leggono solo il carico corrente,
-    ' quindi i carichi precedenti non servono. Lo spazio liberato si
-    ' recupera con "Compatta e ripristina".
-    db.Execute "DELETE FROM [" & TABELLA_CARICHI & "]", azione
-    Set rs = db.OpenRecordset("UispIscrizioniCsv", DINAMICO)
+    db.Execute "DELETE FROM [" & TABELLA_CARICHI & "] WHERE [IdMeeting]=" & idMeeting, azione
+    Set rs = db.OpenRecordset("CarichiIscrizioni", DINAMICO)
     riga = 1
     Do While pos <= Len(csv)
         inizio = pos
@@ -408,17 +363,18 @@ Private Function DepositaCsv(ByVal db As Object, ByVal ws As Object, _
             rs!RigaCsv = riga
             rs!dataCarico = dataCarico
             rs!idMeeting = idMeeting
-            rs!FileCsv = Percorso
-            rs!RecordCsv = mID$(csv, inizio, pos - inizio)
             rs!Stato = "GREZZA"
             rs!NormStaffetta = Null
             rs!SettoreCsv = settore
             If settore = "FIN" Then
+                ' La riga originale serve solo durante questa importazione: resta
+                ' in memoria e non si scrive nell'archivio (prima: campo RecordCsv).
+                righeFin(riga) = mID$(csv, inizio, pos - inizio)
                 If Len(ValoreFin(valori, indiciFin, "Codice_Gara")) > 0 Then _
                     rs!garaCsv = ValoreFin(valori, indiciFin, "Codice_Gara")
                 ' rev. 19/12/2026: nominativo, società e componenti in chiaro, solo
                 ' per l'elenco degli scarti (la normalizzazione FIN non li usa:
-                ' rilegge sempre la riga originale da RecordCsv).
+                ' rilegge sempre la riga originale da righeFin).
                 DatiLeggibiliFin rs, valori, indiciFin
             Else
                 For i = LBound(nomi) To UBound(nomi)
@@ -1306,7 +1262,7 @@ Private Sub RegistraVariazioneUisp(ByVal db As Object, ByVal carico As Long, _
             & " (turno " & Nz(Gara!Turno.Value, "?") & ")"
     End If
     Gara.Close
-    Set r = db.OpenRecordset("UispIscrizioniCsv", DINAMICO)
+    Set r = db.OpenRecordset("CarichiIscrizioni", DINAMICO)
     r.AddNew
     r!IdCarico = carico
     r!SettoreCsv = settore
@@ -1425,7 +1381,7 @@ errore:
 End Function
 
 Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal carico As Long, _
-    ByVal fin As Boolean, ByVal indiciFin As Object, ByVal distanze As Object, _
+    ByVal fin As Boolean, ByVal indiciFin As Object, ByVal righeFin As Object, ByVal distanze As Object, _
     ByRef Nota As String) As Object
 
     Dim pronti As Object, sospesi As Object, r As Object, valori As Collection
@@ -1434,7 +1390,7 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
 
     Set pronti = Dizionario()
     Set sospesi = Dizionario()
-    Set r = db.OpenRecordset("SELECT * FROM [UispIscrizioniCsv] WHERE [IdCarico]=" & carico, ISTANTANEA)
+    Set r = db.OpenRecordset("SELECT * FROM [CarichiIscrizioni] WHERE [IdCarico]=" & carico, ISTANTANEA)
     Do Until r.EOF
         If IsNull(r!NormStaffetta.Value) Then
             Stato = CStr(Nz(r!Stato.Value, ""))
@@ -1447,7 +1403,7 @@ Private Function AtletiPerRitiroAggiornamentoCsv(ByVal db As Object, ByVal caric
                 Case "SCARTATA"
                     If fin Then
                         pos = 1
-                        Set valori = LeggiRecord(CStr(r!RecordCsv.Value), pos)
+                        Set valori = LeggiRecord(CStr(righeFin(CLng(r!RigaCsv.Value))), pos)
                         Codice = ValoreFin(valori, indiciFin, "Codice_Atleta")
                         If Len(Codice) = 0 Then
                             codiceGara = ValoreFin(valori, indiciFin, "Codice_Gara")
@@ -1816,7 +1772,7 @@ Private Sub CaricaElencoEsitoUisp(ByVal frm As Access.Form, ByVal soloScarti As 
         " Left(Nz(U.[GaraCsv],''),120)) AS [Gara]," & _
         " U.[Stato]," & _
         " Left(Nz(U.[Motivo],''),250) AS [Motivo]" & _
-        " FROM [UispIscrizioniCsv] AS U WHERE U.[IdCarico]=" & caricoEsitoUisp
+        " FROM [CarichiIscrizioni] AS U WHERE U.[IdCarico]=" & caricoEsitoUisp
     If soloScarti Then sql = sql & " AND U.[Stato] IN ('SCARTATA','DA VERIFICARE','AVVISO SERIE')"
     sql = sql & " ORDER BY IIf(U.[RigaCsv] Is Null,1,0),U.[RigaCsv],U.[IdRiga]"
 
@@ -1854,7 +1810,7 @@ Public Function UispEsitoLeggiRiga() As Boolean
     If IsNull(frm!lstRighe.Value) Then Exit Function
     Set db = CurrentDb
     Set rs = db.OpenRecordset("SELECT [CognomeCsv],[NomeCsv],[SocietaCsv],[ComponentiCsv],[GaraCsv],[RigaCsv],[Motivo]" & _
-        " FROM [UispIscrizioniCsv] WHERE [IdCarico]=" & caricoEsitoUisp & _
+        " FROM [CarichiIscrizioni] WHERE [IdCarico]=" & caricoEsitoUisp & _
         " AND [IdRiga]=" & CLng(frm!lstRighe.Value), ISTANTANEA)
     If Not rs.EOF Then
         ' rev. 19/12/2026: dettaglio completo (riga, atleta o componenti, società, gara, motivo).
@@ -1905,20 +1861,20 @@ End Function
 Private Function RiepilogoRigheUisp(ByVal carico As Long) As String
     Dim filtro As String
     filtro = "[IdCarico]=" & carico & " AND [Stato]="
-    RiepilogoRigheUisp = "Inserite: " & DCount("*", "UispIscrizioniCsv", filtro & "'INSERITA'") _
-        & "   Aggiornate: " & DCount("*", "UispIscrizioniCsv", filtro & "'AGGIORNATA'") _
-        & "   Già presenti: " & DCount("*", "UispIscrizioniCsv", filtro & "'GIA PRESENTE'") _
-        & "   Ritirate: " & DCount("*", "UispIscrizioniCsv", filtro & "'RITIRATA'") & vbCrLf _
-        & "Scarti: " & DCount("*", "UispIscrizioniCsv", filtro & "'SCARTATA'") _
-        & "   Da verificare: " & DCount("*", "UispIscrizioniCsv", filtro & "'DA VERIFICARE'") _
-        & "   Gare con avviso serie: " & DCount("*", "UispIscrizioniCsv", filtro & "'AVVISO SERIE'") & vbCrLf _
-        & "Pronte da scrivere: " & DCount("*", "UispIscrizioniCsv", filtro & "'PRONTA'") _
-        & "   Grezze: " & DCount("*", "UispIscrizioniCsv", filtro & "'GREZZA'") _
-        & "   Escluse: " & DCount("*", "UispIscrizioniCsv", filtro & "'ESCLUSA'")
+    RiepilogoRigheUisp = "Inserite: " & DCount("*", "CarichiIscrizioni", filtro & "'INSERITA'") _
+        & "   Aggiornate: " & DCount("*", "CarichiIscrizioni", filtro & "'AGGIORNATA'") _
+        & "   Già presenti: " & DCount("*", "CarichiIscrizioni", filtro & "'GIA PRESENTE'") _
+        & "   Ritirate: " & DCount("*", "CarichiIscrizioni", filtro & "'RITIRATA'") & vbCrLf _
+        & "Scarti: " & DCount("*", "CarichiIscrizioni", filtro & "'SCARTATA'") _
+        & "   Da verificare: " & DCount("*", "CarichiIscrizioni", filtro & "'DA VERIFICARE'") _
+        & "   Gare con avviso serie: " & DCount("*", "CarichiIscrizioni", filtro & "'AVVISO SERIE'") & vbCrLf _
+        & "Pronte da scrivere: " & DCount("*", "CarichiIscrizioni", filtro & "'PRONTA'") _
+        & "   Grezze: " & DCount("*", "CarichiIscrizioni", filtro & "'GREZZA'") _
+        & "   Escluse: " & DCount("*", "CarichiIscrizioni", filtro & "'ESCLUSA'")
 End Function
 
 Private Function ContaSegnalazioniUisp(ByVal carico As Long) As Long
-    ContaSegnalazioniUisp = DCount("*", "UispIscrizioniCsv", "[IdCarico]=" & carico & _
+    ContaSegnalazioniUisp = DCount("*", "CarichiIscrizioni", "[IdCarico]=" & carico & _
         " AND [Stato] IN ('SCARTATA','DA VERIFICARE','AVVISO SERIE')")
 End Function
 
@@ -1927,22 +1883,17 @@ Public Function UispApriUltimoCarico() As Boolean
 End Function
 
 Public Function ApriUltimoCaricoCsv() As Boolean
-    Dim carico As Long, idMeeting As Long, db As Object, tabella As Object, settore As String, filtro As String
+    Dim carico As Long, idMeeting As Long, settore As String, filtro As String
     On Error GoTo errore
     settore = UCase$(Trim$(Nz(Forms!inizio!Comitato, "")))
     If settore <> "FIN" And settore <> "UISP" Then Exit Function
     If Not EsisteMascheraEsitoUisp() Then Err.Raise 5, , "La maschera esiti del carico deve essere installata nel front-end."
     idMeeting = CLng(Nz(Forms!ImpostaLocalitàMeeting!CercaLocalità, 0))
     If idMeeting <= 0 Then Err.Raise 5, , "Seleziona una manifestazione."
-    Set db = CurrentDb
-    For Each tabella In db.TableDefs
-        If StrComp(tabella.Name, TABELLA_CARICHI, vbTextCompare) = 0 Then
-            CompletaAppoggioFin db, tabella
-            filtro = "[IdMeeting]=" & idMeeting & " AND Nz([SettoreCsv],'UISP')=" & TestoSql(settore)
-            carico = Nz(DMax("[IdCarico]", TABELLA_CARICHI, filtro), 0)
-            Exit For
-        End If
-    Next tabella
+    If CarichiDisponibili() Then
+        filtro = "[IdMeeting]=" & idMeeting & " AND Nz([SettoreCsv],'UISP')=" & TestoSql(settore)
+        carico = Nz(DMax("[IdCarico]", TABELLA_CARICHI, filtro), 0)
+    End If
     If carico = 0 Then
         MsgBox "Nessun carico " & settore & " per la manifestazione selezionata.", vbInformation, "Ultimo carico"
         Exit Function
@@ -2051,6 +2002,7 @@ Private Function LeggiDistanzeFin(ByVal db As Object) As Object
 End Function
 
 Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByVal indici As Object, _
+    ByVal righeFin As Object, _
     ByVal Societa As Object, ByVal atleti As Object, ByVal regioni As Object, ByVal distanze As Object, _
     ByVal classi As Object, ByVal categorie As Object, ByVal Gare As Object, ByVal tutteGare As Object, _
     ByVal iscrizioni As Object, ByVal annoMeeting As Long, ByRef numeroRiga As Long)
@@ -2061,7 +2013,7 @@ Private Sub NormalizzaPassataFin(ByVal rs As Object, ByVal Staff As Boolean, ByV
     Do Until rs.EOF
         If rs!Stato = "GREZZA" Then
             pos = 1
-            Set riga = LeggiRecord(CStr(rs!RecordCsv.Value), pos)
+            Set riga = LeggiRecord(CStr(righeFin(CLng(rs!RigaCsv.Value))), pos)
             Codice = ValoreFin(riga, indici, "Codice_Gara")
             Gruppo = Empty
             If distanze.Exists(Codice) Then Gruppo = distanze(Codice)

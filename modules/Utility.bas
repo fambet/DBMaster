@@ -305,7 +305,7 @@ End Sub
 
 Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object, ByVal Percorso As String, _
                                       ByVal Comitato As String, ByVal modello As Boolean)
-    Const versioneFront As String = "DBMEETING_12_26_2026_R1"
+    Const versioneFront As String = "DBMEETING_01_01_2027_R1"
     Const errStruttura As Long = vbObjectError + 1850
     Dim db As Object
     Dim versione As Date
@@ -315,6 +315,7 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
     Dim transazione As Boolean
     Dim numErrore As Long
     Dim Dettaglio As String
+    Dim backup As String                ' copia dell'archivio fatta prima dell'aggiornamento
 
     On Error GoTo errore
     dataFront = DataVersioneArchivio(versioneFront, revisioneFront)
@@ -330,6 +331,10 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
     End If
     If versione = dataFront And revisione = revisioneFront Then Exit Sub
 
+    ' 01/01/2027 (richiesta Fabio): prima di cambiare la struttura si fa SEMPRE
+    ' una copia del file, come in DBMeeting. Se la copia non riesce l'archivio
+    ' non viene toccato.
+    backup = CopiaPrimaDiAggiornare(area, Percorso)
     Set db = area.OpenDatabase(Percorso, True, False)
     area.BeginTrans
     transazione = True
@@ -351,11 +356,16 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
         ' 26/12/2026: tabelle delle classifiche combinate a punti. Solo negli
         ' archivi di gara: il modello EspMeetingmaster_ori non le trasferisce.
         If Not modello Then CreaClassificheCombinate db
+        ' 01/01/2027: tabella dei carichi CSV delle iscrizioni (modCarichiIscrizioni).
+        ' Anche questa solo negli archivi di gara: i carichi non si esportano.
+        If Not modello Then CarichiCreaStruttura db
         ScriviVersioneArchivio db, versioneFront
     End If
     area.CommitTrans
     transazione = False
     db.Close
+    RegistraEvento "Utility.AggiornaArchivioSuDisco", "Archivio aggiornato a " & versioneFront & ": " & Percorso & _
+        " - copia precedente: " & backup
     Exit Sub
 
 errore:
@@ -364,9 +374,35 @@ errore:
     On Error Resume Next
     If transazione Then area.Rollback
     If Not db Is Nothing Then db.Close
+    If Len(backup) > 0 Then Dettaglio = Dettaglio & vbCrLf & "Copia precedente: " & backup
+    RegistraEvento "Utility.AggiornaArchivioSuDisco", "Errore " & numErrore & ": " & Percorso & " " & Dettaglio
     On Error GoTo 0
     Err.Raise numErrore, "Aggiornamento", Percorso & vbCrLf & Dettaglio
 End Sub
+
+' -----------------------------------------------------------------------------
+' CopiaPrimaDiAggiornare (01/01/2027)
+'   Copia l'archivio nella sua stessa cartella e restituisce il percorso della
+'   copia:  MeetingDatiFin.mdb.PrimaAggStruttura_AAAAMMGG_hhmmss.mdb
+'   Si apre prima il file in modo esclusivo e lo si richiude: se un'altra
+'   postazione lo sta usando ci si ferma qui, senza lasciare copie inutili o
+'   fatte a meta' di una scrittura.
+'   Le copie nascono solo quando cambia la struttura e non si cancellano da
+'   sole: quando la versione nuova e' collaudata si possono eliminare a mano.
+'   PER TORNARE INDIETRO: chiudere il programma su tutte le postazioni, mettere
+'   da parte l'archivio, rinominare la copia con il nome originale e usare il
+'   Master.mdb precedente (quello nuovo aggiornerebbe di nuovo l'archivio).
+' -----------------------------------------------------------------------------
+Private Function CopiaPrimaDiAggiornare(ByVal area As Object, ByVal Percorso As String) As String
+    Dim db As Object, fs As Object, copia As String
+    Set db = area.OpenDatabase(Percorso, True, False)
+    db.Close
+    Set db = Nothing
+    Set fs = CreateObject("Scripting.FileSystemObject")
+    copia = Percorso & ".PrimaAggStruttura_" & Format$(Now, "yyyymmdd_hhnnss") & ".mdb"
+    fs.CopyFile Percorso, copia, False
+    CopiaPrimaDiAggiornare = copia
+End Function
 
 Private Sub AggiornaSchemaCodiceAtleta(ByVal db As Object, ByVal modello As Boolean)
     If Not modello Then CompletaRelazioniAtletiStaffette db

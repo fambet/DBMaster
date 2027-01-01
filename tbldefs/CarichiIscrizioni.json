@@ -1,0 +1,13 @@
+﻿{
+  "Info": {
+    "Class": "clsDbTableDef",
+    "Description": "Linked Table"
+  },
+  "Items": {
+    "Name": "CarichiIscrizioni",
+    "Connect": ";DATABASE=rel:MeetingDatiFin.MDB",
+    "SourceTableName": "CarichiIscrizioni",
+    "Attributes": 1073741824,
+    "PrimaryKey": "[IdRiga]"
+  }
+}
