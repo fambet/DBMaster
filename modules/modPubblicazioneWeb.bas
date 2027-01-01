@@ -1793,7 +1793,7 @@ Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As
     End If
 
     fase = "meeting.js"
-    If Not ScriviMeetingJs() Then GoTo Uscita
+    If Not ScriviMeetingJs() Then GoTo uscita
     ReDim nomi(0 To pubblicate.Count)
     i = 0
     For Each voce In pubblicate
@@ -1803,7 +1803,7 @@ Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As
     Next voce
     nomi(i) = "meeting.js"
     fase = "invio FTP"
-    If Not InviaFtp(cartella, nomi, CartellaDatiRemota()) Then GoTo Uscita
+    If Not InviaFtp(cartella, nomi, CartellaDatiRemota()) Then GoTo uscita
 
     RegistraEvento "modPubblicazioneWeb.PubblicaBatterieProvvisorie", "Pubblicate " & pubblicate.Count & " gare provvisorie"
     PubblicaBatterieProvvisorie = True
@@ -1812,7 +1812,7 @@ Public Function PubblicaBatterieProvvisorie(Optional ByVal soloIdGaraLocalita As
            IIf(invariate > 0, vbCrLf & "Gia' aggiornate, non rimandate: " & invariate & vbCrLf, ""), _
            vbInformation, "Batterie provvisorie"
     Exit Function
-Uscita:
+uscita:
     ' meeting.js o FTP non riusciti: il dettaglio e' gia' nel registro (SegnalaErrore).
     ' Si cancellano i file locali appena scritti: cosi' la prossima pubblicazione
     ' non li trova "invariati" e li riscrive e rimanda.

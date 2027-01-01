@@ -79,7 +79,7 @@ Public Sub AccodaPassaggiUISP()
         rsRisultati.MoveNext
     Loop
 
-Uscita:
+uscita:
     On Error Resume Next
     If Not rsPassaggi Is Nothing Then rsPassaggi.Close
     If Not rsRisultati Is Nothing Then rsRisultati.Close
@@ -95,7 +95,7 @@ Uscita:
 GestioneErrore:
     numeroErrore = Err.Number
     descrizioneErrore = Err.Description
-    Resume Uscita
+    Resume uscita
 End Sub
 
 ' Esporta il querydef comune FIN/UISP con i 30 campi e la codifica prevista.
@@ -156,7 +156,7 @@ Public Sub EsportaCsvRisultati(ByVal percorsoFile As String)
 
     stream.SaveToFile percorsoFile, 2
 
-Uscita:
+uscita:
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If Not stream Is Nothing Then stream.Close
@@ -169,7 +169,7 @@ Uscita:
 GestioneErrore:
     numeroErrore = Err.Number
     descrizioneErrore = Err.Description
-    Resume Uscita
+    Resume uscita
 End Sub
 
 Private Function CampoCsv(ByVal testo As String) As String

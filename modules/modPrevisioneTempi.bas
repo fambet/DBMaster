@@ -747,7 +747,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
     Set db = CurrentDb
     Set rs = db.OpenRecordset("SELECT Tipo, SerieCrono, IdPausa, Voce FROM PTSequenza WHERE " & _
         filtro & " AND Ordine=" & Ordine, SnapshotDAO)
-    If rs.EOF Then GoTo Uscita
+    If rs.EOF Then GoTo uscita
     elenco.ControlTipText = Nz(rs.Fields("Voce").Value, "")
 
     If rs.Fields("Tipo").Value = "Serie" Then
@@ -771,7 +771,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
             fase = "lettura dell'intervallo della gara"
             PTMostraIntervallo frm
         End If
-        GoTo Uscita
+        GoTo uscita
     End If
 
     fase = "lettura della pausa"
@@ -805,7 +805,7 @@ Private Sub PTSelezionaRiga(ByVal frm As Object, ByVal IdManifestazione As Long,
         frm!lblPausa.Caption = "Modifica pausa selezionata"
     End If
 
-Uscita:
+uscita:
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
     If Not dati Is Nothing Then
@@ -818,7 +818,7 @@ Uscita:
 Fallita:
     Numero = Err.Number
     Dettaglio = Err.Description
-    Resume Uscita
+    Resume uscita
 End Sub
 
 Public Function PTChiudi() As Boolean

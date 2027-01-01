@@ -1016,7 +1016,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
         log.WriteLine "VERIFICA COMPLETATA. Nessuna modifica applicata al menu."
         log.Close
         Set log = Nothing
-        GoTo Uscita
+        GoTo uscita
     End If
     log.Close
     Set log = Nothing
@@ -1198,7 +1198,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     rs.Close
     Set rs = Nothing
     ScriviTraccia percorsoLog, "APPLICAZIONE COMPLETATA. Barra e configurazione aggiornate."
-    GoTo Uscita
+    GoTo uscita
 
 errore:
     Numero = Err.Number
@@ -1225,9 +1225,9 @@ GestisciErrore:
         erroreRipristino = Err.Number
         If erroreRipristino <> 0 Then ScriviTraccia percorsoLog, "RECUPERO INCOMPLETO | " & erroreRipristino
     End If
-    GoTo Uscita
+    GoTo uscita
 
-Uscita:
+uscita:
     On Error Resume Next
     If applica Then ScriviTraccia percorsoLog, "USCITA: pulizia risorse e ripristino elenchi."
     If transazione Then ws.Rollback

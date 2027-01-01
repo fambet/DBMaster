@@ -60,7 +60,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
             "No - Excel modificabile, con ricalcolo degli orari" & vbCrLf & _
             "Annulla - Esci dall'esportazione", _
             vbQuestion Or vbYesNoCancel, "Previsione tempi gara")
-        If formato = vbCancel Then GoTo Uscita
+        If formato = vbCancel Then GoTo uscita
     End If
 
     fase = "Preparazione del file"
@@ -196,14 +196,14 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
     esito = "Previsione tempi esportata in:" & vbCrLf & destinazione
     If mancanti > 0 Then esito = esito & vbCrLf & vbCrLf & _
         "Gare senza orario di fine previsto nei turni elaborati: " & mancanti & "."
-    GoTo Uscita
+    GoTo uscita
 
 Fallita:
     Numero = Err.Number
     Dettaglio = Err.Description
     esito = fase & vbCrLf & Numero & " - " & Dettaglio
 
-Uscita:
+uscita:
     On Error Resume Next
     Set foglio = Nothing
     If Not Gare Is Nothing Then Gare.Close

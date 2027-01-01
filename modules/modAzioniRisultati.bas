@@ -98,12 +98,12 @@ Public Sub AzioneStampaIndividuale(ByVal frm As Object)
     DoCmd.SetWarnings False
     DoCmd.RunCommand acCmdSaveRecord
     If ElaboraGaraIndividuale(frm) Then ApriAnteprima False
-Uscita:
+uscita:
     RipristinaStampa
     Exit Sub
 errore:
     GestisciErrore "modAzioniRisultati.AzioneStampaIndividuale"
-    Resume Uscita
+    Resume uscita
 End Sub
 
 ' Pulsante "Premiazioni": anteprima dei soli premiati. Se la gara non risulta
@@ -114,18 +114,18 @@ Public Sub AzionePremiazioniIndividuale(ByVal frm As Object)
     DoCmd.SetWarnings False
     DoCmd.RunCommand acCmdSaveRecord
     If Not GaraStampata(frm!IdGaraLocalità) Then
-        If Not ElaboraGaraIndividuale(frm) Then GoTo Uscita
+        If Not ElaboraGaraIndividuale(frm) Then GoTo uscita
     End If
     ' il report legge le gare di StampaRisultati: qui puo' esserci ancora
     ' l'ultima gara stampata, anche un'altra
     ScriviGaraDaStampare frm!IdGaraLocalità
     ApriAnteprima True
-Uscita:
+uscita:
     RipristinaStampa
     Exit Sub
 errore:
     GestisciErrore "modAzioniRisultati.AzionePremiazioniIndividuale"
-    Resume Uscita
+    Resume uscita
 End Sub
 
 ' Elaborazione completa di una gara individuale, SENZA anteprima: classifica e
@@ -190,31 +190,31 @@ End Function
 ' Pulsante "Stampa risultati": elabora e mostra l'anteprima dei risultati.
 Public Sub AzioneStampaStaffetta(ByVal frm As Object)
     On Error GoTo errore
-    If Not SalvaStaffettaAperta(frm) Then GoTo Uscita
+    If Not SalvaStaffettaAperta(frm) Then GoTo uscita
     If ElaboraGaraStaffetta(frm) Then ApriAnteprima False
-Uscita:
+uscita:
     RipristinaStampa
     Exit Sub
 errore:
     GestisciErrore "modAzioniRisultati.AzioneStampaStaffetta"
-    Resume Uscita
+    Resume uscita
 End Sub
 
 ' Pulsante "Premiazioni" delle staffette: come per le gare individuali.
 Public Sub AzionePremiazioniStaffetta(ByVal frm As Object)
     On Error GoTo errore
-    If Not SalvaStaffettaAperta(frm) Then GoTo Uscita
+    If Not SalvaStaffettaAperta(frm) Then GoTo uscita
     If Not GaraStampata(frm!IdGaraLocalità) Then
-        If Not ElaboraGaraStaffetta(frm) Then GoTo Uscita
+        If Not ElaboraGaraStaffetta(frm) Then GoTo uscita
     End If
     ScriviGaraDaStampare frm!IdGaraLocalità
     ApriAnteprima True
-Uscita:
+uscita:
     RipristinaStampa
     Exit Sub
 errore:
     GestisciErrore "modAzioniRisultati.AzionePremiazioniStaffetta"
-    Resume Uscita
+    Resume uscita
 End Sub
 
 ' Elaborazione completa di una staffetta, SENZA anteprima (vedi
@@ -273,14 +273,14 @@ Public Sub AzioneBatterieOnline(ByVal frm As Object)
     idGL = Nz(frm!IdGaraLocalità, 0)
     If idGL = 0 Then
         MsgBox "Scegliere prima la gara.", vbExclamation, "Batterie online"
-        GoTo Uscita
+        GoTo uscita
     End If
     Call PubblicaBatterieProvvisorie(idGL)
-Uscita:
+uscita:
     Exit Sub
 errore:
     GestisciErrore "modAzioniRisultati.AzioneBatterieOnline"
-    Resume Uscita
+    Resume uscita
 End Sub
 
 
