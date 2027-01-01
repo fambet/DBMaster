@@ -104,7 +104,7 @@ Private Sub EsportaControlliMenuLegacyCSV( _
 
     Dim ctl As Object
     Dim TipoControlloCodice As Long
-    Dim tipoControllo As String
+    Dim TipoControllo As String
     Dim Caption As String
     Dim captionPulita As String
     Dim percorsoCompleto As String
@@ -119,7 +119,7 @@ Private Sub EsportaControlliMenuLegacyCSV( _
     For Each ctl In controlli
 
         TipoControlloCodice = SafeType(ctl)
-        tipoControllo = NomeTipoControlloMenu(TipoControlloCodice)
+        TipoControllo = NomeTipoControlloMenu(TipoControlloCodice)
 
         Caption = SafeCaption(ctl)
         captionPulita = NormalizzaCaptionMenu(Caption)
@@ -163,7 +163,7 @@ Private Sub EsportaControlliMenuLegacyCSV( _
         riga = riga & CampoCsv(CStr(Livello)) & ";"
         riga = riga & CampoCsv(CStr(SafeIndex(ctl))) & ";"
         riga = riga & CampoCsv(CStr(SafeId(ctl))) & ";"
-        riga = riga & CampoCsv(tipoControllo) & ";"
+        riga = riga & CampoCsv(TipoControllo) & ";"
         riga = riga & CampoCsv(CStr(TipoControlloCodice)) & ";"
         riga = riga & CampoCsv(Caption) & ";"
         riga = riga & CampoCsv(captionPulita) & ";"
@@ -287,12 +287,12 @@ End Function
 Private Function CreaIdMenu( _
     ByVal nomeBarra As String, _
     ByVal percorsoCompleto As String, _
-    ByVal tipoControllo As Long, _
+    ByVal TipoControllo As Long, _
     ByVal indice As Long) As String
 
     Dim s As String
 
-    s = nomeBarra & "|" & percorsoCompleto & "|" & CStr(tipoControllo) & "|" & CStr(indice)
+    s = nomeBarra & "|" & percorsoCompleto & "|" & CStr(TipoControllo) & "|" & CStr(indice)
 
     s = Replace(s, "&", "")
     s = Replace(s, ">", "_")

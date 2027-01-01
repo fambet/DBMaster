@@ -664,12 +664,12 @@ Private Sub AccodaCorsieStoriche(ByVal db As Object, ByVal front As Object)
                "WHERE D.[NumPartenti]=A.[NumPartenti] AND D.[NumCorsie]=A.[NumCorsie] AND D.[Ordine]=A.[Ordine])", DbFailOnError
 End Sub
 
-Private Sub RinominaCampoStorico(ByVal db As Object, ByVal tabella As String, ByVal precedente As String, ByVal corrente As String)
+Private Sub RinominaCampoStorico(ByVal db As Object, ByVal tabella As String, ByVal Precedente As String, ByVal corrente As String)
     If EsisteCampoArchivio(db, tabella, corrente) Then Exit Sub
-    Call RinominaCampo(db, tabella, precedente, corrente)
+    Call RinominaCampo(db, tabella, Precedente, corrente)
     db.TableDefs(tabella).Fields.Refresh
     If Not EsisteCampoArchivio(db, tabella, corrente) Then
-        Err.Raise vbObjectError + 1859, , "Campo non rinominato: " & tabella & "." & precedente
+        Err.Raise vbObjectError + 1859, , "Campo non rinominato: " & tabella & "." & Precedente
     End If
 End Sub
 
@@ -1807,7 +1807,7 @@ Problem:
     errNo = Err.Number
     MsgBox "Error encountered while exporting." & vbCrLf & vbCrLf & "Error No: " & errNo & vbCrLf & vbCrLf & "  Error Desc: " & errDesc, , "There Has Been An ERROR!"
 End Function
-Sub Ordinamento(nomeQuery As String, NomeCampoProgressivo As String, NomeCampoConfronto As String, Optional Verso As Integer = 0, Optional NomeControllo1 As String = "", Optional NomeControllo2 As String = "", Optional NomeControllo3 As String = "", Optional NomeControllo4 As String = "")
+Sub Ordinamento(nomeQuery As String, NomeCampoProgressivo As String, NomeCampoConfronto As String, Optional verso As Integer = 0, Optional NomeControllo1 As String = "", Optional NomeControllo2 As String = "", Optional NomeControllo3 As String = "", Optional NomeControllo4 As String = "")
 On Error GoTo err_Ordinamento
     Dim qdfOrdinamento As Object
     Dim rcsOrdinamento As Object
@@ -1847,7 +1847,7 @@ On Error GoTo err_Ordinamento
     End If
     Do Until rcsOrdinamento.EOF
         i = 0
-        If Verso = 0 Then
+        If verso = 0 Then
             Temp = CSng(rcsOrdinamento(NomeCampoConfronto)) + 1
         Else
             Temp = CSng(rcsOrdinamento(NomeCampoConfronto)) - 1
@@ -1874,7 +1874,7 @@ On Error GoTo err_Ordinamento
         End If
         Do While Controllo1 = TempControllo1 And Controllo2 = TempControllo2 And Controllo3 = TempControllo3 And Controllo4 = TempControllo4
             i = i + 1
-            If Verso = 0 Then
+            If verso = 0 Then
                 If CSng(rcsOrdinamento(NomeCampoConfronto)) < Temp Then 'se ordinamento decrescente
                     x = i
                 End If

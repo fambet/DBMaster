@@ -151,7 +151,7 @@ End Sub
 
 ' Riempie il pannello con la voce mID e controlla se e' risolvibile nella barra.
 Private Sub CaricaDettaglio()
-    Dim db As Object, rs As Object, ctl As Object, esito As String, Stato As String, protetta As Boolean
+    Dim db As Object, rs As Object, ctl As Object, Esito As String, Stato As String, protetta As Boolean
     Dim Numero As Long, Descrizione As String
     On Error GoTo errore
     SvuotaDettaglio
@@ -182,11 +182,11 @@ Private Sub CaricaDettaglio()
     CaricaPadri
     Me!cboPadre = rs!IdPadre
     mFirma = DBMMenuFirmaRiga(rs)
-    esito = Stato
+    Esito = Stato
     If Stato = "ATTIVA" Or (Stato = "DA_ELIMINARE" And Len(CStr(Nz(rs!PercorsoIndici, ""))) > 0) Then
-        Set ctl = DBMMenuRisolvi(rs, esito)
+        Set ctl = DBMMenuRisolvi(rs, Esito)
     End If
-    Me!lblEsito.Caption = "ID " & mID & " - " & Stato & " - " & esito & IIf(protetta, " - RISERVATA", "")
+    Me!lblEsito.Caption = "ID " & mID & " - " & Stato & " - " & Esito & IIf(protetta, " - RISERVATA", "")
     PulsantiVoce (Not protetta And (mTipo = 1 Or mTipo = 10) And (Stato = "ATTIVA" Or Stato = "NUOVA")), _
         (Not protetta And Stato = "DA_ELIMINARE")
     rs.Close
@@ -431,7 +431,7 @@ Private Sub CaricaOrdine()
 End Sub
 
 Private Sub MostraOrdine(ByVal padre As Long, ByVal barra As String)
-    Dim sql As String, db As Object, rs As Object, ctl As Object, esito As String
+    Dim sql As String, db As Object, rs As Object, ctl As Object, Esito As String
     Dim Titolo As String, Posizione As String, selezionataInVista As Boolean
     mPadreVista = padre
     mBarraVista = barra
@@ -466,7 +466,7 @@ Private Sub MostraOrdine(ByVal padre As Long, ByVal barra As String)
             ElseIf CStr(rs!StatoVoce) = "ELIMINATA" Then
                 Posizione = Posizione & " | Barra: eliminata"
             Else
-                Set ctl = DBMMenuRisolvi(rs, esito)
+                Set ctl = DBMMenuRisolvi(rs, Esito)
                 If ctl Is Nothing Then
                     Posizione = Posizione & " | Barra: non risolta"
                 Else

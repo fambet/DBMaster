@@ -6,8 +6,10 @@ Option Compare Database
 Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/2026)
 
 Private Sub Form_Activate()
-    Me.DescGaraTxt = Forms!Risultaticonregistrazione!Descgara
-    Me.AtletatXT = Forms!Risultaticonregistrazione!Atleta
+    ' rev. 01/01/2027: atleta e gara arrivano da modPassaggi, cosi' la maschera si
+    ' apre sia dalla scheda sia dalla batteria.
+    Me.DescGaraTxt = PassaggiDescGaraInUso()
+    Me.AtletatXT = PassaggiNomeInUso()
     DoCmd.GoToRecord acActiveDataObject, , acNewRec
     Me.Distanza.SetFocus
 End Sub
@@ -24,9 +26,15 @@ End Sub
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
     If Not IsNull(Me.Distanza) And Me.Distanza <> "" Then
-        Me.IdGaraLocalità = Forms!Risultaticonregistrazione!IdGaraLocalità
-        Me.Registrazione = Forms!Risultaticonregistrazione!Registrazione
-        Me.CodiceAtleta = Forms!Risultaticonregistrazione!CodiceAtleta
+        ' Codice interrotto da un errore: non si sa piu' di chi sono i passaggi.
+        If PassaggiGaraInUso() = 0 Then
+            MsgBox "Chiudere e riaprire i passaggi: il passaggio non e' stato salvato.", vbExclamation, "Passaggi"
+            Cancel = True
+            Exit Sub
+        End If
+        Me.IdGaraLocalità = PassaggiGaraInUso()
+        Me.Registrazione = PassaggiRegistrazioneInUso()
+        Me.CodiceAtleta = PassaggiAtletaInUso()
         If Me.Ore > 0 Then
             Me!Tempo = Format([Ore], "0") & "." & Format([Min], "00") & "." & Format([Sec], "00") & "." & Format([Cent], "00")
         Else
@@ -40,8 +48,7 @@ End Sub
 
 Private Sub Form_Close()
 On Error GoTo Error_Form_Close
-    Forms!Risultaticonregistrazione!RitornoDaPassaggi = True
-    Forms!Risultaticonregistrazione!CercaRegistrazione.SetFocus
+    TornaDaPassaggi                       ' maschera che ha aperto i passaggi (modPassaggi)
 Exit_Form_Close:
     DoCmd.SetWarnings True
     Exit Sub

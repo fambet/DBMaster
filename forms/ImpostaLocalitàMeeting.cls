@@ -29,6 +29,9 @@ On Error GoTo Err_Apri_Click
     Località!PunteggioFasce = Me.PunteggioFasce
     Località.Update
 
+    ' 01/01/2027: la maschera per batteria mostra dati della manifestazione e del
+    ' turno di prima, quindi si chiude (prima della scheda, da cui puo' dipendere).
+    Call ChiudiMascheraSeAperta("RisultatiPerBatteria")
     If Caricata("RisultatiConRegistrazione") Then
         DoCmd.Close acForm, "RisultatiConRegistrazione", acSaveNo
     End If
@@ -120,6 +123,9 @@ Private Sub CercaLocalità_AfterUpdate()
         Me.StaffettaVirtuale = Forms!LocalitàDati!StaffettaVirtuale
         Me.StaffettePuntiTabDoppi = Forms!LocalitàDati!StaffettePuntiTabDoppi
     End If
+    ' 01/01/2027: la maschera per batteria mostra dati della manifestazione e del
+    ' turno di prima, quindi si chiude (prima della scheda, da cui puo' dipendere).
+    Call ChiudiMascheraSeAperta("RisultatiPerBatteria")
     If Caricata("RisultatiConRegistrazione") Then
         DoCmd.Close acForm, "RisultatiConRegistrazione", acSaveNo
         Me.Visible = False
@@ -168,6 +174,7 @@ Private Sub Form_Close()
 
     ' Chiusura delle maschere collegate alla manifestazione
 
+    Call ChiudiMascheraSeAperta("RisultatiPerBatteria")     ' 01/01/2027
     Call ChiudiMascheraSeAperta("RisultatiConregistrazione")
     Call ChiudiMascheraSeAperta("MeetingIscrizioni")
     Call ChiudiMascheraSeAperta("StaffetteIscrizioni")

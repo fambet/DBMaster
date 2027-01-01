@@ -122,7 +122,7 @@ End Sub
 '   vecchio controllo, rimasto solo per database non ancora migrati.
 ' -----------------------------------------------------------------------------
 Public Sub DBMMenuEditorVerifica()
-    Dim db As Object, rs As Object, ctl As Object, esito As String
+    Dim db As Object, rs As Object, ctl As Object, Esito As String
     Dim n As Long, Numero As Long, Descrizione As String
     On Error GoTo errore
     If DBMMenuSchemaStruttura() Then
@@ -133,8 +133,8 @@ Public Sub DBMMenuEditorVerifica()
     Set db = CurrentDb
     Set rs = db.OpenRecordset("SELECT * FROM TabMenuLegacyConfig WHERE DaGestire=True ORDER BY ID", 4)
     Do Until rs.EOF
-        Set ctl = DBMMenuRisolvi(rs, esito)
-        If ctl Is Nothing Then Err.Raise 5, , "ID " & rs!Id & ": " & esito
+        Set ctl = DBMMenuRisolvi(rs, Esito)
+        If ctl Is Nothing Then Err.Raise 5, , "ID " & rs!Id & ": " & Esito
         n = n + 1
         rs.MoveNext
     Loop

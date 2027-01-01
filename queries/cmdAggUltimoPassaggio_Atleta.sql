@@ -16,9 +16,9 @@ WHERE
     (
       (
         MeetingIscrizioni.IdGaraLocalità
-      ) = [forms]![RisultatiConRegistrazione]![IdGaraLocalità]
+      ) = PassaggiGaraInUso()
     )
     AND (
-      (MeetingIscrizioni.CodiceAtleta) = [forms]![RisultatiConRegistrazione]![CodiceAtleta]
+      (MeetingIscrizioni.CodiceAtleta) = PassaggiAtletaInUso()
     )
   );

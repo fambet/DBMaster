@@ -1347,6 +1347,29 @@ Function VisualizzaStampaCartellini()
         Scheda1.Visible = False
     End If
 End Function
+' 01/01/2027: apre l'inserimento risultati con tutta la batteria visibile
+' (maschera RisultatiPerBatteria). Si puo' mettere in una voce di menu con
+' l'azione  =RisultatiMeetingPerBatteria()
+Function RisultatiMeetingPerBatteria()
+    Dim Scheda1 As Form
+    If DCount("CodiceAtleta", "QryMeetingGareIscrizioni") = 0 Then
+        Beep
+        MsgBox "Attenzione non è presente nessuna iscrizione"
+        Exit Function
+    End If
+    On Error Resume Next
+    Set Scheda1 = Screen.ActiveForm
+    If Err.Number <> 0 Then
+        On Error GoTo 0
+        DoCmd.OpenForm "RisultatiPerBatteria"
+    ElseIf Scheda1.Name = "RisultatiPerBatteria" Then
+        Exit Function                         ' e' gia' aperta
+    Else
+        On Error GoTo 0
+        Scheda1.Visible = False
+        DoCmd.OpenForm "RisultatiPerBatteria", , , , , , Scheda1.Name
+    End If
+End Function
 Function VRIStaffette()
     On Error Resume Next
     If DCount("IdGaraLocalità", "QGarePerLocalità", "Staffetta = -1") > 0 Then
@@ -4763,10 +4786,10 @@ Function elaboraCombinata(Optional tipoClassifica As Integer = 1)
     DocName = "ReportRisultatiCombinata"
     DoCmd.OpenReport DocName, A_PREVIEW
 End Function
-Function resetCombinata(Optional avviso As Integer = 0)
+Function resetCombinata(Optional Avviso As Integer = 0)
     CurrentDb.Execute "delete * from CombinataDettaglio"
     CurrentDb.Execute "DELETE * FROM Combinata WHERE Combinata.IdLocalità=" & Forms!ImpostaLocalitàMeeting!CercaLocalità
-    If avviso = 0 Then
+    If Avviso = 0 Then
         MsgBox "AGGIORNAMENTO EFFETTUATO", , "Reset Risultati Combinata"
     End If
 End Function

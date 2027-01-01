@@ -128,10 +128,10 @@ End Sub
 ' Elimina la definizione; le sue gare spariscono con la relazione a catena.
 Private Sub Elimina_Click()
 On Error GoTo errore
-    Dim avviso As String
+    Dim Avviso As String
     If Me.NewRecord Then Exit Sub
-    If Me!Pubblicata Then avviso = vbCrLf & vbCrLf & "E' pubblicata: dopo premere AGGIORNA PUBBLICAZIONE WEB per toglierla dal sito."
-    If MsgBox("Eliminare la classifica """ & Me!Descrizione & """?" & vbCrLf & "I risultati delle gare non si toccano." & avviso, _
+    If Me!Pubblicata Then Avviso = vbCrLf & vbCrLf & "E' pubblicata: dopo premere AGGIORNA PUBBLICAZIONE WEB per toglierla dal sito."
+    If MsgBox("Eliminare la classifica """ & Me!Descrizione & """?" & vbCrLf & "I risultati delle gare non si toccano." & Avviso, _
               vbQuestion + vbYesNo + vbDefaultButton2, TITOLO_MSG) <> vbYes Then Exit Sub
     If Me.Dirty Then Me.Undo
     CurrentDb.Execute "DELETE FROM ClassificheCombinate WHERE [IdLocalità]=" & IdManifestazione & " AND Numero=" & Me!Numero, DbFailOnError

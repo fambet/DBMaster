@@ -28,7 +28,7 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
     Dim db As Object, turni As Object, serie As Object, Gare As Object, turniElaborati As Object
     Dim modello As String, destinazione As String, temporaneo As String, backup As String, appoggio As String
     Dim fase As String, Turno As Long, mancanti As Long, Numero As Long
-    Dim formato As VbMsgBoxResult, timing As Boolean, pubblicato As Boolean, Dettaglio As String, esito As String
+    Dim formato As VbMsgBoxResult, timing As Boolean, pubblicato As Boolean, Dettaglio As String, Esito As String
     Dim suffisso As String, estensione As String, prossimoFoglio As Long
     Dim nomeBase As String, copia As Long
     Dim inizioTurno As Variant, giorno As Variant, AperturaVasca As Variant
@@ -193,15 +193,15 @@ Public Function EsportaPrevisioneTempi(ByVal cartella As String, _
     Name temporaneo As destinazione
     pubblicato = True
     EsportaPrevisioneTempi = True
-    esito = "Previsione tempi esportata in:" & vbCrLf & destinazione
-    If mancanti > 0 Then esito = esito & vbCrLf & vbCrLf & _
+    Esito = "Previsione tempi esportata in:" & vbCrLf & destinazione
+    If mancanti > 0 Then Esito = Esito & vbCrLf & vbCrLf & _
         "Gare senza orario di fine previsto nei turni elaborati: " & mancanti & "."
     GoTo uscita
 
 Fallita:
     Numero = Err.Number
     Dettaglio = Err.Description
-    esito = fase & vbCrLf & Numero & " - " & Dettaglio
+    Esito = fase & vbCrLf & Numero & " - " & Dettaglio
 
 uscita:
     On Error Resume Next
@@ -218,9 +218,9 @@ uscita:
             ElseIf Not fs.FileExists(destinazione) Then
                 Err.Clear
                 Name backup As destinazione
-                If Err.Number <> 0 Then esito = esito & vbCrLf & "Copia precedente: " & backup
+                If Err.Number <> 0 Then Esito = Esito & vbCrLf & "Copia precedente: " & backup
             Else
-                esito = esito & vbCrLf & "Copia precedente: " & backup
+                Esito = Esito & vbCrLf & "Copia precedente: " & backup
             End If
         End If
     End If
@@ -230,26 +230,26 @@ uscita:
     On Error GoTo 0
 
     If pubblicato Then
-        MsgBox esito, vbInformation, "Previsione tempi gara"
+        MsgBox Esito, vbInformation, "Previsione tempi gara"
         ApriFileEsportato destinazione
-    ElseIf Len(esito) > 0 Then
-        MsgBox esito, vbExclamation, "Previsione tempi gara"
+    ElseIf Len(Esito) > 0 Then
+        MsgBox Esito, vbExclamation, "Previsione tempi gara"
     End If
 End Function
 
 Private Sub ApriFileEsportato(ByVal Percorso As String)
 #If VBA7 Then
-    Dim esito As LongPtr
+    Dim Esito As LongPtr
 #Else
-    Dim esito As Long
+    Dim Esito As Long
 #End If
     Dim explorer As String, argomenti As String
 
     ' Zero per l'azione lascia a Windows la scelta del comando predefinito del file.
-    esito = ApriConWindows(0, 0, StrPtr(Percorso), 0, 0, MostraFinestraNormale)
-    If esito > 32 Then Exit Sub
+    Esito = ApriConWindows(0, 0, StrPtr(Percorso), 0, 0, MostraFinestraNormale)
+    If Esito > 32 Then Exit Sub
 
-    MsgBox "File salvato. Windows non è riuscito ad aprirlo automaticamente (codice " & esito & ")." & _
+    MsgBox "File salvato. Windows non è riuscito ad aprirlo automaticamente (codice " & Esito & ")." & _
         vbCrLf & vbCrLf & Percorso, vbInformation, "Previsione tempi gara"
     explorer = Environ$("WINDIR") & "\explorer.exe"
     argomenti = "/select,""" & Percorso & """"
@@ -595,8 +595,8 @@ End Function
 
 Private Sub ScriviProgressivoBatterie(ByVal foglio As Object, ByVal riga As Long, ByVal IdGara As Long, _
         ByVal ultimaSerieGara As Object, ByVal progressiviSerie As Object, ByRef serieRaggiunte As Long)
-    Dim SerieCrono As Long, Progressivo As Long, incremento As Long, precedente As String
-    precedente = "P" & (riga - 1)
+    Dim SerieCrono As Long, Progressivo As Long, incremento As Long, Precedente As String
+    Precedente = "P" & (riga - 1)
     If ultimaSerieGara.Exists(IdGara) Then
         SerieCrono = ultimaSerieGara(IdGara)
         If progressiviSerie.Exists(SerieCrono) Then
@@ -606,14 +606,14 @@ Private Sub ScriviProgressivoBatterie(ByVal foglio As Object, ByVal riga As Long
                 incremento = Progressivo - serieRaggiunte
                 serieRaggiunte = Progressivo
             End If
-            foglio.Cells(riga, 12).Formula = "=" & precedente & "+" & incremento
+            foglio.Cells(riga, 12).Formula = "=" & Precedente & "+" & incremento
             ' Il confronto conserva il progressivo originario del programma.
             foglio.Cells(riga, 14).Formula = "=IF(ISNUMBER(M" & riga & "),M" & riga & _
                 "-" & serieRaggiunte & ","""")"
         End If
     End If
     foglio.Cells(riga, 16).Formula = "=IF(ISNUMBER(M" & riga & "),M" & riga & _
-        ",IF(ISNUMBER(L" & riga & "),L" & riga & "," & precedente & "))"
+        ",IF(ISNUMBER(L" & riga & "),L" & riga & "," & Precedente & "))"
 End Sub
 
 Private Function SqlGareTiming(ByVal IdManifestazione As Long, ByVal Turno As Long) As String

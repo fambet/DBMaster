@@ -657,6 +657,30 @@ Begin Form
                     InputMask ="##"
                 End
                 Begin TextBox
+                    TabStop = NotDefault
+                    DecimalPlaces =0
+                    SpecialEffect =1
+                    OverlapFlags =85
+                    TextAlign =2
+                    TextFontFamily =18
+                    Left =2953
+                    Top =2895
+                    Width =585
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    TabIndex =31
+                    BackColor =16776960
+                    Name ="OreG"
+                    ControlSource ="OreG"
+                    Format ="0"
+                    AfterUpdate ="[Event Procedure]"
+                    DefaultValue ="0"
+                    FontName ="Times New Roman"
+                    InputMask ="#"
+                    ControlTipText ="Ore: solo per le gare oltre i 60 minuti"
+                End
+                Begin TextBox
                     AutoTab = NotDefault
                     DecimalPlaces =0
                     SpecialEffect =1
@@ -755,6 +779,19 @@ Begin Form
                     ForeColor =16777215
                     Name ="Etichetta164"
                     Caption ="min"
+                End
+                Begin Label
+                    FontItalic = NotDefault
+                    OverlapFlags =85
+                    Left =2953
+                    Top =2655
+                    Width =585
+                    Height =195
+                    FontSize =8
+                    BackColor =8421440
+                    ForeColor =16777215
+                    Name ="EtOreG"
+                    Caption ="ore"
                 End
                 Begin Label
                     FontItalic = NotDefault

@@ -294,7 +294,7 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
     Dim dati() As Variant, riga As Variant
     Dim PrimaRiga As Long, ultimaRiga As Long, colonne As Long
     Dim i As Long, colonnaUno As Long, colonnaDue As Long, Posizione As Long
-    Dim Totale As Currency, precedente As Currency
+    Dim Totale As Currency, Precedente As Currency
 
     colonne = UBound(intestazioni, 2)
     Set Intestazione = foglio.Range(foglio.Cells(rigaIntestazione, 1), _
@@ -313,13 +313,13 @@ Private Sub ScriviSezione(ByVal foglio As Object, ByVal rigaIntestazione As Long
     PrimaRiga = rigaIntestazione + 1
     ultimaRiga = rigaIntestazione + classifica.Count
     ReDim dati(1 To classifica.Count, 1 To colonne)
-    precedente = -1
+    Precedente = -1
     For Each riga In classifica
         i = i + 1
         Totale = riga(3)
-        If Totale <> precedente Then Posizione = i
+        If Totale <> Precedente Then Posizione = i
         dati(i, 1) = Posizione
-        precedente = Totale
+        Precedente = Totale
         dati(i, 2) = riga(0)
         dati(i, 3) = riga(1)
         dati(i, 4) = riga(2)

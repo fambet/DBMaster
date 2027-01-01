@@ -220,7 +220,7 @@ End Function
 
 ' Invia tutto il programma gare (all'accensione, o da CreaIndiceGare con silenzioso).
 Public Function TakeTimeInviaProgramma(Optional ByVal silenzioso As Boolean = False) As Boolean
-    Dim Gare As Collection, ev As Variant, esito As Integer, motivo As String
+    Dim Gare As Collection, ev As Variant, Esito As Integer, motivo As String
     On Error GoTo errore
     If Not Pronto(silenzioso) Then Exit Function
     Set mAvvisi = New Collection
@@ -233,10 +233,10 @@ Public Function TakeTimeInviaProgramma(Optional ByVal silenzioso As Boolean = Fa
         ev("stato") = StatoGara(ev, 0)
     Next ev
     DoCmd.Hourglass True
-    esito = InviaProgramma(Gare, motivo)
+    Esito = InviaProgramma(Gare, motivo)
     DoCmd.Hourglass False
     ScriviAvvisi
-    If esito <> TT_OK Then
+    If Esito <> TT_OK Then
         Segnala "TakeTimeInviaProgramma", motivo, Not silenzioso
         Exit Function
     End If
@@ -311,7 +311,7 @@ End Function
 Private Function Sincronizza(ByVal filtro As Object, ByVal ufficiali As Boolean, ByVal silenzioso As Boolean, _
                              Optional ByVal forza As Boolean = False) As Boolean
     Dim Gare As Collection, daAggiornare As New Collection
-    Dim ev As Variant, esito As Integer, motivo As String, Dettaglio As String
+    Dim ev As Variant, Esito As Integer, motivo As String, Dettaglio As String
     Dim inviate As Long, rifiutate As Long, cambiata As Boolean, scelta As Boolean
     On Error GoTo errore
 
@@ -342,15 +342,15 @@ Private Function Sincronizza(ByVal filtro As Object, ByVal ufficiali As Boolean,
         End If
     Next ev
     If daAggiornare.Count > 0 Then
-        esito = InviaProgramma(daAggiornare, motivo)
-        If esito <> TT_OK Then GoTo interrotto
+        Esito = InviaProgramma(daAggiornare, motivo)
+        If Esito <> TT_OK Then GoTo interrotto
     End If
 
     ' 2. risultati
     For Each ev In Gare
         If ev("scelta") Then
-            esito = SincronizzaGara(ev, forza, cambiata, motivo)
-            Select Case esito
+            Esito = SincronizzaGara(ev, forza, cambiata, motivo)
+            Select Case Esito
                 Case TT_OK
                     If cambiata Then inviate = inviate + 1
                 Case TT_ERR_DATI
@@ -365,8 +365,8 @@ Private Function Sincronizza(ByVal filtro As Object, ByVal ufficiali As Boolean,
     Next ev
 
     ' 3. gare sparite dal database (es. staffetta passata a un'altra categoria)
-    esito = TogliGareSparite(Gare, filtro, inviate, motivo)
-    If esito <> TT_OK Then GoTo interrotto
+    Esito = TogliGareSparite(Gare, filtro, inviate, motivo)
+    If Esito <> TT_OK Then GoTo interrotto
 
     If filtro Is Nothing Then ScriviIni "Manifestazione", "Arretrati", IIf(rifiutate > 0, "1", "0")
     If rifiutate > 0 Then ScriviIni "Manifestazione", "Arretrati", "1"
@@ -386,7 +386,7 @@ interrotto:
     DoCmd.Hourglass False
     ScriviAvvisi
     ScriviIni "Manifestazione", "Arretrati", "1"
-    If esito = TT_ERR_RETE Then mUltimoErroreRete = Now
+    If Esito = TT_ERR_RETE Then mUltimoErroreRete = Now
     Segnala "Sincronizza", motivo & vbCrLf & "I risultati non inviati partiranno da soli al prossimo invio.", Not silenzioso
     Exit Function
 errore:
@@ -447,7 +447,7 @@ Private Function SincronizzaGara(ByVal ev As Object, ByVal forza As Boolean, ByR
     Dim vecchi As Object, attuali As Object, lotto As Collection
     Dim ris As Variant, voce As Variant, togliere As String
     Dim intestazioneVecchia As String, impronta As String, improntaVecchia As String
-    Dim lunghezza As Long, esito As Integer, spostata As Boolean
+    Dim lunghezza As Long, Esito As Integer, spostata As Boolean
 
     cambiata = False
     LeggiUltimoInvio ev("chiave"), intestazioneVecchia, improntaVecchia, vecchi
@@ -464,8 +464,8 @@ Private Function SincronizzaGara(ByVal ev As Object, ByVal forza As Boolean, ByR
         If spostata Or Not attuali.Exists(voce) Then togliere = togliere & IIf(Len(togliere) > 0, ",", "") & voce
     Next voce
     If Len(togliere) > 0 Then
-        esito = InviaRisultati("DELETE", ev, intestazioneVecchia, "[" & togliere & "]", motivo)
-        If esito <> TT_OK Then SincronizzaGara = esito: Exit Function
+        Esito = InviaRisultati("DELETE", ev, intestazioneVecchia, "[" & togliere & "]", motivo)
+        If Esito <> TT_OK Then SincronizzaGara = Esito: Exit Function
         cambiata = True
     End If
 
@@ -473,8 +473,8 @@ Private Function SincronizzaGara(ByVal ev As Object, ByVal forza As Boolean, ByR
     Set lotto = New Collection
     For Each ris In ev("risultati")
         If lotto.Count >= TT_MAX_RISULTATI Or lunghezza + Len(ris("json")) > TT_MAX_CARATTERI Then
-            esito = InviaLotto(ev, lotto, motivo)
-            If esito <> TT_OK Then SincronizzaGara = esito: Exit Function
+            Esito = InviaLotto(ev, lotto, motivo)
+            If Esito <> TT_OK Then SincronizzaGara = Esito: Exit Function
             Set lotto = New Collection
             lunghezza = 0
         End If
@@ -482,8 +482,8 @@ Private Function SincronizzaGara(ByVal ev As Object, ByVal forza As Boolean, ByR
         lunghezza = lunghezza + Len(ris("json"))
     Next ris
     If lotto.Count > 0 Then
-        esito = InviaLotto(ev, lotto, motivo)
-        If esito <> TT_OK Then SincronizzaGara = esito: Exit Function
+        Esito = InviaLotto(ev, lotto, motivo)
+        If Esito <> TT_OK Then SincronizzaGara = Esito: Exit Function
         cambiata = True
     End If
     ScriviUltimoInvio ev("chiave"), ev("intestazione"), impronta, attuali
@@ -493,19 +493,19 @@ End Function
 ' va bene, indicandone la posizione: quello si toglie (con avviso) e si riprova,
 ' cosi' un atleta sbagliato non blocca la gara intera.
 Private Function InviaLotto(ByVal ev As Object, ByVal lotto As Collection, ByRef motivo As String) As Integer
-    Dim testo As String, ris As Variant, esito As Integer, Posizione As Long
+    Dim testo As String, ris As Variant, Esito As Integer, Posizione As Long
     Do
         testo = ""
         For Each ris In lotto
             testo = testo & IIf(Len(testo) > 0, ",", "") & ris("json")
         Next ris
-        esito = InviaRisultati("POST", ev, ev("intestazione"), "[" & testo & "]", motivo, Posizione)
-        If esito <> TT_ERR_DATI Or Posizione < 0 Or Posizione >= lotto.Count Then Exit Do
-        avviso DescrizioneGara(ev) & ", " & lotto(Posizione + 1)("nome") & ": risultato rifiutato dal servizio (" & motivo & ")"
+        Esito = InviaRisultati("POST", ev, ev("intestazione"), "[" & testo & "]", motivo, Posizione)
+        If Esito <> TT_ERR_DATI Or Posizione < 0 Or Posizione >= lotto.Count Then Exit Do
+        Avviso DescrizioneGara(ev) & ", " & lotto(Posizione + 1)("nome") & ": risultato rifiutato dal servizio (" & motivo & ")"
         lotto.Remove Posizione + 1
-        If lotto.Count = 0 Then esito = TT_OK: Exit Do
+        If lotto.Count = 0 Then Esito = TT_OK: Exit Do
     Loop
-    InviaLotto = esito
+    InviaLotto = Esito
 End Function
 
 ' Una richiesta a /insert/event_results. "posizione" = risultato rifiutato (-1
@@ -596,9 +596,9 @@ Private Function LeggiGare() As Collection
         Stile = StileServizio(Nz(rs!IdGara, ""), Nz(rs!Descrizione, ""))
         Set varianti = New Collection
         If Not IsDate(rs!DataI) Then
-            avviso "Turno " & rs!Turno & " senza data: gare non inviate."
+            Avviso "Turno " & rs!Turno & " senza data: gare non inviate."
         ElseIf Staffetta And Not (LCase$(Stile) Like "#x#*") Then
-            avviso "Staffetta " & rs!IdGara & ": formato non previsto dal servizio, non inviata."
+            Avviso "Staffetta " & rs!IdGara & ": formato non previsto dal servizio, non inviata."
         ElseIf Staffetta Then
             Set varianti = CategorieStaffetta(rs!idG)
         ElseIf Sesso = "F" Or Sesso = "M" Then
@@ -694,11 +694,11 @@ End Function
 ' SCHEDULED senza risultati, IN_PROGRESS con almeno un tempo, FINISHED dopo la
 ' stampa dei risultati. Da FINISHED non si torna indietro.
 Private Function StatoGara(ByVal ev As Object, ByVal numRisultati As Long) As String
-    Dim precedente As String
-    precedente = LeggiIni(ev("chiave"), "Stato")
-    If precedente = "FINISHED" Or ev("stampato") Or LeggiIni("Stampate", CStr(ev("idGL"))) = "1" Then
+    Dim Precedente As String
+    Precedente = LeggiIni(ev("chiave"), "Stato")
+    If Precedente = "FINISHED" Or ev("stampato") Or LeggiIni("Stampate", CStr(ev("idGL"))) = "1" Then
         StatoGara = "FINISHED"
-    ElseIf numRisultati > 0 Or precedente = "IN_PROGRESS" Then
+    ElseIf numRisultati > 0 Or Precedente = "IN_PROGRESS" Then
         StatoGara = "IN_PROGRESS"
     Else
         StatoGara = "SCHEDULED"
@@ -766,9 +766,9 @@ Private Function LeggiIndividuali(ByVal ev As Object) As Collection
         Societa = Trim$(Nz(rs!NomeSoc2, ""))
         If Len(Societa) = 0 Then Societa = Trim$(Nz(rs!NomeSoc, ""))
         If Len(Atleta) = 0 Or Len(Societa) = 0 Then
-            avviso DescrizioneGara(ev) & ", " & Nz(rs!Atleta, rs!CodiceAtleta) & ": manca nome, anno di nascita, sesso o societa'. Non inviato."
+            Avviso DescrizioneGara(ev) & ", " & Nz(rs!Atleta, rs!CodiceAtleta) & ": manca nome, anno di nascita, sesso o societa'. Non inviato."
         ElseIf visti.Exists(Atleta) Then
-            avviso DescrizioneGara(ev) & ", " & rs!Atleta & ": presente due volte, inviato solo il tempo migliore."
+            Avviso DescrizioneGara(ev) & ", " & rs!Atleta & ": presente due volte, inviato solo il tempo migliore."
         Else
             visti(Atleta) = True
             Tempo = Centesimi(rs!TempoGara)
@@ -800,11 +800,11 @@ Private Function LeggiStaffette(ByVal ev As Object) As Collection
         Societa = Trim$(Nz(rs!NomeSoc, ""))
         If visti.Exists(UCase$(Societa)) Then
             ' limite del servizio: una sola squadra per societa' in ogni gara
-            avviso DescrizioneGara(ev) & ", " & Societa & ": piu' squadre nella stessa categoria, inviata solo la piu' veloce."
+            Avviso DescrizioneGara(ev) & ", " & Societa & ": piu' squadre nella stessa categoria, inviata solo la piu' veloce."
         Else
             atleti = FrazionistiJson(rs)
             If Len(atleti) = 0 Or Len(Societa) = 0 Then
-                avviso DescrizioneGara(ev) & ", " & Societa & ": nessun frazionista valido. Staffetta non inviata."
+                Avviso DescrizioneGara(ev) & ", " & Societa & ": nessun frazionista valido. Staffetta non inviata."
             Else
                 visti(UCase$(Societa)) = True
                 Tempo = Centesimi(rs!TempoStaffetta)
@@ -856,20 +856,20 @@ Private Function AtletaJson(ByVal rs As Object) As String
     Sesso = UCase$(Trim$(Nz(rs!Sesso, "")))
     anno = Val(Nz(rs!AnnoNascita, 0))
     If (Sesso <> "F" And Sesso <> "M") Or anno < 1800 Or anno > 2200 Then Exit Function
-    If Len(NomeAtleta(rs)) = 0 Then Exit Function
+    If Len(nomeAtleta(rs)) = 0 Then Exit Function
     AtletaJson = CoppieNome(rs) & "," & Coppia("athlete_sex", Sesso)
 End Function
 
 Private Function CoppieNome(ByVal rs As Object) As String
-    CoppieNome = Coppia("athlete_name", NomeAtleta(rs)) & ",""athlete_year"":" & Val(Nz(rs!AnnoNascita, 0))
+    CoppieNome = Coppia("athlete_name", nomeAtleta(rs)) & ",""athlete_year"":" & Val(Nz(rs!AnnoNascita, 0))
 End Function
 
 ' COGNOME NOME in maiuscolo.
-Private Function NomeAtleta(ByVal rs As Object) As String
+Private Function nomeAtleta(ByVal rs As Object) As String
     If Len(Trim$(Nz(rs!Cognome, ""))) > 0 And Len(Trim$(Nz(rs!Nome, ""))) > 0 Then
-        NomeAtleta = UCase$(Trim$(rs!Cognome) & " " & Trim$(rs!Nome))
+        nomeAtleta = UCase$(Trim$(rs!Cognome) & " " & Trim$(rs!Nome))
     Else
-        NomeAtleta = UCase$(Trim$(Nz(rs!Atleta, "")))
+        nomeAtleta = UCase$(Trim$(Nz(rs!Atleta, "")))
     End If
 End Function
 
@@ -897,12 +897,12 @@ End Function
 ' Elenco JSON dei passaggi, sempre crescenti e chiusi dal tempo finale; i valori
 ' fuori ordine (piastra non toccata) si saltano. [] se non ce ne sono.
 Private Function PassaggiServizio(ByVal Passaggi As Object, ByVal chiave As String, ByVal finale As Long) As String
-    Dim voce As Variant, precedente As Long, testo As String
+    Dim voce As Variant, Precedente As Long, testo As String
     If Passaggi.Exists(chiave) Then
         For Each voce In Split(Passaggi(chiave), ",")
-            If CLng(voce) > precedente And CLng(voce) < finale Then
+            If CLng(voce) > Precedente And CLng(voce) < finale Then
                 testo = testo & TestoTT(TempoServizio(CLng(voce))) & ","
-                precedente = CLng(voce)
+                Precedente = CLng(voce)
             End If
         Next voce
         If Len(testo) > 0 Then testo = testo & TestoTT(TempoServizio(finale))
@@ -1282,7 +1282,7 @@ Private Sub ScriviUltimoInvio(ByVal chiave As String, ByVal Intestazione As Stri
     Close #canale
 End Sub
 
-Private Sub avviso(ByVal testo As String)
+Private Sub Avviso(ByVal testo As String)
     If mAvvisi Is Nothing Then Set mAvvisi = New Collection
     mAvvisi.Add testo
 End Sub

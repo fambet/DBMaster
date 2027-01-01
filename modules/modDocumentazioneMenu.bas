@@ -102,7 +102,7 @@ Private Function EsportaControlliMenu( _
     Dim indent As String
     Dim Caption As String
     Dim percorsoCorrente As String
-    Dim tipoControllo As Long
+    Dim TipoControllo As Long
 
     indent = String(Livello * 4, " ")
 
@@ -115,17 +115,17 @@ Private Function EsportaControlliMenu( _
         Caption = SafeCaption(ctl)
         If Len(Trim$(Caption)) = 0 Then Caption = "(senza caption)"
 
-        tipoControllo = SafeType(ctl)
+        TipoControllo = SafeType(ctl)
         percorsoCorrente = percorsoPadre & " > " & NormalizzaCaptionMenu(Caption)
 
         sOut = sOut & indent & "- " & Caption & vbCrLf
         sOut = sOut & indent & "  Percorso: " & percorsoCorrente & vbCrLf
-        sOut = sOut & indent & "  Tipo: " & NomeTipoControlloMenu(tipoControllo) & " (" & tipoControllo & ")" & vbCrLf
+        sOut = sOut & indent & "  Tipo: " & NomeTipoControlloMenu(TipoControllo) & " (" & TipoControllo & ")" & vbCrLf
         sOut = sOut & indent & "  Index: " & SafeIndex(ctl) & vbCrLf
         sOut = sOut & indent & "  Id: " & SafeId(ctl) & vbCrLf
         sOut = sOut & indent & "  Tag: " & SafeTag(ctl) & vbCrLf
 
-        If tipoControllo = msoControlButton Then
+        If TipoControllo = msoControlButton Then
             sOut = sOut & indent & "  OnAction: " & SafeOnAction(ctl) & vbCrLf
         Else
             sOut = sOut & indent & "  OnAction: " & vbCrLf
@@ -138,7 +138,7 @@ Private Function EsportaControlliMenu( _
         sOut = sOut & indent & "  FaceId: " & SafeFaceId(ctl) & vbCrLf
         sOut = sOut & vbCrLf
 
-        If tipoControllo = msoControlPopup Then
+        If TipoControllo = msoControlPopup Then
 
             Set figli = Nothing
             Set figli = SafeControls(ctl)

@@ -761,7 +761,7 @@ End Sub
 ' Tutto il lavoro e' in modAzioniRisultati, uguale per le due maschere dei
 ' risultati: qui si passa solo la maschera. Sostituisce il pulsante Stampa che
 ' era nel corpo (usava ReportStaffetteRisultati, senza i passaggi).
-Private Sub stampa_Click()
+Private Sub Stampa_Click()
     AzioneStampaStaffetta Me
 End Sub
 

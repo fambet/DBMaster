@@ -19,10 +19,10 @@ FROM
 WHERE
   (
     (
-      (Passaggi.CodiceAtleta) = [Forms]![RisultatiConRegistrazione]![CodiceAtleta]
+      (Passaggi.CodiceAtleta) = PassaggiAtletaInUso()
     )
     AND (
-      (GareLocalità.IdGaraLocalità) = [Forms]![RisultatiConRegistrazione]![IdgaraLocalità]
+      (GareLocalità.IdGaraLocalità) = PassaggiGaraInUso()
     )
   )
 ORDER BY

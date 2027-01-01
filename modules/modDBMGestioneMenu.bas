@@ -119,7 +119,7 @@ End Sub
 '   non blocca mai l'apertura del programma.
 ' -----------------------------------------------------------------------------
 Public Function DBMMenuAggiornaStato() As Boolean
-    Dim db As Object, rs As Object, ctl As Object, esito As String
+    Dim db As Object, rs As Object, ctl As Object, Esito As String
     Dim attiva As Boolean, manutenzione As Boolean, disponibile As Boolean
     Dim controlli As New Collection, valori As New Collection, precedenti As New Collection
     Dim dati As Variant, i As Long, Numero As Long, Descrizione As String, iniziati As Long
@@ -141,8 +141,8 @@ Public Function DBMMenuAggiornaStato() As Boolean
     ' senza cambiare ancora nulla.
     Do Until rs.EOF
         If Not VoceRiservata(rs) Then
-            Set ctl = DBMMenuRisolvi(rs, esito)
-            If ctl Is Nothing Then Err.Raise vbObjectError + 3000, , "ID " & rs!Id & ": " & esito
+            Set ctl = DBMMenuRisolvi(rs, Esito)
+            If ctl Is Nothing Then Err.Raise vbObjectError + 3000, , "ID " & rs!Id & ": " & Esito
             ' Si gestiscono solo comandi (1) e menu a tendina (10).
             If ctl.Type <> 1 And ctl.Type <> 10 Then Err.Raise 5, , "Controllo speciale ID " & rs!Id
             disponibile = True
@@ -199,7 +199,7 @@ End Function
 '   Restituisce il controllo, oppure Nothing con il motivo in "esito".
 '   Non modifica niente.
 ' -----------------------------------------------------------------------------
-Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Object
+Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef Esito As String) As Object
     Dim barra As Object, candidato As Object, controlli As Object
     Dim parti As Variant, parte As Variant, indice As Long, tag As String, n As Long
     Dim Titolo As String, trovatoDaTag As Boolean
@@ -211,7 +211,7 @@ Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Obj
     If Len(tag) > 0 Then
         CercaTag barra.Controls, tag, candidato, n
         If n > 1 Then
-            esito = "Tag duplicato: " & tag
+            Esito = "Tag duplicato: " & tag
             Exit Function
         End If
     End If
@@ -250,10 +250,10 @@ Public Function DBMMenuRisolvi(ByVal rs As Object, ByRef esito As String) As Obj
         End If
     End If
     Set DBMMenuRisolvi = candidato
-    esito = "OK"
+    Esito = "OK"
     Exit Function
 errore:
-    esito = CStr(Err.Number) & " - " & Err.Description
+    Esito = CStr(Err.Number) & " - " & Err.Description
 End Function
 
 ' Cerca il Tag in tutta la barra (anche nei sottomenu); n = quante volte c'e'.
@@ -290,7 +290,7 @@ End Function
 ' -----------------------------------------------------------------------------
 Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
     Dim db As Object, rs As Object, ctl As Object, fs As Object, log As Object
-    Dim Percorso As String, esito As String, n As Long, errori As Long, duplicati As Object
+    Dim Percorso As String, Esito As String, n As Long, errori As Long, duplicati As Object
     Dim chiave As String
     On Error GoTo errore
     If Len(cartella) = 0 Then cartella = CurrentProject.path
@@ -303,12 +303,12 @@ Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
     Set rs = db.OpenRecordset("SELECT * FROM [" & tabella & "] WHERE " & DBMMenuFiltroPresenti() & " ORDER BY ID", 4)
     Do Until rs.EOF
         n = n + 1
-        Set ctl = DBMMenuRisolvi(rs, esito)
+        Set ctl = DBMMenuRisolvi(rs, Esito)
         If Not ctl Is Nothing Then
             ' Due righe sulla stessa posizione sono un errore di configurazione.
             chiave = CStr(rs!nomeBarra) & "|" & CStr(rs!PercorsoIndici)
             If duplicati.Exists(chiave) Then
-                esito = "Righe duplicate sulla stessa posizione."
+                Esito = "Righe duplicate sulla stessa posizione."
                 Set ctl = Nothing
             Else
                 duplicati.Add chiave, True
@@ -316,7 +316,7 @@ Public Sub DBMMenuVerifica(Optional ByVal cartella As String = "")
         End If
         If ctl Is Nothing Then errori = errori + 1
         log.WriteLine rs!Id & " | " & rs!nomeBarra & " | " & Nz(rs!percorsoPopup, "") & "|" & _
-            Nz(rs!Caption, "") & " | " & esito & " | DaGestire=" & Nz(rs!DaGestire, False)
+            Nz(rs!Caption, "") & " | " & Esito & " | DaGestire=" & Nz(rs!DaGestire, False)
         rs.MoveNext
     Loop
     rs.Close

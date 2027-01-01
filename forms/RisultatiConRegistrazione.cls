@@ -4,154 +4,18 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 Option Compare Database   'Utilizza il tipo di ordinamento del database per i confronti fra stringhe
-Dim RecMondiale As Single
-Dim RecEu As Single
-Dim RecIt As Single
-Dim TLim As Single
-Dim CategoriaTemp As String
 Dim FiltroAtleta As Boolean
 Dim mFiltroMancanti As Boolean
 Dim mFiltroBatteria As Boolean
-Dim RecManifestazione As Single
+' revisione 01/01/2027: maschera da riaprire alla chiusura quando la scheda e'
+' stata aperta da RisultatiPerBatteria (vedi MostraAtleta). Vuota = OpenArgs.
+Private mTornaA As String
 ' revisione 17/12/2026 (rettifiche): tempo gara prima del salvataggio, letto in
 ' Form_BeforeUpdate e usato in Form_AfterUpdate per riconoscere una rettifica.
 Private mTempoPrecedente As Double
 ' Colori delle caselle del tempo: normale e tempo rettificato dai giudici.
 Private Const COLORE_TEMPO_NORMALE As Long = 16776960      ' azzurro, come nella maschera
 Private Const COLORE_TEMPO_RETTIFICATO As Long = 33023     ' arancione
-
-Sub LeggiRecordFin()
-    On Error Resume Next
-    Dim FineAnnoN As Integer
-    Dim FineStagione As Integer
-
-    CategoriaTemp = Me!PrimatoCat
-    RecMondiale = Nz(DLookup("TempoRecord", "TempiRecordMondiali", "Gara = '" & Me.IdGara & "' And Sesso = '" & Me.Sesso & "'" & " And IdCategoria = '" & CategoriaTemp & "' And IdVasca =" & Me.IdVasca), 0)
-    If RecMondiale = 0 And CategoriaTemp <> "20" Then RecMondiale = 10000
-    RecEu = Nz(DLookup("TempoRecord", "TempiRecordEU", "Gara = '" & Me.IdGara & "' And Sesso = '" & Me.Sesso & "'" & " And IdCategoria = '" & CategoriaTemp & "' And IdVasca =" & Me.IdVasca), 0)
-    If RecEu = 0 And CategoriaTemp <> "20" Then RecEu = 10000
-    RecIt = Nz(DLookup("TempoRecord", "TempiRecordIT", "Gara = '" & Me.IdGara & "' And Sesso = '" & Me.Sesso & "'" & " And IdCategoria = '" & CategoriaTemp & "' And IdVasca =" & Me.IdVasca), 0)
-    If RecIt = 0 And CategoriaTemp <> "20" Then RecIt = 10000
-    TLim = DLookup("TempoLimite", "TempiLimite", "IdGara = " & Me.IdGara & " And Sesso = '" & Me.Sesso & "'" & " And IdCategoria = '" & CategoriaTemp & "'")
-    On Error GoTo 0
-    If CategoriaTemp <> "20" And CategoriaTemp <> "17" And Me.TempoGara > 0 Then
-        If TempoGara <= RecMondiale Then
-            Me!Primato = 3
-            'Me!PrimatoCat = CategoriaTemp
-            Me!PrimatoPrec = RecMondiale
-            Me.DescPrimatoTxt.Visible = True
-        ElseIf TempoGara <= RecEu Then
-            If Me!Europea Then
-                Me!Primato = 2
-                'Me!PrimatoCat = CategoriaTemp
-                Me!PrimatoPrec = RecEu
-                Me.DescPrimatoTxt.Visible = True
-            Else
-                Me.DescPrimatoTxt.Visible = False
-                Me!Primato = 0
-                'Me!PrimatoCat = 0
-                Me!PrimatoPrec = ""
-            End If
-        ElseIf TempoGara <= RecIt Then
-            If Me!Nazione = "ITA" Then
-                Me!Primato = 1
-                'Me!PrimatoCat = CategoriaTemp
-                Me!PrimatoPrec = RecIt
-                Me.DescPrimatoTxt.Visible = True
-            'ElseIf TLim >= TempoGara Then
-                'Me!Primato = 20
-                'Me.DescPrimatoTxt.Visible = True
-            Else
-                Me.DescPrimatoTxt.Visible = False
-                Me!Primato = 0
-                'Me!PrimatoCat = 0
-                Me!PrimatoPrec = ""
-            End If
-        End If
-    Else
-        Me!Primato = 0
-        'Me!PrimatoCat = 0
-        Me!PrimatoPrec = ""
-        Me.DescPrimatoTxt.Visible = False
-    End If
-End Sub
-Sub VisualizzaRecordFin()
-    If Forms!inizio!Comitato = "FIN" Then
-        If TempoGara <= RecMondiale Then
-            Me!Primato = 3
-            'Me!PrimatoCat = CategoriaTemp
-            Me!PrimatoPrec = RecMondiale
-            Me.DescPrimatoTxt.Visible = True
-        ElseIf TempoGara <= RecEu Then
-            If Me!Europea Then
-                Me!Primato = 2
-                'Me!PrimatoCat = CategoriaTemp
-                Me!PrimatoPrec = RecEu
-                Me.DescPrimatoTxt.Visible = True
-            Else
-                Me.DescPrimatoTxt.Visible = False
-                Me!Primato = 0
-                'Me!PrimatoCat = 0
-                Me!PrimatoPrec = 0
-            End If
-        ElseIf TempoGara <= RecIt Then
-            If Me!Nazione = "ITA" Then
-                Me!Primato = 1
-                'Me!PrimatoCat = CategoriaTemp
-                Me!PrimatoPrec = RecIt
-                Me.DescPrimatoTxt.Visible = True
-            'ElseIf TLim >= TempoGara Then
-                'Me!Primato = 20
-                'Me.DescPrimatoTxt.Visible = True
-            Else
-                Me.DescPrimatoTxt.Visible = False
-                Me!Primato = 0
-                'Me!PrimatoCat = 0
-                Me!PrimatoPrec = 0
-            End If
-        Else
-            Me.DescPrimatoTxt.Visible = False
-            Me!Primato = 0
-            'Me!PrimatoCat = 0
-            Me!PrimatoPrec = 0
-        End If
-    End If
-    'If Me!TipoPunteggio = 1 Then
-        If Me!FlagPunteggio = True Then
-            Dim db As Object
-            Dim QdfPunteggio As Object
-            Dim RcsPunteggio As Object
-            Set db = CurrentDb()
-            Set QdfPunteggio = db.QueryDefs("QryPunteggioTabellare")
-            QdfPunteggio.Parameters("CategoriaImp") = Me.Categoria
-            QdfPunteggio.Parameters("SessoImp") = Sesso
-            QdfPunteggio.Parameters("GaraImp") = IdGara
-            QdfPunteggio.Parameters("VascaImp") = Me.IdVasca
-            Set RcsPunteggio = QdfPunteggio.OpenRecordset()
-            If Not RcsPunteggio.EOF Then
-                If RcsPunteggio!TempoBase > 0 Then
-                    If Me.TipoCrono = "A" Then
-                        Me!PuntiTab = Format((RcsPunteggio!TempoBase / Me.TempoGara) * 1000, "###0.00")
-                    Else
-                        Me!PuntiTab = Format((RcsPunteggio!TempoBase / (Me.TempoGara + 0.2)) * 1000, "###0.00")
-                    End If
-                Else
-                    Me!PuntiTab = 1000#
-                End If
-                If Me!TipoPunteggio = 1 Then
-                    If Me!FlagPunti And Me!FlagPunteggio = True And Me.GaraValida Then
-                        Punteggio = Me!PuntiTab
-                    Else
-                        Punteggio = 0
-                    End If
-                End If
-            Else
-                Me!PuntiTab = 0
-                Punteggio = 0
-            End If
-        End If
-    'End If
-End Sub
 
 Private Sub AbilitaTabBatteria_AfterUpdate()
     If Me.AbilitaTabBatteria Then
@@ -216,62 +80,137 @@ Private Sub CentGTxt_AfterUpdate()
         CentG = 0
     End If
 End Sub
+' rev. 01/01/2027: le regole (punti, primati, ora, esito) sono in
+' modRisultatiGara, in comune con la maschera RisultatiPerBatteria. Qui restano
+' le domande all'operatore e il passaggio dei valori da e verso i campi.
 Private Sub CentGTxt_Exit(Cancel As Integer)
-    TempoGara = MinG * 60 + SecG + CentG / 100
-    If Me.IdGara Like "aus*" Then
-        Punteggio = 0
-        Punteggio2 = 0
-        Me.PuntiTab = 0
-        Me!PiazzamentoRegione = 0
-        Me!PiazzamentoVeterani = 0
-        Me!PiazzAss = 0
-        If Forms!inizio!Comitato = "FIN" Then
-            Me.DescPrimatoTxt.Visible = False
-            Me!Primato = 0
-            'Me!PrimatoCat = 0
-            Me!PrimatoPrec = ""
-        End If
-    ElseIf TempoGara = 0 Then
-        Punteggio = 0
-        Punteggio2 = 0
-        Me.PuntiTab = 0
-        Piazzamento = 0
-        Me!PiazzamentoRegione = 0
-        Me!PiazzamentoVeterani = 0
-        Me!PiazzAss = 0
-        Me.DescPrimatoTxt.Visible = False
-        If Forms!inizio!Comitato = "FIN" Then
-            Me!Primato = 0
-            'Me!PrimatoCat = 0
-            Me!PrimatoPrec = ""
-        End If
-        If EsitoGara = 1 Then
-            EsitoGara = 2
-            Me!OraGara = "0000"
-        End If
-    ElseIf Me.EsitoGara <> 3 Then
-        If Me!TempoIscrizione <> 0 Then
-            If Abs(TempoGara - Me!TempoIscrizione) > Me!TempoIscrizione * 0.2 Then
-                Beep
-                MsgBox "Attenzione!!!." & vbCr & vbLf & "Verificare tempo inserito.", vbExclamation, "Verifica tempo Gara"
-            End If
-        End If
-        If Forms!inizio!Comitato = "FIN" Then 'Visualizza record e calcolo punteggio tabellare
-            If Not Me.IdGara Like "aus*" And Me!TipoAtleta = "M" Then
-            'If Not Me.IdGara Like "aus*" And Me!TipoAtleta = "M" Then
-                Call VisualizzaRecordFin
-            Else
-                Me.Punteggio = 0
-                Me.Punteggio2 = 0
-            End If
-        End If
-        EsitoGara = 1
-        If Forms!LocalitàDati!GestioneRecord And Me!TipoAtleta = "M" Then
-            Call VisualizzaRecordManifestazione
+    Dim r As RisultatoGara
+    On Error GoTo err_CentGTxt_Exit
+    LeggiCampi r
+    If r.CodGara Like "aus*" Then
+        r.secondi = Nz(Me!TempoGara, 0)           ' Australiana: il tempo non si scrive qui
+    Else
+        ' le ore ora contano: prima una gara oltre l'ora perdeva 60 minuti
+        ImpostaTempo r, r.TOre, r.TMin, r.TSec, r.TCent
+    End If
+    If r.secondi = 0 And Nz(Me!TempoGara.OldValue, 0) > 0 Then
+        If MsgBox("ATTENZIONE!!!" & vbCrLf & vbCrLf & "Confermi la cancellazione del tempo gara??", _
+                  vbExclamation + vbYesNo + vbDefaultButton2, "Cancellazione tempo gara") = vbNo Then
+            Me.Undo                               ' tutto il risultato torna com'era in archivio
+            Me!CentGTxt = Format(Nz(Me!CentG, 0), "00")
+            Me.CercaRegistrazione.SetFocus
+            Exit Sub
         End If
     End If
+    If TempoDaVerificare(r) Then
+        Beep
+        MsgBox "Attenzione!!!." & vbCr & vbLf & "Verificare tempo inserito.", vbExclamation, "Verifica tempo Gara"
+    End If
+    CalcolaRisultato r
+    ScriviCampi r
     DoCmd.RunCommand acCmdSaveRecord
-    'DoCmd.DoMenuItem acFormBar, acRecordsMenu, acSaveRecord, , acMenuVer70
+    If r.Esito = RG_ASSENTE Then
+        ' DOPO il salvataggio: la query guarda l'esito scritto in archivio (prima
+        ' partiva prima e i passaggi dell'assente restavano).
+        DoCmd.SetWarnings False
+        EseguiQuery "cmdCancPassaggiAssenti"
+    End If
+exit_CentGTxt_Exit:
+    DoCmd.SetWarnings True
+    Exit Sub
+err_CentGTxt_Exit:
+    GestisciErrore "RisultatiConRegistrazione.CentGTxt_Exit"
+    Resume exit_CentGTxt_Exit
+End Sub
+
+' rev. 01/01/2027: campi della scheda -> variabile usata da modRisultatiGara.
+Private Sub LeggiCampi(ByRef r As RisultatoGara)
+    r.idGaraLoc = Nz(Me!IdGaraLocalità, 0)
+    r.codAtleta = Nz(Me!CodiceAtleta, "")
+    r.CodGara = Nz(Me!IdGara, "")
+    r.SessoAtleta = Nz(Me!Sesso, "")
+    r.CodVasca = Nz(Me!IdVasca, 0)
+    r.Categoria = Nz(Me!Categoria, "")
+    r.CategoriaPrimato = Nz(Me!PrimatoCat, "")
+    r.TipoAtleta = Nz(Me!TipoAtleta, "")
+    r.Nazione = Nz(Me!Nazione, "")
+    r.Europea = Nz(Me!Europea, False)
+    r.TipoCrono = Nz(Me!TipoCrono, "")
+    r.TipoPunti = Nz(Me!TipoPunteggio, 0)
+    r.GaraConPunti = Nz(Me!FlagPunteggio, False)
+    r.AtletaConPunti = Nz(Me!FlagPunti, False)
+    r.InClassifica = Nz(Me!GaraValida, False)
+    r.PiazzamentoManuale = Nz(Me!PiazzManuale, False)
+    r.SecondiIscrizione = Nz(Me!TempoIscrizione, 0)
+    r.TOre = Nz(Me!OreG, 0)
+    r.TMin = Nz(Me!MinG, 0)
+    r.TSec = Nz(Me!SecG, 0)
+    r.TCent = Nz(Me!CentG, 0)
+    r.secondi = Nz(Me!TempoGara, 0)
+    r.Esito = Nz(Me!EsitoGara, RG_ASSENTE)
+    r.CodSqualifica = Nz(Me!Squalifica, 0)
+    r.OraDellaGara = Nz(Me!OraGara, "")
+    r.PuntiGara = Nz(Me!Punteggio, 0)
+    r.PuntiGara2 = Nz(Me!Punteggio2, 0)
+    r.PuntiTabella = Nz(Me!PuntiTab, 0)
+    r.Posizione = Nz(Me!Piazzamento, 0)
+    r.PosizioneRegione = Nz(Me!PiazzamentoRegione, 0)
+    r.PosizioneVeterani = Nz(Me!PiazzamentoVeterani, 0)
+    r.PosizioneAssoluta = Nz(Me!PiazzAss, 0)
+    r.CodPrimato = Nz(Me!Primato, 0)
+    r.TempoPrimatoPrec = Nz(Me!PrimatoPrec, 0)
+End Sub
+
+' rev. 01/01/2027: variabile -> campi della scheda. Si scrivono solo i valori
+' davvero cambiati, per non "sporcare" il record passando da un campo all'altro.
+Private Sub ScriviCampi(ByRef r As RisultatoGara)
+    If Nz(Me!OreG, 0) <> r.TOre Then Me!OreG = r.TOre
+    If Nz(Me!MinG, 0) <> r.TMin Then Me!MinG = r.TMin
+    If Nz(Me!SecG, 0) <> r.TSec Then Me!SecG = r.TSec
+    If Nz(Me!CentG, 0) <> r.TCent Then
+        Me!CentG = r.TCent
+        Me!CentGTxt = Format(r.TCent, "00")
+    End If
+    ' TempoGara in archivio ha meno cifre: si confronta entro mezzo centesimo
+    If Abs(Nz(Me!TempoGara, 0) - r.secondi) >= 0.005 Then Me!TempoGara = r.secondi
+    If Nz(Me!EsitoGara, 0) <> r.Esito Then Me!EsitoGara = r.Esito
+    If Nz(Me!Squalifica, 0) <> r.CodSqualifica Then Me!Squalifica = r.CodSqualifica
+    If Nz(Me!OraGara, "") <> r.OraDellaGara Then Me!OraGara = r.OraDellaGara
+    If Abs(Nz(Me!Punteggio, 0) - r.PuntiGara) >= 0.005 Then Me!Punteggio = r.PuntiGara
+    If Abs(Nz(Me!Punteggio2, 0) - r.PuntiGara2) >= 0.005 Then Me!Punteggio2 = r.PuntiGara2
+    If Abs(Nz(Me!PuntiTab, 0) - r.PuntiTabella) >= 0.005 Then Me!PuntiTab = r.PuntiTabella
+    If Nz(Me!Piazzamento, 0) <> r.Posizione Then Me!Piazzamento = r.Posizione
+    If Nz(Me!PiazzamentoRegione, 0) <> r.PosizioneRegione Then Me!PiazzamentoRegione = r.PosizioneRegione
+    If Nz(Me!PiazzamentoVeterani, 0) <> r.PosizioneVeterani Then Me!PiazzamentoVeterani = r.PosizioneVeterani
+    If Nz(Me!PiazzAss, 0) <> r.PosizioneAssoluta Then Me!PiazzAss = r.PosizioneAssoluta
+    ScriviPrimato r
+End Sub
+
+' Primato: 0 se non c'e', mai vuoto (la stampa dei risultati perderebbe l'atleta).
+Private Sub ScriviPrimato(ByRef r As RisultatoGara)
+    If Nz(Me!Primato, -1) <> r.CodPrimato Then Me!Primato = r.CodPrimato
+    If Abs(Nz(Me!PrimatoPrec, 0) - r.TempoPrimatoPrec) >= 0.005 Then Me!PrimatoPrec = r.TempoPrimatoPrec
+    If r.CodPrimato = RG_PRIMATO_MANIFESTAZIONE And Nz(Me!PrimatoCat, "") <> r.CategoriaPrimato Then Me!PrimatoCat = r.CategoriaPrimato
+    Me.DescPrimatoTxt.Visible = (r.CodPrimato > 0)
+End Sub
+
+' rev. 01/01/2027: cambiando atleta aggiorna il primato, utile per i tempi arrivati
+' dal cronometro. Dopo la stampa della gara non si tocca piu': i primati
+' definitivi li calcola la stampa. Prima questo controllo riscriveva il record a
+' ogni passaggio e la gara stampata tornava da ristampare.
+Private Sub AggiornaPrimato()
+    Dim r As RisultatoGara
+    On Error GoTo errore
+    If Me.NewRecord Then Exit Sub
+    LeggiCampi r
+    Me.DescPrimatoTxt.Visible = (r.CodPrimato > 0)
+    If r.secondi = 0 And r.CodPrimato = 0 Then Exit Sub        ' ancora da inserire
+    If Nz(DLookup("Stampato", "GareLocalità", "IdGaraLocalità = " & r.idGaraLoc), False) Then Exit Sub
+    CalcolaPrimato r
+    ScriviPrimato r
+    Exit Sub
+errore:
+    GestisciErrore "RisultatiConRegistrazione.AggiornaPrimato"
 End Sub
 
 Private Sub CercaAtletaNome_AfterUpdate()
@@ -346,41 +285,15 @@ Err_Esci_Click:
     Resume Exit_Esci_Click
 
 End Sub
+' rev. 01/01/2027: la scelta dell'esito usa le regole comuni (ImpostaEsito).
 Private Sub EsitoGara_AfterUpdate()
-    If EsitoGara <> 1 Then
-        Me!Piazzamento = 0
-        Me!PiazzamentoRegione = 0
-        Me!PiazzamentoVeterani = 0
-        Me!PiazzAss = 0
-        If EsitoGara <> 3 Then
-            OreG = 0
-            MinG = 0
-            SecG = 0
-            CentG = 0
-            CentGTxt = 0
-            TempoGara = 0
-            Me!OraGara = "0000"
-        End If
-        If Not Me.PiazzManuale Then
-            Punteggio = 0
-        End If
-        If IsNull(Me!OraGara) Or Me!OraGara = "" Then
-            Me!OraGara = Format(Now, "hhmm")
-        End If
-    Else
-        Me.Squalifica = 0
-    End If
-    If EsitoGara = 2 Then
-        DoCmd.SetWarnings False
-        EseguiQuery "cmdCancPassaggiAssenti"
-    End If
-    If EsitoGara = 3 Then
-        Me.Squalifica = 1
-        Me.Squalifica.SetFocus
-    Else
-        Me.Squalifica = 0
-    End If
-    DoCmd.DoMenuItem acFormBar, acRecordsMenu, acSaveRecord, , acMenuVer70
+    Dim r As RisultatoGara
+    LeggiCampi r
+    ImpostaEsito r, Me!EsitoGara              ' assente e ritirato tolgono il tempo
+    ScriviCampi r
+    ' punti, salvataggio e passaggi degli assenti; se c'era un tempo chiede conferma
+    Call CentGTxt_Exit(0)
+    If Nz(Me!EsitoGara, 0) = RG_SQUALIFICATO Then Me.Squalifica.SetFocus
 End Sub
 
 Private Sub FiltroMancanti_Click()
@@ -470,7 +383,9 @@ End Sub
 Private Sub Form_Close()
     DoCmd.SetWarnings False
     On Error Resume Next
-    If Not IsNull(Me.OpenArgs) Then
+    If Len(mTornaA) > 0 Then
+        Call ChiudiMaschera(mTornaA, Me.Name)     ' rev. 01/01/2027: torna alla batteria
+    ElseIf Not IsNull(Me.OpenArgs) Then
         DoCmd.OpenForm (Me.OpenArgs), , , , , , Me.Name
     Else
         DoCmd.OpenForm "Inizio"
@@ -478,14 +393,7 @@ Private Sub Form_Close()
     DoCmd.SetWarnings True
 End Sub
 Private Sub Form_Current()
-    If Forms!inizio!Comitato = "FIN" Then
-        If Not Me!IdGara Like "aus*" Then
-            Call LeggiRecordFin ' personalizzazione fin
-        End If
-    End If
-    If Forms!LocalitàDati!GestioneRecord And Me!TipoAtleta = "M" Then
-        Call LeggiRecordManifestazione
-    End If
+    AggiornaPrimato                       ' rev. 01/01/2027: regole in modRisultatiGara
     If Me.PiazzManuale Then
         Me.Piazzamento.Locked = False
     End If
@@ -496,6 +404,7 @@ Private Sub Form_Current()
         'Me.TempoIscrizioneTxt.Visible = False
         Me.PiazzManuale.TabStop = True
         Me.Piazzamento.TabStop = True
+        Me.OreG.Enabled = False
         Me.MinG.Enabled = False
         Me.SecG.Enabled = False
         Me.CentGTxt.Enabled = False
@@ -504,6 +413,7 @@ Private Sub Form_Current()
         'GaraAustraliana.Visible = False
         'LabelTIscrizione.Visible = True
         'Me.TempoIscrizioneTxt.Visible = True
+        Me.OreG.Enabled = True
         Me.MinG.Enabled = True
         Me.SecG.Enabled = True
         Me.CentGTxt.Enabled = True
@@ -546,20 +456,32 @@ Private Sub Form_Open(Cancel As Integer)
     PreparaBarraStampa Me        ' casella Risultati web (modAzioniRisultati)
 End Sub
 
+' rev. 01/01/2027: 65 minuti diventano 1 ora e 5 minuti (casella ore sotto il
+' tempo); le stampe oltre l'ora scrivono ore e minuti separati.
 Private Sub MinG_AfterUpdate()
     If IsNull(MinG) Then
         MinG = 0
     End If
+    If MinG > 59 Then
+        OreG = MinG \ 60
+        MinG = MinG Mod 60
+    End If
+End Sub
+
+' La casella delle ore viene dopo i centesimi: qui si rifa' tutto il calcolo.
+Private Sub OreG_AfterUpdate()
+    If IsNull(OreG) Then
+        OreG = 0
+    End If
+    Call CentGTxt_Exit(0)
 End Sub
 
 Private Sub Passaggi_Click()
 On Error GoTo Err_Passaggi_Click
 
-    Dim stDocName As String
-    Dim stLinkCriteria As String
-
-    stDocName = "Passaggi"
-    DoCmd.OpenForm stDocName, , , stLinkCriteria
+    ' rev. 01/01/2027: atleta e maschera di ritorno passano da modPassaggi
+    ApriPassaggi Nz(Me!IdGaraLocalità, 0), Nz(Me!CodiceAtleta, ""), Me!Registrazione, _
+                 Nz(Me!Atleta, ""), Nz(Me!Descgara, ""), Me.Name
 
 Exit_Passaggi_Click:
     Exit Sub
@@ -639,7 +561,7 @@ End Sub
 ' ---- Barra dei pulsanti nel piede (rev. 27/12/2026, come DBMeeting) ----
 ' Tutto il lavoro e' in modAzioniRisultati, uguale per le due maschere dei
 ' risultati: qui si passa solo la maschera.
-Private Sub stampa_Click()
+Private Sub Stampa_Click()
     AzioneStampaIndividuale Me
 End Sub
 
@@ -651,42 +573,42 @@ Private Sub BatterieOnline_Click()
     AzioneBatterieOnline Me
 End Sub
 
-Sub LeggiRecordManifestazione()
-    On Error Resume Next
-    Dim FineAnnoN As Integer
-    Dim FineStagione As Integer
+' =============================================================================
+'  COLLEGAMENTO CON LA MASCHERA PER BATTERIA (01/01/2027)
+' =============================================================================
 
-    RecManifestazione = Nz(DLookup("TempoRecord", "TempiRecord", "Gara = '" & Me.IdGara & "' And Sesso = '" & Me.Sesso & "'" & " And Cat = """ & Categoria & """"), 0)
-    If RecManifestazione = 0 And Len(Trim$(Nz(Categoria, ""))) > 0 And Me!TipoAtleta = "M" Then RecManifestazione = 10000
-    On Error GoTo 0
-    If Len(Trim$(Nz(Categoria, ""))) > 0 And Me.TempoGara > 0 Then
-        If TempoGara <= RecManifestazione Then
-            Me!Primato = 4
-            Me!PrimatoCat = Categoria
-            If RecManifestazione <> 10000 Then
-                Me!PrimatoPrec = RecManifestazione
-            Else
-                Me!PrimatoPrec = ""
-            End If
-            Me.DescPrimatoTxt.Visible = True
-        End If
-    Else
-        Me!Primato = 0
-        'Me!PrimatoCat = 0
-        Me!PrimatoPrec = ""
-        Me.DescPrimatoTxt.Visible = False
+' Chiamata da RisultatiPerBatteria: mostra un solo atleta (stesso filtro di
+' "Cerca Atleta", limitato alla gara) e ricorda dove tornare alla chiusura.
+' False se l'atleta non c'e' nella query della scheda.
+Public Function MostraAtleta(ByVal idGaraLoc As Long, ByVal codAtleta As String, ByVal tornaA As String) As Boolean
+    mTornaA = tornaA
+    mFiltroMancanti = False
+    mFiltroBatteria = False
+    FiltroAtleta = True
+    Me.Filter = "IdGaraLocalità = " & idGaraLoc & " And CodiceAtleta = '" & Replace(codAtleta, "'", "''") & "'"
+    Me.FilterOn = True
+    SelezioneGara = 0
+    CercaRegistrazione.Requery
+    MostraAtleta = (Me.RecordsetClone.RecordCount > 0)
+End Function
+
+' Pulsante "Per batteria": passa alla batteria dell'atleta aperto. Questa scheda
+' si chiude; la maschera per batteria eredita il punto di ritorno.
+Private Sub PerBatteria_Click()
+    Dim crono As Long, IdGara As Long, cod As String, origine As String
+    On Error GoTo errore
+    If Me.Dirty Then DoCmd.RunCommand acCmdSaveRecord
+    crono = Nz(Me!Batteria, 0)        ' in DBMaster e' il numero crono
+    IdGara = Nz(Me!IdGaraLocalità, 0)
+    cod = Nz(Me!CodiceAtleta, "")
+    origine = Nz(Me.OpenArgs, "")
+    If Not Caricata("RisultatiPerBatteria") Then
+        DoCmd.OpenForm "RisultatiPerBatteria", , , , , , origine
     End If
-End Sub
-Sub VisualizzaRecordManifestazione()
-    If TempoGara <= RecManifestazione And Me!TipoAtleta = "M" Then
-        Me!Primato = 4
-        Me!PrimatoCat = Categoria
-        Me!PrimatoPrec = RecManifestazione
-        Me.DescPrimatoTxt.Visible = True
-    Else
-        Me.DescPrimatoTxt.Visible = False
-        Me!Primato = 0
-        'Me!PrimatoCat = 0
-        Me!PrimatoPrec = 0
-    End If
+    Forms!RisultatiPerBatteria.VaiABatteria crono, IdGara, cod
+    mTornaA = "RisultatiPerBatteria"
+    DoCmd.Close acForm, Me.Name
+    Exit Sub
+errore:
+    GestisciErrore "RisultatiConRegistrazione.PerBatteria_Click"
 End Sub

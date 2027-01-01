@@ -1,0 +1,2277 @@
+﻿Version =19
+VersionRequired =19
+Begin Form
+    RecordSelectors = NotDefault
+    MaxButton = NotDefault
+    MinButton = NotDefault
+    ControlBox = NotDefault
+    ShortcutMenu = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    KeyPreview = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    BorderStyle =1
+    Cycle =1
+    GridX =5
+    GridY =5
+    Width =14345
+    ItemSuffix =200
+    Top =1000
+    Right =50000
+    Bottom =50000
+    RecSrcDt = Begin
+        0x3a0b54849ea6e640
+    End
+    Caption ="Risultati per batteria"
+    OnClose ="[Event Procedure]"
+    OnKeyDown ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    OnLoad ="[Event Procedure]"
+    Begin
+        Begin Label
+            BackStyle =0
+            FontName ="Tahoma"
+        End
+        Begin CommandButton
+            TextFontFamily =2
+            Width =1701
+            Height =283
+        End
+        Begin CheckBox
+            SpecialEffect =2
+            BorderLineStyle =0
+            LabelX =230
+            LabelY =-30
+        End
+        Begin TextBox
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin ComboBox
+            AutoLabel = NotDefault
+            BorderLineStyle =0
+            Width =1701
+            LabelX =-1701
+            FontName ="Tahoma"
+        End
+        Begin FormHeader
+            Height =1400
+            BackColor =8421504
+            Name ="IntestazioneMaschera"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =113
+                    Top =90
+                    Width =4200
+                    Height =405
+                    FontSize =14
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="TitoloMaschera"
+                    Caption ="Risultati per batteria"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =3
+                    BackStyle =0
+                    Left =4500
+                    Top =113
+                    Width =8900
+                    Height =340
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =4
+                    ForeColor =16777215
+                    Name ="LocalitàTxt"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13656
+                    Top =90
+                    Width =576
+                    Height =576
+                    TabIndex =5
+                    Name ="Esci"
+                    Caption ="Chiudi"
+                    OnClick ="[Event Procedure]"
+                    PictureData = Begin
+                        0x2800000010000000100000000100040000000000800000000000000000000000 ,
+                        0x0000000000000000000000000000800000800000008080008000000080008000 ,
+                        0x8080000080808000c0c0c0000000ff00c0c0c00000ffff00ff000000c0c0c000 ,
+                        0xffff0000ffffff00dadad0dadadadadaadad00adadadadaddad030dadadadada ,
+                        0xad0330adadadadad0033300000000adaa03330ff0dadadadd03300ff0adad4da ,
+                        0xa03330ff0dad44add03330ff0ad44444a03330ff0d444444d03330ff0ad44444 ,
+                        0xa0330fff0dad44add030ffff0adad4daa00fffff0dadadadd00000000adadada ,
+                        0xadadadadadadadad000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000000000000000000000000000000000000000000000000000 ,
+                        0x0000000000000000
+                    End
+                    ObjectPalette = Begin
+                        0x000301000000000000000000
+                    End
+                    ControlTipText ="Chiude la maschera"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =113
+                    Top =600
+                    Width =1000
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtBatteria"
+                    Caption ="Batteria"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =113
+                    Top =930
+                    Width =420
+                    Height =390
+                    FontSize =11
+                    Name ="Precedente"
+                    Caption ="<"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Batteria precedente (Pag su)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    ColumnCount =3
+                    ListWidth =4600
+                    Left =580
+                    Top =930
+                    Width =900
+                    Height =390
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="CercaBatteria"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="800;2900;900"
+                    AfterUpdate ="[Event Procedure]"
+                    ControlTipText ="Batteria (crono), gara, risultati da inserire"
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    Left =1527
+                    Top =930
+                    Width =420
+                    Height =390
+                    FontSize =11
+                    TabIndex =2
+                    Name ="Successiva"
+                    Caption =">"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Batteria successiva (Pag giù)"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =2200
+                    Top =600
+                    Width =1000
+                    Height =300
+                    FontSize =10
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtGara"
+                    Caption ="Gara"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    ColumnCount =4
+                    ListWidth =5000
+                    Left =2200
+                    Top =930
+                    Width =4100
+                    Height =390
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =3
+                    BoundColumn =2
+                    Name ="SelezioneGara"
+                    RowSourceType ="Table/Query"
+                    RowSource ="QGareLocalitàNoStaffette"
+                    ColumnWidths ="0;0;0;5000"
+                    AfterUpdate ="[Event Procedure]"
+                    ControlTipText ="Va alla prima batteria da completare della gara"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    BackStyle =0
+                    Left =6500
+                    Top =900
+                    Width =5300
+                    Height =420
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =6
+                    ForeColor =16777215
+                    Name ="Titolo"
+                End
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =3
+                    BackStyle =0
+                    Left =11850
+                    Top =960
+                    Width =2382
+                    Height =330
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =7
+                    ForeColor =65535
+                    Name ="Conteggio"
+                End
+            End
+        End
+        Begin Section
+            Height =4420
+            BackColor =8421440
+            Name ="Corpo"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =70
+                    Width =560
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtCorsia"
+                    Caption ="Cor."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =713
+                    Top =70
+                    Width =3000
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtAtleta"
+                    Caption ="Atleta"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =70
+                    Width =600
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtAnno"
+                    Caption ="Anno"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =4393
+                    Top =70
+                    Width =2350
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtSoc"
+                    Caption ="Società"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =70
+                    Width =950
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtIscr"
+                    Caption ="Iscriz."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =70
+                    Width =1400
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtTempo"
+                    Caption ="Tempo gara"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =9213
+                    Top =70
+                    Width =1950
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtEsito"
+                    Caption ="Esito"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =70
+                    Width =500
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtPos"
+                    Caption ="Pos."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =70
+                    Width =560
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtPass"
+                    Caption ="Pass."
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =70
+                    Width =750
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtPunti"
+                    Caption ="Punti"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =13133
+                    Top =70
+                    Width =1099
+                    Height =270
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="EtNota"
+                    Caption ="Note"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =360
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    BackColor =16776960
+                    Name ="Tempo1"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(1)"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =360
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="Corsia1"
+                    AfterUpdate ="=CorsiaCambiata(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =360
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="Atleta1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =360
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =3
+                    Name ="Anno1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =360
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =4
+                    Name ="Soc1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =360
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =5
+                    Name ="Iscr1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =360
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =6
+                    Name ="Esito1"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =360
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =7
+                    Name ="Pos1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =360
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =8
+                    Name ="Pass1"
+                    OnDblClick ="=PassaggiDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =360
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =9
+                    Name ="Punti1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =360
+                    Width =1099
+                    Height =360
+                    TabIndex =10
+                    Name ="Nota1"
+                    OnDblClick ="=SchedaDaRiga(1)"
+                    OnGotFocus ="=RigaAttiva(1)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =760
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =11
+                    BackColor =16776960
+                    Name ="Tempo2"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(2)"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =760
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =12
+                    Name ="Corsia2"
+                    AfterUpdate ="=CorsiaCambiata(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =760
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =13
+                    Name ="Atleta2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =760
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =14
+                    Name ="Anno2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =760
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =15
+                    Name ="Soc2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =760
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =16
+                    Name ="Iscr2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =760
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =17
+                    Name ="Esito2"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =760
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =18
+                    Name ="Pos2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =760
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =19
+                    Name ="Pass2"
+                    OnDblClick ="=PassaggiDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =760
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =20
+                    Name ="Punti2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =760
+                    Width =1099
+                    Height =360
+                    TabIndex =21
+                    Name ="Nota2"
+                    OnDblClick ="=SchedaDaRiga(2)"
+                    OnGotFocus ="=RigaAttiva(2)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =1160
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =22
+                    BackColor =16776960
+                    Name ="Tempo3"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(3)"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =1160
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =23
+                    Name ="Corsia3"
+                    AfterUpdate ="=CorsiaCambiata(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =1160
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =24
+                    Name ="Atleta3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =1160
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =25
+                    Name ="Anno3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =1160
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =26
+                    Name ="Soc3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =1160
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =27
+                    Name ="Iscr3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =1160
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =28
+                    Name ="Esito3"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =1160
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =29
+                    Name ="Pos3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =1160
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =30
+                    Name ="Pass3"
+                    OnDblClick ="=PassaggiDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =1160
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =31
+                    Name ="Punti3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =1160
+                    Width =1099
+                    Height =360
+                    TabIndex =32
+                    Name ="Nota3"
+                    OnDblClick ="=SchedaDaRiga(3)"
+                    OnGotFocus ="=RigaAttiva(3)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =1560
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =33
+                    BackColor =16776960
+                    Name ="Tempo4"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(4)"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =1560
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =34
+                    Name ="Corsia4"
+                    AfterUpdate ="=CorsiaCambiata(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =1560
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =35
+                    Name ="Atleta4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =1560
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =36
+                    Name ="Anno4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =1560
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =37
+                    Name ="Soc4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =1560
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =38
+                    Name ="Iscr4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =1560
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =39
+                    Name ="Esito4"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =1560
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =40
+                    Name ="Pos4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =1560
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =41
+                    Name ="Pass4"
+                    OnDblClick ="=PassaggiDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =1560
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =42
+                    Name ="Punti4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =1560
+                    Width =1099
+                    Height =360
+                    TabIndex =43
+                    Name ="Nota4"
+                    OnDblClick ="=SchedaDaRiga(4)"
+                    OnGotFocus ="=RigaAttiva(4)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =1960
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =44
+                    BackColor =16776960
+                    Name ="Tempo5"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(5)"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =1960
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =45
+                    Name ="Corsia5"
+                    AfterUpdate ="=CorsiaCambiata(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =1960
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =46
+                    Name ="Atleta5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =1960
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =47
+                    Name ="Anno5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =1960
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =48
+                    Name ="Soc5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =1960
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =49
+                    Name ="Iscr5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =1960
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =50
+                    Name ="Esito5"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =1960
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =51
+                    Name ="Pos5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =1960
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =52
+                    Name ="Pass5"
+                    OnDblClick ="=PassaggiDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =1960
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =53
+                    Name ="Punti5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =1960
+                    Width =1099
+                    Height =360
+                    TabIndex =54
+                    Name ="Nota5"
+                    OnDblClick ="=SchedaDaRiga(5)"
+                    OnGotFocus ="=RigaAttiva(5)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =2360
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =55
+                    BackColor =16776960
+                    Name ="Tempo6"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(6)"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =2360
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =56
+                    Name ="Corsia6"
+                    AfterUpdate ="=CorsiaCambiata(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =2360
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =57
+                    Name ="Atleta6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =2360
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =58
+                    Name ="Anno6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =2360
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =59
+                    Name ="Soc6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =2360
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =60
+                    Name ="Iscr6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =2360
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =61
+                    Name ="Esito6"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =2360
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =62
+                    Name ="Pos6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =2360
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =63
+                    Name ="Pass6"
+                    OnDblClick ="=PassaggiDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =2360
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =64
+                    Name ="Punti6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =2360
+                    Width =1099
+                    Height =360
+                    TabIndex =65
+                    Name ="Nota6"
+                    OnDblClick ="=SchedaDaRiga(6)"
+                    OnGotFocus ="=RigaAttiva(6)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =2760
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =66
+                    BackColor =16776960
+                    Name ="Tempo7"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(7)"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =2760
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =67
+                    Name ="Corsia7"
+                    AfterUpdate ="=CorsiaCambiata(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =2760
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =68
+                    Name ="Atleta7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =2760
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =69
+                    Name ="Anno7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =2760
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =70
+                    Name ="Soc7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =2760
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =71
+                    Name ="Iscr7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =2760
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =72
+                    Name ="Esito7"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =2760
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =73
+                    Name ="Pos7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =2760
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =74
+                    Name ="Pass7"
+                    OnDblClick ="=PassaggiDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =2760
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =75
+                    Name ="Punti7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =2760
+                    Width =1099
+                    Height =360
+                    TabIndex =76
+                    Name ="Nota7"
+                    OnDblClick ="=SchedaDaRiga(7)"
+                    OnGotFocus ="=RigaAttiva(7)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =3160
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =77
+                    BackColor =16776960
+                    Name ="Tempo8"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(8)"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =3160
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =78
+                    Name ="Corsia8"
+                    AfterUpdate ="=CorsiaCambiata(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =3160
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =79
+                    Name ="Atleta8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =3160
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =80
+                    Name ="Anno8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =3160
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =81
+                    Name ="Soc8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =3160
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =82
+                    Name ="Iscr8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =3160
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =83
+                    Name ="Esito8"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =3160
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =84
+                    Name ="Pos8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =3160
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =85
+                    Name ="Pass8"
+                    OnDblClick ="=PassaggiDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =3160
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =86
+                    Name ="Punti8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =3160
+                    Width =1099
+                    Height =360
+                    TabIndex =87
+                    Name ="Nota8"
+                    OnDblClick ="=SchedaDaRiga(8)"
+                    OnGotFocus ="=RigaAttiva(8)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =3560
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =88
+                    BackColor =16776960
+                    Name ="Tempo9"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(9)"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =3560
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =89
+                    Name ="Corsia9"
+                    AfterUpdate ="=CorsiaCambiata(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =3560
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =90
+                    Name ="Atleta9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =3560
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =91
+                    Name ="Anno9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =3560
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =92
+                    Name ="Soc9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =3560
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =93
+                    Name ="Iscr9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =3560
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =94
+                    Name ="Esito9"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =3560
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =95
+                    Name ="Pos9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =3560
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =96
+                    Name ="Pass9"
+                    OnDblClick ="=PassaggiDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =3560
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =97
+                    Name ="Punti9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =3560
+                    Width =1099
+                    Height =360
+                    TabIndex =98
+                    Name ="Nota9"
+                    OnDblClick ="=SchedaDaRiga(9)"
+                    OnGotFocus ="=RigaAttiva(9)"
+                End
+                Begin TextBox
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =7773
+                    Top =3960
+                    Width =1400
+                    Height =360
+                    FontSize =14
+                    FontWeight =700
+                    TabIndex =99
+                    BackColor =16776960
+                    Name ="Tempo10"
+                    BeforeUpdate ="[Event Procedure]"
+                    AfterUpdate ="=TempoScritto(10)"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                    ControlTipText ="Solo cifre: 11315 = 1:13,15"
+                End
+                Begin TextBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =113
+                    Top =3960
+                    Width =560
+                    Height =360
+                    FontSize =13
+                    FontWeight =700
+                    TabIndex =100
+                    Name ="Corsia10"
+                    AfterUpdate ="=CorsiaCambiata(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =713
+                    Top =3960
+                    Width =3000
+                    Height =360
+                    FontSize =11
+                    FontWeight =700
+                    TabIndex =101
+                    Name ="Atleta10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =3753
+                    Top =3960
+                    Width =600
+                    Height =360
+                    FontSize =10
+                    TabIndex =102
+                    Name ="Anno10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4393
+                    Top =3960
+                    Width =2350
+                    Height =360
+                    FontSize =10
+                    TabIndex =103
+                    Name ="Soc10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =6783
+                    Top =3960
+                    Width =950
+                    Height =360
+                    FontSize =10
+                    TabIndex =104
+                    Name ="Iscr10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    TabStop = NotDefault
+                    RowSourceTypeInt =1
+                    OverlapFlags =85
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =2600
+                    Left =9213
+                    Top =3960
+                    Width =1950
+                    Height =360
+                    FontSize =10
+                    TabIndex =105
+                    Name ="Esito10"
+                    RowSourceType ="Value List"
+                    ColumnWidths ="0;2600"
+                    AfterUpdate ="=EsitoScelto(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11203
+                    Top =3960
+                    Width =500
+                    Height =360
+                    FontSize =10
+                    TabIndex =106
+                    Name ="Pos10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =11743
+                    Top =3960
+                    Width =560
+                    Height =360
+                    FontSize =10
+                    TabIndex =107
+                    Name ="Pass10"
+                    OnDblClick ="=PassaggiDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                    ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =2
+                    Left =12343
+                    Top =3960
+                    Width =750
+                    Height =360
+                    FontSize =10
+                    TabIndex =108
+                    Name ="Punti10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =13133
+                    Top =3960
+                    Width =1099
+                    Height =360
+                    TabIndex =109
+                    Name ="Nota10"
+                    OnDblClick ="=SchedaDaRiga(10)"
+                    OnGotFocus ="=RigaAttiva(10)"
+                End
+            End
+        End
+        Begin FormFooter
+            Height =1600
+            BackColor =8421504
+            Name ="PiePagina"
+            Begin
+                Begin TextBox
+                    Enabled = NotDefault
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    BackStyle =0
+                    Left =113
+                    Top =60
+                    Width =14119
+                    Height =330
+                    FontSize =10
+                    FontWeight =700
+                    TabIndex =8
+                    ForeColor =65535
+                    Name ="Avviso"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =113
+                    Top =450
+                    Width =1600
+                    Height =520
+                    FontSize =9
+                    Name ="Scheda"
+                    Caption ="Scheda atleta (F2)"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Apre la scheda dell'atleta in uso"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =1773
+                    Top =450
+                    Width =1300
+                    Height =520
+                    FontSize =9
+                    TabIndex =1
+                    Name ="Passaggi"
+                    Caption ="Passaggi (P)"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Apre i passaggi dell'atleta in uso"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =3133
+                    Top =450
+                    Width =1700
+                    Height =520
+                    FontSize =9
+                    TabIndex =2
+                    Name ="SpostaBatteria"
+                    Caption ="Cambia batteria"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Sposta l'atleta in uso in un'altra batteria della stessa gara"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =4893
+                    Top =450
+                    Width =1900
+                    Height =520
+                    FontSize =9
+                    TabIndex =3
+                    Name ="ProssimaDaFare"
+                    Caption ="Prossima da fare"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Prima batteria del turno con risultati da inserire"
+                End
+                Begin CheckBox
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =7100
+                    Top =590
+                    TabIndex =4
+                    Name ="risultatiWeb"
+                    DefaultValue ="True"
+                    ControlTipText ="Dopo la stampa pubblica i risultati online"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =7360
+                    Top =560
+                    Width =1300
+                    Height =300
+                    FontSize =9
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="lblRisultatiWeb"
+                    Caption ="Risultati web"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =8800
+                    Top =450
+                    Width =1700
+                    Height =520
+                    FontSize =9
+                    TabIndex =5
+                    Name ="BatterieOnline"
+                    Caption ="Batterie online"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate della gara dell'atle"
+                        "ta in uso"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =10560
+                    Top =450
+                    Width =1700
+                    Height =520
+                    FontSize =9
+                    TabIndex =6
+                    Name ="stampa"
+                    Caption ="Stampa risultati"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Calcola la classifica della gara dell'atleta in uso, stampa e (con Risultati web"
+                        ") pubblica online"
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    Left =12320
+                    Top =450
+                    Width =1912
+                    Height =520
+                    FontSize =9
+                    TabIndex =7
+                    Name ="StampaPremiazioni"
+                    Caption ="Premiazioni"
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Anteprima dei soli premiati della gara dell'atleta in uso"
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextAlign =1
+                    Left =113
+                    Top =1040
+                    Width =14119
+                    Height =500
+                    FontWeight =700
+                    ForeColor =16777215
+                    Name ="Tasti"
+                    Caption ="Tempo: solo cifre, ultime due = centesimi.   Invio o frecce: corsia   Pag su/giù"
+                        ": batteria   A assente   S squalifica   R ritirato   V annulla esito   C cambia "
+                        "corsia   P passaggi   F2 o doppio clic: scheda   F5 rilegge"
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+' See "RisultatiPerBatteria.cls"

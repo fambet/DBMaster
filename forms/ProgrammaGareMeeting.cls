@@ -160,7 +160,7 @@ Private Sub SceltaSocietà_NotInList(NewData As String, Response As Integer)
     DoCmd.OpenForm "SceltaSocietà", , , "Società Like '*" & NewData & "*'", , , Me.Name & ";" & "SceltaSocietà"
 End Sub
 
-Private Sub stampa_Click()
+Private Sub Stampa_Click()
 On Error GoTo Err_Stampa_Click
     Dim risposta As Integer
     Dim sqlCrono As String

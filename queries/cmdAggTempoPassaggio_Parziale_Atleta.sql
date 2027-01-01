@@ -21,9 +21,9 @@ SET
 WHERE
   (
     (
-      (Passaggi.IdGaraLocalità) = [forms]![RisultatiConRegistrazione]![IdGaraLocalità]
+      (Passaggi.IdGaraLocalità) = PassaggiGaraInUso()
     )
     AND (
-      (Passaggi.CodiceAtleta) = [forms]![RisultatiConRegistrazione]![CodiceAtleta]
+      (Passaggi.CodiceAtleta) = PassaggiAtletaInUso()
     )
   );

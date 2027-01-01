@@ -50,7 +50,7 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Dim regioni As Object, distanze As Object, classi As Object, codCategorie As Object
     Dim tipiCsv As Object, tipiIndividuali As Object
     Dim carico As Long, filtro As String, annoMeeting As Long, transazione As Boolean
-    Dim riga As Long, Nota As String, esito As Long, Messaggio As String
+    Dim riga As Long, Nota As String, Esito As Long, Messaggio As String
     Dim nGare As Long, nStaff As Long, nInd As Long, nRel As Long, nScarti As Long
     Dim k As Variant, a As Variant, s As Variant
     Dim statiGare As Object, avvisiSerie As Object, individualiCsv As Object
@@ -283,16 +283,16 @@ Private Sub ImportaCsvIscrizioni(ByVal Percorso As String, ByVal idMeeting As Lo
     Call MostraEsitoImportazioneUisp(carico, Messaggio, False, (ContaSegnalazioniUisp(carico) > 0))
     Exit Sub
 errore:
-    esito = Err.Number
+    Esito = Err.Number
     Nota = Err.Description
     On Error Resume Next
     If transazione Then ws.Rollback
     DoCmd.Hourglass False
     If fase = "Esito finale" Then
         Messaggio = "Carico " & settore & " " & carico & " scritto nel backend." & vbCrLf _
-            & "Riepilogo non disponibile (" & esito & "). " & Nota
+            & "Riepilogo non disponibile (" & Esito & "). " & Nota
     Else
-        Messaggio = "Importazione " & settore & " interrotta (" & esito & "). " & Nota & vbCrLf _
+        Messaggio = "Importazione " & settore & " interrotta (" & Esito & "). " & Nota & vbCrLf _
             & "Carico: " & carico & vbCrLf & "Fase: " & fase
     End If
     If Left$(fase, 15) = "Normalizzazione" And rigaNormalizzazione > 0 Then _

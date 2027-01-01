@@ -175,10 +175,10 @@ End Sub
 
 ' Scripting.Dictionary che non distingue maiuscole/minuscole.
 Private Function Dizionario() As Object
-    Dim risultato As Object
-    Set risultato = CreateObject("Scripting.Dictionary")
-    risultato.CompareMode = vbTextCompare
-    Set Dizionario = risultato
+    Dim Risultato As Object
+    Set Risultato = CreateObject("Scripting.Dictionary")
+    Risultato.CompareMode = vbTextCompare
+    Set Dizionario = Risultato
 End Function
 
 Private Sub RegistraOggetto(ByVal mappa As Object, ByVal chiave As String, ByVal valore As Object)
@@ -210,13 +210,13 @@ End Sub
 
 ' Apre la riga della voce idVoce (4 = sola lettura, 2 = modificabile).
 Private Function riga(ByVal db As Object, ByVal idVoce As Long, Optional ByVal Tipo As Long = 4) As Object
-    Dim risultato As Object
-    Set risultato = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE ID=" & idVoce, Tipo)
-    If risultato.EOF Then
-        risultato.Close
+    Dim Risultato As Object
+    Set Risultato = db.OpenRecordset("SELECT * FROM " & tabella & " WHERE ID=" & idVoce, Tipo)
+    If Risultato.EOF Then
+        Risultato.Close
         Err.Raise 5, , "Voce non trovata: " & idVoce
     End If
-    Set riga = risultato
+    Set riga = Risultato
 End Function
 
 ' -----------------------------------------------------------------------------
@@ -263,18 +263,18 @@ End Function
 '   sovrascrivere modifiche fatte nel frattempo da altri.
 ' -----------------------------------------------------------------------------
 Public Function DBMMenuFirmaRiga(ByVal rs As Object) As String
-    Dim campo As Variant, valore As String, risultato As String
+    Dim campo As Variant, valore As String, Risultato As String
     For Each campo In Split("CaptionNuova|OnAction|TooltipText|BeginGroup|RichiedeManifestazione|SoloInManutenzione|NascondiSeNonAbilitata|VisibileBase|AbilitatoBase|DaGestire|AzioneManutenzione|IDPadre|OrdineVisualizzazione|StatoVoce", "|")
         valore = CStr(Nz(rs.Fields(CStr(campo)).Value, ""))
-        risultato = risultato & Len(valore) & ":" & valore
+        Risultato = Risultato & Len(valore) & ":" & valore
     Next campo
-    DBMMenuFirmaRiga = risultato
+    DBMMenuFirmaRiga = Risultato
 End Function
 
 ' Percorso leggibile della voce, es. "Risultati > Gare" (per gli elenchi).
 Public Function DBMMenuPercorsoVoce(ByVal idVoce As Long) As String
     Dim db As Object, rs As Object, corrente As Long, visitati As Object
-    Dim Titolo As String, risultato As String
+    Dim Titolo As String, Risultato As String
     On Error GoTo errore
     Set db = CurrentDb
     Set visitati = Dizionario()
@@ -285,15 +285,15 @@ Public Function DBMMenuPercorsoVoce(ByVal idVoce As Long) As String
         If visitati.Count > 32 Then Err.Raise 5, , "Gerarchia troppo profonda."
         Set rs = riga(db, corrente)
         Titolo = Replace(CStr(Nz(rs!captionNuova, rs!Caption)), "&", "")
-        If Len(risultato) = 0 Then
-            risultato = Titolo
+        If Len(Risultato) = 0 Then
+            Risultato = Titolo
         Else
-            risultato = Titolo & " > " & risultato
+            Risultato = Titolo & " > " & Risultato
         End If
         corrente = CLng(Nz(rs!IdPadre, 0))
         rs.Close
     Loop
-    DBMMenuPercorsoVoce = risultato
+    DBMMenuPercorsoVoce = Risultato
     Exit Function
 errore:
     On Error Resume Next
@@ -304,7 +304,7 @@ End Function
 ' Chiave di ordinamento gerarchico (ordine_ID.ordine_ID...) per gli elenchi.
 Public Function DBMMenuChiaveVoce(ByVal idVoce As Long) As String
     Dim db As Object, rs As Object, corrente As Long, visitati As Object
-    Dim segmento As String, risultato As String
+    Dim segmento As String, Risultato As String
     On Error GoTo errore
     Set db = CurrentDb
     Set visitati = Dizionario()
@@ -315,15 +315,15 @@ Public Function DBMMenuChiaveVoce(ByVal idVoce As Long) As String
         If visitati.Count > 32 Then Err.Raise 5, , "Gerarchia troppo profonda."
         Set rs = riga(db, corrente)
         segmento = Format$(CLng(Nz(rs!OrdineVisualizzazione, 0)), "000000") & "_" & Format$(corrente, "000000")
-        If Len(risultato) = 0 Then
-            risultato = segmento
+        If Len(Risultato) = 0 Then
+            Risultato = segmento
         Else
-            risultato = segmento & "." & risultato
+            Risultato = segmento & "." & Risultato
         End If
         corrente = CLng(Nz(rs!IdPadre, 0))
         rs.Close
     Loop
-    DBMMenuChiaveVoce = risultato
+    DBMMenuChiaveVoce = Risultato
     Exit Function
 errore:
     On Error Resume Next
@@ -744,7 +744,7 @@ End Function
 ' numero di controlli di ogni barra deve coincidere con le righe (nessun
 ' controllo fuori tabella). Barre di sistema escluse.
 Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal barre As Object, ByVal assenti As Object)
-    Dim rs As Object, ctl As Object, altro As Object, barra As Object, esito As String, conta As Object
+    Dim rs As Object, ctl As Object, altro As Object, barra As Object, Esito As String, conta As Object
     Dim idAltro As Variant, Nome As String, k As Variant, identificativi As Object
     Dim chiaveTag As String, valoreTag As String
     FaseVerifica "Inventario: inizializzazione"
@@ -760,12 +760,12 @@ Private Sub RisolviInventario(ByVal db As Object, ByVal oggetti As Object, ByVal
             conta.Add Nome, 0&
         End If
         Set barra = barre.Item(Nome)
-        Set ctl = DBMMenuRisolvi(rs, esito)
+        Set ctl = DBMMenuRisolvi(rs, Esito)
         If ctl Is Nothing Then
             If RimozioneGiaAssente(rs, barra) Then
                 assenti.Add CStr(rs!Id), True
             Else
-                Err.Raise 5, , "ID " & rs!Id & " [" & Stato(rs) & "]: " & esito
+                Err.Raise 5, , "ID " & rs!Id & " [" & Stato(rs) & "]: " & Esito
             End If
         Else
             FaseVerifica "Inventario: confronto oggetti", CLng(rs!Id)
@@ -970,7 +970,7 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Dim percorsi As Object, datiPercorso As Variant, statoCorrente As String
     Dim Livello As Long, Nome As Variant, tag As String, chiave As String, idVoce As String
     Dim transazione As Boolean, iniziata As Boolean, commessa As Boolean
-    Dim log As Object, fs As Object, percorsoLog As String, operazione As String, esito As String
+    Dim log As Object, fs As Object, percorsoLog As String, operazione As String, Esito As String
     Dim Numero As Long, Descrizione As String, fonte As String, faseErrore As String
     Dim voceErrore As Long, erroreRipristino As Long, erroreVista As Long, descrizioneVista As String
 
@@ -1042,8 +1042,8 @@ Public Sub DBMMenuApplicaStruttura(Optional ByVal applica As Boolean = False)
     Do Until rs.EOF
         If oggetti.Exists(CStr(rs!Id)) Then
             FaseVerifica "Applicazione: identificativo controllo", CLng(rs!Id)
-            Set ctl = DBMMenuRisolvi(rs, esito)
-            If ctl Is Nothing Then Err.Raise 5, , "Controllo non risolto dopo la copia: " & esito
+            Set ctl = DBMMenuRisolvi(rs, Esito)
+            If ctl Is Nothing Then Err.Raise 5, , "Controllo non risolto dopo la copia: " & Esito
             tag = CStr(ctl.tag)
             If Len(tag) = 0 Then tag = TagEffettivo(rs)
             ctl.tag = tag

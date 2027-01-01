@@ -781,6 +781,26 @@
           {
             "BeginGroup": false,
             "BuiltIn": false,
+            "Caption": "Gare Per Batteria",
+            "DescriptionText": "",
+            "Enabled": false,
+            "HelpContextId": 0,
+            "HelpFile": "",
+            "HyperlinkType": 0,
+            "OLEUsage": 1,
+            "OnAction": "=RisultatiMeetingPerBatteria()",
+            "Parameter": "",
+            "ShortcutText": "",
+            "Style": 0,
+            "Tag": "DBM_Voce_150",
+            "TooltipText": "Gare Per Batteria",
+            "Type": 1,
+            "Visible": false,
+            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare Per Batteria"
+          },
+          {
+            "BeginGroup": false,
+            "BuiltIn": false,
             "Caption": "Gare",
             "DescriptionText": "",
             "Enabled": true,
@@ -796,7 +816,7 @@
             "TooltipText": "Gare",
             "Type": 1,
             "Visible": true,
-            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_31"
+            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_32"
           },
           {
             "BeginGroup": false,
@@ -896,7 +916,7 @@
             "TooltipText": "Staffette",
             "Type": 1,
             "Visible": true,
-            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_36"
+            "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_37"
           },
           {
             "BeginGroup": true,
@@ -2088,7 +2108,7 @@
                 "TooltipText": "Gare",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_90"
+                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Gare_91"
               },
               {
                 "BeginGroup": false,
@@ -2108,7 +2128,7 @@
                 "TooltipText": "Staffette",
                 "Type": 1,
                 "Visible": true,
-                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_91"
+                "ImagePath": "rel:Barra menu DBNuoto_new_Images\\Staffette_92"
               }
             ]
           },

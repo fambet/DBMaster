@@ -249,7 +249,7 @@ Public Sub UploadFTP(Percorso As String, NomeFile As String, Optional flagMsgSuc
     Dim fileAccesso As String
     Dim localfile As String
     Dim comando As String
-    Dim esito As Long
+    Dim Esito As Long
     Dim canale As Integer
     Dim WshShell As Object
 
@@ -286,12 +286,12 @@ Public Sub UploadFTP(Percorso As String, NomeFile As String, Optional flagMsgSuc
     comando = """" & PercorsoDatabase & "ncftpput.exe"" -f """ & fileAccesso & """ " & _
               cartellaRemota & " """ & localfile & """"
     Set WshShell = CreateObject("WScript.Shell")
-    esito = WshShell.Run(comando, 7, True)
+    Esito = WshShell.Run(comando, 7, True)
 
-    If esito = 0 Then
+    If Esito = 0 Then
         If flagMsgSuccess = 0 Then MsgBox "Caricamento completato", vbInformation
     Else
-        MsgBox "Errore FTP (codice " & esito & ") durante il caricamento di " & NomeFile, vbExclamation
+        MsgBox "Errore FTP (codice " & Esito & ") durante il caricamento di " & NomeFile, vbExclamation
     End If
 
 FineUpload:
@@ -335,7 +335,7 @@ Public Function UploadFTPElenco(ByVal Percorso As String, ByVal nomiFile As Vari
     Dim fileAccesso As String
     Dim ElencoFile As String
     Dim comando As String
-    Dim esito As Long
+    Dim Esito As Long
     Dim canale As Integer
     Dim WshShell As Object
     Dim voce As Variant
@@ -387,9 +387,9 @@ Public Function UploadFTPElenco(ByVal Percorso As String, ByVal nomiFile As Vari
     comando = """" & PercorsoDatabase & "ncftpput.exe"" -f """ & fileAccesso & """" & _
               IIf(Len(SottoCartellaRemota) > 0, " -m", "") & " """ & cartellaRemota & """" & ElencoFile
     Set WshShell = CreateObject("WScript.Shell")
-    esito = WshShell.Run(comando, 7, True)            ' 7 = finestra ridotta, True = aspetta la fine
-    If esito <> 0 Then
-        motivo = "Errore FTP (codice ncftpput " & esito & ") caricando in " & cartellaRemota
+    Esito = WshShell.Run(comando, 7, True)            ' 7 = finestra ridotta, True = aspetta la fine
+    If Esito <> 0 Then
+        motivo = "Errore FTP (codice ncftpput " & Esito & ") caricando in " & cartellaRemota
         GoTo fallito
     End If
     UploadFTPElenco = True
