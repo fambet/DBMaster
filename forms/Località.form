@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     ControlBox = NotDefault
@@ -24,6 +24,8 @@ Begin Form
     OnCurrent ="[Event Procedure]"
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             BackStyle =0
@@ -39,6 +41,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -77,6 +80,7 @@ Begin Form
         Begin Tab
             Width =5100
             Height =3420
+            BorderLineStyle =0
         End
         Begin Page
             Width =1701
@@ -145,6 +149,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -177,6 +182,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -216,6 +222,7 @@ Begin Form
                     ColumnWidths ="0;1440"
                     OnClick ="[Event Procedure]"
                     Format =">"
+
                 End
             End
         End
@@ -237,6 +244,7 @@ Begin Form
                     Name ="TabCtl0"
                     FontName ="Comic Sans MS"
                     OnChange ="[Event Procedure]"
+
                     Begin
                         Begin Page
                             OverlapFlags =87
@@ -257,6 +265,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàDatiG"
                                     LinkChildFields ="IdLocalità;IdLocalità"
                                     LinkMasterFields ="IdLocalità;IdLocalità"
+
                                 End
                                 Begin TextBox
                                     Visible = NotDefault
@@ -267,6 +276,7 @@ Begin Form
                                     TabIndex =1
                                     Name ="IdVasca"
                                     ControlSource ="IdVasca"
+
                                 End
                                 Begin TextBox
                                     Visible = NotDefault
@@ -277,6 +287,7 @@ Begin Form
                                     TabIndex =2
                                     Name ="TipoCampionato"
                                     ControlSource ="TipoCampionato"
+
                                 End
                                 Begin TextBox
                                     Visible = NotDefault
@@ -287,6 +298,7 @@ Begin Form
                                     TabIndex =3
                                     Name ="Comitato"
                                     ControlSource ="Comitato"
+
                                 End
                             End
                         End
@@ -309,6 +321,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàTurni"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                             End
                         End
@@ -331,6 +344,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàGare"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                             End
                         End
@@ -356,6 +370,7 @@ Begin Form
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
                                     OnEnter ="[Event Procedure]"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -388,6 +403,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàPuntiStaffette"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -456,6 +472,7 @@ Begin Form
                                     TabIndex =2
                                     Name ="PunteggioMinimoGare"
                                     ControlSource ="PunteggioMinimoGare"
+
                                 End
                                 Begin TextBox
                                     SpecialEffect =1
@@ -472,6 +489,7 @@ Begin Form
                                     ControlSource ="PunteggioMinimoStaffette"
                                     ValidationRule ="Is Not Null"
                                     DefaultValue ="0"
+
                                 End
                                 Begin TextBox
                                     SpecialEffect =1
@@ -486,6 +504,7 @@ Begin Form
                                     TabIndex =4
                                     Name ="ValoreCoefficiente"
                                     ControlSource ="ValoreCoefficiente"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -519,6 +538,7 @@ Begin Form
                                     Name ="DivisoreCoefficiente"
                                     ControlSource ="DivisoreCoefficiente"
                                     OnKeyDown ="[Event Procedure]"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -576,6 +596,7 @@ Begin Form
                                     Format =">"
                                     DefaultValue ="\"A Punti\""
                                     FontName ="Comic Sans MS"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -615,6 +636,7 @@ Begin Form
                                     Format =">"
                                     DefaultValue ="\"Punteggio Tabellare\""
                                     FontName ="Comic Sans MS"
+
                                 End
                                 Begin CheckBox
                                     OverlapFlags =247
@@ -624,6 +646,7 @@ Begin Form
                                     Name ="CLSocietaWeb"
                                     ControlSource ="ClSocietaWeb"
                                     AfterUpdate ="[Event Procedure]"
+
                                     Begin
                                         Begin Label
                                             SpecialEffect =4
@@ -668,6 +691,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàPuntiGara2"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -700,6 +724,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàPuntiStaffette2"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -732,6 +757,7 @@ Begin Form
                                     TabIndex =2
                                     Name ="PunteggioMinimoGare2"
                                     ControlSource ="PunteggioMinimoGare2"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -802,6 +828,7 @@ Begin Form
                                     ControlSource ="PunteggioMinimoStaffette2"
                                     ValidationRule ="Is Not Null"
                                     DefaultValue ="0"
+
                                 End
                                 Begin TextBox
                                     SpecialEffect =1
@@ -817,6 +844,7 @@ Begin Form
                                     Name ="ValoreCoefficiente2"
                                     ControlSource ="ValoreCoefficiente2"
                                     DefaultValue ="0"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -850,6 +878,7 @@ Begin Form
                                     Name ="DivisoreCoefficiente2"
                                     ControlSource ="DivisoreCoefficiente2"
                                     OnKeyDown ="[Event Procedure]"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -889,6 +918,7 @@ Begin Form
                                     Format =">"
                                     DefaultValue ="\"AGONISTI\""
                                     FontName ="Comic Sans MS"
+
                                 End
                             End
                         End
@@ -975,6 +1005,7 @@ Begin Form
                                     FontName ="MS Sans Serif"
                                     OnKeyDown ="[Event Procedure]"
                                     Format ="Yes/No"
+
                                 End
                                 Begin Subform
                                     OverlapFlags =247
@@ -987,6 +1018,7 @@ Begin Form
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
                                     OnEnter ="[Event Procedure]"
+
                                 End
                                 Begin Subform
                                     OverlapFlags =247
@@ -999,6 +1031,7 @@ Begin Form
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
                                     OnEnter ="[Event Procedure]"
+
                                 End
                             End
                         End
@@ -1020,6 +1053,7 @@ Begin Form
                                     SourceObject ="Form.DescIdCombinata"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -1068,6 +1102,7 @@ Begin Form
                                     SourceObject ="Form.CombinataDef"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Subform
                                     OverlapFlags =247
@@ -1082,6 +1117,7 @@ Begin Form
                                     SourceObject ="Form.LocalitàPuntiCombinata"
                                     LinkChildFields ="IdLocalità"
                                     LinkMasterFields ="IdLocalità"
+
                                 End
                                 Begin Label
                                     SpecialEffect =4
@@ -1115,6 +1151,7 @@ Begin Form
                                     Name ="PunteggioMinimoCombinata"
                                     ControlSource ="PunteggioMinimoCombinata"
                                     OnKeyDown ="[Event Procedure]"
+
                                 End
                                 Begin CommandButton
                                     TabStop = NotDefault
@@ -1127,6 +1164,7 @@ Begin Form
                                     Name ="AiutoGruppi"
                                     Caption ="Cosa Sono i Gruppi?"
                                     OnClick ="[Event Procedure]"
+
                                 End
                                 Begin CommandButton
                                     TabStop = NotDefault
@@ -1139,6 +1177,7 @@ Begin Form
                                     Name ="CopiaPuntiGara"
                                     Caption ="Copia P.ti gara"
                                     OnClick ="[Event Procedure]"
+
                                 End
                                 Begin CheckBox
                                     OverlapFlags =247
@@ -1148,6 +1187,7 @@ Begin Form
                                     Name ="PuntiCombinataComePunti"
                                     ControlSource ="PuntiCombinataComePunti"
                                     DefaultValue ="True"
+
                                     Begin
                                         Begin Label
                                             SpecialEffect =4
@@ -1183,6 +1223,7 @@ Begin Form
                                     TabIndex =7
                                     Name ="PenalitaSqualifica"
                                     ControlSource ="PenalitaSqualifica"
+
                                     Begin
                                         Begin Label
                                             Visible = NotDefault
@@ -1214,6 +1255,7 @@ Begin Form
                                     ControlSource ="SqualificaCombinata"
                                     AfterUpdate ="[Event Procedure]"
                                     DefaultValue ="False"
+
                                     Begin
                                         Begin Label
                                             SpecialEffect =4
@@ -1259,6 +1301,7 @@ Begin Form
                     Format =">"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1277,6 +1320,7 @@ Begin Form
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
                     FontName ="Times New Roman"
+
                 End
             End
         End

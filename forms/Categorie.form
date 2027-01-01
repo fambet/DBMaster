@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     MaxButton = NotDefault
     MinButton = NotDefault
@@ -19,13 +19,15 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x8e9257f7ffb1e340
     End
     RecordSource ="QryCategorie"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -59,6 +61,7 @@ Begin Form
                     ColumnOrder =2
                     Name ="Età"
                     ControlSource ="Età"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -84,6 +87,7 @@ Begin Form
                     TabIndex =2
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -113,6 +117,7 @@ Begin Form
                     RowSource ="SELECT [DescCategorie].[Categoria], [DescCategorie].[DescCategoria] FROM DescCat"
                         "egorie ORDER BY [DescCategorie].[Ordinamento]; "
                     ColumnWidths ="0;1418"
+
                     Begin
                         Begin Label
                             OverlapFlags =93

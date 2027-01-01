@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     Modal = NotDefault
     AutoCenter = NotDefault
@@ -18,13 +18,14 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x10ccd183765ce440
     End
     RecordSource ="qryDescPassaggiAustraliana"
     OnOpen ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -38,6 +39,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             SpecialEffect =2
@@ -62,6 +64,7 @@ Begin Form
                     Name ="IdGaraLocalità"
                     ControlSource ="IdGaraLocalità"
                     DefaultValue ="[Forms]![località]![localitàGare]![IdGaraLocalità]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -84,6 +87,7 @@ Begin Form
                     Name ="DescPassaggio"
                     ControlSource ="DescPassaggio"
                     OnKeyPress ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -106,6 +110,7 @@ Begin Form
                     ColumnWidth =1155
                     Name ="NumPassaggio"
                     ControlSource ="NumPassaggio"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

@@ -4,7 +4,7 @@
     "Description": "Project"
   },
   "Items": {
-    "FileFormat": 9,
+    "FileFormat": 10,
     "RemovePersonalInformation": false
   }
 }

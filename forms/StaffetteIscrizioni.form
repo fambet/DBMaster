@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -29,6 +29,8 @@ Begin Form
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
     OnDeactivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -53,6 +55,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -103,6 +106,7 @@ Begin Form
                     ForeColor =16777215
                     Name ="VisualizzaLocalità"
                     Format =">"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -139,6 +143,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -174,6 +179,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
             End
         End
@@ -195,6 +201,7 @@ Begin Form
                     TabIndex =39
                     Name ="Categoria4"
                     ControlSource ="Categoria4"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -209,6 +216,7 @@ Begin Form
                     TabIndex =38
                     Name ="Categoria3"
                     ControlSource ="Categoria3"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -223,6 +231,7 @@ Begin Form
                     TabIndex =37
                     Name ="Categoria2"
                     ControlSource ="Categoria2"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -238,6 +247,7 @@ Begin Form
                     TabIndex =36
                     Name ="Categoria1"
                     ControlSource ="Categoria1"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -264,6 +274,7 @@ Begin Form
                     TabIndex =3
                     Name ="AnnoNascita1"
                     ControlSource ="AnnoNascita1"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -277,6 +288,7 @@ Begin Form
                     TabIndex =5
                     Name ="AnnoNascita2"
                     ControlSource ="AnnoNascita2"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -290,6 +302,7 @@ Begin Form
                     TabIndex =7
                     Name ="AnnoNascita3"
                     ControlSource ="AnnoNascita3"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -303,6 +316,7 @@ Begin Form
                     TabIndex =9
                     Name ="AnnoNascita4"
                     ControlSource ="AnnoNascita4"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -344,6 +358,7 @@ Begin Form
                     ColumnWidths ="0;1701;0;0"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -376,6 +391,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -407,6 +423,7 @@ Begin Form
                     ColumnWidths ="0;2268;567;567;567"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -438,6 +455,7 @@ Begin Form
                     ColumnWidths ="0;2268;567;567;567"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -469,6 +487,7 @@ Begin Form
                     ColumnWidths ="0;2268;567;567;567"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -507,6 +526,7 @@ Begin Form
                     TabIndex =16
                     BackColor =12632256
                     Name ="RegistrazioneTxt"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -519,6 +539,7 @@ Begin Form
                     TabIndex =17
                     Name ="CodiceAtleta1"
                     ControlSource ="CodiceAtleta1"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -531,6 +552,7 @@ Begin Form
                     TabIndex =18
                     Name ="CodiceAtleta2"
                     ControlSource ="CodiceAtleta2"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -543,6 +565,7 @@ Begin Form
                     TabIndex =19
                     Name ="CodiceAtleta3"
                     ControlSource ="CodiceAtleta3"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -555,6 +578,7 @@ Begin Form
                     TabIndex =20
                     Name ="CodiceAtleta4"
                     ControlSource ="CodiceAtleta4"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -579,6 +603,7 @@ Begin Form
                     FontSize =8
                     TabIndex =21
                     Name ="IdGaraLocalitàTxtOld"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -593,6 +618,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -607,6 +633,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -622,6 +649,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -649,6 +677,7 @@ Begin Form
                     ControlSource ="Cent"
                     Format ="00"
                     DefaultValue ="0"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -679,6 +708,8 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
+                    Overlaps =1
                 End
                 Begin Label
                     OverlapFlags =87
@@ -702,6 +733,7 @@ Begin Form
                     TabIndex =24
                     Name ="Età1"
                     ControlSource ="Età1"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -715,6 +747,7 @@ Begin Form
                     TabIndex =25
                     Name ="Età2"
                     ControlSource ="Età2"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -728,6 +761,7 @@ Begin Form
                     TabIndex =26
                     Name ="Età3"
                     ControlSource ="Età3"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -741,6 +775,7 @@ Begin Form
                     TabIndex =27
                     Name ="Età4"
                     ControlSource ="Età4"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -777,6 +812,7 @@ Begin Form
                     DefaultValue ="True"
                     FontName ="Times New Roman"
                     Format ="Yes/No"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -789,6 +825,7 @@ Begin Form
                     TabIndex =28
                     Name ="Società"
                     ControlSource ="Società"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -813,6 +850,7 @@ Begin Form
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
                     Format =">"
+
                 End
                 Begin ComboBox
                     TabStop = NotDefault
@@ -839,6 +877,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     TabStop = NotDefault
@@ -861,6 +900,7 @@ Begin Form
                     ColumnWidths ="0;1474"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -873,6 +913,7 @@ Begin Form
                     TabIndex =29
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -924,6 +965,7 @@ Begin Form
                     TabIndex =30
                     Name ="TempoStaffetta"
                     ControlSource ="TempoStaffetta"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -936,6 +978,7 @@ Begin Form
                     TabIndex =31
                     Name ="CategoriaStaffetta"
                     ControlSource ="CategoriaStaffetta"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -951,6 +994,7 @@ Begin Form
                     TabIndex =32
                     Name ="LimiteInf"
                     ControlSource ="LimiteInf"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -963,6 +1007,7 @@ Begin Form
                     TabIndex =33
                     Name ="Sesso"
                     ControlSource ="Sesso"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -976,6 +1021,7 @@ Begin Form
                     BackColor =16777215
                     Name ="DescStaffettone"
                     ControlSource ="DescStaffettone"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1011,6 +1057,7 @@ Begin Form
                     TabIndex =35
                     Name ="Forzatura"
                     DefaultValue ="False"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1034,6 +1081,7 @@ Begin Form
                     Name ="GaraAssente"
                     ControlSource ="GaraAssente"
                     DefaultValue ="False"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1044,6 +1092,7 @@ Begin Form
                     Name ="PuntiJolly"
                     ControlSource ="PuntiJolly"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -1069,6 +1118,7 @@ Begin Form
                     Name ="chkAssenzaOnlineEditabile"
                     ControlSource ="AssenzaOnLine"
                     ControlTipText ="Assenza online della singola iscrizione"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -1129,6 +1179,7 @@ Begin Form
                     ColumnWidths ="2835"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1156,6 +1207,7 @@ Begin Form
                     Name ="CercaRegistrazione"
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1193,6 +1245,7 @@ Begin Form
                     ColumnWidths ="0;3969"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -1207,6 +1260,7 @@ Begin Form
                     Caption ="DUPLICATI (Ctrl 4)"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -1221,6 +1275,7 @@ Begin Form
                     Caption ="ANNULLA DUPLICATI (Ctrl 5)"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1257,6 +1312,7 @@ Begin Form
                     ColumnWidths ="3969"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End

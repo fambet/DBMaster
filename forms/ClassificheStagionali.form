@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowFilters = NotDefault
     RecordSelectors = NotDefault
@@ -23,13 +23,14 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x2f4ccdc8d768e240
     End
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -42,6 +43,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin TextBox
             FELineBreak = NotDefault
@@ -51,6 +53,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             SpecialEffect =2
@@ -104,6 +107,7 @@ Begin Form
                     Name ="Comando0"
                     Caption ="Modifica Classifica"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -120,6 +124,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -153,6 +158,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -166,6 +172,7 @@ Begin Form
                     Name ="ClassificaDettaglio"
                     Caption ="Classifica Assoluta"
                     OnClick ="[Event Procedure]"
+
                 End
             End
         End
@@ -194,6 +201,7 @@ Begin Form
                     ColumnWidths ="0;1701"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -250,6 +258,7 @@ Begin Form
                     Name ="Stagione"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     SpecialEffect =1
@@ -268,6 +277,7 @@ Begin Form
                     Name ="InClassifica"
                     DefaultValue ="5"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -305,6 +315,7 @@ Begin Form
                     BackColor =16776960
                     Name ="UltimaData"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -323,6 +334,7 @@ Begin Form
                     BackColor =16776960
                     Name ="UltimaManifestazione"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -342,6 +354,7 @@ Begin Form
                     Name ="AggiornaClassifica"
                     DefaultValue ="=True"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     SpecialEffect =1
@@ -361,6 +374,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="5"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -399,6 +413,7 @@ Begin Form
                     Name ="Assoluta"
                     DefaultValue ="0"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     SpecialEffect =1
@@ -417,6 +432,7 @@ Begin Form
                     Name ="FiltroNumGare"
                     DefaultValue ="5"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -454,6 +470,7 @@ Begin Form
                     Name ="NumGareObbligatorie"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault

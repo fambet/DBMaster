@@ -1,22 +1,26 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10714
     ItemSuffix =206
-    Left =1200
-    Top =75
+    Top =600
+    OnNoData ="[Event Procedure]"
     Toolbar ="Stampa"
-    RecordSource ="SELECT a.CodiceAtleta, a.Atleta, a.Sesso, a.AnnoNascita, s.Società AS Societa,"
-        " ClCombPosizione([a].[CodiceAtleta]) AS Posizione FROM Società AS s INNER JOIN"
-        " MeetingAtleti AS a ON s.CodSocietà = a.CodSocietà WHERE ClCombPosizione([a].["
-        "CodiceAtleta])>0;"
+    RecSrcDt = Begin
+        0x825f86289fa6e640
+    End
+    RecordSource ="SELECT a.CodiceAtleta, a.Atleta, a.Sesso, a.AnnoNascita, s.Società AS Societa, C"
+        "lCombPosizione([a].[CodiceAtleta]) AS Posizione FROM Società AS s INNER JOIN Mee"
+        "tingAtleti AS a ON s.CodSocietà = a.CodSocietà WHERE ClCombPosizione([a].[Codice"
+        "Atleta])>0;"
     Caption ="Classifica combinata a punti"
     OnOpen ="[Event Procedure]"
-    OnNoData ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -25,10 +29,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -36,6 +42,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -44,6 +51,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -52,6 +60,7 @@ Begin Report
         End
         Begin Subform
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -83,6 +92,7 @@ Begin Report
                     Name ="Testo137"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -93,6 +103,7 @@ Begin Report
                     TabIndex =1
                     Name ="Campo93"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -103,6 +114,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =7
                 End
                 Begin Image
                     SizeMode =1
@@ -113,6 +126,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =6
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -126,6 +141,7 @@ Begin Report
                     TabIndex =2
                     Name ="Titolo2"
                     ControlSource ="=ClCombManifestazione()"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -140,6 +156,7 @@ Begin Report
                     BackColor =12632256
                     Name ="ComunicatoTxt"
                     ControlSource ="=\"Pagina \" & [page] & \" di \" & [Pages]"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -156,18 +173,19 @@ Begin Report
                     TabIndex =4
                     Name ="Titolo1"
                     ControlSource ="=ClCombDescrizione()"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     FontItalic = NotDefault
                     TextAlign =2
-                    Left =0
                     Top =1780
                     Width =10713
                     Height =283
                     TabIndex =5
                     Name ="ElencoGare"
                     ControlSource ="=ClCombElencoGare()"
+
                 End
             End
         End
@@ -181,7 +199,6 @@ Begin Report
                     FontItalic = NotDefault
                     SpecialEffect =1
                     TextAlign =2
-                    Left =0
                     Top =113
                     Width =10713
                     Height =330
@@ -190,10 +207,10 @@ Begin Report
                     BackColor =12632256
                     Name ="TitoloSesso"
                     ControlSource ="=IIf([Sesso]=\"F\",\"Femmine\",\"Maschi\")"
+
                 End
                 Begin Label
                     TextAlign =1
-                    Left =0
                     Top =511
                     Width =500
                     Height =283
@@ -256,19 +273,17 @@ Begin Report
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =1
-                    Left =0
-                    Top =0
                     Width =500
                     Height =283
                     FontWeight =700
                     Name ="Posizione"
                     ControlSource ="Posizione"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =1
                     Left =510
-                    Top =0
                     Width =3300
                     Height =283
                     FontWeight =700
@@ -276,46 +291,46 @@ Begin Report
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =2
                     Left =3820
-                    Top =0
                     Width =600
                     Height =283
                     TabIndex =2
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =2
                     Left =4430
-                    Top =0
                     Width =600
                     Height =283
                     TabIndex =3
                     Name ="Categoria"
                     ControlSource ="=ClCombCategoria([CodiceAtleta])"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =1
                     Left =5040
-                    Top =0
                     Width =4300
                     Height =283
                     TabIndex =4
                     Name ="Societa"
                     ControlSource ="Societa"
                     Format =">"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
                     TextAlign =3
                     Left =9350
-                    Top =0
                     Width =1360
                     Height =283
                     FontWeight =700
@@ -323,6 +338,7 @@ Begin Report
                     Name ="Totale"
                     ControlSource ="=ClCombTotale([CodiceAtleta])"
                     Format ="Standard"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -335,6 +351,7 @@ Begin Report
                     TabIndex =6
                     Name ="Dettaglio"
                     ControlSource ="=ClCombDettaglio([CodiceAtleta])"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -345,6 +362,7 @@ Begin Report
                     TabIndex =7
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
+
                 End
             End
         End

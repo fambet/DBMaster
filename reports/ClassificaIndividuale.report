@@ -1,19 +1,20 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10763
     ItemSuffix =210
-    Left =1485
-    Top =315
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0xcb932f718f7be340
     End
     RecordSource ="qryClassificaIndividualeX"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -93,6 +94,7 @@ Begin Report
                     Name ="Testo137"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -103,6 +105,7 @@ Begin Report
                     TabIndex =1
                     Name ="Campo93"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -112,6 +115,8 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoPaginaDs"
+
+                    TabIndex =6
                 End
                 Begin Image
                     SizeMode =1
@@ -121,6 +126,8 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoPaginaSn"
+
+                    TabIndex =5
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -133,6 +140,7 @@ Begin Report
                     FontWeight =700
                     TabIndex =2
                     Name ="Titolo2"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -147,6 +155,7 @@ Begin Report
                     BackColor =12632256
                     Name ="ComunicatoTxt"
                     ControlSource ="=\"Pagina \" & [page] & \" di \" & [Pages]"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -162,6 +171,7 @@ Begin Report
                     FontWeight =700
                     TabIndex =4
                     Name ="Titolo1"
+
                 End
             End
         End
@@ -191,6 +201,7 @@ Begin Report
                     BackColor =12632256
                     Name ="LabelCategoria"
                     ControlSource ="=[DescSesso] & \" - \" & [Categ] & IIf([Piazzamento]>1,\" ____continua\",\"\")"
+
                 End
                 Begin Label
                     TextAlign =1
@@ -290,6 +301,7 @@ Begin Report
                     TabIndex =1
                     Name ="DescSesso"
                     ControlSource ="DescSesso"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -299,6 +311,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo203"
                     ControlSource ="Categ"
+
                 End
                 Begin Label
                     TextAlign =2
@@ -345,6 +358,7 @@ Begin Report
                     Name ="Societa"
                     ControlSource ="Societa"
                     Format ="<"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -357,6 +371,7 @@ Begin Report
                     TabIndex =1
                     Name ="Atleta"
                     ControlSource ="Atleta"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -368,6 +383,7 @@ Begin Report
                     TabIndex =2
                     Name ="Piazzamento"
                     ControlSource ="Piazzamento"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -379,6 +395,7 @@ Begin Report
                     TabIndex =3
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -394,6 +411,7 @@ Begin Report
                     Name ="Punti"
                     ControlSource ="Punti"
                     Format ="#.0"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -406,6 +424,7 @@ Begin Report
                     Name ="1"
                     ControlSource ="1"
                     EventProcPrefix ="Ctl1"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -418,6 +437,7 @@ Begin Report
                     Name ="2"
                     ControlSource ="2"
                     EventProcPrefix ="Ctl2"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -430,6 +450,7 @@ Begin Report
                     Name ="3"
                     ControlSource ="3"
                     EventProcPrefix ="Ctl3"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -442,6 +463,7 @@ Begin Report
                     Name ="4"
                     ControlSource ="4"
                     EventProcPrefix ="Ctl4"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -454,6 +476,7 @@ Begin Report
                     Name ="5"
                     ControlSource ="5"
                     EventProcPrefix ="Ctl5"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -466,6 +489,7 @@ Begin Report
                     Name ="6"
                     ControlSource ="6"
                     EventProcPrefix ="Ctl6"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -478,6 +502,7 @@ Begin Report
                     Name ="7"
                     ControlSource ="7"
                     EventProcPrefix ="Ctl7"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -490,6 +515,7 @@ Begin Report
                     Name ="8"
                     ControlSource ="8"
                     EventProcPrefix ="Ctl8"
+
                 End
             End
         End

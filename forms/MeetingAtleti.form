@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -31,6 +31,8 @@ Begin Form
     OnClose ="[Event Procedure]"
     OnKeyDown ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             SpecialEffect =1
@@ -48,6 +50,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin OptionButton
             AddColon = NotDefault
@@ -115,6 +118,8 @@ Begin Form
                     Name ="Annulla"
                     Caption ="Annulla"
                     OnClick ="[Event Procedure]"
+
+                    Overlaps =1
                 End
                 Begin Label
                     SpecialEffect =0
@@ -180,6 +185,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -217,6 +223,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Elimina record"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -231,6 +238,7 @@ Begin Form
                     Caption ="ABILITA MODIFICHE (F9)"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End
@@ -299,6 +307,7 @@ Begin Form
                     ColumnWidths ="1134"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -353,6 +362,7 @@ Begin Form
                     Format ="Fixed"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -401,6 +411,7 @@ Begin Form
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -415,6 +426,7 @@ Begin Form
                     TabIndex =9
                     Name ="IdAtleta"
                     ControlSource ="IdAtleta"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -429,6 +441,7 @@ Begin Form
                     TabIndex =10
                     Name ="MeetingAtletiCodSocietà"
                     ControlSource ="CodSocietà"
+
                 End
                 Begin ComboBox
                     Locked = NotDefault
@@ -456,6 +469,7 @@ Begin Form
                     ColumnWidths ="0;1474"
                     FontName ="Times New Roman"
                     Format ="Fixed"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -470,6 +484,7 @@ Begin Form
                     TabIndex =11
                     Name ="Modifica"
                     DefaultValue ="False"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -508,6 +523,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
                     InputMask ="00/00/0000;0;_"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -526,6 +542,7 @@ Begin Form
                     ControlSource ="Cognome"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -544,6 +561,7 @@ Begin Form
                     ControlSource ="Nome"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -558,6 +576,7 @@ Begin Form
                     TabIndex =12
                     Name ="Atleta"
                     ControlSource ="Atleta"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -571,6 +590,7 @@ Begin Form
                     TabIndex =13
                     Name ="Società"
                     ControlSource ="Società"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -583,6 +603,7 @@ Begin Form
                     Height =120
                     TabIndex =15
                     Name ="CodiceTasto"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -616,6 +637,7 @@ Begin Form
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -643,6 +665,7 @@ Begin Form
                     TabIndex =16
                     Name ="Veterano"
                     ControlSource ="Veterano"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -685,6 +708,7 @@ Begin Form
                     StatusBarText ="Tipo Atleta: A (Agonisti e Prpaganda) - M (Master)"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     DecimalPlaces =0
@@ -702,6 +726,7 @@ Begin Form
                     ControlSource ="CodFiscale"
                     Format =">"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             OldBorderStyle =1
@@ -769,6 +794,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin ComboBox
                     AllowAutoCorrect = NotDefault
@@ -797,6 +823,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -848,6 +875,7 @@ Begin Form
                         "lobali  '*'  o '?'"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End

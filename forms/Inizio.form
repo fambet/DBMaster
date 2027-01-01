@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     AllowFilters = NotDefault
@@ -33,6 +33,9 @@ Begin Form
     OnKeyDown ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
     OnLoad ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    PictureSizeMode =1
     Begin
         Begin Image
             BackStyle =0
@@ -49,6 +52,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin TextBox
             SpecialEffect =2
@@ -142,6 +146,7 @@ Begin Form
                     Width =1354
                     Height =226
                     Name ="SceltaApplicazione"
+
                 End
                 Begin Image
                     SpecialEffect =4
@@ -154,6 +159,8 @@ Begin Form
                     Width =1695
                     Height =1710
                     Name ="LOGO"
+
+                    TabIndex =15
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -164,6 +171,7 @@ Begin Form
                     Height =226
                     TabIndex =1
                     Name ="Stagione"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -175,6 +183,7 @@ Begin Form
                     TabIndex =2
                     Name ="Parametro1"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -186,6 +195,7 @@ Begin Form
                     TabIndex =3
                     Name ="Parametro2"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -197,6 +207,7 @@ Begin Form
                     TabIndex =4
                     Name ="parametro3"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -207,6 +218,7 @@ Begin Form
                     Height =226
                     TabIndex =5
                     Name ="DescStatistica"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -218,6 +230,7 @@ Begin Form
                     TabIndex =6
                     Name ="Comitato"
                     DefaultValue ="\"FIN\""
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -229,6 +242,7 @@ Begin Form
                     TabIndex =7
                     Name ="ClCombinata"
                     DefaultValue ="1"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -240,6 +254,7 @@ Begin Form
                     TabIndex =8
                     Name ="AnteprimaCartellino"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -251,6 +266,7 @@ Begin Form
                     TabIndex =9
                     Name ="Turno"
                     DefaultValue ="1000"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -262,6 +278,7 @@ Begin Form
                     TabIndex =10
                     Name ="GaraNum"
                     DefaultValue ="1000"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -273,6 +290,7 @@ Begin Form
                     TabIndex =11
                     Name ="TipoPunteggio"
                     DefaultValue ="1"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -284,6 +302,7 @@ Begin Form
                     TabIndex =12
                     Name ="TurnoRifTopTen"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -295,6 +314,7 @@ Begin Form
                     TabIndex =13
                     Name ="TestoFissoRicevuta"
                     DefaultValue ="1"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -306,6 +326,7 @@ Begin Form
                     TabIndex =14
                     Name ="flagManutenzione"
                     DefaultValue ="0"
+
                 End
             End
         End

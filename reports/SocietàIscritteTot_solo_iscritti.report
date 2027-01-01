@@ -1,18 +1,20 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10647
     ItemSuffix =144
-    Left =930
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x71ad45c5cd3be240
     End
     RecordSource ="MeetingRiepilogoStatisticoTot"
     OnOpen ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -21,10 +23,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -32,6 +36,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -40,6 +45,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -47,6 +53,7 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Subform
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -86,7 +93,7 @@ Begin Report
             KeepTogether = NotDefault
             CanGrow = NotDefault
             RepeatSection = NotDefault
-            Height =1871
+            Height =1886
             OnFormat ="[Event Procedure]"
             Name ="IntestazioneEng"
             Begin
@@ -122,6 +129,8 @@ Begin Report
                     Height =1065
                     Name ="Immagine115"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =1
                 End
                 Begin Image
                     SizeMode =1
@@ -132,6 +141,8 @@ Begin Report
                     Height =1065
                     Name ="Immagine116"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =2
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -146,6 +157,7 @@ Begin Report
                     Name ="Testo117"
                     ControlSource ="DescLocalità"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin Label
                     TextFontFamily =66
@@ -347,6 +359,7 @@ Begin Report
                     FontSize =9
                     Name ="DescNazione"
                     ControlSource ="DescNazione"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -356,6 +369,7 @@ Begin Report
                     TabIndex =1
                     Name ="DescRegione"
                     ControlSource ="DescRegione"
+
                 End
                 Begin TextBox
                     Width =6010
@@ -367,6 +381,7 @@ Begin Report
                     ControlSource ="=IIf([Nazione]=\"Ita\",[DescNazione] & \" --- \" & [DescRegione],[DescRegione] &"
                         " \" - (\" & [Regione] & \")\")"
                     Format =">"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -376,6 +391,7 @@ Begin Report
                     TabIndex =3
                     Name ="Regione"
                     ControlSource ="Regione"
+
                 End
             End
         End
@@ -397,6 +413,7 @@ Begin Report
                     ControlSource ="Denominazione"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -410,6 +427,7 @@ Begin Report
                     Name ="NrM"
                     ControlSource ="NrM"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -424,6 +442,7 @@ Begin Report
                     Name ="NrF"
                     ControlSource ="NrF"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -440,6 +459,7 @@ Begin Report
                     Name ="Tot"
                     ControlSource ="Tot"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -454,6 +474,7 @@ Begin Report
                     Name ="PrGrM"
                     ControlSource ="PrGrM"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -468,6 +489,7 @@ Begin Report
                     Name ="PrGrF"
                     ControlSource ="PrGrF"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -484,6 +506,7 @@ Begin Report
                     Name ="TotPG"
                     ControlSource ="TotPG"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -497,6 +520,7 @@ Begin Report
                     Name ="Campo53"
                     ControlSource ="=[Nro]"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -512,6 +536,7 @@ Begin Report
                     Name ="Nro"
                     ControlSource ="=1"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -526,6 +551,7 @@ Begin Report
                     ControlSource ="Denominazione"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -541,6 +567,7 @@ Begin Report
                     Name ="Testo95"
                     ControlSource ="Staff"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
@@ -574,6 +601,7 @@ Begin Report
                     Name ="Testo132"
                     ControlSource ="=Sum([NrM])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -589,6 +617,7 @@ Begin Report
                     Name ="Testo133"
                     ControlSource ="=Sum([NrF])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -604,6 +633,7 @@ Begin Report
                     Name ="Testo134"
                     ControlSource ="=Sum([Tot])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -619,6 +649,7 @@ Begin Report
                     Name ="Testo135"
                     ControlSource ="=Sum([PrGrM])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -634,6 +665,7 @@ Begin Report
                     Name ="Testo136"
                     ControlSource ="=Sum([PrGrF])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -649,6 +681,7 @@ Begin Report
                     Name ="Testo137"
                     ControlSource ="=Sum([TotPG])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -663,6 +696,7 @@ Begin Report
                     Name ="Testo138"
                     ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],\"TOTALS\",\"TOTALI\")"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -679,6 +713,7 @@ Begin Report
                     ControlSource ="=\"N. \" & Count([Denominazione]) & IIf([Forms]![LocalitàDati]![Internazionale],"
                         "\" TEAMS\",\" SOCIETA\")"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -694,6 +729,7 @@ Begin Report
                     Name ="Testo96"
                     ControlSource ="=Sum([Staff])"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End

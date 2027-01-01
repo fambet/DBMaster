@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -19,7 +19,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Tag ="ChiudiNo"
     Toolbar ="Stampa"
     RecSrcDt = Begin
@@ -29,6 +28,9 @@ Begin Form
     Caption ="AtletiDoppi"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -61,6 +63,7 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -132,11 +135,13 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin Tab
             BackStyle =0
             Width =5100
             Height =3420
+            BorderLineStyle =0
         End
         Begin FormHeader
             Height =0
@@ -158,6 +163,7 @@ Begin Form
                     TabIndex =1
                     Name ="Atleta"
                     ControlSource ="Atleta"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -171,6 +177,7 @@ Begin Form
                     ControlSource ="DataNascita"
                     Format ="Short Date"
                     EventProcPrefix ="Data_Nascita"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -182,6 +189,7 @@ Begin Form
                     TabIndex =2
                     Name ="Sesso"
                     ControlSource ="Sesso"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -194,6 +202,7 @@ Begin Form
                     Name ="Anno Nascita"
                     ControlSource ="AnnoNascita"
                     EventProcPrefix ="Anno_Nascita"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -205,6 +214,7 @@ Begin Form
                     Name ="Codice Atleta"
                     ControlSource ="CodiceAtleta"
                     EventProcPrefix ="Codice_Atleta"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -216,6 +226,7 @@ Begin Form
                     TabIndex =5
                     Name ="Società"
                     ControlSource ="Società"
+
                 End
             End
         End

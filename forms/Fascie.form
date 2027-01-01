@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowDesignChanges = NotDefault
     DefaultView =2
@@ -13,7 +13,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x1ea3b2d56eece540
     End
@@ -22,6 +21,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -35,6 +36,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1701
@@ -49,6 +51,7 @@ Begin Form
                     ColumnWidth =1095
                     Name ="NumeroAtleti"
                     ControlSource ="NumeroAtleti"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -71,6 +74,7 @@ Begin Form
                     Name ="DescFascia"
                     ControlSource ="DescFascia"
                     AfterUpdate ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

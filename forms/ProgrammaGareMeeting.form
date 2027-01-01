@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowFilters = NotDefault
     RecordSelectors = NotDefault
@@ -25,6 +25,8 @@ Begin Form
     OnCurrent ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             BackStyle =0
@@ -38,6 +40,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -72,6 +75,7 @@ Begin Form
             TextFontFamily =2
             Width =283
             Height =283
+            BorderLineStyle =0
         End
         Begin FormHeader
             Height =1247
@@ -135,6 +139,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -155,6 +160,7 @@ Begin Form
                     Name ="LocalitàTxt"
                     Format =">"
                     FontName ="Calibri"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -188,6 +194,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Stampa report"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -217,6 +224,7 @@ Begin Form
                     TabIndex =3
                     Name ="StartList"
                     DefaultValue ="False"
+
                 End
             End
         End
@@ -258,6 +266,7 @@ Begin Form
                     BackColor =12632256
                     Name ="Riepilogo"
                     DefaultValue ="1"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =87
@@ -265,6 +274,7 @@ Begin Form
                             Top =708
                             OptionValue =1
                             Name ="CasellaControllo98"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -283,6 +293,7 @@ Begin Form
                             Top =724
                             OptionValue =2
                             Name ="CasellaControllo100"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -369,6 +380,7 @@ Begin Form
                     Name ="Copertina"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =87
@@ -376,6 +388,7 @@ Begin Form
                             Top =708
                             OptionValue =1
                             Name ="CasellaControllo145"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -394,6 +407,7 @@ Begin Form
                             Top =724
                             OptionValue =2
                             Name ="CasellaControllo147"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -463,6 +477,7 @@ Begin Form
                     FontName ="Calibri"
                     OnNotInList ="[Event Procedure]"
                     Format =">"
+
                 End
                 Begin OptionGroup
                     SpecialEffect =4
@@ -478,6 +493,7 @@ Begin Form
                     Name ="OrdinamentoTempi"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =87
@@ -485,6 +501,7 @@ Begin Form
                             Top =699
                             OptionValue =3
                             Name ="CasellaControllo175"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -503,6 +520,7 @@ Begin Form
                             Top =701
                             OptionValue =2
                             Name ="CasellaControllo114"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -521,6 +539,7 @@ Begin Form
                             Top =702
                             OptionValue =1
                             Name ="CasellaControllo112"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =119
@@ -559,6 +578,7 @@ Begin Form
                     Name ="TipoStampa"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -585,6 +605,7 @@ Begin Form
                             Top =3079
                             OptionValue =2
                             Name ="TurnoCorrente"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -603,6 +624,7 @@ Begin Form
                             Top =3086
                             OptionValue =1
                             Name ="Tutte"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =119
@@ -621,6 +643,7 @@ Begin Form
                             Top =3086
                             OptionValue =3
                             Name ="selezione"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -663,6 +686,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="\"*\""
                     FontName ="Calibri"
+
                 End
                 Begin CheckBox
                     OverlapFlags =85
@@ -671,6 +695,7 @@ Begin Form
                     TabIndex =6
                     Name ="StaffetteSenzaDettagli"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -694,6 +719,7 @@ Begin Form
                     Name ="ColonnaCorsia"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -717,6 +743,7 @@ Begin Form
                     Name ="ElaboraBatterie"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -749,6 +776,7 @@ Begin Form
                     Name ="CronoPartenza"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             SpecialEffect =1
@@ -777,6 +805,7 @@ Begin Form
                     TabIndex =10
                     Name ="flagAggTempiBatterie"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -809,6 +838,7 @@ Begin Form
                     Name ="OrdinamentoStandard"
                     Caption ="&RIPRISTINA SELEZIONI\015\012STANDARD"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -823,6 +853,7 @@ Begin Form
                     Caption ="Previsione tempi"
                     OnClick ="=ApriPrevisioneTempi()"
                     FontName ="Tahoma"
+
                 End
             End
         End

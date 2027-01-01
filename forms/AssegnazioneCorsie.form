@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -23,13 +23,15 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Filter ="((AssegnazioneCorsie.Corsia=0))"
     RecSrcDt = Begin
         0xd7afebe85655e440
     End
     RecordSource ="AssegnazioneCorsie"
     DatasheetFontName ="Arial"
+    AllowFormView =0
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -43,6 +45,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1701
@@ -57,6 +60,7 @@ Begin Form
                     ColumnWidth =1185
                     Name ="NumCorsie"
                     ControlSource ="NumCorsie"
+
                     Begin
                         Begin Label
                             OverlapFlags =93
@@ -78,6 +82,7 @@ Begin Form
                     TabIndex =1
                     Name ="Ordine"
                     ControlSource ="Ordine"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -99,6 +104,7 @@ Begin Form
                     TabIndex =2
                     Name ="Corsia"
                     ControlSource ="Corsia"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

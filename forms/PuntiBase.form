@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AutoCenter = NotDefault
     NavigationButtons = NotDefault
@@ -17,7 +17,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Toolbar ="FoglioDati"
     RecSrcDt = Begin
         0x6b2bf6bf3bd3e540
@@ -26,6 +25,8 @@ Begin Form
     Caption ="Punti Base da Sommare alla Classifica Società"
     MenuBar ="Barra menu DBNuoto"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -39,6 +40,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =2721
@@ -54,6 +56,7 @@ Begin Form
                     ColumnOrder =1
                     Name ="Società"
                     ControlSource ="Società"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -76,6 +79,7 @@ Begin Form
                     TabIndex =1
                     Name ="PuntiBase"
                     ControlSource ="PuntiBase"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -98,6 +102,7 @@ Begin Form
                     TabIndex =2
                     Name ="Oro"
                     ControlSource ="Oro"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -120,6 +125,7 @@ Begin Form
                     TabIndex =3
                     Name ="Arg"
                     ControlSource ="Arg"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -142,6 +148,7 @@ Begin Form
                     TabIndex =4
                     Name ="Bro"
                     ControlSource ="Bro"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -165,6 +172,7 @@ Begin Form
                     TabIndex =5
                     Name ="TipoClassifica"
                     ControlSource ="TipoClassifica"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowFilters = NotDefault
     RecordSelectors = NotDefault
@@ -30,6 +30,9 @@ Begin Form
     End
     RecordSource ="QryMeetingGareIscrizioni"
     Caption ="GareLocalità"
+    FilterOnLoad =0
+    DatasheetBackColor12 =16776960
+    AllowLayoutView =0
     Begin
         Begin Label
             TextAlign =3
@@ -134,6 +137,7 @@ Begin Form
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
                     DefaultValue ="[Forms]![ImpostaLocalitàMeeting]![CercaLocalità]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -156,6 +160,7 @@ Begin Form
                     TabIndex =1
                     Name ="IdAtleta"
                     ControlSource ="IdAtleta"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -182,6 +187,7 @@ Begin Form
                     Name ="Min"
                     ControlSource ="Min"
                     Format ="00"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -209,6 +215,7 @@ Begin Form
                     Name ="Sec"
                     ControlSource ="Sec"
                     Format ="00"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -236,6 +243,7 @@ Begin Form
                     Name ="Cent"
                     ControlSource ="Cent"
                     Format ="00"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -260,6 +268,7 @@ Begin Form
                     TabIndex =5
                     Name ="TempoIscrizione"
                     ControlSource ="TempoIscrizione"
+
                     Begin
                         Begin Label
                             OverlapFlags =93
@@ -293,6 +302,7 @@ Begin Form
                         "JOIN GareLocalità ON [Distanze].[IdGara]=[GareLocalità].[IdGara] ORDER BY [Dista"
                         "nze].[Ordinamento]; "
                     ColumnWidths ="0;567"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -306,6 +316,7 @@ Begin Form
                     TabIndex =7
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -329,6 +340,7 @@ Begin Form
                     TabIndex =8
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -350,6 +362,7 @@ Begin Form
                     TabIndex =9
                     Name ="GaraValida"
                     ControlSource ="GaraValida"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -372,6 +385,7 @@ Begin Form
                     TabIndex =10
                     Name ="Batteria"
                     ControlSource ="Batteria"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -394,6 +408,7 @@ Begin Form
                     TabIndex =12
                     Name ="FlagPunti"
                     ControlSource ="FlagPunti"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -417,6 +432,7 @@ Begin Form
                     TabIndex =13
                     Name ="Turno"
                     ControlSource ="Turno"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -438,6 +454,7 @@ Begin Form
                     TabIndex =14
                     Name ="Livello"
                     ControlSource ="Livello"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -458,6 +475,7 @@ Begin Form
                     TabIndex =15
                     Name ="OnLine"
                     ControlSource ="OnLine"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -478,6 +496,7 @@ Begin Form
                     TabIndex =16
                     Name ="GaraModificata"
                     ControlSource ="GaraModificata"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -498,6 +517,7 @@ Begin Form
                     TabIndex =11
                     Name ="Assente"
                     ControlSource ="GaraAssente"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -518,6 +538,7 @@ Begin Form
                     TabIndex =17
                     Name ="chkAssenzaOnLine"
                     ControlSource ="AssenzaOnLine"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

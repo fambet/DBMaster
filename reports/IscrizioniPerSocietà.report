@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     PageHeader =1
@@ -7,14 +7,15 @@ Begin Report
     GridY =10
     Width =10681
     ItemSuffix =181
-    Left =345
-    Top =90
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x30eccd465a27e340
     End
     RecordSource ="qryStampaIscrittiPerSocietà"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -108,6 +109,7 @@ Begin Report
                     Name ="Testo176"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -118,6 +120,7 @@ Begin Report
                     TabIndex =1
                     Name ="Testo177"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
             End
         End
@@ -135,6 +138,7 @@ Begin Report
                     Name ="Campo92"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -145,6 +149,7 @@ Begin Report
                     TabIndex =1
                     Name ="Campo93"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
             End
         End
@@ -171,6 +176,7 @@ Begin Report
                     Name ="Testo62"
                     ControlSource ="DescLocalità"
                     FontName ="Arial"
+
                 End
                 Begin Line
                     BorderWidth =1
@@ -188,6 +194,8 @@ Begin Report
                     Height =3405
                     Name ="Immagine96"
                     Picture ="LogoProgramma.jpg"
+
+                    TabIndex =4
                 End
                 Begin Image
                     SizeMode =1
@@ -198,6 +206,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =3
                 End
                 Begin Image
                     SizeMode =1
@@ -208,6 +218,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =2
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -230,6 +242,7 @@ Begin Report
                     TabIndex =1
                     Name ="IscrizionePerSocietaRiepilogo"
                     SourceObject ="Report.IscrizionePerSocietaRiepilogo"
+
                 End
             End
         End
@@ -267,6 +280,7 @@ Begin Report
                     Name ="Testo175"
                     ControlSource ="Società"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     SpecialEffect =1
@@ -280,6 +294,7 @@ Begin Report
                     Name ="Testo133"
                     ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],\"Page \" & [Page],\"Pagina \" & [P"
                         "age]) & IIf([società] Is Not Null,\" --- \" & [Società],\"\")"
+
                 End
             End
         End
@@ -315,6 +330,7 @@ Begin Report
                     ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[TitoloGaraEng] & IIf([OrdineGara]>"
                         "1,\" ____continue\",\"\"),[TitoloGara] & IIf([OrdineGara]>1,\" ____continua\",\""
                         "\"))"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -326,6 +342,7 @@ Begin Report
                     TabIndex =1
                     Name ="GaraTurno"
                     ControlSource ="GaraTurno"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -346,6 +363,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo154"
                     ControlSource ="=IIf([Forms]![LocalitàDati]![Internazionale],[Vasca],\"Vasca \" & [Vasca])"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -355,6 +373,7 @@ Begin Report
                     TabIndex =3
                     Name ="Titologara"
                     ControlSource ="GaraTxtProgramma"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -364,6 +383,7 @@ Begin Report
                     TabIndex =4
                     Name ="TitologaraEng"
                     ControlSource ="GaraTxtProgrammaEng"
+
                 End
             End
         End
@@ -382,6 +402,7 @@ Begin Report
                     FontSize =9
                     Name ="OrdineGara"
                     ControlSource ="=1"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -393,6 +414,7 @@ Begin Report
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -403,6 +425,7 @@ Begin Report
                     TabIndex =2
                     Name ="TempoIscrizioneTxt"
                     ControlSource ="TempoIscrizioneTxt"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -413,6 +436,7 @@ Begin Report
                     TabIndex =3
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -424,6 +448,7 @@ Begin Report
                     Name ="Sesso"
                     ControlSource ="Sesso"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -434,6 +459,7 @@ Begin Report
                     TabIndex =5
                     Name ="DescCategoria2"
                     ControlSource ="DescCategoria"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -445,9 +471,9 @@ Begin Report
                     TabIndex =6
                     Name ="Nazione"
                     ControlSource ="Nazione"
+
                 End
                 Begin TextBox
-                    OverlapFlags =4
                     TextAlign =2
                     IMESentenceMode =3
                     Left =453
@@ -458,6 +484,7 @@ Begin Report
                     TabIndex =7
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
+
                 End
             End
         End
@@ -483,6 +510,7 @@ Begin Report
                     ControlSource ="=\"Totale Iscritti \" & [Tot] & \" ---- per un totale di  \" & [TotPG] & \" Gare"
                         "\""
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -494,6 +522,7 @@ Begin Report
                     Name ="Tot"
                     ControlSource ="Tot"
                     Format ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -504,6 +533,7 @@ Begin Report
                     TabIndex =2
                     Name ="TotPG"
                     ControlSource ="TotPG"
+
                 End
                 Begin Line
                     OldBorderStyle =3

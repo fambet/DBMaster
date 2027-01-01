@@ -4,15 +4,9 @@
     "Description": "StampaCartellini_fincatura Print Settings"
   },
   "Items": {
-    "Device": {
-      "DriverName": "winspool",
-      "DeviceName": "HP LaserJet Professional P1102w",
-      "Port": "USB001",
-      "Default": false
-    },
     "Printer": {
       "Orientation": "Portrait",
-      "PaperSize": 512
+      "PaperSize": "A4"
     },
     "Margins": {
       "LeftMargin": 0.2,

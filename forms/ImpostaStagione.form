@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     PopUp = NotDefault
     Modal = NotDefault
@@ -25,7 +25,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x8109dc62d64be240
     End
@@ -33,6 +32,9 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -44,6 +46,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin TextBox
             SpecialEffect =2
@@ -116,6 +119,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
             End
         End
@@ -159,6 +163,7 @@ Begin Form
                     Format ="Fixed"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -174,6 +179,7 @@ Begin Form
                     Caption ="Sì"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -189,6 +195,7 @@ Begin Form
                     Caption ="No"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End

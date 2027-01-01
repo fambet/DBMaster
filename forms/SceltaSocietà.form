@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     MaxButton = NotDefault
     MinButton = NotDefault
@@ -21,7 +21,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Filter ="Società Like '*mug*'"
     RecSrcDt = Begin
         0x750fcf2d30f5e240
@@ -33,6 +32,9 @@ Begin Form
     DatasheetFontName ="Arial"
     OnActivate ="[Event Procedure]"
     OnDblClick ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -44,6 +46,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin TextBox
             SpecialEffect =2
@@ -116,6 +119,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
             End
         End
@@ -133,6 +137,7 @@ Begin Form
                     ColumnWidth =0
                     Name ="CodSocietà"
                     ControlSource ="CodSocietà"
+
                 End
                 Begin TextBox
                     SpecialEffect =1
@@ -149,6 +154,7 @@ Begin Form
                     Name ="Società"
                     ControlSource ="Società"
                     FontName ="Times New Roman"
+
                 End
             End
         End

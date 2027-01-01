@@ -1,11 +1,12 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10650
     ItemSuffix =57
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x53809f3a9e8be140
@@ -13,6 +14,8 @@ Begin Report
     RecordSource ="VerificaTotaleMedaglie"
     OnClose ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -21,10 +24,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -32,6 +37,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -40,6 +46,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -73,6 +80,7 @@ Begin Report
                     Name ="Testo186"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -83,6 +91,7 @@ Begin Report
                     TabIndex =1
                     Name ="Testo187"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -93,6 +102,8 @@ Begin Report
                     Height =1065
                     Name ="Immagine188"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =4
                 End
                 Begin Image
                     SizeMode =1
@@ -103,6 +114,8 @@ Begin Report
                     Height =1065
                     Name ="Immagine189"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =3
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -130,6 +143,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo191"
                     ControlSource ="DescLocalità"
+
                 End
             End
         End
@@ -219,12 +233,13 @@ Begin Report
                     Name ="Desc"
                     ControlSource ="Desc"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
         Begin Section
             KeepTogether = NotDefault
-            Height =340
+            Height =355
             Name ="Detail1"
             Begin
                 Begin TextBox
@@ -236,6 +251,7 @@ Begin Report
                     Name ="DescGara"
                     ControlSource ="DescGara"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -249,6 +265,7 @@ Begin Report
                     ControlSource ="Medaglie Oro"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Medaglie_Oro"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -262,6 +279,7 @@ Begin Report
                     ControlSource ="Medaglie Argento"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Medaglie_Argento"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -275,6 +293,7 @@ Begin Report
                     ControlSource ="Medaglie Bronzo"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Medaglie_Bronzo"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -287,6 +306,7 @@ Begin Report
                     Name ="GaraNum"
                     ControlSource ="GaraNum"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin Line
                     Left =226
@@ -314,6 +334,7 @@ Begin Report
                     Name ="Campo52"
                     ControlSource ="=Sum([Medaglie Oro])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -329,6 +350,7 @@ Begin Report
                     Name ="Campo53"
                     ControlSource ="=Sum([Medaglie Argento])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -344,6 +366,7 @@ Begin Report
                     Name ="Campo54"
                     ControlSource ="=Sum([Medaglie Bronzo])"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextFontFamily =66
@@ -358,6 +381,7 @@ Begin Report
                     Name ="Campo55"
                     ControlSource ="=\"Medaglie \" & [Desc]"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
@@ -383,6 +407,7 @@ Begin Report
                     ControlSource ="=Sum([Medaglie Oro])"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Totale_generale_Meda"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -398,6 +423,7 @@ Begin Report
                     ControlSource ="=Sum([Medaglie Argento])"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Totale_generale_Med1"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -413,6 +439,7 @@ Begin Report
                     ControlSource ="=Sum([Medaglie Bronzo])"
                     FontName ="Comic Sans MS"
                     EventProcPrefix ="Totale_generale_Med2"
+
                 End
                 Begin TextBox
                     TextFontFamily =66
@@ -425,6 +452,7 @@ Begin Report
                     Name ="Campo30"
                     ControlSource ="=\"TOTALE MEDAGLIE\""
                     FontName ="Comic Sans MS"
+
                 End
                 Begin Line
                     Left =3791

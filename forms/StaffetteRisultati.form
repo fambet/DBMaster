@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -31,6 +31,8 @@ Begin Form
     OnKeyDown ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
     OnDeactivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -55,6 +57,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -111,6 +114,7 @@ Begin Form
                     ForeColor =16777215
                     Name ="VisualizzaLocalità"
                     Format =">"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -144,6 +148,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -178,6 +183,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Elimina record"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -220,6 +226,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End
@@ -272,6 +279,7 @@ Begin Form
                     TabIndex =24
                     Name ="AnnoNascita1"
                     ControlSource ="AnnoNascita1"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -284,6 +292,7 @@ Begin Form
                     TabIndex =25
                     Name ="AnnoNascita2"
                     ControlSource ="AnnoNascita2"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -296,6 +305,7 @@ Begin Form
                     TabIndex =26
                     Name ="AnnoNascita3"
                     ControlSource ="AnnoNascita3"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -308,6 +318,7 @@ Begin Form
                     TabIndex =27
                     Name ="AnnoNascita4"
                     ControlSource ="AnnoNascita4"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -335,6 +346,7 @@ Begin Form
                     ForeColor =16777215
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
+
                 End
                 Begin ComboBox
                     FontItalic = NotDefault
@@ -366,6 +378,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnExit ="[Event Procedure]"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -376,6 +389,7 @@ Begin Form
                     FontWeight =700
                     Name ="CercaRegistrazione"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -388,6 +402,7 @@ Begin Form
                     Name ="MinG1"
                     ControlSource ="MinG1"
                     Format ="00"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -411,6 +426,7 @@ Begin Form
                     Name ="SecG1"
                     ControlSource ="SecG1"
                     Format ="00"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -445,6 +461,7 @@ Begin Form
                     Name ="MinG2"
                     ControlSource ="MinG2"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -457,6 +474,7 @@ Begin Form
                     Name ="SecG2"
                     ControlSource ="SecG2"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -469,6 +487,7 @@ Begin Form
                     Name ="MinG3"
                     ControlSource ="MinG3"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -481,6 +500,7 @@ Begin Form
                     Name ="SecG3"
                     ControlSource ="SecG3"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -493,6 +513,7 @@ Begin Form
                     Name ="MinG4"
                     ControlSource ="MinG4"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -505,6 +526,7 @@ Begin Form
                     Name ="SecG4"
                     ControlSource ="SecG4"
                     Format ="00"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -520,6 +542,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -535,6 +558,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -549,6 +573,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -594,6 +619,7 @@ Begin Form
                     Name ="CentG1"
                     ControlSource ="CentG1"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -606,6 +632,7 @@ Begin Form
                     Name ="CentG2"
                     ControlSource ="CentG2"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -618,6 +645,7 @@ Begin Form
                     Name ="CentG3"
                     ControlSource ="CentG3"
                     Format ="00"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -630,6 +658,7 @@ Begin Form
                     Name ="CentG4"
                     ControlSource ="CentG4"
                     Format ="00"
+
                 End
                 Begin ComboBox
                     ColumnHeads = NotDefault
@@ -658,6 +687,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -726,6 +756,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -739,6 +770,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -751,6 +783,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -763,6 +796,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -775,6 +809,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -787,6 +822,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -817,6 +853,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -847,6 +884,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -877,6 +915,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -907,6 +946,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -918,6 +958,7 @@ Begin Form
                     TabIndex =39
                     Name ="Passaggio1"
                     ControlSource ="Passaggio1"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -929,6 +970,7 @@ Begin Form
                     TabIndex =40
                     Name ="Passaggio2"
                     ControlSource ="Passaggio2"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -940,6 +982,7 @@ Begin Form
                     TabIndex =41
                     Name ="Passaggio3"
                     ControlSource ="Passaggio3"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -951,6 +994,7 @@ Begin Form
                     TabIndex =42
                     Name ="TempoStaffetta"
                     ControlSource ="TempoStaffetta"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -964,6 +1008,7 @@ Begin Form
                     ControlSource ="CentG"
                     Format ="00"
                     DefaultValue ="0"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -975,6 +1020,7 @@ Begin Form
                     TabIndex =44
                     Name ="Località"
                     ControlSource ="IdLocalità"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -986,6 +1032,7 @@ Begin Form
                     TabIndex =45
                     Name ="Punteggio"
                     ControlSource ="Punteggio"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1006,6 +1053,7 @@ Begin Form
                     TabIndex =46
                     Name ="Valida"
                     ControlSource ="Valida"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -1031,6 +1079,7 @@ Begin Form
                     ColumnWidths ="0;1419"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -1059,6 +1108,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -1074,6 +1124,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -1088,6 +1139,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -1102,6 +1154,7 @@ Begin Form
                     OnExit ="[Event Procedure]"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin Label
                     OverlapFlags =255
@@ -1125,6 +1178,7 @@ Begin Form
                     Name ="DescStaffettone"
                     ControlSource ="DescStaffettone"
                     OnExit ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1142,6 +1196,7 @@ Begin Form
                     Name ="DescPrimatoTxt"
                     ControlSource ="DescPrimatoTxt"
                     FontName ="MS Sans Serif"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1152,6 +1207,7 @@ Begin Form
                     Height =240
                     TabIndex =48
                     Name ="SessoImpostato"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1163,6 +1219,7 @@ Begin Form
                     TabIndex =49
                     Name ="Punteggio2"
                     ControlSource ="Punteggio2"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1174,6 +1231,7 @@ Begin Form
                     TabIndex =50
                     Name ="SerieCrono"
                     ControlSource ="SerieCrono"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1196,6 +1254,7 @@ Begin Form
                     TabIndex =51
                     Name ="Corsia"
                     ControlSource ="Corsia"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1220,6 +1279,7 @@ Begin Form
                     Name ="Squalifica"
                     ControlSource ="CodiceSqualifica"
                     DefaultValue ="0"
+
                     Begin
                         Begin OptionButton
                             OverlapFlags =87
@@ -1227,6 +1287,7 @@ Begin Form
                             Top =5015
                             OptionValue =1
                             Name ="Opzione239"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1249,6 +1310,7 @@ Begin Form
                             Top =5015
                             OptionValue =2
                             Name ="Opzione241"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1271,6 +1333,7 @@ Begin Form
                             Top =5015
                             OptionValue =3
                             Name ="Opzione243"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1293,6 +1356,7 @@ Begin Form
                             Top =5015
                             OptionValue =4
                             Name ="Opzione245"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1315,6 +1379,7 @@ Begin Form
                             Top =5015
                             OptionValue =5
                             Name ="Opzione247"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1337,6 +1402,7 @@ Begin Form
                             Top =5015
                             OptionValue =6
                             Name ="Opzione249"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1363,6 +1429,7 @@ Begin Form
                     TabIndex =53
                     Name ="SqualificaAtleta1"
                     ControlSource ="SqualificaAtleta1"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1372,6 +1439,7 @@ Begin Form
                     TabIndex =54
                     Name ="SqualificaAtleta2"
                     ControlSource ="SqualificaAtleta2"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1392,6 +1460,7 @@ Begin Form
                     TabIndex =55
                     Name ="SqualificaAtleta3"
                     ControlSource ="SqualificaAtleta3"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1401,6 +1470,7 @@ Begin Form
                     TabIndex =56
                     Name ="SqualificaAtleta4"
                     ControlSource ="SqualificaAtleta4"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1410,6 +1480,7 @@ Begin Form
                     TabIndex =57
                     Name ="PuntiJolly"
                     ControlSource ="PuntiJolly"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -1468,6 +1539,7 @@ Begin Form
                     ColumnWidths ="2326"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -1500,6 +1572,7 @@ Begin Form
                     RowSource ="Sì;No"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -1514,6 +1587,7 @@ Begin Form
                     Caption ="FILTRA DUPLICATI (Ctrl 4)"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -1528,6 +1602,7 @@ Begin Form
                     Caption ="ANNULLA FILTRO DUPLICATI (Ctrl 5)"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1548,6 +1623,7 @@ Begin Form
                     Name ="FiltroAttivo"
                     ControlSource ="=\"Filtro Duplicati\""
                     FontName ="Comic Sans MS"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1572,6 +1648,7 @@ Begin Form
                     BackColor =12632256
                     Name ="CercaBatteria"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1582,6 +1659,7 @@ Begin Form
                     Name ="risultatiWeb"
                     DefaultValue ="False"
                     ControlTipText ="Dopo la stampa pubblica i risultati online"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -1610,6 +1688,7 @@ Begin Form
                     Caption ="Batterie online"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate di questa gara"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -1624,6 +1703,7 @@ Begin Form
                     Caption ="Stampa risultati"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Calcola la classifica, stampa e (con Risultati web) pubblica online"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -1638,6 +1718,7 @@ Begin Form
                     Caption ="Premiazioni"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Anteprima dei soli premiati (se la gara non e' stampata, prima la elabora)"
+
                 End
             End
         End

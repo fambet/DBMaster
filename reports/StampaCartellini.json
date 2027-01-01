@@ -6,7 +6,7 @@
   "Items": {
     "Printer": {
       "Orientation": "Portrait",
-      "PaperSize": 512
+      "PaperSize": "A4"
     },
     "Margins": {
       "LeftMargin": 0.2368,

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     ControlBox = NotDefault
@@ -21,13 +21,15 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x0945b9f71d3ee240
     End
     Caption ="Trasferimento risultati"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -47,6 +49,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -68,6 +71,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             AddColon = NotDefault
@@ -151,6 +155,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Avvio Trasferimento Dati"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -182,6 +187,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Esci"
+
                 End
             End
         End
@@ -203,6 +209,7 @@ Begin Form
                         "anifestazione],\"dd_mm_yy\") AS LocalitàTxt FROM Località ORDER BY [Località].[D"
                         "ataManifestazione]; "
                     ColumnWidths ="0;1472"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -231,6 +238,7 @@ Begin Form
                     BackColor =12632256
                     Name ="ResetLocalità"
                     DefaultValue ="1"
+
                     Begin
                         Begin OptionButton
                             OverlapFlags =87
@@ -238,6 +246,7 @@ Begin Form
                             Top =1151
                             OptionValue =1
                             Name ="Opzione4"
+
                             Begin
                                 Begin Label
                                     FontItalic = NotDefault
@@ -265,6 +274,7 @@ Begin Form
                             Top =1672
                             OptionValue =2
                             Name ="Opzione7"
+
                             Begin
                                 Begin Label
                                     FontItalic = NotDefault
@@ -300,6 +310,7 @@ Begin Form
                     BackColor =12632256
                     Name ="TrasferimentoDove"
                     DefaultValue ="1"
+
                     Begin
                         Begin OptionButton
                             OverlapFlags =87
@@ -307,6 +318,7 @@ Begin Form
                             Top =2567
                             OptionValue =1
                             Name ="Opzione12"
+
                             Begin
                                 Begin Label
                                     FontItalic = NotDefault
@@ -334,6 +346,7 @@ Begin Form
                             Top =3088
                             OptionValue =2
                             Name ="Opzione14"
+
                             Begin
                                 Begin Label
                                     FontItalic = NotDefault
@@ -376,6 +389,8 @@ Begin Form
                     BackColor =16776960
                     Name ="NomeFileTxt"
                     FontName ="Times New Roman"
+                    AsianLineBreak =0
+
                 End
                 Begin Label
                     Visible = NotDefault

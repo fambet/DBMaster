@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     RecordSelectors = NotDefault
@@ -26,6 +26,8 @@ Begin Form
     End
     Caption ="Classifica Stagionale"
     OnClose ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             BackStyle =0
@@ -34,6 +36,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -115,6 +118,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     Cancel = NotDefault
@@ -149,6 +153,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
             End
         End
@@ -176,6 +181,7 @@ Begin Form
                     ColumnWidths ="0;1701"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -213,6 +219,8 @@ Begin Form
                     Name ="ProveValide"
                     DefaultValue ="5"
                     FontName ="Times New Roman"
+                    AsianLineBreak =255
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -240,6 +248,7 @@ Begin Form
                     TabIndex =2
                     Name ="ClassificaFinale"
                     DefaultValue ="=False"
+
                     Begin
                         Begin Label
                             SpecialEffect =4
@@ -274,6 +283,8 @@ Begin Form
                     BackColor =16776960
                     Name ="UltimaData"
                     FontName ="Times New Roman"
+                    AsianLineBreak =255
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -292,6 +303,8 @@ Begin Form
                     BackColor =16776960
                     Name ="UltimaManifestazione"
                     FontName ="Times New Roman"
+                    AsianLineBreak =255
+
                 End
             End
         End

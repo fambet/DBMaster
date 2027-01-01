@@ -1,14 +1,12 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
-    FilterOn = NotDefault
     DateGrouping =1
     GridY =10
     Width =10715
     ItemSuffix =198
-    Left =990
-    Top =60
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x66d42d31024be240
@@ -16,6 +14,8 @@ Begin Report
     RecordSource ="QryAtletiLocalità"
     OnOpen ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -24,10 +24,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -35,6 +37,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -43,6 +46,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -51,6 +55,7 @@ Begin Report
         End
         Begin Subform
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -88,6 +93,7 @@ Begin Report
                     Name ="Testo137"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -98,6 +104,7 @@ Begin Report
                     TabIndex =1
                     Name ="Campo93"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -108,6 +115,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =4
                 End
                 Begin Image
                     SizeMode =1
@@ -118,6 +127,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =3
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -145,6 +156,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo195"
                     ControlSource ="DescLocalità"
+
                 End
             End
         End
@@ -283,6 +295,7 @@ Begin Report
                     ControlSource ="Società"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -298,6 +311,7 @@ Begin Report
                     ControlSource ="Atletatxt"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     RunningSum =1
@@ -311,6 +325,7 @@ Begin Report
                     Name ="progressivo"
                     ControlSource ="=1"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -323,6 +338,7 @@ Begin Report
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -335,6 +351,7 @@ Begin Report
                     Name ="Sesso"
                     ControlSource ="Sesso"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -347,6 +364,7 @@ Begin Report
                     Name ="DescCategoria"
                     ControlSource ="DescCategoria"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -359,6 +377,7 @@ Begin Report
                     Name ="Regione"
                     ControlSource ="Regione"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -373,6 +392,7 @@ Begin Report
                     Name ="CodFiscale"
                     ControlSource ="CodFiscale"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
@@ -398,6 +418,7 @@ Begin Report
                     Name ="ComunicatoTxt"
                     ControlSource ="=\"_______________________________________________________________________Pagina"
                         " \" & [Page] & \" di \" & [Pages]"
+
                 End
             End
         End

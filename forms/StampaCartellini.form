@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     RecordSelectors = NotDefault
@@ -28,6 +28,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     MenuBar ="Chiudi"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Rectangle
             SpecialEffect =3
@@ -44,6 +46,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -141,6 +144,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     Default = NotDefault
@@ -175,6 +179,8 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
+                    Overlaps =1
                 End
                 Begin Label
                     Visible = NotDefault
@@ -211,6 +217,7 @@ Begin Form
                     BackColor =12632256
                     Name ="GruppoCategoria"
                     DefaultValue ="2"
+
                     Begin
                         Begin CheckBox
                             Visible = NotDefault
@@ -219,6 +226,7 @@ Begin Form
                             Top =368
                             OptionValue =1
                             Name ="CasellaControllo78"
+
                             Begin
                                 Begin Label
                                     Visible = NotDefault
@@ -240,6 +248,7 @@ Begin Form
                             Top =368
                             OptionValue =2
                             Name ="CasellaControllo80"
+
                             Begin
                                 Begin Label
                                     Visible = NotDefault
@@ -299,6 +308,7 @@ Begin Form
                     Name ="Partenza"
                     DefaultValue ="0"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -317,6 +327,7 @@ Begin Form
                     Name ="Fine"
                     DefaultValue ="55000"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -390,6 +401,7 @@ Begin Form
                     BackColor =12632256
                     Name ="Corsie"
                     DefaultValue ="2"
+
                     Begin
                         Begin CheckBox
                             Visible = NotDefault
@@ -398,6 +410,7 @@ Begin Form
                             Top =821
                             OptionValue =1
                             Name ="CasellaControllo61"
+
                             Begin
                                 Begin Label
                                     Visible = NotDefault
@@ -419,6 +432,7 @@ Begin Form
                             Top =821
                             OptionValue =2
                             Name ="CasellaControllo63"
+
                             Begin
                                 Begin Label
                                     Visible = NotDefault
@@ -472,6 +486,7 @@ Begin Form
                     TabIndex =3
                     Name ="NumPartenti"
                     FontName ="Times New Roman"
+
                 End
                 Begin OptionGroup
                     Enabled = NotDefault
@@ -488,6 +503,7 @@ Begin Form
                     Name ="TipoStampa"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =119
@@ -495,6 +511,7 @@ Begin Form
                             Top =351
                             OptionValue =1
                             Name ="CasellaControllo68"
+
                             Begin
                                 Begin Label
                                     BackStyle =0
@@ -514,6 +531,7 @@ Begin Form
                             Top =368
                             OptionValue =2
                             Name ="CasellaControllo70"
+
                             Begin
                                 Begin Label
                                     BackStyle =0
@@ -619,6 +637,7 @@ Begin Form
                         "m], [GareLocalità].[IdGaraLocalità];"
                     ColumnWidths ="0;0;0;1422;737;340"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -634,6 +653,7 @@ Begin Form
                     Caption ="Nessuna"
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -649,6 +669,7 @@ Begin Form
                     Caption ="Tutte"
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -683,6 +704,7 @@ Begin Form
                     BackColor =12632256
                     Name ="ModuloFin"
                     DefaultValue ="2"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =87
@@ -690,6 +712,7 @@ Begin Form
                             Top =3198
                             OptionValue =1
                             Name ="CasellaControllo81"
+
                             Begin
                                 Begin Label
                                     BackStyle =0
@@ -709,6 +732,7 @@ Begin Form
                             Top =3198
                             OptionValue =2
                             Name ="CasellaControllo83"
+
                             Begin
                                 Begin Label
                                     BackStyle =0

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -18,7 +18,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xa1c5c95e9931e240
     End
@@ -26,6 +25,9 @@ Begin Form
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -37,6 +39,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -138,6 +141,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Esci"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -173,6 +177,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Avvio Importazione"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -193,6 +198,7 @@ Begin Form
                     ForeColor =16777215
                     Name ="LocalitàTxt"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -206,6 +212,7 @@ Begin Form
                     Caption ="Ultimo carico"
                     OnClick ="=ApriUltimoCaricoCsv()"
                     ControlTipText ="Mostra il carico CSV più recente per settore e manifestazione."
+
                 End
             End
         End
@@ -250,6 +257,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -260,6 +268,7 @@ Begin Form
                     TabIndex =6
                     Name ="ImpostaRegione"
                     DefaultValue ="=DLookUp(\"regione\",\"parametriloc\")"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -286,6 +295,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -305,6 +315,7 @@ Begin Form
                     BackColor =16776960
                     Name ="NomeFile"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -342,6 +353,7 @@ Begin Form
                         "ocalitàTurni;"
                     ColumnWidths ="1440"
                     OnEnter ="[Event Procedure]"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -371,6 +383,7 @@ Begin Form
                     TabIndex =1
                     Name ="Tipo"
                     DefaultValue ="1"
+
                     Begin
                         Begin Label
                             BackStyle =1
@@ -389,6 +402,7 @@ Begin Form
                             Top =585
                             OptionValue =1
                             Name ="Opzione14"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -407,6 +421,7 @@ Begin Form
                             Top =915
                             OptionValue =2
                             Name ="Opzione16"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -425,6 +440,7 @@ Begin Form
                             Top =1275
                             OptionValue =3
                             Name ="Opzione18"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -447,6 +463,7 @@ Begin Form
                     Height =1303
                     Name ="OrigineDati"
                     DefaultValue ="3"
+
                     Begin
                         Begin Label
                             BackStyle =1
@@ -465,6 +482,7 @@ Begin Form
                             Top =585
                             OptionValue =3
                             Name ="Opzione31"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -483,6 +501,7 @@ Begin Form
                             Top =915
                             OptionValue =2
                             Name ="Opzione25"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -501,6 +520,7 @@ Begin Form
                             Top =1275
                             OptionValue =5
                             Name ="Opzione23"
+
                             Begin
                                 Begin Label
                                     OverlapFlags =247
@@ -524,6 +544,7 @@ Begin Form
                     TabIndex =7
                     Name ="ImportaAgonisti"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             Visible = NotDefault

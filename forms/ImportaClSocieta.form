@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -18,13 +18,15 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xa1c5c95e9931e240
     End
     Caption ="Caricamento Record da File"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -36,6 +38,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin TextBox
             SpecialEffect =2
@@ -111,6 +114,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Esci"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -146,6 +150,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Avvio Importazione"
+
                 End
             End
         End
@@ -178,6 +183,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -196,6 +202,7 @@ Begin Form
                     BackColor =16776960
                     Name ="NomeFile"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault

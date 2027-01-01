@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -24,6 +24,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             SpecialEffect =1
@@ -41,6 +43,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin OptionButton
             AddColon = NotDefault
@@ -161,6 +164,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -198,6 +202,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Elimina record"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -218,6 +223,7 @@ Begin Form
                     Name ="LocalitàTxt"
                     Format =">"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -244,6 +250,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Esporta Iscrizioni della società visibile in formato Excel"
+
                 End
             End
         End
@@ -307,6 +314,7 @@ Begin Form
                     ColumnWidths ="1134"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -355,6 +363,7 @@ Begin Form
                     ControlSource ="AnnoNascita"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -389,6 +398,7 @@ Begin Form
                     ControlSource ="DescCategoria"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -417,6 +427,7 @@ Begin Form
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
                     Format =">"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -429,6 +440,7 @@ Begin Form
                     TabIndex =6
                     Name ="CodSocietà"
                     ControlSource ="CodSocietà"
+
                 End
                 Begin Subform
                     OverlapFlags =85
@@ -442,6 +454,7 @@ Begin Form
                     LinkChildFields ="CodiceAtleta;IdLocalità"
                     LinkMasterFields ="CodiceAtleta;IdLocalità"
                     OnEnter ="[Event Procedure]"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -471,6 +484,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -482,6 +496,7 @@ Begin Form
                     TabIndex =8
                     Name ="CategoriaTxt"
                     ControlSource ="Categoria"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -493,6 +508,7 @@ Begin Form
                     TabIndex =9
                     Name ="Atleta"
                     ControlSource ="Atleta"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -518,6 +534,7 @@ Begin Form
                     TabIndex =10
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -534,6 +551,7 @@ Begin Form
                     Name ="CodiceAtletaTxt"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -557,6 +575,7 @@ Begin Form
                     TabIndex =11
                     Name ="FuoriGara"
                     ControlSource ="FuoriGara"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -580,6 +599,7 @@ Begin Form
                     TabIndex =12
                     Name ="MigliorTempo"
                     DefaultValue ="Yes"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -613,6 +633,7 @@ Begin Form
                     ControlSource ="DataNascita"
                     Format ="Short Date"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -637,6 +658,7 @@ Begin Form
                     Name ="Assente"
                     ControlSource ="Assente"
                     AfterUpdate ="[Event Procedure]"
+
                 End
             End
         End
@@ -687,6 +709,7 @@ Begin Form
                     FontName ="Times New Roman"
                     OnKeyDown ="[Event Procedure]"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -731,6 +754,7 @@ Begin Form
                     DefaultValue ="No"
                     FontName ="Times New Roman"
                     Format ="Yes/No"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -775,6 +799,7 @@ Begin Form
                     ColumnWidths ="567"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End

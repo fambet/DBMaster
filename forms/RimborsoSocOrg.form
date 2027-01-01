@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -23,7 +23,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xbe00d4c27f81e240
     End
@@ -32,6 +31,8 @@ Begin Form
         "WHERE ((([Località].[IdLocalità])=[Forms]![ImpostaLocalitàMeeting]![CercaLocalit"
         "à])); "
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             SpecialEffect =1
@@ -50,6 +51,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin TextBox
             FELineBreak = NotDefault
@@ -59,6 +61,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             AddColon = NotDefault
@@ -141,6 +144,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -174,6 +178,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Anteprima report"
+
                 End
             End
         End
@@ -195,6 +200,7 @@ Begin Form
                     RowSource ="SELECT [TipoRimborsoSocOrg].[TipoRimborso], [TipoRimborsoSocOrg].[DescTipoRimbor"
                         "so] FROM TipoRimborsoSocOrg; "
                     ColumnWidths ="0;1440"
+
                     Begin
                         Begin Label
                             BackStyle =1
@@ -240,6 +246,7 @@ Begin Form
                         "g]![CercaLocalità])) ORDER BY [Società].[Società]; "
                     ColumnWidths ="0;3631"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -260,6 +267,7 @@ Begin Form
                     ControlSource ="Quota"
                     Format ="Standard"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             BackStyle =1
@@ -291,6 +299,7 @@ Begin Form
                     Name ="MoltiplicatoreRimborso"
                     ControlSource ="MoltiplicatoreRimborso"
                     FontName ="Times New Roman"
+
                 End
             End
         End

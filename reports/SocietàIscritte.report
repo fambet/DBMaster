@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     PageHeader =1
@@ -7,13 +7,14 @@ Begin Report
     GridY =10
     Width =10831
     ItemSuffix =88
-    Left =195
-    Top =180
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0xfc5f9b3a9e8be140
     End
     RecordSource ="MeetingRiepilogoStatistico"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -22,10 +23,12 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -33,6 +36,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -41,6 +45,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -48,6 +53,7 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Subform
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -87,6 +93,8 @@ Begin Report
                     Height =1065
                     Name ="LogoStampaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =2
                 End
                 Begin Image
                     SizeMode =1
@@ -97,6 +105,8 @@ Begin Report
                     Height =1065
                     Name ="LogoStampaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =3
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -111,6 +121,7 @@ Begin Report
                     Name ="Testo50"
                     ControlSource ="DescLocalità"
                     FontName ="Arial"
+
                 End
                 Begin Line
                     Top =56
@@ -130,6 +141,7 @@ Begin Report
                     Name ="Testo87"
                     ControlSource ="=\"Turno gare n.\" & [Turno]"
                     FontName ="Arial"
+
                 End
             End
         End
@@ -313,6 +325,7 @@ Begin Report
                     Name ="Società"
                     ControlSource ="Denominazione"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -323,6 +336,7 @@ Begin Report
                     ColumnWidth =450
                     Name ="NrM"
                     ControlSource ="NrM"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -334,6 +348,7 @@ Begin Report
                     TabIndex =1
                     Name ="NrF"
                     ControlSource ="NrF"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -346,6 +361,7 @@ Begin Report
                     BackColor =12632256
                     Name ="Tot"
                     ControlSource ="Tot"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -357,6 +373,7 @@ Begin Report
                     TabIndex =3
                     Name ="PrGrM"
                     ControlSource ="PrGrM"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -368,6 +385,7 @@ Begin Report
                     TabIndex =4
                     Name ="PrGrF"
                     ControlSource ="PrGrF"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -380,6 +398,7 @@ Begin Report
                     BackColor =12632256
                     Name ="TotPG"
                     ControlSource ="TotPG"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -392,6 +411,7 @@ Begin Report
                     TabIndex =7
                     Name ="Nro"
                     ControlSource ="=1"
+
                 End
                 Begin TextBox
                     RunningSum =2
@@ -403,6 +423,7 @@ Begin Report
                     TabIndex =8
                     Name ="Campo53"
                     ControlSource ="=[Nro] & \")\""
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -413,6 +434,7 @@ Begin Report
                     TabIndex =9
                     Name ="StaffF"
                     ControlSource ="StaffF"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -423,6 +445,7 @@ Begin Report
                     TabIndex =10
                     Name ="StaffM"
                     ControlSource ="StaffM"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -434,6 +457,7 @@ Begin Report
                     BackColor =12632256
                     Name ="Staff"
                     ControlSource ="Staff"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -444,6 +468,7 @@ Begin Report
                     TabIndex =12
                     Name ="StaffZ"
                     ControlSource ="StaffZ"
+
                 End
             End
         End
@@ -466,6 +491,7 @@ Begin Report
                     Name ="Totale generale_NrM"
                     ControlSource ="=Sum([NrM])"
                     EventProcPrefix ="Totale_generale_NrM"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -481,6 +507,7 @@ Begin Report
                     Name ="Totale generale_NrF"
                     ControlSource ="=Sum([NrF])"
                     EventProcPrefix ="Totale_generale_NrF"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -496,6 +523,7 @@ Begin Report
                     Name ="Totale generale_Tot"
                     ControlSource ="=Sum([Tot])"
                     EventProcPrefix ="Totale_generale_Tot"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -511,6 +539,7 @@ Begin Report
                     Name ="Totale generale_PrGrM"
                     ControlSource ="=Sum([PrGrM])"
                     EventProcPrefix ="Totale_generale_PrGr"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -526,6 +555,7 @@ Begin Report
                     Name ="Totale generale_PrGrF"
                     ControlSource ="=Sum([PrGrF])"
                     EventProcPrefix ="Totale_generale_PrG1"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -541,6 +571,7 @@ Begin Report
                     Name ="Totale generale_TotPG"
                     ControlSource ="=Sum([TotPG])"
                     EventProcPrefix ="Totale_generale_TotP"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -553,6 +584,7 @@ Begin Report
                     BackColor =12632256
                     Name ="Campo49"
                     ControlSource ="=\"TOTALI\""
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -566,6 +598,7 @@ Begin Report
                     BackColor =12632256
                     Name ="Campo50"
                     ControlSource ="=\"N. \" & Count([Denominazione]) & \" SOCIETA' ISCRITTE\""
+
                 End
                 Begin Line
                     Top =56
@@ -584,6 +617,7 @@ Begin Report
                     TabIndex =8
                     Name ="Testo79"
                     ControlSource ="=Sum([StaffF])"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -597,6 +631,7 @@ Begin Report
                     TabIndex =9
                     Name ="Testo80"
                     ControlSource ="=Sum([StaffM])"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -610,6 +645,7 @@ Begin Report
                     BackColor =12632256
                     Name ="Testo81"
                     ControlSource ="=Sum([Staff])"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -623,6 +659,7 @@ Begin Report
                     TabIndex =11
                     Name ="Testo86"
                     ControlSource ="=Sum([StaffZ])"
+
                 End
             End
         End

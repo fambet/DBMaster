@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     ShortcutMenu = NotDefault
@@ -21,7 +21,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xc7252ba5b13be440
     End
@@ -30,6 +29,9 @@ Begin Form
     Caption ="Personalizzazione colonne punteggi nei report"
     MenuBar ="Barra menu DBNuoto"
     DatasheetFontName ="Arial"
+    AllowFormView =0
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -39,9 +41,11 @@ Begin Form
             FELineBreak = NotDefault
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1701
@@ -58,6 +62,7 @@ Begin Form
                     ColumnWidth =1860
                     Name ="Scelta_Punteggio"
                     ControlSource ="Scelta_Punteggio"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -79,6 +84,7 @@ Begin Form
                     TabIndex =1
                     Name ="Descriz_Colonna"
                     ControlSource ="Descriz_Colonna"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -100,6 +106,7 @@ Begin Form
                     TabIndex =2
                     Name ="Descriz_Colonna_Inglese"
                     ControlSource ="Descriz_Colonna_Inglese"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

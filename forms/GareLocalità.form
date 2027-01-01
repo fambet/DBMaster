@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowFilters = NotDefault
     RecordSelectors = NotDefault
@@ -28,6 +28,8 @@ Begin Form
     Caption ="GareLocalità"
     BeforeUpdate ="[Event Procedure]"
     MenuBar ="Chiudi"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextAlign =3
@@ -36,6 +38,7 @@ Begin Form
         End
         Begin Rectangle
             SpecialEffect =2
+            BorderLineStyle =0
             Width =850
             Height =850
         End
@@ -43,6 +46,7 @@ Begin Form
             AddColon = NotDefault
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =187
             Height =187
             LabelX =-236
@@ -51,6 +55,7 @@ Begin Form
             AddColon = NotDefault
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =187
             Height =187
             LabelX =-236
@@ -58,6 +63,7 @@ Begin Form
         Begin TextBox
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =1701
             Height =255
             LabelX =-236
@@ -65,6 +71,7 @@ Begin Form
         Begin ListBox
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =1701
             Height =1417
             LabelX =-236
@@ -72,6 +79,7 @@ Begin Form
         Begin ComboBox
             SpecialEffect =2
             LabelAlign =3
+            BorderLineStyle =0
             Width =1701
             Height =255
             LabelX =-236
@@ -125,6 +133,7 @@ Begin Form
                     ColumnOrder =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -148,6 +157,7 @@ Begin Form
                     TabIndex =1
                     Name ="GaraNum"
                     ControlSource ="GaraNum"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -174,6 +184,7 @@ Begin Form
                     Format ="Short Date"
                     AfterUpdate ="[Event Procedure]"
                     InputMask ="99/99/00;0;_"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -203,6 +214,7 @@ Begin Form
                     RowSource ="SELECT [Distanze].[IdGara], [Distanze].[Gara] FROM Distanze ORDER BY [Distanze]."
                         "[Ordinamento]; "
                     ColumnWidths ="0;567"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -231,6 +243,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     RowSource ="SELECT Periodo.* FROM Periodo; "
                     ColumnWidths ="288;1134"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -255,6 +268,7 @@ Begin Form
                     ControlSource ="AperturaVasca"
                     Format ="Short Time"
                     InputMask ="00,00;0;0"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -279,6 +293,7 @@ Begin Form
                     ControlSource ="InizioGare"
                     Format ="Short Time"
                     InputMask ="00,00;0;0"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -308,6 +323,7 @@ Begin Form
                         "); "
                     ColumnWidths ="340;567"
                     OnEnter ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -330,6 +346,7 @@ Begin Form
                     TabIndex =8
                     Name ="Turno"
                     ControlSource ="Turno"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -351,6 +368,7 @@ Begin Form
                     TabIndex =10
                     Name ="CategoriaF"
                     ControlSource ="CategoriaF"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -377,6 +395,7 @@ Begin Form
                     RowSource ="SELECT [DescCategorie].[Categoria], [DescCategorie].[DescCategoria] FROM DescCat"
                         "egorie ORDER BY [DescCategorie].[Ordinamento]; "
                     ColumnWidths ="0;1134"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -404,6 +423,7 @@ Begin Form
                     RowSource ="SELECT LivelloGara.Livello, LivelloGara.DescLivello FROM LivelloGara ORDER BY Li"
                         "velloGara.Ordine;"
                     ColumnWidths ="286;1134"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     NavigationButtons = NotDefault
@@ -20,7 +20,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xe30e9ac8371ee640
     End
@@ -28,6 +27,8 @@ Begin Form
         " TipoCampionato WHERE (((TipoCampionato.TipoCampionato)=2)) WITH OWNERACCESS OPT"
         "ION;"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -41,6 +42,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1133
@@ -57,6 +59,7 @@ Begin Form
                     Name ="DescCampionato"
                     ControlSource ="DescCampionato"
                     AfterUpdate ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -79,6 +82,7 @@ Begin Form
                     TabIndex =1
                     Name ="Testo1"
                     ControlSource ="DescCampionatoAgonisti"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

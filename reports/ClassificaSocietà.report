@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
@@ -15,6 +15,8 @@ Begin Report
     RecordSource ="QryClassificaSocietàStampa"
     OnOpen ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -89,6 +91,7 @@ Begin Report
                     Name ="Testo104"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -99,6 +102,7 @@ Begin Report
                     TabIndex =1
                     Name ="Testo105"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -108,6 +112,12 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoIntDS"
+
+                    LayoutCachedLeft =9467
+                    LayoutCachedTop =396
+                    LayoutCachedWidth =10562
+                    LayoutCachedHeight =1461
+                    TabIndex =14
                 End
                 Begin Image
                     SizeMode =1
@@ -117,6 +127,12 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoIntSn"
+
+                    LayoutCachedLeft =226
+                    LayoutCachedTop =396
+                    LayoutCachedWidth =1321
+                    LayoutCachedHeight =1461
+                    TabIndex =13
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -130,6 +146,11 @@ Begin Report
                     TabIndex =2
                     Name ="DescLocalità"
                     ControlSource ="DescLocalità"
+
+                    LayoutCachedLeft =1360
+                    LayoutCachedTop =906
+                    LayoutCachedWidth =9416
+                    LayoutCachedHeight =1422
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -146,12 +167,20 @@ Begin Report
                     FontWeight =700
                     TabIndex =3
                     Name ="Titolo"
+
+                    LayoutCachedLeft =1358
+                    LayoutCachedTop =503
+                    LayoutCachedWidth =9413
+                    LayoutCachedHeight =878
                 End
                 Begin Line
                     BorderWidth =2
                     Top =2100
                     Width =10692
                     Name ="Linea144"
+                    LayoutCachedTop =2100
+                    LayoutCachedWidth =10692
+                    LayoutCachedHeight =2100
                 End
                 Begin TextBox
                     TextAlign =1
@@ -162,6 +191,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =4
                     Name ="LabelNro"
+
+                    LayoutCachedLeft =30
+                    LayoutCachedTop =1757
+                    LayoutCachedWidth =465
+                    LayoutCachedHeight =2042
                 End
                 Begin TextBox
                     TextAlign =1
@@ -172,6 +206,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =5
                     Name ="LabelSocieta"
+
+                    LayoutCachedLeft =510
+                    LayoutCachedTop =1757
+                    LayoutCachedWidth =3978
+                    LayoutCachedHeight =2042
                 End
                 Begin TextBox
                     TextAlign =1
@@ -182,6 +221,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =6
                     Name ="labelRegione"
+
+                    LayoutCachedLeft =4025
+                    LayoutCachedTop =1757
+                    LayoutCachedWidth =5450
+                    LayoutCachedHeight =2042
                 End
                 Begin TextBox
                     TextAlign =3
@@ -192,6 +236,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =7
                     Name ="LabelPunti"
+
+                    LayoutCachedLeft =5555
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =6575
+                    LayoutCachedHeight =2045
                 End
                 Begin TextBox
                     TextAlign =3
@@ -202,6 +251,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =8
                     Name ="LabelOro"
+
+                    LayoutCachedLeft =6689
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =7139
+                    LayoutCachedHeight =2045
                 End
                 Begin TextBox
                     TextAlign =3
@@ -212,6 +266,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =9
                     Name ="LabelArgento"
+
+                    LayoutCachedLeft =7256
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =7706
+                    LayoutCachedHeight =2045
                 End
                 Begin TextBox
                     TextAlign =3
@@ -222,6 +281,11 @@ Begin Report
                     FontWeight =700
                     TabIndex =10
                     Name ="LabelBronzo"
+
+                    LayoutCachedLeft =7823
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =8273
+                    LayoutCachedHeight =2045
                 End
                 Begin TextBox
                     TextAlign =3
@@ -233,6 +297,11 @@ Begin Report
                     TabIndex =11
                     Name ="Testo149"
                     ControlSource ="=\"Media\""
+
+                    LayoutCachedLeft =9529
+                    LayoutCachedTop =1760
+                    LayoutCachedWidth =10489
+                    LayoutCachedHeight =2045
                 End
                 Begin TextBox
                     TextAlign =3
@@ -244,6 +313,11 @@ Begin Report
                     TabIndex =12
                     Name ="NumGare"
                     ControlSource ="=\"N.Gare\""
+
+                    LayoutCachedLeft =8617
+                    LayoutCachedTop =1757
+                    LayoutCachedWidth =9352
+                    LayoutCachedHeight =2042
                 End
             End
         End
@@ -263,6 +337,7 @@ Begin Report
                     ColumnWidth =2700
                     Name ="DescFascia"
                     ControlSource ="DescFascia"
+
                 End
             End
         End
@@ -288,6 +363,7 @@ Begin Report
                     ControlSource ="Società"
                     Format =">"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -301,6 +377,7 @@ Begin Report
                     Name ="Piazzamento"
                     ControlSource ="Piazzamento"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -315,6 +392,7 @@ Begin Report
                     ControlSource ="Punteggio"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -326,6 +404,7 @@ Begin Report
                     Name ="PiazzamentoTxt"
                     ControlSource ="=[Piazzamento] & \")\""
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -340,6 +419,7 @@ Begin Report
                     Name ="Regione"
                     ControlSource ="Regione"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -352,6 +432,7 @@ Begin Report
                     Name ="Oro"
                     ControlSource ="Oro"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -364,6 +445,7 @@ Begin Report
                     Name ="Argento"
                     ControlSource ="Argento"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -376,6 +458,7 @@ Begin Report
                     Name ="Bronzo"
                     ControlSource ="Bronzo"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -390,6 +473,7 @@ Begin Report
                     ControlSource ="Base"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -403,6 +487,7 @@ Begin Report
                     ControlSource ="Media"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     FontItalic = NotDefault
@@ -415,6 +500,7 @@ Begin Report
                     Name ="GareDisputate"
                     ControlSource ="GareDisputate"
                     FontName ="Arial"
+
                 End
             End
         End
@@ -425,11 +511,16 @@ Begin Report
             Height =71
             BreakLevel =2
             Name ="NotePunteggioBase"
+            AlternateBackColor =15921906
+            AlternateBackShade =95.0
             Begin
                 Begin Line
                     Top =56
                     Width =10710
                     Name ="Linea93"
+                    LayoutCachedTop =56
+                    LayoutCachedWidth =10710
+                    LayoutCachedHeight =56
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -444,6 +535,9 @@ Begin Report
                     ControlSource ="=\"Punteggio base compreso nel totale: \" & [base] & \" (escluso per calcolo med"
                         "ie e medagliere)\""
                     FontName ="Arial"
+
+                    LayoutCachedLeft =56
+                    LayoutCachedWidth =9647
                 End
             End
         End
@@ -456,6 +550,7 @@ Begin Report
                     Left =4515
                     Name ="Testo128"
                     ControlSource ="=\"Pagina \" & [Page]"
+
                 End
             End
         End

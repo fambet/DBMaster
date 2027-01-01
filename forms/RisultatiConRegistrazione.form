@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -31,6 +31,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -46,6 +48,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin OptionButton
             BorderLineStyle =0
@@ -124,6 +127,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -162,6 +166,7 @@ Begin Form
                     Name ="LocalitàTxt"
                     Format =">"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -186,6 +191,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =95
@@ -207,6 +213,7 @@ Begin Form
                     TabIndex =3
                     Name ="RitornoDaPassaggi"
                     DefaultValue ="False"
+
                 End
             End
         End
@@ -248,6 +255,7 @@ Begin Form
                     RowSource ="SELECT DISTINCTROW [Distanze].[IdGara] FROM Distanze; "
                     ColumnWidths ="720"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =93
@@ -277,6 +285,7 @@ Begin Form
                     Name ="DescGara"
                     ControlSource ="DescGara"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -307,6 +316,7 @@ Begin Form
                     Name ="Società"
                     ControlSource ="Società"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -324,6 +334,7 @@ Begin Form
                     Name ="Sesso"
                     ControlSource ="Sesso"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -342,6 +353,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -361,6 +373,7 @@ Begin Form
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -380,6 +393,7 @@ Begin Form
                     Name ="DescCategoria"
                     ControlSource ="DescCategoria"
                     FontName ="Times New Roman"
+
                 End
                 Begin OptionGroup
                     TabStop = NotDefault
@@ -394,6 +408,7 @@ Begin Form
                     ControlSource ="EsitoGara"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
+
                     Begin
                         Begin OptionButton
                             SpecialEffect =2
@@ -402,6 +417,7 @@ Begin Form
                             Top =1938
                             OptionValue =1
                             Name ="Opzione135"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -426,6 +442,7 @@ Begin Form
                             Top =2268
                             OptionValue =3
                             Name ="Opzione137"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -450,6 +467,7 @@ Begin Form
                             Top =2598
                             OptionValue =4
                             Name ="Opzione139"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -474,6 +492,7 @@ Begin Form
                             Top =2928
                             OptionValue =2
                             Name ="Opzione141"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -511,6 +530,7 @@ Begin Form
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -528,6 +548,7 @@ Begin Form
                     Name ="TempoGara"
                     ControlSource ="TempoGara"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -550,6 +571,7 @@ Begin Form
                     ColumnWidths ="0;2552;854"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -567,6 +589,7 @@ Begin Form
                     Name ="Id"
                     ControlSource ="Id"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -599,6 +622,7 @@ Begin Form
                     ControlSource ="Punteggio"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -632,6 +656,7 @@ Begin Form
                     Format ="Fixed"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -655,6 +680,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Times New Roman"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -679,6 +705,7 @@ Begin Form
                     FontName ="Times New Roman"
                     InputMask ="#"
                     ControlTipText ="Ore: solo per le gare oltre i 60 minuti"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -702,6 +729,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Times New Roman"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -723,6 +751,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Times New Roman"
                     InputMask ="##"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -755,6 +784,7 @@ Begin Form
                     Name ="TempoIscrizioneTxt"
                     ControlSource ="TempoIscrizioneTxt"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =223
@@ -837,6 +867,7 @@ Begin Form
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -854,6 +885,7 @@ Begin Form
                     Name ="Stampato"
                     ControlSource ="Stampato"
                     FontName ="Times New Roman"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -864,6 +896,7 @@ Begin Form
                     Name ="PiazzManuale"
                     ControlSource ="PiazzManuale"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -910,6 +943,7 @@ Begin Form
                     OnEnter ="[Event Procedure]"
                     FontName ="Times New Roman"
                     InputMask ="###"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -926,6 +960,7 @@ Begin Form
                     BackColor =255
                     Name ="DescPrimatoTxt"
                     ControlSource ="DescPrimatoTxt"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -958,6 +993,7 @@ Begin Form
                     ControlSource ="Corsia"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -979,6 +1015,7 @@ Begin Form
                     Name ="AbilitaTabBatteria"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -997,6 +1034,7 @@ Begin Form
                     ForeColor =255
                     Name ="FiltroAttivo"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -1016,6 +1054,7 @@ Begin Form
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -1038,6 +1077,7 @@ Begin Form
                     ControlSource ="Punteggio2"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin OptionGroup
                     TabStop = NotDefault
@@ -1051,6 +1091,7 @@ Begin Form
                     Name ="Squalifica"
                     ControlSource ="CodiceSqualifica"
                     DefaultValue ="0"
+
                     Begin
                         Begin OptionButton
                             SpecialEffect =2
@@ -1059,6 +1100,7 @@ Begin Form
                             Top =3775
                             OptionValue =1
                             Name ="Opzione239"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1082,6 +1124,7 @@ Begin Form
                             Top =3775
                             OptionValue =2
                             Name ="Opzione241"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1105,6 +1148,7 @@ Begin Form
                             Top =3775
                             OptionValue =4
                             Name ="Opzione245"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1128,6 +1172,7 @@ Begin Form
                             Top =3775
                             OptionValue =5
                             Name ="Opzione247"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1151,6 +1196,7 @@ Begin Form
                             Top =3775
                             OptionValue =6
                             Name ="Opzione249"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -1188,6 +1234,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Times New Roman"
                     InputMask ="##"
+
                     Begin
                         Begin Label
                             FontItalic = NotDefault
@@ -1213,6 +1260,7 @@ Begin Form
                     Name ="PuntiJolly"
                     ControlSource ="PuntiJolly"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -1261,6 +1309,7 @@ Begin Form
                     ColumnWidths ="0;3402"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1283,6 +1332,7 @@ Begin Form
                     Name ="FiltroMancanti"
                     Caption ="Da Inserire"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -1295,6 +1345,7 @@ Begin Form
                     Name ="Passaggi"
                     Caption ="&Passaggi"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -1324,6 +1375,7 @@ Begin Form
                     Name ="CercaBatteria"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1334,6 +1386,7 @@ Begin Form
                     Name ="risultatiWeb"
                     DefaultValue ="False"
                     ControlTipText ="Dopo la stampa pubblica i risultati online"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -1362,6 +1415,7 @@ Begin Form
                     Caption ="Batterie online"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate di questa gara"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -1376,6 +1430,7 @@ Begin Form
                     Caption ="Stampa risultati"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Calcola la classifica, stampa e (con Risultati web) pubblica online"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -1390,6 +1445,7 @@ Begin Form
                     Caption ="Premiazioni"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Anteprima dei soli premiati (se la gara non e' stampata, prima la elabora)"
+
                 End
             End
         End

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     RecordSelectors = NotDefault
@@ -27,6 +27,8 @@ Begin Form
     Caption ="Stampa Batterie"
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Rectangle
             SpecialEffect =3
@@ -43,6 +45,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -140,6 +143,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     Default = NotDefault
@@ -174,6 +178,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
             End
         End
@@ -230,6 +235,7 @@ Begin Form
                         "m, GareLocalità.IdGaraLocalità;"
                     ColumnWidths ="0;0;0;1423;737;340;1362"
                     FontName ="Times New Roman"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -245,6 +251,7 @@ Begin Form
                     Caption ="Nessuna"
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -260,6 +267,7 @@ Begin Form
                     Caption ="Tutte"
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
+
                 End
             End
         End

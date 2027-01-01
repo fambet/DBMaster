@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     ControlBox = NotDefault
@@ -21,6 +21,8 @@ Begin Form
     Caption ="Anagrafica Atleti"
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             SpecialEffect =1
@@ -42,6 +44,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin OptionButton
             AddColon = NotDefault
@@ -161,6 +164,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -173,6 +177,7 @@ Begin Form
                     Caption ="ESEGUI\015\012UNIONE"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End
@@ -238,6 +243,7 @@ Begin Form
                     ColumnWidths ="1134"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -288,6 +294,7 @@ Begin Form
                     Name ="AnnoNascitaOrig"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -331,6 +338,7 @@ Begin Form
                         "l testo contenuto nella denominazione Società"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -355,6 +363,7 @@ Begin Form
                     ColumnWidths ="2552;1419"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -388,6 +397,7 @@ Begin Form
                     Name ="CodiceAtletaOrig"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     Enabled = NotDefault
@@ -413,6 +423,7 @@ Begin Form
                     ColumnWidths ="0;1474"
                     FontName ="Times New Roman"
                     Format ="Fixed"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -447,6 +458,7 @@ Begin Form
                     Name ="DataNascitaOrig"
                     Format ="Short Date"
                     FontName ="Times New Roman"
+
                 End
                 Begin Line
                     OverlapFlags =93
@@ -551,6 +563,7 @@ Begin Form
                     ColumnWidths ="1134"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -601,6 +614,7 @@ Begin Form
                     Name ="AnnoNascitaDest"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -644,6 +658,7 @@ Begin Form
                         "l testo contenuto nella denominazione Società"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -668,6 +683,7 @@ Begin Form
                     ColumnWidths ="2552;1418"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -701,6 +717,7 @@ Begin Form
                     Name ="CodiceAtletaDest"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -727,6 +744,7 @@ Begin Form
                     ColumnWidths ="0;1474"
                     FontName ="Times New Roman"
                     Format ="Fixed"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -761,6 +779,7 @@ Begin Form
                     Name ="DataNascitaDest"
                     Format ="Short Date"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -795,6 +814,7 @@ Begin Form
                     Name ="TipoAtletaOrig"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     OldBorderStyle =1
@@ -829,6 +849,7 @@ Begin Form
                     Name ="TipoAtletaDest"
                     Format ="Fixed"
                     FontName ="Times New Roman"
+
                 End
             End
         End

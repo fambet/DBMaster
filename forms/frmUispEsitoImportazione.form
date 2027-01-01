@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     ShortcutMenu = NotDefault
@@ -18,13 +18,22 @@ Begin Form
     Width =11700
     DatasheetFontHeight =11
     ItemSuffix =8
-    DatasheetGridlinesColor =15062992
+    Top =1000
+    Right =50000
+    Bottom =50000
     RecSrcDt = Begin
         0xf563091740a1e640
     End
     Caption ="Importazione UISP"
     DatasheetFontName ="Calibri"
     OnLoad ="=UispEsitoCarica()"
+    FilterOnLoad =0
+    DatasheetBackColor12 =-2147483643
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =16053492
+    DatasheetGridlinesColor12 =15062992
+    FitToScreen =1
     Begin
         Begin Label
             BackStyle =0
@@ -33,6 +42,9 @@ Begin Form
             BorderColor =16777215
             ForeColor =13598509
             FontName ="Aptos"
+            GridlineColor =10921638
+            ForeTint =60.0
+            GridlineShade =65.0
         End
         Begin CommandButton
             TextFontFamily =0
@@ -42,6 +54,13 @@ Begin Form
             FontWeight =400
             ForeColor =2102279
             FontName ="Aptos"
+            GridlineColor =10921638
+            ForeShade =50.0
+            GridlineShade =65.0
+            BackColor =-2147483633
+            BorderLineStyle =0
+            BorderColor =13750737
+            BorderShade =90.0
         End
         Begin TextBox
             FELineBreak = NotDefault
@@ -53,6 +72,11 @@ Begin Form
             BorderColor =13750737
             ForeColor =2102279
             FontName ="Aptos"
+            AsianLineBreak =1
+            GridlineColor =10921638
+            BorderShade =90.0
+            ForeShade =50.0
+            GridlineShade =65.0
         End
         Begin ListBox
             TextFontFamily =0
@@ -64,10 +88,19 @@ Begin Form
             ForeColor =2102279
             BorderColor =13750737
             FontName ="Aptos"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            BorderShade =90.0
+            ForeShade =50.0
+            GridlineShade =65.0
         End
         Begin Section
             Height =6820
             Name ="Corpo"
+            AutoHeight =1
+            AlternateBackColor =15921906
+            AlternateBackShade =95.0
             Begin
                 Begin TextBox
                     Locked = NotDefault
@@ -81,6 +114,7 @@ Begin Form
                     Height =1050
                     FontSize =10
                     Name ="txtEsito"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -92,6 +126,7 @@ Begin Form
                     Name ="cmdScarti"
                     Caption ="Solo scarti"
                     OnClick ="=UispEsitoFiltra(1)"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -103,6 +138,7 @@ Begin Form
                     Name ="cmdTutte"
                     Caption ="Tutte le righe"
                     OnClick ="=UispEsitoFiltra(0)"
+
                 End
                 Begin ListBox
                     ColumnHeads = NotDefault
@@ -118,6 +154,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     ColumnWidths ="0;720;1480;3400;4800"
                     AfterUpdate ="=UispEsitoLeggiRiga()"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -140,6 +177,7 @@ Begin Form
                     Height =780
                     TabIndex =4
                     Name ="txtMotivo"
+
                 End
                 Begin CommandButton
                     Visible = NotDefault
@@ -152,6 +190,7 @@ Begin Form
                     Name ="cmdConferma"
                     Caption ="Conferma importazione"
                     OnClick ="=UispEsitoConferma()"
+
                 End
                 Begin CommandButton
                     Cancel = NotDefault
@@ -164,6 +203,7 @@ Begin Form
                     Name ="cmdChiudi"
                     Caption ="Chiudi"
                     OnClick ="=UispEsitoChiudi()"
+
                 End
             End
         End

@@ -4,12 +4,6 @@
     "Description": "cartellino Print Settings"
   },
   "Items": {
-    "Device": {
-      "DriverName": "winspool",
-      "DeviceName": "LaserCed",
-      "Port": "IP_193.42.60.80",
-      "Default": false
-    },
     "Printer": {
       "Orientation": "Landscape",
       "PaperSize": "A4"

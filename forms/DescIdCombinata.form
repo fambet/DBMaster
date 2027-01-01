@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     ShortcutMenu = NotDefault
     NavigationButtons = NotDefault
@@ -16,12 +16,14 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x7d3bff2af13fe340
     End
     RecordSource ="DescIdCombinata"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -54,6 +56,7 @@ Begin Form
                     ColumnOrder =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -75,6 +78,7 @@ Begin Form
                     TabIndex =1
                     Name ="DescIdCombinata"
                     ControlSource ="DescIdCombinata"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -96,6 +100,7 @@ Begin Form
                     TabIndex =2
                     Name ="IdCombinata"
                     ControlSource ="IdCombinata"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -124,6 +129,7 @@ Begin Form
                     RowSource ="SELECT Distanze.IdGara FROM Distanze ORDER BY Distanze.Ordinamento;"
                     FontName ="MS Sans Serif"
                     ControlTipText ="Gara di riferimento per assegnazione punteggio tabellare"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -154,6 +160,7 @@ Begin Form
                     DefaultValue ="25"
                     FontName ="MS Sans Serif"
                     ControlTipText ="Vasca di riferimento per assegnazione punteggi tabellari"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

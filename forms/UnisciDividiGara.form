@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -22,11 +22,12 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xb472a52a5d02e440
     End
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -39,6 +40,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin ComboBox
             SpecialEffect =2
@@ -68,6 +70,7 @@ Begin Form
                         " GareLocalità WHERE (((GareLocalità.IdLocalità)=[forms]![ImpostaLocalitàMeeting]"
                         "![CercaLocalità])) ORDER BY GareLocalità.GaraNum;"
                     ColumnWidths ="0;1441;1441"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -90,6 +93,7 @@ Begin Form
                     TabIndex =1
                     Name ="DGara"
                     Caption ="Dividi Gara"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -100,6 +104,7 @@ Begin Form
                     TabIndex =2
                     Name ="UGara"
                     Caption ="Unione Gara"
+
                 End
             End
         End

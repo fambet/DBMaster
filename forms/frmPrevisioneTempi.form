@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -16,12 +16,18 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =15062992
     RecSrcDt = Begin
         0x12f758d274a1e640
     End
     Caption ="Previsione tempi"
     DatasheetFontName ="Calibri"
+    FilterOnLoad =0
+    DatasheetBackColor12 =-2147483643
+    ShowPageMargins =0
+    DisplayOnSharePointSite =1
+    DatasheetAlternateBackColor =16053492
+    DatasheetGridlinesColor12 =15062992
+    FitToScreen =1
     Begin
         Begin Label
             BackStyle =0
@@ -30,6 +36,9 @@ Begin Form
             BorderColor =16777215
             ForeColor =13598509
             FontName ="Aptos"
+            GridlineColor =10921638
+            ForeTint =60.0
+            GridlineShade =65.0
         End
         Begin CommandButton
             TextFontFamily =0
@@ -39,6 +48,13 @@ Begin Form
             FontWeight =400
             ForeColor =2102279
             FontName ="Aptos"
+            GridlineColor =10921638
+            ForeShade =50.0
+            GridlineShade =65.0
+            BackColor =-2147483633
+            BorderLineStyle =0
+            BorderColor =13750737
+            BorderShade =90.0
         End
         Begin TextBox
             FELineBreak = NotDefault
@@ -50,6 +66,11 @@ Begin Form
             BorderColor =13750737
             ForeColor =2102279
             FontName ="Aptos"
+            AsianLineBreak =1
+            GridlineColor =10921638
+            BorderShade =90.0
+            ForeShade =50.0
+            GridlineShade =65.0
         End
         Begin ListBox
             TextFontFamily =0
@@ -61,6 +82,12 @@ Begin Form
             ForeColor =2102279
             BorderColor =13750737
             FontName ="Aptos"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            BorderShade =90.0
+            ForeShade =50.0
+            GridlineShade =65.0
         End
         Begin ComboBox
             TextFontFamily =0
@@ -71,10 +98,19 @@ Begin Form
             BorderColor =13750737
             ForeColor =2102279
             FontName ="Aptos"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            BorderShade =90.0
+            ForeShade =50.0
+            GridlineShade =65.0
         End
         Begin Section
             Height =6590
             Name ="Corpo"
+            AutoHeight =1
+            AlternateBackColor =15921906
+            AlternateBackShade =95.0
             Begin
                 Begin Label
                     OverlapFlags =93
@@ -102,6 +138,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     AfterUpdate ="=PTComando(\"aggiorna\")"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -116,6 +153,7 @@ Begin Form
                     Caption ="Ricalcola"
                     OnClick ="=PTComando(\"aggiorna\")"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -130,6 +168,7 @@ Begin Form
                     Caption ="Chiudi"
                     OnClick ="=PTChiudi()"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -160,6 +199,7 @@ Begin Form
                     ColumnWidths ="0;0;700;650;3320;1090;1090;800;1790"
                     AfterUpdate ="=PTComando(\"selezione\")"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -191,6 +231,7 @@ Begin Form
                     ColumnWidths ="0;3400;750;1150"
                     AfterUpdate ="=PTComando(\"gara\")"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -228,6 +269,7 @@ Begin Form
                     TabIndex =5
                     Name ="txtIntervallo"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =87
@@ -242,6 +284,8 @@ Begin Form
                     Caption ="Salva intervallo"
                     OnClick ="=PTComando(\"intervallo\")"
                     FontName ="Tahoma"
+
+                    Overlaps =1
                 End
                 Begin Label
                     OverlapFlags =85
@@ -279,6 +323,7 @@ Begin Form
                     TabIndex =7
                     Name ="txtPosizione"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -304,6 +349,7 @@ Begin Form
                     TabIndex =8
                     Name ="txtDescrizione"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -329,6 +375,7 @@ Begin Form
                     TabIndex =9
                     Name ="txtDurata"
                     FontName ="Tahoma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -354,6 +401,7 @@ Begin Form
                     TabIndex =10
                     Name ="txtFineFissa"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -368,6 +416,7 @@ Begin Form
                     Caption ="Nuova"
                     OnClick ="=PTComando(\"nuova\")"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -382,6 +431,7 @@ Begin Form
                     Caption ="Salva pausa"
                     OnClick ="=PTComando(\"pausa\")"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -396,6 +446,7 @@ Begin Form
                     Caption ="Elimina"
                     OnClick ="=PTComando(\"elimina\")"
                     FontName ="Tahoma"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -410,6 +461,7 @@ Begin Form
                     TabIndex =14
                     Name ="txtManifestazione"
                     FontName ="Tahoma"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -424,6 +476,7 @@ Begin Form
                     TabIndex =15
                     Name ="txtIdPausa"
                     FontName ="Tahoma"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -438,6 +491,7 @@ Begin Form
                     Caption ="Intervallo gare individuali"
                     OnClick ="=PTIntervalloIndividuali()"
                     FontName ="Tahoma"
+
                 End
             End
         End

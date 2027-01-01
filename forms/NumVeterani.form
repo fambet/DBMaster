@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -22,12 +22,13 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xfdb0559b2010e340
     End
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -41,6 +42,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1133
@@ -58,6 +60,7 @@ Begin Form
                     Name ="Testo1"
                     ControlSource ="=DLookUp(\"NumVeterani\",\"qryNumVeterani\")"
                     FontName ="Comic Sans MS"
+
                     Begin
                         Begin Label
                             SpecialEffect =4

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DefaultView =0
@@ -13,7 +13,6 @@ Begin Report
     ItemSuffix =12
     Left =4335
     Top =135
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x0d571b3321e8e440
     End
@@ -21,6 +20,9 @@ Begin Report
     Caption ="GareLocalità"
     OnOpen ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -32,23 +34,28 @@ Begin Report
         End
         Begin Rectangle
             BackStyle =0
+            BorderLineStyle =0
             Width =850
             Height =850
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
         End
         Begin CheckBox
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin BoundObjectFrame
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -56,6 +63,7 @@ Begin Report
         Begin TextBox
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             BackStyle =0
             Width =1701
             LabelX =-1701
@@ -64,6 +72,7 @@ Begin Report
         Begin ListBox
             TextFontFamily =18
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1417
             LabelX =-1701
@@ -72,6 +81,7 @@ Begin Report
         Begin ComboBox
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             BackStyle =0
             Width =1701
             LabelX =-1701
@@ -79,6 +89,7 @@ Begin Report
         End
         Begin Subform
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -116,6 +127,7 @@ Begin Report
                     Name ="Progressivo"
                     ControlSource ="=1"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -131,6 +143,7 @@ Begin Report
                     Name ="GaraTxt"
                     ControlSource ="GaraTxt"
                     FontName ="Arial"
+
                 End
             End
         End

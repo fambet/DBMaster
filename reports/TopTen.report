@@ -1,12 +1,12 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10714
     ItemSuffix =117
-    Left =495
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x53809f3a9e8be140
@@ -14,6 +14,8 @@ Begin Report
     RecordSource ="TopTen"
     OnClose ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -22,14 +24,17 @@ Begin Report
             FontName ="Times New Roman"
         End
         Begin Rectangle
+            BorderLineStyle =0
             Width =850
             Height =850
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
@@ -37,6 +42,7 @@ Begin Report
         Begin BoundObjectFrame
             AutoLabel = NotDefault
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -45,6 +51,7 @@ Begin Report
             AutoLabel = NotDefault
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             Width =1701
             Height =336
             LabelX =-1701
@@ -53,6 +60,7 @@ Begin Report
         End
         Begin Subform
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -87,6 +95,7 @@ Begin Report
                         " Masters\",\" Agonisti\") & IIf([Forms]![inizio]![turnorifTopTen]=0,\" della man"
                         "ifestazione\",\" del turno gara n. \" & [Forms]![inizio]![turnorifTopTen])"
                     Format =">"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -107,6 +116,7 @@ Begin Report
                     TabIndex =1
                     Name ="DescrizioneVasca"
                     ControlSource ="=\"Lunghezza Vasca \" & [Vasca]"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -120,6 +130,7 @@ Begin Report
                     TabIndex =2
                     Name ="DescLocalità"
                     ControlSource ="DescLocalità"
+
                 End
                 Begin Line
                     Top =1530
@@ -137,6 +148,7 @@ Begin Report
                     Name ="Campo38"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Denominazione\",\"Società\",\"Codice = "
                         "'\" & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -147,6 +159,7 @@ Begin Report
                     TabIndex =4
                     Name ="Campo93"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -157,6 +170,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =6
                 End
                 Begin Image
                     SizeMode =1
@@ -167,6 +182,8 @@ Begin Report
                     Height =1065
                     Name ="LogoPaginaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =5
                 End
             End
         End
@@ -191,6 +208,7 @@ Begin Report
                     FontWeight =700
                     Name ="Campo88"
                     ControlSource ="=IIf([Sesso]=\"F\",\"  DONNE\",\"  UOMINI\")"
+
                 End
                 Begin Label
                     TextAlign =2
@@ -298,6 +316,7 @@ Begin Report
                     FontSize =8
                     Name ="Graduatoria"
                     ControlSource ="=[Piazzamento] & \")\""
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -309,6 +328,7 @@ Begin Report
                     TabIndex =1
                     Name ="CategoriaMaster"
                     ControlSource ="Categoria"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -321,6 +341,7 @@ Begin Report
                     Name ="Società"
                     ControlSource ="Società"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -333,6 +354,7 @@ Begin Report
                     Name ="Campo91"
                     ControlSource ="Atleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -345,6 +367,7 @@ Begin Report
                     Name ="Campo92"
                     ControlSource ="CodiceAtleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -356,6 +379,7 @@ Begin Report
                     TabIndex =5
                     Name ="Piazzamento"
                     ControlSource ="Piazzamento"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -367,6 +391,7 @@ Begin Report
                     TabIndex =6
                     Name ="Testo114"
                     ControlSource ="TempoGaraTxt"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -379,6 +404,7 @@ Begin Report
                     Name ="Punteggio"
                     ControlSource ="Punteggio"
                     Format ="Standard"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -392,6 +418,7 @@ Begin Report
                     Name ="PrimatoTxt"
                     ControlSource ="=IIf([Primato] Is Not Null,\"R. \" & [Primato],\"\")"
                     Format =">"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -406,6 +433,7 @@ Begin Report
                     Name ="Campo94"
                     ControlSource ="Primato"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -418,6 +446,7 @@ Begin Report
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -429,6 +458,7 @@ Begin Report
                     TabIndex =11
                     Name ="DescGara"
                     ControlSource ="DescGara"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -439,6 +469,7 @@ Begin Report
                     TabIndex =12
                     Name ="Testo116"
                     ControlSource ="Piazzamento"
+
                 End
             End
         End
@@ -459,7 +490,7 @@ Begin Report
             KeepTogether = NotDefault
             CanGrow = NotDefault
             ForceNewPage =1
-            Height =0
+            Height =15
             Name ="PièPaginaReport4"
             Begin
                 Begin Line

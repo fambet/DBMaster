@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -21,12 +21,15 @@ Begin Form
     Right =50000
     Bottom =50000
     DatasheetForeColor =33554432
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x87312481142fe240
     End
     RecordSource ="Punteggi"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
+    DatasheetForeColor12 =33554432
     Begin
         Begin Label
             BackStyle =0
@@ -34,6 +37,7 @@ Begin Form
         Begin TextBox
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
         End
@@ -51,6 +55,7 @@ Begin Form
                     ColumnWidth =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -71,6 +76,7 @@ Begin Form
                     TabIndex =1
                     Name ="Graduatoria"
                     ControlSource ="Graduatoria"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -91,6 +97,7 @@ Begin Form
                     TabIndex =2
                     Name ="Punteggio"
                     ControlSource ="Punteggio"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

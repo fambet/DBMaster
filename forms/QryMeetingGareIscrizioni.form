@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     Modal = NotDefault
     MaxButton = NotDefault
@@ -20,7 +20,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     PaintPalette = Begin
         0x000301008db9b90000000000
     End
@@ -35,6 +34,10 @@ Begin Form
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    PictureSizeMode =1
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -73,6 +76,7 @@ Begin Form
             FontWeight =400
             ForeColor =8388608
             FontName ="Haettenschweiler"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =3
@@ -165,6 +169,7 @@ Begin Form
             FontWeight =400
             ForeColor =8388608
             FontName ="Haettenschweiler"
+            BorderLineStyle =0
         End
         Begin Tab
             BackStyle =0
@@ -172,6 +177,7 @@ Begin Form
             Height =3420
             FontSize =12
             FontName ="Haettenschweiler"
+            BorderLineStyle =0
         End
         Begin FormHeader
             Height =396
@@ -367,6 +373,7 @@ Begin Form
                     DefaultValue ="0"
                     InputMask ="##"
                     OnKeyPress ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -384,6 +391,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -401,6 +409,7 @@ Begin Form
                     Format ="00"
                     DefaultValue ="0"
                     InputMask ="##"
+
                 End
                 Begin ComboBox
                     OverlapFlags =85
@@ -417,6 +426,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     RowSource ="QrySceltaGaraIscrizioni_Cat"
                     ColumnWidths ="0;1021"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -433,6 +443,7 @@ Begin Form
                     BackColor =16777088
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -448,6 +459,7 @@ Begin Form
                     BackColor =16777088
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -466,6 +478,7 @@ Begin Form
                     RowSourceType ="Value List"
                     RowSource ="Sì;No"
                     Format ="Yes/No"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -481,6 +494,7 @@ Begin Form
                     Name ="Batteria"
                     ControlSource ="Batteria"
                     DefaultValue ="0"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -499,6 +513,7 @@ Begin Form
                     RowSourceType ="Value List"
                     RowSource ="Sì;No"
                     Format ="Yes/No"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -508,6 +523,7 @@ Begin Form
                     TabIndex =12
                     Name ="OnLine"
                     ControlSource ="OnLine"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -524,6 +540,7 @@ Begin Form
                     BackColor =16777088
                     Name ="Turno"
                     ControlSource ="Turno"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -540,6 +557,7 @@ Begin Form
                     BackColor =16777088
                     Name ="Livello"
                     ControlSource ="Livello"
+
                 End
                 Begin ComboBox
                     TabStop = NotDefault
@@ -558,6 +576,7 @@ Begin Form
                     RowSource ="Sì;No"
                     DefaultValue ="Yes"
                     Format ="Yes/No"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -567,6 +586,7 @@ Begin Form
                     TabIndex =13
                     Name ="GaraAssente"
                     ControlSource ="GaraAssente"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -578,6 +598,7 @@ Begin Form
                     Name ="chkAssenzaOnlineEditabile"
                     ControlSource ="AssenzaOnLine"
                     ControlTipText ="Assenza online della singola iscrizione"
+
                 End
             End
         End
@@ -598,6 +619,7 @@ Begin Form
                     FontWeight =700
                     Name ="AtletaTxt"
                     DefaultValue ="[forms]![MeetingIscrizioni]![Atleta]"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -631,6 +653,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -675,6 +698,7 @@ Begin Form
                     Name ="ModuloFin"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -700,6 +724,7 @@ Begin Form
                     Name ="Anteprima"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                 End
             End
         End

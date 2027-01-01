@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -28,6 +28,8 @@ Begin Form
     OnKeyDown ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
     OnLoad ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             BackStyle =0
@@ -37,6 +39,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -91,6 +94,7 @@ Begin Form
                     TabIndex =4
                     ForeColor =16777215
                     Name ="LocalitàTxt"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -125,6 +129,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiude la maschera"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -151,6 +156,7 @@ Begin Form
                     Caption ="<"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Batteria precedente (Pag su)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -170,6 +176,7 @@ Begin Form
                     ColumnWidths ="800;2900;900"
                     AfterUpdate ="[Event Procedure]"
                     ControlTipText ="Batteria (crono), gara, risultati da inserire"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -183,6 +190,7 @@ Begin Form
                     Caption =">"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Batteria successiva (Pag giù)"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -217,6 +225,7 @@ Begin Form
                     ColumnWidths ="0;0;0;5000"
                     AfterUpdate ="[Event Procedure]"
                     ControlTipText ="Va alla prima batteria da completare della gara"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -233,6 +242,7 @@ Begin Form
                     TabIndex =6
                     ForeColor =16777215
                     Name ="Titolo"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -250,6 +260,7 @@ Begin Form
                     TabIndex =7
                     ForeColor =65535
                     Name ="Conteggio"
+
                 End
             End
         End
@@ -417,6 +428,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -432,6 +444,7 @@ Begin Form
                     Name ="Corsia1"
                     AfterUpdate ="=CorsiaCambiata(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -447,6 +460,7 @@ Begin Form
                     Name ="Atleta1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -462,6 +476,7 @@ Begin Form
                     Name ="Anno1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -476,6 +491,7 @@ Begin Form
                     Name ="Soc1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -491,6 +507,7 @@ Begin Form
                     Name ="Iscr1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -511,6 +528,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -526,6 +544,7 @@ Begin Form
                     Name ="Pos1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -542,6 +561,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -557,6 +577,7 @@ Begin Form
                     Name ="Punti1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -570,6 +591,7 @@ Begin Form
                     Name ="Nota1"
                     OnDblClick ="=SchedaDaRiga(1)"
                     OnGotFocus ="=RigaAttiva(1)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -588,6 +610,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -603,6 +626,7 @@ Begin Form
                     Name ="Corsia2"
                     AfterUpdate ="=CorsiaCambiata(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -618,6 +642,7 @@ Begin Form
                     Name ="Atleta2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -633,6 +658,7 @@ Begin Form
                     Name ="Anno2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -647,6 +673,7 @@ Begin Form
                     Name ="Soc2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -662,6 +689,7 @@ Begin Form
                     Name ="Iscr2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -682,6 +710,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -697,6 +726,7 @@ Begin Form
                     Name ="Pos2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -713,6 +743,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -728,6 +759,7 @@ Begin Form
                     Name ="Punti2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -741,6 +773,7 @@ Begin Form
                     Name ="Nota2"
                     OnDblClick ="=SchedaDaRiga(2)"
                     OnGotFocus ="=RigaAttiva(2)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -759,6 +792,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -774,6 +808,7 @@ Begin Form
                     Name ="Corsia3"
                     AfterUpdate ="=CorsiaCambiata(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -789,6 +824,7 @@ Begin Form
                     Name ="Atleta3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -804,6 +840,7 @@ Begin Form
                     Name ="Anno3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -818,6 +855,7 @@ Begin Form
                     Name ="Soc3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -833,6 +871,7 @@ Begin Form
                     Name ="Iscr3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -853,6 +892,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -868,6 +908,7 @@ Begin Form
                     Name ="Pos3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -884,6 +925,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -899,6 +941,7 @@ Begin Form
                     Name ="Punti3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -912,6 +955,7 @@ Begin Form
                     Name ="Nota3"
                     OnDblClick ="=SchedaDaRiga(3)"
                     OnGotFocus ="=RigaAttiva(3)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -930,6 +974,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -945,6 +990,7 @@ Begin Form
                     Name ="Corsia4"
                     AfterUpdate ="=CorsiaCambiata(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -960,6 +1006,7 @@ Begin Form
                     Name ="Atleta4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -975,6 +1022,7 @@ Begin Form
                     Name ="Anno4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -989,6 +1037,7 @@ Begin Form
                     Name ="Soc4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1004,6 +1053,7 @@ Begin Form
                     Name ="Iscr4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1024,6 +1074,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1039,6 +1090,7 @@ Begin Form
                     Name ="Pos4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1055,6 +1107,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1070,6 +1123,7 @@ Begin Form
                     Name ="Punti4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1083,6 +1137,7 @@ Begin Form
                     Name ="Nota4"
                     OnDblClick ="=SchedaDaRiga(4)"
                     OnGotFocus ="=RigaAttiva(4)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1101,6 +1156,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1116,6 +1172,7 @@ Begin Form
                     Name ="Corsia5"
                     AfterUpdate ="=CorsiaCambiata(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1131,6 +1188,7 @@ Begin Form
                     Name ="Atleta5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1146,6 +1204,7 @@ Begin Form
                     Name ="Anno5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1160,6 +1219,7 @@ Begin Form
                     Name ="Soc5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1175,6 +1235,7 @@ Begin Form
                     Name ="Iscr5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1195,6 +1256,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1210,6 +1272,7 @@ Begin Form
                     Name ="Pos5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1226,6 +1289,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1241,6 +1305,7 @@ Begin Form
                     Name ="Punti5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1254,6 +1319,7 @@ Begin Form
                     Name ="Nota5"
                     OnDblClick ="=SchedaDaRiga(5)"
                     OnGotFocus ="=RigaAttiva(5)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1272,6 +1338,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1287,6 +1354,7 @@ Begin Form
                     Name ="Corsia6"
                     AfterUpdate ="=CorsiaCambiata(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1302,6 +1370,7 @@ Begin Form
                     Name ="Atleta6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1317,6 +1386,7 @@ Begin Form
                     Name ="Anno6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1331,6 +1401,7 @@ Begin Form
                     Name ="Soc6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1346,6 +1417,7 @@ Begin Form
                     Name ="Iscr6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1366,6 +1438,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1381,6 +1454,7 @@ Begin Form
                     Name ="Pos6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1397,6 +1471,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1412,6 +1487,7 @@ Begin Form
                     Name ="Punti6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1425,6 +1501,7 @@ Begin Form
                     Name ="Nota6"
                     OnDblClick ="=SchedaDaRiga(6)"
                     OnGotFocus ="=RigaAttiva(6)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1443,6 +1520,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1458,6 +1536,7 @@ Begin Form
                     Name ="Corsia7"
                     AfterUpdate ="=CorsiaCambiata(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1473,6 +1552,7 @@ Begin Form
                     Name ="Atleta7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1488,6 +1568,7 @@ Begin Form
                     Name ="Anno7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1502,6 +1583,7 @@ Begin Form
                     Name ="Soc7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1517,6 +1599,7 @@ Begin Form
                     Name ="Iscr7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1537,6 +1620,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1552,6 +1636,7 @@ Begin Form
                     Name ="Pos7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1568,6 +1653,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1583,6 +1669,7 @@ Begin Form
                     Name ="Punti7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1596,6 +1683,7 @@ Begin Form
                     Name ="Nota7"
                     OnDblClick ="=SchedaDaRiga(7)"
                     OnGotFocus ="=RigaAttiva(7)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1614,6 +1702,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1629,6 +1718,7 @@ Begin Form
                     Name ="Corsia8"
                     AfterUpdate ="=CorsiaCambiata(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1644,6 +1734,7 @@ Begin Form
                     Name ="Atleta8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1659,6 +1750,7 @@ Begin Form
                     Name ="Anno8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1673,6 +1765,7 @@ Begin Form
                     Name ="Soc8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1688,6 +1781,7 @@ Begin Form
                     Name ="Iscr8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1708,6 +1802,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1723,6 +1818,7 @@ Begin Form
                     Name ="Pos8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1739,6 +1835,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1754,6 +1851,7 @@ Begin Form
                     Name ="Punti8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1767,6 +1865,7 @@ Begin Form
                     Name ="Nota8"
                     OnDblClick ="=SchedaDaRiga(8)"
                     OnGotFocus ="=RigaAttiva(8)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1785,6 +1884,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1800,6 +1900,7 @@ Begin Form
                     Name ="Corsia9"
                     AfterUpdate ="=CorsiaCambiata(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1815,6 +1916,7 @@ Begin Form
                     Name ="Atleta9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1830,6 +1932,7 @@ Begin Form
                     Name ="Anno9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1844,6 +1947,7 @@ Begin Form
                     Name ="Soc9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1859,6 +1963,7 @@ Begin Form
                     Name ="Iscr9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -1879,6 +1984,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1894,6 +2000,7 @@ Begin Form
                     Name ="Pos9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1910,6 +2017,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1925,6 +2033,7 @@ Begin Form
                     Name ="Punti9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1938,6 +2047,7 @@ Begin Form
                     Name ="Nota9"
                     OnDblClick ="=SchedaDaRiga(9)"
                     OnGotFocus ="=RigaAttiva(9)"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -1956,6 +2066,7 @@ Begin Form
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
                     ControlTipText ="Solo cifre: 11315 = 1:13,15"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -1971,6 +2082,7 @@ Begin Form
                     Name ="Corsia10"
                     AfterUpdate ="=CorsiaCambiata(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -1986,6 +2098,7 @@ Begin Form
                     Name ="Atleta10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2001,6 +2114,7 @@ Begin Form
                     Name ="Anno10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2015,6 +2129,7 @@ Begin Form
                     Name ="Soc10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2030,6 +2145,7 @@ Begin Form
                     Name ="Iscr10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin ComboBox
                     LimitToList = NotDefault
@@ -2050,6 +2166,7 @@ Begin Form
                     ColumnWidths ="0;2600"
                     AfterUpdate ="=EsitoScelto(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2065,6 +2182,7 @@ Begin Form
                     Name ="Pos10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2081,6 +2199,7 @@ Begin Form
                     OnDblClick ="=PassaggiDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
                     ControlTipText ="Passaggi inseriti. Doppio clic: apre i passaggi"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2096,6 +2215,7 @@ Begin Form
                     Name ="Punti10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -2109,6 +2229,7 @@ Begin Form
                     Name ="Nota10"
                     OnDblClick ="=SchedaDaRiga(10)"
                     OnGotFocus ="=RigaAttiva(10)"
+
                 End
             End
         End
@@ -2132,6 +2253,7 @@ Begin Form
                     TabIndex =8
                     ForeColor =65535
                     Name ="Avviso"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2145,6 +2267,7 @@ Begin Form
                     Caption ="Scheda atleta (F2)"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Apre la scheda dell'atleta in uso"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2159,6 +2282,7 @@ Begin Form
                     Caption ="Passaggi (P)"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Apre i passaggi dell'atleta in uso"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2173,6 +2297,7 @@ Begin Form
                     Caption ="Cambia batteria"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Sposta l'atleta in uso in un'altra batteria della stessa gara"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2187,6 +2312,7 @@ Begin Form
                     Caption ="Prossima da fare"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Prima batteria del turno con risultati da inserire"
+
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -2197,6 +2323,7 @@ Begin Form
                     Name ="risultatiWeb"
                     DefaultValue ="True"
                     ControlTipText ="Dopo la stampa pubblica i risultati online"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -2225,6 +2352,7 @@ Begin Form
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Pubblica online come provvisorie le batterie gia' disputate della gara dell'atle"
                         "ta in uso"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2240,6 +2368,7 @@ Begin Form
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Calcola la classifica della gara dell'atleta in uso, stampa e (con Risultati web"
                         ") pubblica online"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -2254,6 +2383,7 @@ Begin Form
                     Caption ="Premiazioni"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Anteprima dei soli premiati della gara dell'atleta in uso"
+
                 End
                 Begin Label
                     OverlapFlags =85

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     RecordSelectors = NotDefault
@@ -27,6 +27,9 @@ Begin Form
     Caption ="Scelta Località"
     OnClose ="[Event Procedure]"
     OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    PictureSizeMode =1
     Begin
         Begin Label
             BackStyle =0
@@ -36,6 +39,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -106,6 +110,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     Enabled = NotDefault
@@ -118,6 +123,7 @@ Begin Form
                     TabIndex =1
                     Name ="AggRecord"
                     Caption ="Aggiorna Primati"
+
                 End
             End
         End
@@ -151,6 +157,7 @@ Begin Form
                     ValidationText ="E' obbligatorio Compilare il campo Cerca località"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -195,6 +202,7 @@ Begin Form
                     StatusBarText ="Società organizzatrice che apparirà nei piè di pagina report (campo non obbligat"
                         "orio)"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -232,6 +240,7 @@ Begin Form
                     Name ="Comitato"
                     Format =">"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -277,6 +286,7 @@ Begin Form
                     ValidationText ="E' obbligatorio Compilare il campo Cerca località"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -313,6 +323,7 @@ Begin Form
                     BackColor =16776960
                     Name ="PunteggioMinimoGare"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -330,6 +341,7 @@ Begin Form
                     BackColor =16776960
                     Name ="PunteggioMinimoStaffette"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -347,6 +359,7 @@ Begin Form
                     BackColor =16776960
                     Name ="Registrazione"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -364,6 +377,7 @@ Begin Form
                     BackColor =16776960
                     Name ="NumCorsie"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -381,6 +395,7 @@ Begin Form
                     BackColor =16776960
                     Name ="StCartellinoPartenza"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -398,6 +413,7 @@ Begin Form
                     BackColor =16776960
                     Name ="StCartellinoFine"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -415,6 +431,7 @@ Begin Form
                     BackColor =16776960
                     Name ="TipoStampaCartellini"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -432,6 +449,7 @@ Begin Form
                     BackColor =16776960
                     Name ="SelezioneGara"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -449,6 +467,7 @@ Begin Form
                     BackColor =16776960
                     Name ="TurnoClSocietà"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -466,6 +485,7 @@ Begin Form
                     BackColor =16776960
                     Name ="OrdinamentoTempi"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -483,6 +503,7 @@ Begin Form
                     BackColor =16776960
                     Name ="QuoteFisse"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -501,6 +522,7 @@ Begin Form
                     Name ="SenzaStaffette"
                     DefaultValue ="0"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -519,6 +541,7 @@ Begin Form
                     Name ="Riepilogo"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -537,6 +560,7 @@ Begin Form
                     Name ="Testo108"
                     Format =">"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -592,6 +616,7 @@ Begin Form
                     BackColor =16776960
                     Name ="Intervallo"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -620,6 +645,7 @@ Begin Form
                     TabIndex =13
                     Name ="GestioneRecord"
                     DefaultValue ="No"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -648,6 +674,7 @@ Begin Form
                     TabIndex =20
                     Name ="ClassificaVeterani"
                     DefaultValue ="No"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -666,6 +693,7 @@ Begin Form
                     Name ="StampaIntestazione"
                     DefaultValue ="True"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -684,6 +712,7 @@ Begin Form
                     Name ="SaltoPaginaSesso"
                     DefaultValue ="False"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -702,6 +731,7 @@ Begin Form
                     Name ="NumPremiazioni"
                     DefaultValue ="3"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -731,6 +761,7 @@ Begin Form
                     Name ="CoefficientePunti"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -760,6 +791,7 @@ Begin Form
                     Name ="PunteggioFasce"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="No"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -779,6 +811,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="1"
                     FontName ="Times New Roman"
+
                     Begin
                         Begin Label
                             Visible = NotDefault
@@ -816,6 +849,7 @@ Begin Form
                     Caption ="Predisponi  Risultati On Line"
                     OnClick ="[Event Procedure]"
                     FontName ="Tahoma"
+
                 End
                 Begin CheckBox
                     Visible = NotDefault
@@ -826,6 +860,7 @@ Begin Form
                     Name ="StaffettaVirtuale"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="No"
+
                     Begin
                         Begin Label
                             Visible = NotDefault
@@ -857,6 +892,7 @@ Begin Form
                     Name ="StaffettePuntiTabDoppi"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             Visible = NotDefault

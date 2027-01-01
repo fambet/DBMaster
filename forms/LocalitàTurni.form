@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowFilters = NotDefault
     RecordSelectors = NotDefault
@@ -20,13 +20,15 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xb63d7bab6f47e240
     End
     RecordSource ="LocalitàTurni"
     Caption ="LocalitàTurni"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -59,6 +61,7 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -130,11 +133,13 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin Tab
             BackStyle =0
             Width =5100
             Height =3420
+            BorderLineStyle =0
         End
         Begin FormHeader
             Height =0
@@ -156,6 +161,7 @@ Begin Form
                     ColumnWidth =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -179,6 +185,7 @@ Begin Form
                     TabIndex =1
                     Name ="Turno"
                     ControlSource ="Turno"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -205,6 +212,7 @@ Begin Form
                     ControlSource ="DataI"
                     Format ="dd/mm/yy"
                     InputMask ="99/99/00;0;_"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -232,6 +240,7 @@ Begin Form
                     ControlSource ="AperturaVasca"
                     Format ="Short Time"
                     InputMask ="00,00;0;0"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -259,6 +268,7 @@ Begin Form
                     ControlSource ="InizioGare"
                     Format ="Short Time"
                     InputMask ="00,00;0;0"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -286,6 +296,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     RowSource ="SELECT Periodo.Periodo, Periodo.DescPeriodo FROM Periodo;"
                     ColumnWidths ="0;730"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -307,6 +318,7 @@ Begin Form
                     TabIndex =6
                     Name ="Titolo"
                     ControlSource ="Titolo"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -332,6 +344,7 @@ Begin Form
                     TabIndex =7
                     Name ="Note"
                     ControlSource ="Note"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

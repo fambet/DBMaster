@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowDesignChanges = NotDefault
     DefaultView =0
@@ -13,13 +13,14 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xcd43ba87db17e640
     End
     RecordSource ="SELECT Località.* FROM Località WHERE ((([Località].[IdLocalità])=[forms]![Impos"
         "taLocalitàMeeting]![CercaLocalità]));"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Section
             Height =1701

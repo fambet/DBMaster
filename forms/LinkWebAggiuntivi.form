@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     MaxButton = NotDefault
     MinButton = NotDefault
@@ -19,7 +19,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     AfterInsert ="[Event Procedure]"
     RecSrcDt = Begin
         0x635678b69cbfe540
@@ -27,6 +26,8 @@ Begin Form
     RecordSource ="qryLinkWebAggiuntivi"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -39,6 +40,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin TextBox
             FELineBreak = NotDefault
@@ -48,6 +50,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin FormHeader
             Height =1133
@@ -135,6 +138,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -150,6 +154,7 @@ Begin Form
                     Caption ="AGGIORNA PUBBLICAZIONE WEB"
                     OnClick ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
             End
         End
@@ -169,6 +174,7 @@ Begin Form
                     Name ="LinkPathTxt"
                     ControlSource ="=IIf([Percorso]<>\"\",[percorso] & \"\\\" & [LinkPath],\"\")"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -181,6 +187,7 @@ Begin Form
                     TabIndex =1
                     Name ="LinkDesc"
                     ControlSource ="LinkDesc"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -191,6 +198,7 @@ Begin Form
                     TabIndex =2
                     Name ="Percorso"
                     ControlSource ="Percorso"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -202,6 +210,7 @@ Begin Form
                     Name ="LinkPath"
                     ControlSource ="LinkPath"
                     AfterUpdate ="[Event Procedure]"
+
                 End
             End
         End

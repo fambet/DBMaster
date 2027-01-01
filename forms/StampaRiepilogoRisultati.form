@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -20,7 +20,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xee6bd404bf3ee240
     End
@@ -28,6 +27,9 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -47,6 +49,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -155,6 +158,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -174,6 +178,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Elabora le richieste impostate"
+
                 End
             End
         End
@@ -205,6 +210,7 @@ Begin Form
                     DefaultValue ="\"0\""
                     FontName ="Tahoma"
                     OnNotInList ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -234,6 +240,7 @@ Begin Form
                     Name ="TipoStampa"
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="2"
+
                     Begin
                         Begin CheckBox
                             OverlapFlags =87
@@ -241,6 +248,7 @@ Begin Form
                             Top =352
                             OptionValue =1
                             Name ="CasellaControllo12"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -268,6 +276,7 @@ Begin Form
                             Top =821
                             OptionValue =2
                             Name ="CasellaControllo14"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -295,6 +304,7 @@ Begin Form
                             Top =1273
                             OptionValue =3
                             Name ="CasellaControllo9"
+
                             Begin
                                 Begin Label
                                     SpecialEffect =0
@@ -344,6 +354,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin TextBox
                     Locked = NotDefault
@@ -362,6 +373,7 @@ Begin Form
                     BackColor =16776960
                     Name ="NomePercorso"
                     FontName ="Tahoma"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -384,6 +396,7 @@ Begin Form
                     TabIndex =4
                     Name ="dbmeeting"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             SpecialEffect =0
@@ -406,6 +419,7 @@ Begin Form
                     TabIndex =5
                     Name ="FileTxt"
                     DefaultValue ="True"
+
                     Begin
                         Begin Label
                             SpecialEffect =0
@@ -428,6 +442,7 @@ Begin Form
                     TabIndex =6
                     Name ="FileExcel"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             SpecialEffect =0
@@ -462,6 +477,7 @@ Begin Form
                     TabIndex =7
                     Name ="StampaPassaggi"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             SpecialEffect =0

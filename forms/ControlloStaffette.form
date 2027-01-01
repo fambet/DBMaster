@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -18,7 +18,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x9b4c79e32062e540
@@ -26,6 +25,8 @@ Begin Form
     RecordSource ="qryControlloStaffette"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -39,6 +40,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =4435
@@ -54,6 +56,7 @@ Begin Form
                     ColumnOrder =0
                     Name ="Turno"
                     ControlSource ="Turno"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -76,6 +79,7 @@ Begin Form
                     TabIndex =1
                     Name ="Reg"
                     ControlSource ="Reg"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -98,6 +102,7 @@ Begin Form
                     TabIndex =2
                     Name ="DescStaffetta"
                     ControlSource ="DescStaffetta"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -120,6 +125,7 @@ Begin Form
                     TabIndex =3
                     Name ="Sesso"
                     ControlSource ="Sesso"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -142,6 +148,7 @@ Begin Form
                     TabIndex =4
                     Name ="Società"
                     ControlSource ="Società"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -164,6 +171,7 @@ Begin Form
                     TabIndex =5
                     Name ="CatCalc"
                     ControlSource ="CatCalc"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -186,6 +194,7 @@ Begin Form
                     TabIndex =6
                     Name ="CatStaff"
                     ControlSource ="CatStaff"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -207,6 +216,7 @@ Begin Form
                     TabIndex =7
                     Name ="Cat1"
                     ControlSource ="Cat1"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -228,6 +238,7 @@ Begin Form
                     TabIndex =8
                     Name ="Cat2"
                     ControlSource ="Cat2"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -249,6 +260,7 @@ Begin Form
                     TabIndex =9
                     Name ="Cat3"
                     ControlSource ="Cat3"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -270,6 +282,7 @@ Begin Form
                     TabIndex =10
                     Name ="Cat4"
                     ControlSource ="Cat4"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -291,6 +304,7 @@ Begin Form
                     TabIndex =11
                     Name ="TempoGaraTxt"
                     ControlSource ="TempoGaraTxt"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

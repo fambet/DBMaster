@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     PageHeader =1
@@ -7,14 +7,15 @@ Begin Report
     GridY =10
     Width =15533
     ItemSuffix =204
-    Left =390
-    Top =30
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0xc11b839c1735e240
     End
     RecordSource ="QryPrimatiPerLocalità"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -90,6 +91,7 @@ Begin Report
                     Name ="Testo187"
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -100,6 +102,7 @@ Begin Report
                     TabIndex =1
                     Name ="Testo188"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
                 Begin Image
                     SizeMode =1
@@ -109,6 +112,8 @@ Begin Report
                     Width =1095
                     Height =855
                     Name ="Immagine189"
+
+                    TabIndex =5
                 End
                 Begin Image
                     SizeMode =1
@@ -118,6 +123,8 @@ Begin Report
                     Width =1095
                     Height =855
                     Name ="Immagine190"
+
+                    TabIndex =4
                 End
                 Begin Line
                     Top =283
@@ -136,6 +143,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo192"
                     ControlSource ="DescLocalità"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -162,6 +170,7 @@ Begin Report
                     TabIndex =3
                     Name ="Testo194"
                     ControlSource ="=\"Lunghezza Vasca \" & [IdVasca]"
+
                 End
             End
         End
@@ -282,6 +291,7 @@ Begin Report
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -292,6 +302,7 @@ Begin Report
                     TabIndex =1
                     Name ="TempoGaraTxt"
                     ControlSource ="TempoGaraTxt"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -302,6 +313,7 @@ Begin Report
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
                     Format =">"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -313,6 +325,7 @@ Begin Report
                     TabIndex =3
                     Name ="DescPrimatoTxt"
                     ControlSource ="DescPrimatoTxt"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -323,6 +336,7 @@ Begin Report
                     TabIndex =4
                     Name ="IdGara"
                     ControlSource ="IdGara"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -332,6 +346,7 @@ Begin Report
                     TabIndex =5
                     Name ="Categoria"
                     ControlSource ="Categoria"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -341,6 +356,7 @@ Begin Report
                     TabIndex =6
                     Name ="TempoPrec"
                     ControlSource ="TempoPrec"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -351,6 +367,7 @@ Begin Report
                     TabIndex =7
                     Name ="Sesso"
                     ControlSource ="Sesso"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -362,6 +379,7 @@ Begin Report
                     Name ="Testo199"
                     ControlSource ="Società"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -371,6 +389,7 @@ Begin Report
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
                     Format =">"
+
                 End
             End
         End
@@ -388,6 +407,7 @@ Begin Report
                     FontWeight =700
                     Name ="Testo66"
                     ControlSource ="=\"Pagina \" & [Page] & \" di \" & [Pages]"
+
                 End
                 Begin Line
                     Left =9354

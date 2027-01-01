@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     AllowDeletions = NotDefault
@@ -17,7 +17,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0xca32c451365de440
     End
@@ -30,6 +29,8 @@ Begin Form
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
     OnGotFocus ="[Event Procedure]"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             SpecialEffect =1
@@ -47,6 +48,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
@@ -70,6 +72,7 @@ Begin Form
             FontWeight =700
             BackColor =16776960
             FontName ="Times New Roman"
+            AsianLineBreak =255
         End
         Begin ComboBox
             SpecialEffect =2
@@ -133,6 +136,8 @@ Begin Form
                     ForeColor =16777215
                     Name ="LocalitàTxt"
                     Format =">"
+                    AsianLineBreak =0
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -166,6 +171,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
                 Begin Label
                     SpecialEffect =0
@@ -254,6 +260,7 @@ Begin Form
                     Name ="StampaRicevutaSingola"
                     Caption ="Stampa\015\012 ricevuta"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -267,6 +274,7 @@ Begin Form
                     Name ="StampaRicevuteTutte"
                     Caption ="Stampa\015\012 Tutte"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -280,6 +288,7 @@ Begin Form
                     Name ="AggiornaIscrizioni"
                     Caption ="Aggiorna\015\012Iscrizioni"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -293,6 +302,7 @@ Begin Form
                     Name ="Totale"
                     ControlSource ="=Sum([ImportoTot])"
                     Format ="Standard"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -306,6 +316,7 @@ Begin Form
                     Name ="AggiungiStaffetta"
                     Caption ="Inserisci\015\012 Staffette"
                     OnClick ="[Event Procedure]"
+
                 End
             End
         End
@@ -322,6 +333,7 @@ Begin Form
                     Top =113
                     Name ="Società"
                     ControlSource ="Società"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -334,6 +346,7 @@ Begin Form
                     TabIndex =1
                     Name ="DescIscrizione"
                     ControlSource ="DescIscrizione"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -346,6 +359,7 @@ Begin Form
                     Name ="Numero"
                     ControlSource ="Numero"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -359,6 +373,7 @@ Begin Form
                     Name ="QuotaPerGara"
                     ControlSource ="QuotaPerGara"
                     Format ="Standard"
+
                 End
                 Begin TextBox
                     Enabled = NotDefault
@@ -372,6 +387,7 @@ Begin Form
                     Name ="ImportoTot"
                     ControlSource ="ImportoTot"
                     Format ="Standard"
+
                 End
                 Begin CheckBox
                     OverlapFlags =85
@@ -381,6 +397,7 @@ Begin Form
                     Name ="Pagato"
                     ControlSource ="Pagato"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -394,6 +411,7 @@ Begin Form
                     ControlSource ="ImportoVersato"
                     Format ="Standard"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -405,6 +423,7 @@ Begin Form
                     TabIndex =7
                     Name ="Idlocalità"
                     ControlSource ="Idlocalità"
+
                 End
             End
         End
@@ -454,6 +473,7 @@ Begin Form
                     ColumnWidths ="3631"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin TextBox
                     OldBorderStyle =1
@@ -465,6 +485,7 @@ Begin Form
                     TabIndex =1
                     Name ="CercaSocietà"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     EnterKeyBehavior = NotDefault
@@ -481,6 +502,7 @@ Begin Form
                     BackColor =16777215
                     Name ="Note"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     FontItalic = NotDefault
@@ -507,6 +529,7 @@ Begin Form
                     TabIndex =3
                     Name ="SelezioneDaElenco"
                     DefaultValue ="False"
+
                     Begin
                         Begin Label
                             OverlapFlags =247

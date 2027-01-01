@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     ShortcutMenu = NotDefault
     AutoCenter = NotDefault
@@ -16,7 +16,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     OrderBy ="Distanze.Ordinamento"
     RecSrcDt = Begin
         0xa6516e701377e240
@@ -24,18 +23,23 @@ Begin Form
     RecordSource ="Distanze"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
         End
         Begin CheckBox
             SpecialEffect =2
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin TextBox
             SpecialEffect =2
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
         End
@@ -53,6 +57,7 @@ Begin Form
                     ColumnOrder =0
                     Name ="Ordinamento"
                     ControlSource ="Ordinamento"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -75,6 +80,7 @@ Begin Form
                     TabIndex =1
                     Name ="IdGara"
                     ControlSource ="IdGara"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -97,6 +103,7 @@ Begin Form
                     TabIndex =2
                     Name ="Descrizione"
                     ControlSource ="Descrizione"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -118,6 +125,7 @@ Begin Form
                     TabIndex =3
                     Name ="Staffetta"
                     ControlSource ="Staffetta"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -139,6 +147,7 @@ Begin Form
                     TabIndex =4
                     Name ="Stile"
                     ControlSource ="Stile"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -160,6 +169,7 @@ Begin Form
                     TabIndex =5
                     Name ="Decrescente"
                     ControlSource ="Decrescente"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -181,6 +191,7 @@ Begin Form
                     TabIndex =6
                     Name ="DescEng"
                     ControlSource ="DescEng"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -202,6 +213,7 @@ Begin Form
                     TabIndex =7
                     Name ="Metri"
                     ControlSource ="Metri"
+
                     Begin
                         Begin Label
                             OverlapFlags =247
@@ -224,6 +236,7 @@ Begin Form
                     TabIndex =8
                     Name ="CodiceFin"
                     ControlSource ="CodiceFin"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

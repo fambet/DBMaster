@@ -1,8 +1,7 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
-    FilterOn = NotDefault
     DefaultView =0
     DateGrouping =1
     GrpKeepTogether =1
@@ -13,7 +12,6 @@ Begin Report
     DatasheetFontHeight =10
     ItemSuffix =57
     Left =885
-    DatasheetGridlinesColor =12632256
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0x7b6a7fe35bbce240
@@ -21,6 +19,9 @@ Begin Report
     RecordSource ="ScartiIM"
     Caption ="Scarti Importazione Meeting"
     DatasheetFontName ="Arial"
+    FilterOnLoad =255
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -32,23 +33,28 @@ Begin Report
         End
         Begin Rectangle
             BackStyle =0
+            BorderLineStyle =0
             Width =850
             Height =850
         End
         Begin Line
+            BorderLineStyle =0
             Width =1701
         End
         Begin Image
             OldBorderStyle =0
+            BorderLineStyle =0
             PictureAlignment =2
             Width =1701
             Height =1701
         End
         Begin CheckBox
+            BorderLineStyle =0
             LabelX =230
             LabelY =-30
         End
         Begin BoundObjectFrame
+            BorderLineStyle =0
             Width =4536
             Height =2835
             LabelX =-1701
@@ -56,6 +62,7 @@ Begin Report
         Begin TextBox
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             BackStyle =0
             Width =1701
             LabelX =-1701
@@ -64,6 +71,7 @@ Begin Report
         Begin ListBox
             TextFontFamily =18
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1417
             LabelX =-1701
@@ -72,6 +80,7 @@ Begin Report
         Begin ComboBox
             OldBorderStyle =0
             TextFontFamily =18
+            BorderLineStyle =0
             BackStyle =0
             Width =1701
             LabelX =-1701
@@ -79,6 +88,7 @@ Begin Report
         End
         Begin Subform
             OldBorderStyle =0
+            BorderLineStyle =0
             Width =1701
             Height =1701
         End
@@ -111,6 +121,7 @@ Begin Report
                     FontWeight =700
                     Name ="Testo136"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
+
                 End
             End
         End
@@ -163,6 +174,7 @@ Begin Report
                     Name ="LocalitàTxt"
                     ControlSource ="LocalitàTxt"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
@@ -187,6 +199,7 @@ Begin Report
                     Name ="CodSocietàSocietà"
                     ControlSource ="Società"
                     FontName ="Comic Sans MS"
+
                     Begin
                         Begin Label
                             TextFontFamily =66
@@ -261,6 +274,7 @@ Begin Report
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -275,6 +289,7 @@ Begin Report
                     ControlSource ="Sesso"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -289,6 +304,7 @@ Begin Report
                     ControlSource ="IdGara"
                     Format =">"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     RunningSum =1
@@ -303,6 +319,7 @@ Begin Report
                     Name ="Testo43"
                     ControlSource ="=1"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextFontFamily =66
@@ -315,6 +332,7 @@ Begin Report
                     Name ="Categoria"
                     ControlSource ="Categoria"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextFontFamily =66
@@ -327,6 +345,7 @@ Begin Report
                     Name ="TempoIscrizione"
                     ControlSource ="TempoIscrizione"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextFontFamily =66
@@ -339,6 +358,7 @@ Begin Report
                     Name ="TempoGaraTxt"
                     ControlSource ="TempoGaraTxt"
                     FontName ="Comic Sans MS"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -352,6 +372,7 @@ Begin Report
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
                     FontName ="Comic Sans MS"
+
                 End
             End
         End
@@ -375,6 +396,7 @@ Begin Report
                     Name ="Testo27"
                     ControlSource ="=Now()"
                     Format ="Long Date"
+
                 End
                 Begin TextBox
                     TextAlign =3
@@ -385,6 +407,7 @@ Begin Report
                     TabIndex =1
                     Name ="Testo28"
                     ControlSource ="=\"Pagina \" & [Page] & \" di \" & [Pages]"
+
                 End
                 Begin Line
                     Left =56

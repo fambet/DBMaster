@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -21,7 +21,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x2baf96207616e440
     End
@@ -30,6 +29,8 @@ Begin Form
     BeforeUpdate ="[Event Procedure]"
     OnOpen ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -43,6 +44,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin Section
             Height =1701
@@ -58,6 +60,7 @@ Begin Form
                     ColumnWidth =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -79,6 +82,7 @@ Begin Form
                     TabIndex =1
                     Name ="NumGare"
                     ControlSource ="NumGare"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -101,6 +105,7 @@ Begin Form
                     Name ="Importo"
                     ControlSource ="Importo"
                     Format ="Standard"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -127,6 +132,7 @@ Begin Form
                     Name ="Staffetta"
                     ControlSource ="Staffetta"
                     DefaultValue ="No"
+
                 End
             End
         End

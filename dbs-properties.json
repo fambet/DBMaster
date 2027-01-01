@@ -5,7 +5,7 @@
   },
   "Items": {
     "AccessVersion": {
-      "Value": "08.50",
+      "Value": "09.50",
       "Type": 10
     },
     "AllowBuiltInToolbars": {

@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     ShortcutMenu = NotDefault
     NavigationButtons = NotDefault
@@ -16,12 +16,14 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x36347882eb3fe340
     End
     RecordSource ="DefCombinata"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -33,6 +35,7 @@ Begin Form
             FontWeight =400
             ForeColor =-2147483630
             FontName ="Tahoma"
+            BorderLineStyle =0
         End
         Begin TextBox
             SpecialEffect =2
@@ -63,6 +66,7 @@ Begin Form
                     ColumnOrder =0
                     Name ="IdLocalità"
                     ControlSource ="IdLocalità"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -84,6 +88,7 @@ Begin Form
                     TabIndex =1
                     Name ="Gruppo"
                     ControlSource ="IdCombinata"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -114,6 +119,7 @@ Begin Form
                     ColumnWidths ="567"
                     FontName ="MS Sans Serif"
                     OnNotInList ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -133,6 +139,7 @@ Begin Form
                     TabIndex =3
                     Name ="Penalita"
                     ControlSource ="Penalita"
+
                     Begin
                         Begin Label
                             OverlapFlags =85

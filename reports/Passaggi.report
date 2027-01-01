@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     AllowDesignChanges = NotDefault
@@ -15,12 +15,13 @@ Begin Report
     ItemSuffix =2
     Left =600
     Top =330
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x317aa9626e9de240
     End
     RecordSource ="QryStampaPassaggi"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -31,9 +32,11 @@ Begin Report
             FELineBreak = NotDefault
             OldBorderStyle =0
             TextFontFamily =2
+            BorderLineStyle =0
             Width =1701
             LabelX =-1701
             FontName ="Arial"
+            AsianLineBreak =255
         End
         Begin BreakLevel
             ControlSource ="Distanza"
@@ -48,6 +51,7 @@ Begin Report
                     Width =2031
                     Name ="Passaggio"
                     ControlSource ="Passaggio"
+
                 End
             End
         End

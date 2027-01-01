@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     PopUp = NotDefault
     Modal = NotDefault
@@ -26,7 +26,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =15062992
     OnUnload ="[Event Procedure]"
     Tag ="DBMEditorMenu_v3"
     RecSrcDt = Begin
@@ -36,6 +35,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     DatasheetFontName ="Calibri"
     OnLoad ="[Event Procedure]"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =15062992
     Begin
         Begin Label
             BackStyle =0
@@ -53,6 +54,7 @@ Begin Form
             FontWeight =400
             ForeColor =2102279
             FontName ="Aptos"
+            BorderLineStyle =0
         End
         Begin CheckBox
             BorderLineStyle =0
@@ -70,6 +72,7 @@ Begin Form
             BorderColor =13750737
             ForeColor =2102279
             FontName ="Aptos"
+            AsianLineBreak =255
         End
         Begin ListBox
             TextFontFamily =0
@@ -129,6 +132,7 @@ Begin Form
                     Name ="cboBarra"
                     RowSourceType ="Table/Query"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin CheckBox
                     OverlapFlags =85
@@ -139,6 +143,7 @@ Begin Form
                     TabIndex =1
                     Name ="chkMostraEliminate"
                     AfterUpdate ="[Event Procedure]"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -178,6 +183,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     ColumnWidths ="0;13041"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -204,6 +210,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     ColumnWidths ="0;483;3091;1361"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -236,6 +243,7 @@ Begin Form
                     FontSize =10
                     TabIndex =4
                     Name ="txtPercorso"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -258,6 +266,7 @@ Begin Form
                     FontSize =10
                     TabIndex =5
                     Name ="txtOriginale"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -280,6 +289,7 @@ Begin Form
                     FontSize =10
                     TabIndex =6
                     Name ="txtTipo"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -302,6 +312,7 @@ Begin Form
                     FontSize =10
                     TabIndex =7
                     Name ="txtDescrizione"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -324,6 +335,7 @@ Begin Form
                     FontSize =10
                     TabIndex =8
                     Name ="txtTooltip"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -346,6 +358,7 @@ Begin Form
                     FontSize =10
                     TabIndex =9
                     Name ="txtAzione"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -372,6 +385,7 @@ Begin Form
                     Name ="cboPadre"
                     RowSourceType ="Table/Query"
                     ColumnWidths ="0;7938"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -394,6 +408,7 @@ Begin Form
                     FontSize =10
                     TabIndex =11
                     Name ="txtTag"
+
                 End
                 Begin CheckBox
                     Locked = NotDefault
@@ -404,6 +419,7 @@ Begin Form
                     Height =300
                     TabIndex =12
                     Name ="chkLocalita"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -426,6 +442,7 @@ Begin Form
                     Height =300
                     TabIndex =13
                     Name ="chkManutenzione"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -448,6 +465,7 @@ Begin Form
                     Height =300
                     TabIndex =14
                     Name ="chkNascondi"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -470,6 +488,7 @@ Begin Form
                     Height =300
                     TabIndex =15
                     Name ="chkGruppo"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -492,6 +511,7 @@ Begin Form
                     Height =300
                     TabIndex =16
                     Name ="chkVisibile"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -514,6 +534,7 @@ Begin Form
                     Height =300
                     TabIndex =17
                     Name ="chkAbilitata"
+
                     Begin
                         Begin Label
                             OverlapFlags =85
@@ -558,6 +579,7 @@ Begin Form
                     Name ="cmdSu"
                     Caption ="Sposta su"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -569,6 +591,7 @@ Begin Form
                     Name ="cmdGiu"
                     Caption ="Sposta giu"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -580,6 +603,7 @@ Begin Form
                     Name ="cmdApriMenu"
                     Caption ="Apri menu"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -591,6 +615,7 @@ Begin Form
                     Name ="cmdLivelloSu"
                     Caption ="Livello su"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -602,6 +627,7 @@ Begin Form
                     Name ="cmdNuovoComando"
                     Caption ="Nuovo comando"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -613,6 +639,7 @@ Begin Form
                     Name ="cmdNuovoMenu"
                     Caption ="Nuovo menu"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -624,6 +651,7 @@ Begin Form
                     Name ="cmdElimina"
                     Caption ="Elimina voce o ramo"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -635,6 +663,7 @@ Begin Form
                     Name ="cmdModifica"
                     Caption ="Modifica"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -646,6 +675,7 @@ Begin Form
                     Name ="cmdSalva"
                     Caption ="Salva"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -657,6 +687,7 @@ Begin Form
                     Name ="cmdAnnulla"
                     Caption ="Annulla"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -668,6 +699,7 @@ Begin Form
                     Name ="cmdVerifica"
                     Caption ="Verifica"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -679,6 +711,7 @@ Begin Form
                     Name ="cmdApplica"
                     Caption ="Applica"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -690,6 +723,7 @@ Begin Form
                     Name ="cmdChiudi"
                     Caption ="Chiudi"
                     OnClick ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -701,6 +735,7 @@ Begin Form
                     Name ="cmdAnnullaRimozione"
                     Caption ="Annulla rimozione preparata"
                     OnClick ="[Event Procedure]"
+
                 End
             End
         End

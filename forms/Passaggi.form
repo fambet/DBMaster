@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     Modal = NotDefault
     MaxButton = NotDefault
@@ -19,7 +19,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x682407cad75be440
     End
@@ -31,6 +30,8 @@ Begin Form
     DatasheetFontName ="Arial"
     OnActivate ="[Event Procedure]"
     OnError ="[Event Procedure]"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -44,6 +45,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             SpecialEffect =2
@@ -204,6 +206,7 @@ Begin Form
                     FontName ="Arial"
                     InputMask ="##"
                     OnKeyPress ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -225,6 +228,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Arial"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     AutoTab = NotDefault
@@ -246,6 +250,7 @@ Begin Form
                     DefaultValue ="0"
                     FontName ="Arial"
                     InputMask ="##"
+
                 End
                 Begin TextBox
                     SpecialEffect =4
@@ -263,6 +268,7 @@ Begin Form
                     Name ="Distanza"
                     ControlSource ="Distanza"
                     FontName ="Arial"
+
                 End
                 Begin ComboBox
                     RowSourceTypeInt =1
@@ -283,6 +289,7 @@ Begin Form
                     RowSource ="Sì;No"
                     FontName ="Arial"
                     Format ="Yes/No"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -301,6 +308,7 @@ Begin Form
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     SpecialEffect =4
@@ -317,6 +325,7 @@ Begin Form
                     Name ="Passaggio"
                     ControlSource ="NumPassaggio"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TabStop = NotDefault
@@ -335,6 +344,7 @@ Begin Form
                     Name ="PassaggioPost"
                     ControlSource ="PassaggioPost"
                     FontName ="Arial"
+
                 End
             End
         End
@@ -360,6 +370,8 @@ Begin Form
                     BorderColor =8421440
                     Name ="AtletaTxt"
                     FontName ="Arial"
+                    AsianLineBreak =0
+
                 End
                 Begin TextBox
                     FELineBreak = NotDefault
@@ -378,6 +390,8 @@ Begin Form
                     BorderColor =8421440
                     Name ="DescGaraTxt"
                     FontName ="Arial"
+                    AsianLineBreak =0
+
                 End
             End
         End

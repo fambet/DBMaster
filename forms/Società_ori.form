@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -30,6 +30,8 @@ Begin Form
     OnClose ="[Event Procedure]"
     OnKeyDown ="[Event Procedure]"
     OnError ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             FontItalic = NotDefault
@@ -49,6 +51,7 @@ Begin Form
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin TextBox
             AutoLabel = NotDefault
@@ -153,6 +156,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiude la maschera"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -187,6 +191,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Cancella record corrente"
+
                 End
                 Begin ComboBox
                     SpecialEffect =1
@@ -212,6 +217,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
                     OnNotInList ="[Event Procedure]"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -239,6 +245,7 @@ Begin Form
                     ForeColor =13107
                     Name ="CercaCodSocietà"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -265,6 +272,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Stampa elenco società selezionate"
+
                 End
                 Begin CommandButton
                     TabStop = NotDefault
@@ -299,6 +307,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Aggiungi record"
+
                 End
             End
         End
@@ -320,6 +329,7 @@ Begin Form
                     ControlSource ="Società"
                     Format =">"
                     AfterUpdate ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -332,6 +342,7 @@ Begin Form
                     Name ="Presso"
                     ControlSource ="Presso"
                     OnEnter ="[Event Procedure]"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -342,6 +353,7 @@ Begin Form
                     TabIndex =4
                     Name ="Indirizzo"
                     ControlSource ="Indirizzo"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -352,6 +364,7 @@ Begin Form
                     TabIndex =7
                     Name ="Telefono1"
                     ControlSource ="Telefono1"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -362,6 +375,7 @@ Begin Form
                     TabIndex =9
                     Name ="Fax"
                     ControlSource ="Fax"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -372,6 +386,7 @@ Begin Form
                     TabIndex =5
                     Name ="Cap"
                     ControlSource ="Cap"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -382,6 +397,7 @@ Begin Form
                     TabIndex =6
                     Name ="Città"
                     ControlSource ="Città"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -392,6 +408,7 @@ Begin Form
                     TabIndex =11
                     Name ="Responsabile"
                     ControlSource ="Responsabile"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -402,6 +419,7 @@ Begin Form
                     TabIndex =12
                     Name ="Recapito"
                     ControlSource ="RecapitoResp"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -413,6 +431,7 @@ Begin Form
                     TabIndex =13
                     Name ="TelefonoResp"
                     ControlSource ="TelefonoResp"
+
                 End
                 Begin TextBox
                     OverlapFlags =85
@@ -423,6 +442,7 @@ Begin Form
                     TabIndex =14
                     Name ="FaxResp"
                     ControlSource ="FaxResp"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -590,6 +610,7 @@ Begin Form
                     TabIndex =8
                     Name ="Telefono2"
                     ControlSource ="Telefono2"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -612,6 +633,7 @@ Begin Form
                     TabIndex =10
                     Name ="Email"
                     ControlSource ="Email"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -634,6 +656,7 @@ Begin Form
                     TabIndex =15
                     Name ="EmailResp"
                     ControlSource ="EmailResp"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -660,6 +683,7 @@ Begin Form
                     ControlSource ="CodProgrSocietà"
                     Format ="000000"
                     DefaultValue ="0"
+
                 End
                 Begin Label
                     SpecialEffect =1
@@ -704,6 +728,7 @@ Begin Form
                     ColumnWidths ="0;2268"
                     FontName ="Times New Roman"
                     Format =">"
+
                 End
             End
         End

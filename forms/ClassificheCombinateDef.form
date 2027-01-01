@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     MaxButton = NotDefault
     AutoCenter = NotDefault
@@ -28,6 +28,8 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             BackStyle =0
@@ -59,6 +61,7 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin OptionButton
             SpecialEffect =2
@@ -95,6 +98,7 @@ Begin Form
             LabelX =-1701
             BackColor =-2147483643
             ForeColor =-2147483640
+            AsianLineBreak =255
         End
         Begin ListBox
             SpecialEffect =2
@@ -131,11 +135,13 @@ Begin Form
             FontSize =8
             FontWeight =400
             FontName ="MS Sans Serif"
+            BorderLineStyle =0
         End
         Begin Tab
             BackStyle =0
             Width =5100
             Height =3420
+            BorderLineStyle =0
         End
         Begin FormHeader
             Height =680
@@ -195,6 +201,7 @@ Begin Form
                         0x000301000000000000000000
                     End
                     ControlTipText ="Chiudi maschera"
+
                 End
             End
         End
@@ -225,6 +232,7 @@ Begin Form
                     Name ="Numero"
                     ControlSource ="Numero"
                     StatusBarText ="Numero della classifica (1-5), assegnato dal programma"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -246,6 +254,7 @@ Begin Form
                     Name ="Descrizione"
                     ControlSource ="Descrizione"
                     StatusBarText ="Titolo della classifica, su stampa e pagina online"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -273,6 +282,7 @@ Begin Form
                     RowSourceType ="Value List"
                     RowSource ="E;\"Femmine e maschi (due classifiche)\";F;\"Solo femmine\";M;\"Solo maschi\""
                     ColumnWidths ="0;3600"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -295,6 +305,7 @@ Begin Form
                     Name ="AtletiDaStampare"
                     ControlSource ="AtletiDaStampare"
                     StatusBarText ="Primi classificati da stampare e pubblicare, per ogni sesso"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -313,6 +324,7 @@ Begin Form
                     Name ="Pubblicata"
                     ControlSource ="Pubblicata"
                     StatusBarText ="Dopo il cambio premere AGGIORNA PUBBLICAZIONE WEB"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -336,6 +348,7 @@ Begin Form
                     LinkChildFields ="IdLocalità;Numero"
                     LinkMasterFields ="IdLocalità;Numero"
                     OnEnter ="[Event Procedure]"
+
                 End
                 Begin Label
                     OverlapFlags =85
@@ -370,6 +383,7 @@ Begin Form
                     Caption ="ANTEPRIMA"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Anteprima di stampa della classifica"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -383,6 +397,7 @@ Begin Form
                     Caption ="CREA PDF"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Salva il PDF in AppoggioFile\\ClassificheCombinate e lo apre"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -396,6 +411,7 @@ Begin Form
                     Caption ="ELIMINA"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Elimina questa definizione (non i risultati)"
+
                 End
                 Begin CommandButton
                     OverlapFlags =85
@@ -409,6 +425,7 @@ Begin Form
                     Caption ="AGGIORNA PUBBLICAZIONE WEB"
                     OnClick ="[Event Procedure]"
                     ControlTipText ="Mette online le classifiche segnate come pubblicate e toglie le altre"
+
                 End
             End
         End

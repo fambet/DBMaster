@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     AllowEditing = NotDefault
     RecordSelectors = NotDefault
@@ -28,11 +28,14 @@ Begin Form
     OnOpen ="[Event Procedure]"
     OnClose ="[Event Procedure]"
     MenuBar ="ChiudiScheda"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin CommandButton
             TextFontFamily =2
             Width =1701
             Height =283
+            BorderLineStyle =0
         End
         Begin TextBox
             BorderLineStyle =0
@@ -109,6 +112,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
                 Begin CommandButton
                     Default = NotDefault
@@ -192,6 +196,7 @@ Begin Form
                     ObjectPalette = Begin
                         0x000301000000000000000000
                     End
+
                 End
             End
         End
@@ -226,6 +231,7 @@ Begin Form
                     ValidationText ="E' obbligatorio Compilare il campo Cerca località"
                     AfterUpdate ="[Event Procedure]"
                     FontName ="Times New Roman"
+
                 End
                 Begin Label
                     FontItalic = NotDefault

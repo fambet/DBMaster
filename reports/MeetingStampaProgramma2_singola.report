@@ -1,13 +1,12 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10998
     ItemSuffix =201
-    Left =30
-    Top =30
+    Top =600
     Filter ="Nazionale = 0"
     Toolbar ="Stampa"
     RecSrcDt = Begin
@@ -15,6 +14,8 @@ Begin Report
     End
     RecordSource ="QryStampaProgramma2"
     OnOpen ="=PTPrimaDiStampareSerie()"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -172,6 +173,7 @@ Begin Report
                     FontWeight =700
                     Name ="TitoloGaraTxt"
                     ControlSource ="=[Titologara] & \" -- \" & [DescBatteria]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -184,6 +186,7 @@ Begin Report
                     TabIndex =1
                     Name ="DescBatteria"
                     ControlSource ="DescBatteria"
+
                 End
                 Begin Label
                     Visible = NotDefault
@@ -205,6 +208,7 @@ Begin Report
                     TabIndex =2
                     Name ="Testo154"
                     ControlSource ="=\"vasca \" & [Vasca]"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -215,6 +219,7 @@ Begin Report
                     TabIndex =3
                     Name ="Titologara"
                     ControlSource ="GaraTxtProgramma"
+
                 End
                 Begin Label
                     TextAlign =2
@@ -248,6 +253,7 @@ Begin Report
                     TabIndex =4
                     Name ="DescLocalita"
                     ControlSource ="DescLocalita"
+
                 End
                 Begin Label
                     TextAlign =2
@@ -280,6 +286,7 @@ Begin Report
                     TabIndex =5
                     Name ="txtInizioSeriePT"
                     ControlSource ="InizioBatteria"
+
                 End
             End
         End
@@ -299,6 +306,7 @@ Begin Report
                     Name ="Atleta"
                     ControlSource ="Atleta"
                     Format =">"
+
                 End
                 Begin TextBox
                     Left =4986
@@ -309,6 +317,7 @@ Begin Report
                     Name ="Società"
                     ControlSource ="Società"
                     Format =">"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -318,6 +327,7 @@ Begin Report
                     TabIndex =2
                     Name ="TempoIscrizioneTxt"
                     ControlSource ="TempoIscrizioneTxt"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -327,6 +337,7 @@ Begin Report
                     TabIndex =3
                     Name ="AnnoNascita"
                     ControlSource ="AnnoNascita"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -337,6 +348,7 @@ Begin Report
                     TabIndex =4
                     Name ="SerieCorsia"
                     ControlSource ="Corsia"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -347,6 +359,7 @@ Begin Report
                     TabIndex =5
                     Name ="DescCategoria"
                     ControlSource ="DescCategoria"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -358,6 +371,7 @@ Begin Report
                     TabIndex =6
                     Name ="OrdinePartenza"
                     ControlSource ="OrdinePartenza"
+
                 End
                 Begin Line
                     Left =8785
@@ -374,6 +388,7 @@ Begin Report
                     TabIndex =7
                     Name ="Registrazione"
                     ControlSource ="Registrazione"
+
                 End
                 Begin TextBox
                     TextAlign =2
@@ -384,6 +399,7 @@ Begin Report
                     TabIndex =8
                     Name ="Corsiapos2"
                     ControlSource ="Corsia"
+
                 End
                 Begin TextBox
                     Left =396
@@ -394,6 +410,7 @@ Begin Report
                     Name ="CodiceAtleta"
                     ControlSource ="CodiceAtleta"
                     Format =">"
+
                 End
             End
         End

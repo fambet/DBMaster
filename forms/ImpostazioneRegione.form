@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     RecordSelectors = NotDefault
     MaxButton = NotDefault
@@ -22,7 +22,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     RecSrcDt = Begin
         0x083066e0fc5be440
     End
@@ -30,6 +29,8 @@ Begin Form
     Caption ="IMPOSTAZIONE REGIONE"
     OnClose ="[Event Procedure]"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Label
             BackStyle =0
@@ -43,6 +44,7 @@ Begin Form
             Width =1701
             LabelX =-1701
             FontName ="Tahoma"
+            AsianLineBreak =255
         End
         Begin ComboBox
             SpecialEffect =2
@@ -73,6 +75,7 @@ Begin Form
                     RowSource ="SELECT Regioni.Codice, Regioni.Regione FROM Regioni WHERE (((Regioni.Nazione)=\""
                         "ITA\")) ORDER BY Regioni.Regione WITH OWNERACCESS OPTION;"
                     ColumnWidths ="0;1701"
+
                     Begin
                         Begin Label
                             SpecialEffect =1

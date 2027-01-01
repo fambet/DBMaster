@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Form
     OrderByOn = NotDefault
     AllowDesignChanges = NotDefault
@@ -14,7 +14,6 @@ Begin Form
     Top =1000
     Right =50000
     Bottom =50000
-    DatasheetGridlinesColor =12632256
     Filter ="((MeetingIscritti.CodiceAtleta=\"PUG025708\"))"
     OrderBy ="MeetingIscritti.IdLocalità DESC"
     RecSrcDt = Begin
@@ -22,6 +21,8 @@ Begin Form
     End
     RecordSource ="MeetingIscritti"
     DatasheetFontName ="Arial"
+    FilterOnLoad =0
+    DatasheetGridlinesColor12 =12632256
     Begin
         Begin Section
             Height =1701

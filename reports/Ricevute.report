@@ -1,19 +1,20 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     DateGrouping =1
     GridY =10
     Width =10722
     ItemSuffix =124
-    Left =435
-    Top =210
+    Top =600
     Toolbar ="Stampa"
     RecSrcDt = Begin
         0xec8c3e28f77be340
     End
     RecordSource ="qryStampaRicevute"
     OnOpen ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -98,7 +99,7 @@ Begin Report
             KeepTogether = NotDefault
             CanGrow = NotDefault
             ForceNewPage =1
-            Height =4081
+            Height =4096
             BreakLevel =3
             OnFormat ="[Event Procedure]"
             Name ="IntestazioneGruppo0"
@@ -125,10 +126,10 @@ Begin Report
                     Height =375
                     FontSize =14
                     FontWeight =700
-                    TabIndex =1
                     Name ="DescRicevuta"
                     ControlSource ="DescRicevuta"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     TextAlign =3
@@ -196,6 +197,8 @@ Begin Report
                     Height =1065
                     Name ="LogoStampaDs"
                     Picture ="LogoStampaDs.jpg"
+
+                    TabIndex =4
                 End
                 Begin Image
                     SizeMode =1
@@ -206,6 +209,8 @@ Begin Report
                     Height =1065
                     Name ="LogoStampaSn"
                     Picture ="LogoStampaSn.jpg"
+
+                    TabIndex =3
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -217,10 +222,11 @@ Begin Report
                     Height =576
                     FontSize =11
                     FontWeight =700
-                    TabIndex =3
+                    TabIndex =1
                     Name ="Testo50"
                     ControlSource ="DescLocalità"
                     FontName ="Arial"
+
                 End
                 Begin Line
                     Top =340
@@ -240,8 +246,9 @@ Begin Report
                     Height =240
                     FontSize =9
                     FontWeight =700
-                    TabIndex =4
+                    TabIndex =2
                     Name ="IntestazioneRicevuta"
+
                 End
             End
         End
@@ -262,6 +269,7 @@ Begin Report
                     Name ="DescIscrizione"
                     ControlSource ="DescIscrizione"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =0
@@ -277,6 +285,7 @@ Begin Report
                     ControlSource ="Numero"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -292,6 +301,7 @@ Begin Report
                     ControlSource ="QuotaPerGara"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -307,6 +317,7 @@ Begin Report
                     ControlSource ="ImportoTot"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -318,6 +329,7 @@ Begin Report
                     Name ="ImportoVersato"
                     ControlSource ="ImportoVersato"
                     Format ="Standard"
+
                 End
             End
         End
@@ -342,6 +354,7 @@ Begin Report
                     ControlSource ="=Sum([ImportoTot])"
                     Format ="€ #,##0.00;-€ #,##0.00"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     TextAlign =3
@@ -370,6 +383,7 @@ Begin Report
                     TabIndex =1
                     Name ="Note"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -383,6 +397,7 @@ Begin Report
                     Name ="Testo121"
                     ControlSource ="=[Forms]![ImpostaLocalitàMeeting]![Organizzazione].[column](1)"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -394,6 +409,7 @@ Begin Report
                     TabIndex =3
                     Name ="NumRicevuta"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -404,6 +420,7 @@ Begin Report
                     Name ="DataManifestazione"
                     ControlSource ="DataManifestazione"
                     Format ="Short Date"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -413,6 +430,7 @@ Begin Report
                     TabIndex =5
                     Name ="Progressivo"
                     ControlSource ="Progressivo"
+
                 End
                 Begin Label
                     Left =5730

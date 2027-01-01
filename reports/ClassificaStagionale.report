@@ -1,5 +1,5 @@
-﻿Version =19
-VersionRequired =19
+﻿Version =20
+VersionRequired =20
 Begin Report
     LayoutForPrint = NotDefault
     PageHeader =1
@@ -16,6 +16,8 @@ Begin Report
     RecordSource ="QryClassificaStagionaleStampa"
     OnOpen ="[Event Procedure]"
     MenuBar ="Vuota"
+    FilterOnLoad =0
+    AllowLayoutView =0
     Begin
         Begin Label
             TextFontFamily =18
@@ -109,6 +111,8 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoIntDS"
+
+                    TabIndex =5
                 End
                 Begin Image
                     SizeMode =1
@@ -118,6 +122,8 @@ Begin Report
                     Width =1095
                     Height =1065
                     Name ="LogoIntSn"
+
+                    TabIndex =4
                 End
                 Begin TextBox
                     TextAlign =1
@@ -129,6 +135,7 @@ Begin Report
                     Name ="Testo136"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -147,6 +154,7 @@ Begin Report
                     TabIndex =1
                     Name ="Titolo"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -157,6 +165,7 @@ Begin Report
                     Name ="DescCampionato"
                     ControlSource ="DescCampionato"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     TextAlign =1
@@ -236,6 +245,7 @@ Begin Report
                     TabIndex =3
                     Name ="Titolo2"
                     FontName ="Arial"
+
                 End
                 Begin Label
                     TextAlign =2
@@ -312,6 +322,7 @@ Begin Report
                     ControlSource ="=\"Società organizzatrice \" & DLookUp(\"Società\",\"Società\",\"CodSocietà = '\""
                         " & [Forms]![ImpostaLocalitàMeeting]![Organizzazione] & \"'\")"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -324,6 +335,7 @@ Begin Report
                     Name ="Testo105"
                     ControlSource ="=\"Software -- \"\"DBMEETING\"\" -- ® by F.B.\""
                     FontName ="Arial"
+
                 End
                 Begin Label
                     TextAlign =1
@@ -420,6 +432,7 @@ Begin Report
                     Name ="DescFascia"
                     ControlSource ="DescFascia"
                     FontName ="Arial"
+
                 End
             End
         End
@@ -442,6 +455,7 @@ Begin Report
                     ControlSource ="NumGare"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -455,6 +469,7 @@ Begin Report
                     Name ="Media"
                     ControlSource ="Media"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     CanGrow = NotDefault
@@ -469,6 +484,7 @@ Begin Report
                     ControlSource ="Società"
                     Format =">"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     Visible = NotDefault
@@ -481,6 +497,7 @@ Begin Report
                     Name ="Piazzamento"
                     ControlSource ="Piazzamento"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -495,6 +512,7 @@ Begin Report
                     ControlSource ="Punteggio"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TextAlign =1
@@ -506,6 +524,7 @@ Begin Report
                     Name ="PiazzamentoTxt"
                     ControlSource ="=[Piazzamento] & \")\""
                     FontName ="Arial"
+
                 End
                 Begin Line
                     Top =453
@@ -522,6 +541,7 @@ Begin Report
                     Name ="Oro"
                     ControlSource ="Oro"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TextFontFamily =34
@@ -533,6 +553,7 @@ Begin Report
                     Name ="Argento"
                     ControlSource ="Argento"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     TextFontFamily =34
@@ -544,6 +565,7 @@ Begin Report
                     Name ="Bronzo"
                     ControlSource ="Bronzo"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =2
@@ -558,6 +580,7 @@ Begin Report
                     ControlSource ="PunteggioGare"
                     Format ="Standard"
                     FontName ="Arial"
+
                 End
                 Begin TextBox
                     DecimalPlaces =0
@@ -570,6 +593,7 @@ Begin Report
                     Name ="NumAtleti"
                     ControlSource ="NumAtleti"
                     FontName ="Arial"
+
                 End
             End
         End
