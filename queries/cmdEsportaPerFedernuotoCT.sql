@@ -43,8 +43,9 @@ SELECT
   GareLocalità.TipoCrono AS Cronometraggio,
   DescrizioneValidità.SiglaFin AS Status,
   IIf(
-    [MeetingIscrizioni]![CodiceSqualifica] > 0,
-    [Squalifiche]![Squalifica], ""
+    [MeetingIscrizioni]![EsitoGara] = 3
+    And [MeetingIscrizioni]![CodiceSqualifica] > 0,
+    [Squalifiche]![Sigla], ""
   ) AS Motivazione_squalifica,
   "R" AS TipoRisultato,
   Null AS Passaggio,

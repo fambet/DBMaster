@@ -269,8 +269,8 @@ Private Sub CercaTag(ByVal controlli As Object, ByVal tag As String, ByRef trova
 End Sub
 
 ' Didascalia confrontabile: senza "&" (tasto rapido) e "...", maiuscola.
-Private Function NormalizzaCaption(ByVal testo As String) As String
-    NormalizzaCaption = UCase$(Trim$(Replace(Replace(testo, "&", ""), "...", "")))
+Private Function NormalizzaCaption(ByVal Testo As String) As String
+    NormalizzaCaption = UCase$(Trim$(Replace(Replace(Testo, "&", ""), "...", "")))
 End Function
 
 ' Voci della protezione (menu "Tasto Shift"): non si toccano mai da qui.

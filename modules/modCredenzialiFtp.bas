@@ -511,10 +511,10 @@ End Function
 
 ' Ultima risposta scritta dal server FTP (es. "550 The system cannot find the file").
 Private Function TestoRispostaFtp() As String
-    Dim testo As String, lunghezza As Long, Codice As Long
+    Dim Testo As String, lunghezza As Long, Codice As Long
     lunghezza = 4096
-    testo = String$(lunghezza, vbNullChar)
-    If NetRisposta(Codice, testo, lunghezza) <> 0 Then TestoRispostaFtp = Left$(testo, lunghezza)
+    Testo = String$(lunghezza, vbNullChar)
+    If NetRisposta(Codice, Testo, lunghezza) <> 0 Then TestoRispostaFtp = Left$(Testo, lunghezza)
 End Function
 
 ' ----------------------------- funzioni interne ------------------------------
@@ -538,10 +538,10 @@ Private Sub CreaTabellaConfig()
         "[PasswordCifrata] MEMO, [CartellaRemota] TEXT(255))", CF_dbFailOnError
 End Sub
 
-Private Function cifra(ByVal testo As String) As String
+Private Function cifra(ByVal Testo As String) As String
     Dim dati() As Byte
-    If Len(testo) = 0 Then Exit Function
-    dati = testo                       ' byte Unicode della stringa
+    If Len(Testo) = 0 Then Exit Function
+    dati = Testo                       ' byte Unicode della stringa
     dati = TrasformaAes(dati, True)
     cifra = ABase64(dati)
 End Function
@@ -609,10 +609,10 @@ Private Function ABase64(ByRef dati() As Byte) As String
     ABase64 = Replace(Replace(nodo.Text, vbLf, ""), vbCr, "")
 End Function
 
-Private Function DaBase64(ByVal testo As String) As Byte()
+Private Function DaBase64(ByVal Testo As String) As Byte()
     Dim nodo As Object
     Set nodo = CreateObject("MSXML2.DOMDocument").createElement("b64")
     nodo.DataType = "bin.base64"
-    nodo.Text = testo
+    nodo.Text = Testo
     DaBase64 = nodo.nodeTypedValue
 End Function

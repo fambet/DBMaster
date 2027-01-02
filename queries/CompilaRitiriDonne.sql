@@ -7,7 +7,10 @@ FROM
 WHERE
   (
     (
-      (QryRisultati.EsitoGara) = 4
+      (QryRisultati.EsitoGara) = 3
+    )
+    AND (
+      (QryRisultati.CodiceSqualifica) = 9
     )
     AND (
       (QryRisultati.Sesso) = "F"

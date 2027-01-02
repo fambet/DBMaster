@@ -172,14 +172,14 @@ GestioneErrore:
     Resume uscita
 End Sub
 
-Private Function CampoCsv(ByVal testo As String) As String
-    If InStr(1, testo, ";", vbBinaryCompare) > 0 _
-       Or InStr(1, testo, Chr$(34), vbBinaryCompare) > 0 _
-       Or InStr(1, testo, vbCr, vbBinaryCompare) > 0 _
-       Or InStr(1, testo, vbLf, vbBinaryCompare) > 0 Then
-        CampoCsv = Chr$(34) & Replace(testo, Chr$(34), Chr$(34) & Chr$(34)) & Chr$(34)
+Private Function CampoCsv(ByVal Testo As String) As String
+    If InStr(1, Testo, ";", vbBinaryCompare) > 0 _
+       Or InStr(1, Testo, Chr$(34), vbBinaryCompare) > 0 _
+       Or InStr(1, Testo, vbCr, vbBinaryCompare) > 0 _
+       Or InStr(1, Testo, vbLf, vbBinaryCompare) > 0 Then
+        CampoCsv = Chr$(34) & Replace(Testo, Chr$(34), Chr$(34) & Chr$(34)) & Chr$(34)
     Else
-        CampoCsv = testo
+        CampoCsv = Testo
     End If
 End Function
 

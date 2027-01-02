@@ -9,7 +9,7 @@ Private Sub Form_Activate()
     ' rev. 01/01/2027: atleta e gara arrivano da modPassaggi, cosi' la maschera si
     ' apre sia dalla scheda sia dalla batteria.
     Me.DescGaraTxt = PassaggiDescGaraInUso()
-    Me.AtletatXT = PassaggiNomeInUso()
+    Me.AtletaTxt = PassaggiNomeInUso()
     DoCmd.GoToRecord acActiveDataObject, , acNewRec
     Me.Distanza.SetFocus
 End Sub

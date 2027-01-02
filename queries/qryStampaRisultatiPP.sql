@@ -41,7 +41,11 @@
         Format([OreG], "00\.")& Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
         Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00")
       ),
-      [DescrizioneValidità]![Descrizione]
+      IIf(
+        [MeetingIscrizioni]![EsitoGara] = 3,
+        DescrizioneSqualifica([MeetingIscrizioni]![CodiceSqualifica], "", [MeetingIscrizioni]![NotaSqualifica]),
+        [DescrizioneValidità]![Descrizione]
+      )
     )
   ) AS TempoGaraTxt,
   MeetingAtleti.AnnoNascita,
@@ -133,7 +137,7 @@
   MeetingIscrizioni.Registrazione,
   IIf(
     [MeetingIscrizioni]![EsitoGara] = 3,
-    [Squalifiche]![Squalifica], ""
+    DescrizioneSqualifica([MeetingIscrizioni]![CodiceSqualifica], "", [MeetingIscrizioni]![NotaSqualifica]), ""
   ) AS DescSqualifica,
   GareLocalità.Turno,
   GareLocalità.GaraNum,
@@ -248,7 +252,11 @@ SELECT
   IIf(
     [TempoStaffetta] > 0,
     Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
-    ""
+    IIf(
+      [Staffette]![EsitoGara] = 3,
+      DescrizioneSqualifica([Staffette]![CodiceSqualifica], ""),
+      ""
+    )
   ) AS TempoGaraTxt,
   "" AS AnnoNascita,
   Staffette.TempoStaffetta AS TempoGara,
@@ -275,7 +283,9 @@ SELECT
         ""
       )
     ),
-    [DescrizioneValidità]![Sigla]
+    IIf(
+      [Staffette]![EsitoGara] = 3, "", [DescrizioneValidità]![Sigla]
+    )
   ) AS PunteggioTxt,
   Staffette.Punteggio2,
   "" AS AnnoN,

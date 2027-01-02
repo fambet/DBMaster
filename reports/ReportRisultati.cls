@@ -10,11 +10,14 @@ Private Sub IntestazioneGruppo3_Format(Cancel As Integer, FormatCount As Integer
 End Sub
 
 Private Sub Detail1_Format(Cancel As Integer, FormatCount As Integer)
-    If Me.DescSqualifica = "" Then
-        Me.DescSqualifica.Visible = False
-    Else
-        Me.DescSqualifica.Visible = True
-    End If
+    ' 02/01/2027: lo squalificato (ritirato compreso) mostra solo la descrizione,
+    ' che occupa il posto dei punti. Se ha un tempo resta visibile anche quello.
+    Dim squalificato As Boolean
+    squalificato = Len(Nz(Me.DescSqualifica, "")) > 0
+    Me.DescSqualifica.Visible = squalificato
+    Me.Punteggio1.Visible = Not squalificato
+    Me.Punteggio2.Visible = Not squalificato
+    Me.TempoGaraTxt.Visible = Not (squalificato And Nz(Me.TempoGara, 0) = 0)
 
     Dim Messaggio As String
     If (Me.PiazzamentoTxt = "nc" Or Me.PiazzamentoTxt = "fc") And Messaggio = "" Then

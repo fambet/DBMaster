@@ -489,6 +489,7 @@ Begin Report
                 End
                 Begin TextBox
                     DecimalPlaces =2
+                    CanGrow = NotDefault
                     TextAlign =2
                     Left =7540
                     Width =907

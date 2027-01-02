@@ -45,7 +45,7 @@
   [Australiana] LONG,
   [BatterieAltroTurno] LONG,
   [DataI] DATETIME,
-  [DescSqualifica] VARCHAR (50),
+  [DescSqualifica] VARCHAR (150),
   [OrdineGaraFin] SHORT,
   [Esportabile] BIT,
   [CategoriaGara] VARCHAR (5),

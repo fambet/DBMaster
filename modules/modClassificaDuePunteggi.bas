@@ -389,26 +389,26 @@ StampanteNonDisponibile:
 End Sub
 
 Private Function DenominazioneManifestazione(ByVal Descrizione As String, ByVal localita As String) As String
-    Dim riga As Variant, testo As String
+    Dim riga As Variant, Testo As String
     For Each riga In Split(Replace(Descrizione, vbCr, vbLf), vbLf)
-        testo = Trim$(CStr(riga))
-        If Len(testo) > 0 Then
-            DenominazioneManifestazione = testo
+        Testo = Trim$(CStr(riga))
+        If Len(Testo) > 0 Then
+            DenominazioneManifestazione = Testo
             Exit Function
         End If
     Next riga
     DenominazioneManifestazione = localita
 End Function
 
-Private Function NomeFileManifestazione(ByVal testo As String, ByVal idLocalita As Long) As String
+Private Function NomeFileManifestazione(ByVal Testo As String, ByVal idLocalita As Long) As String
     Dim carattere As Variant
-    testo = UCase$(testo)
+    Testo = UCase$(Testo)
     For Each carattere In Array(".", "'", " ", """")
-        testo = Replace(testo, carattere, "")
+        Testo = Replace(Testo, carattere, "")
     Next carattere
     For Each carattere In Array("/", "\", ":", "*", "?", "<", ">", "|")
-        testo = Replace(testo, carattere, "-")
+        Testo = Replace(Testo, carattere, "-")
     Next carattere
-    If Len(testo) = 0 Then testo = "MEETING_" & idLocalita
-    NomeFileManifestazione = testo
+    If Len(Testo) = 0 Then Testo = "MEETING_" & idLocalita
+    NomeFileManifestazione = Testo
 End Function

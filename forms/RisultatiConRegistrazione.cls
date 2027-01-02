@@ -289,11 +289,25 @@ End Sub
 Private Sub EsitoGara_AfterUpdate()
     Dim r As RisultatoGara
     LeggiCampi r
-    ImpostaEsito r, Me!EsitoGara              ' assente e ritirato tolgono il tempo
+    ImpostaEsito r, Me!EsitoGara              ' l'assente perde il tempo
     ScriviCampi r
     ' punti, salvataggio e passaggi degli assenti; se c'era un tempo chiede conferma
     Call CentGTxt_Exit(0)
     If Nz(Me!EsitoGara, 0) = RG_SQUALIFICATO Then Me.Squalifica.SetFocus
+    MostraNotaSqualifica
+End Sub
+
+' rev. 02/01/2027: scegliendo direttamente il tipo l'atleta diventa squalificato
+' (prima serviva anche il pulsante Squalif.). "Ritirato" toglie il tempo: se
+' c'era, CentGTxt_Exit chiede conferma e con No rimette tutto com'era.
+Private Sub Squalifica_AfterUpdate()
+    Dim r As RisultatoGara
+    If Nz(Me!Squalifica, 0) = 0 Then Exit Sub
+    LeggiCampi r
+    ImpostaEsito r, RG_SQUALIFICATO, Me!Squalifica
+    ScriviCampi r
+    Call CentGTxt_Exit(0)
+    MostraNotaSqualifica
 End Sub
 
 Private Sub FiltroMancanti_Click()
@@ -357,6 +371,10 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
     ' modifica. OldValue e' disponibile solo qui, prima del salvataggio.
     On Error Resume Next
     mTempoPrecedente = Nz(Me!TempoGara.OldValue, 0)
+    ' 02/01/2027: squalifica tolta o di altro tipo, la sua precisazione non vale piu'
+    If SqualificaCambiata() Then
+        If Not IsNull(Me!NotaSqualifica) Then Me!NotaSqualifica = Null
+    End If
 End Sub
 
 Private Sub Form_AfterUpdate()
@@ -372,6 +390,7 @@ Private Sub Form_AfterUpdate()
     End If
     mTempoPrecedente = 0
     MostraStatoRettifica
+    MostraNotaSqualifica
     DoCmd.SetWarnings False
     Set db = CurrentDb()
     Set QdfResetRistampa = db.QueryDefs("QCmdResetRistampa")
@@ -436,19 +455,20 @@ Private Sub Form_Current()
         Me.FiltroAttivo.Visible = False
     End If
     MostraStatoRettifica   ' revisione 17/12/2026 (rettifiche)
+    MostraNotaSqualifica
 End Sub
 
 ' revisione 17/12/2026 (rettifiche): caselle del tempo arancioni se il tempo
 ' e' stato rettificato; passando il mouse si vede il tempo del cronometro.
 Private Sub MostraStatoRettifica()
-    Dim testo As String, colore As Long
+    Dim Testo As String, colore As Long
     On Error Resume Next
     If Me.NewRecord Then Exit Sub
-    testo = DescrizioneRettifica(Nz(Me!IdGaraLocalità, 0), Nz(Me!CodiceAtleta, ""))
-    colore = IIf(Len(testo) > 0, COLORE_TEMPO_RETTIFICATO, COLORE_TEMPO_NORMALE)
-    Me.MinG.BackColor = colore: Me.MinG.ControlTipText = testo
-    Me.SecG.BackColor = colore: Me.SecG.ControlTipText = testo
-    Me.CentGTxt.BackColor = colore: Me.CentGTxt.ControlTipText = testo
+    Testo = DescrizioneRettifica(Nz(Me!IdGaraLocalità, 0), Nz(Me!CodiceAtleta, ""))
+    colore = IIf(Len(Testo) > 0, COLORE_TEMPO_RETTIFICATO, COLORE_TEMPO_NORMALE)
+    Me.MinG.BackColor = colore: Me.MinG.ControlTipText = Testo
+    Me.SecG.BackColor = colore: Me.SecG.ControlTipText = Testo
+    Me.CentGTxt.BackColor = colore: Me.CentGTxt.ControlTipText = Testo
 End Sub
 Private Sub Form_Open(Cancel As Integer)
     SelezioneGara = DLookup("IdGaraLocalità", "QGareLocalitàNoStaffette")
@@ -577,6 +597,46 @@ End Sub
 '  COLLEGAMENTO CON LA MASCHERA PER BATTERIA (01/01/2027)
 ' =============================================================================
 
+' =============================================================================
+'  PRECISAZIONE DELLA SQUALIFICA (02/01/2027, vedi modNotaSqualifica)
+' =============================================================================
+
+' True se esito o tipo di squalifica sono diversi da quelli in archivio. In caso
+' di errore risponde False, cosi' la nota non si perde.
+Private Function SqualificaCambiata() As Boolean
+    On Error GoTo uscita
+    SqualificaCambiata = Nz(Me!EsitoGara.Value, 0) <> Nz(Me!EsitoGara.OldValue, 0) Or _
+                         Nz(Me!Squalifica.Value, 0) <> Nz(Me!Squalifica.OldValue, 0)
+uscita:
+End Function
+
+' Pulsante "Nota squal.": acceso solo per gli squalificati, rosso e in grassetto
+' se una nota c'e' (il testo si legge passando il mouse).
+Private Sub MostraNotaSqualifica()
+    Dim Nota As String
+    On Error Resume Next
+    If Not SqualificaCambiata() Then Nota = Nz(Me!NotaSqualifica, "")
+    Me!NotaSq.Enabled = (Nz(Me!EsitoGara, 0) = RG_SQUALIFICATO)
+    Me!NotaSq.ForeColor = IIf(Len(Nota) > 0, vbRed, vbBlack)
+    Me!NotaSq.FontBold = (Len(Nota) > 0)
+    Me!NotaSq.ControlTipText = IIf(Len(Nota) > 0, Nota, "Precisazione della squalifica per stampe e risultati online")
+End Sub
+
+Private Sub NotaSq_Click()
+    Dim Testo As String
+    On Error GoTo errore
+    If Me.Dirty Then DoCmd.RunCommand acCmdSaveRecord     ' prima la squalifica, poi la sua nota
+    Testo = Nz(Me!NotaSqualifica, "")
+    If ChiediNotaSqualifica(Nz(Me!Atleta, ""), Nz(Me!Descgara, ""), Nz(Me!Squalifica, 0), Nz(Me!IdGara, ""), Testo) Then
+        If Len(Testo) > 0 Then Me!NotaSqualifica = Testo Else Me!NotaSqualifica = Null
+        DoCmd.RunCommand acCmdSaveRecord                  ' Form_AfterUpdate segna la gara da ristampare
+    End If
+    MostraNotaSqualifica
+    Exit Sub
+errore:
+    GestisciErrore "RisultatiConRegistrazione.NotaSq_Click"
+End Sub
+
 ' Chiamata da RisultatiPerBatteria: mostra un solo atleta (stesso filtro di
 ' "Cerca Atleta", limitato alla gara) e ricorda dove tornare alla chiusura.
 ' False se l'atleta non c'e' nella query della scheda.
@@ -591,24 +651,3 @@ Public Function MostraAtleta(ByVal idGaraLoc As Long, ByVal codAtleta As String,
     CercaRegistrazione.Requery
     MostraAtleta = (Me.RecordsetClone.RecordCount > 0)
 End Function
-
-' Pulsante "Per batteria": passa alla batteria dell'atleta aperto. Questa scheda
-' si chiude; la maschera per batteria eredita il punto di ritorno.
-Private Sub PerBatteria_Click()
-    Dim crono As Long, IdGara As Long, cod As String, origine As String
-    On Error GoTo errore
-    If Me.Dirty Then DoCmd.RunCommand acCmdSaveRecord
-    crono = Nz(Me!Batteria, 0)        ' in DBMaster e' il numero crono
-    IdGara = Nz(Me!IdGaraLocalità, 0)
-    cod = Nz(Me!CodiceAtleta, "")
-    origine = Nz(Me.OpenArgs, "")
-    If Not Caricata("RisultatiPerBatteria") Then
-        DoCmd.OpenForm "RisultatiPerBatteria", , , , , , origine
-    End If
-    Forms!RisultatiPerBatteria.VaiABatteria crono, IdGara, cod
-    mTornaA = "RisultatiPerBatteria"
-    DoCmd.Close acForm, Me.Name
-    Exit Sub
-errore:
-    GestisciErrore "RisultatiConRegistrazione.PerBatteria_Click"
-End Sub

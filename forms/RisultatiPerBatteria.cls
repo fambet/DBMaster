@@ -35,10 +35,13 @@ Option Explicit
 '
 ' TASTI (nella casella del tempo)
 '   Invio, Tab, freccia giu'/su  corsia seguente / precedente
-'   Pag giu' / Pag su            batteria seguente / precedente
+'   Pag giu' / Pag su            batteria seguente / precedente (quella lasciata, se
+'                                ha almeno un tempo, si conferma: PassaABatteria)
 '   A oppure -                   assente
 '   S                            squalifica (apre l'elenco dei motivi)
-'   R                            ritirato
+'   R                            ritirato (squalifica di tipo T nel tracciato FIN)
+'   N                            precisazione della squalifica (facoltativa, per
+'                                stampe e risultati online: modNotaSqualifica)
 '   V                            annulla l'esito (torna valida o da inserire)
 '   C                            cambia corsia
 '   P                            passaggi
@@ -81,14 +84,12 @@ Private Sub Form_Load()
     ' manifestazione, oppure rispondendo Si' alla domanda di CorsieAbilitate.
     mCorsieModificabili = Nz(Forms!LocalitàDati!BatteriaInRisultati, False)
     ' Elenco degli esiti, uguale per tutte le righe. Le squalifiche hanno gli
-    ' stessi codici della scheda (S + codice).
+    ' stessi codici della scheda (S + codice): l'elenco e' in modTracciatoFin.
     ' "Value List" va impostato PRIMA dei valori: senza, Access cerca una tabella
     ' con quel nome e l'elenco resta vuoto.
     For n = 1 To RG_MAX_RIGHE
         Me("Esito" & n).RowSourceType = "Value List"
-        Me("Esito" & n).RowSource = "I;Da inserire;V;Valida;A;Assente;R;Ritirato;" & _
-            "S1;Sq. falsa partenza;S2;Sq. virata irreg.;S4;Sq. nuotata irreg.;" & _
-            "S5;Sq. arrivo irreg.;S6;Sq. nuot. e arrivo"
+        Me("Esito" & n).RowSource = ElencoEsitiBatteria()
         Me("Corsia" & n).Locked = Not mCorsieModificabili
     Next n
     AggiornaElencoBatterie
@@ -123,16 +124,6 @@ End Sub
 
 Private Sub Esci_Click()
     DoCmd.Close acForm, Me.Name
-End Sub
-
-' -----------------------------------------------------------------------------
-' VaiABatteria: chiamata dalla scheda (pulsante Per batteria) per aprire la
-' batteria dell'atleta che si stava guardando.
-' -----------------------------------------------------------------------------
-Public Sub VaiABatteria(ByVal numCrono As Long, ByVal idGaraLoc As Long, ByVal codAtleta As String)
-    If numCrono <= 0 Then Exit Sub            ' atleta senza batteria
-    MostraBatteria numCrono
-    ScegliAtleta idGaraLoc, codAtleta
 End Sub
 
 
@@ -188,8 +179,39 @@ Private Function BatteriaDaCompletare(ByVal idGaraLoc As Long) As Long
     If BatteriaDaCompletare = 0 Then BatteriaDaCompletare = LeggiNumero("SELECT Min(I.SerieCrono)" & SqlTurno() & soloGara)
 End Function
 
+' -----------------------------------------------------------------------------
+' Cambio di batteria (02/01/2027, richiesta di Fabio)
+'   Passando ad un'altra batteria quella lasciata si conferma: se ha almeno un
+'   tempo, chi e' rimasto "da inserire" diventa assente e chi non ha l'ora della
+'   gara la riceve (regola in modRisultatiGara.ConfermaBatteria). In basso si
+'   legge quante assenze sono state confermate; un tempo scritto dopo rende
+'   comunque valida la gara. Rileggere la stessa batteria (F5, ritorno dalla
+'   scheda) o chiudere la maschera non conferma niente.
+' -----------------------------------------------------------------------------
+Private Sub PassaABatteria(ByVal numCrono As Long)
+    Dim lasciata As Long, assenze As Long
+    lasciata = mCrono
+    If numCrono <> lasciata Then assenze = LasciaBatteria()
+    MostraBatteria numCrono
+    AvvisaAssenze lasciata, assenze
+End Sub
+
+' Conferma la batteria aperta. Restituisce le assenze confermate.
+Private Function LasciaBatteria() As Long
+    If mCrono = 0 Then Exit Function
+    LasciaBatteria = ConfermaBatteria(IdManifestazione(), Turno(), mCrono)
+    If LasciaBatteria > 0 Then Me!CercaBatteria.Requery       ' quanti mancano nell'elenco
+End Function
+
+' Aggiunge all'avviso in basso le assenze confermate nella batteria lasciata.
+Private Sub AvvisaAssenze(ByVal numCrono As Long, ByVal assenze As Long)
+    If assenze = 0 Then Exit Sub
+    Me!Avviso = Accoda(Nz(Me!Avviso, ""), "Batteria " & numCrono & ": " & _
+                IIf(assenze = 1, "1 atleta senza tempo segnato assente.", assenze & " atleti senza tempo segnati assenti."))
+End Sub
+
 Private Sub CercaBatteria_AfterUpdate()
-    If Nz(Me!CercaBatteria, 0) > 0 Then MostraBatteria Me!CercaBatteria
+    If Nz(Me!CercaBatteria, 0) > 0 Then PassaABatteria Me!CercaBatteria
 End Sub
 
 ' Scelta della gara: va alla sua prima batteria da completare.
@@ -200,20 +222,26 @@ Private Sub SelezioneGara_AfterUpdate()
     If crono = 0 Then
         MsgBox "Questa gara non ha ancora le batterie.", vbInformation, "Batterie"
     Else
-        MostraBatteria crono
+        PassaABatteria crono
     End If
 End Sub
 
 ' Pulsante Prossima da fare: prima batteria del turno con risultati mancanti.
+' Quella aperta si conferma PRIMA della ricerca, altrimenti con un assente non
+' ancora segnato si tornerebbe sempre alla stessa.
 Private Sub ProssimaDaFare_Click()
-    Dim crono As Long
+    Dim crono As Long, lasciata As Long, assenze As Long
     On Error GoTo errore
+    lasciata = mCrono
+    assenze = LasciaBatteria()
     crono = LeggiNumero("SELECT Min(I.SerieCrono)" & SqlTurno() & " AND " & SqlDaInserire())
     If crono = 0 Then
+        If assenze > 0 Then RicaricaBatteria      ' mostra le assenze confermate
         Me!Avviso = "Tutte le batterie individuali del turno sono complete."
     Else
         MostraBatteria crono
     End If
+    AvvisaAssenze lasciata, assenze
     Exit Sub
 errore:
     GestisciErrore "RisultatiPerBatteria.ProssimaDaFare_Click"
@@ -228,9 +256,10 @@ Private Sub Successiva_Click()
 End Sub
 
 ' Batteria seguente (1) o precedente (-1) fra quelle delle gare individuali:
-' i numeri delle staffette si saltano.
+' i numeri delle staffette si saltano. Andando avanti dall'ultima batteria non
+' c'e' dove passare, ma la si conferma lo stesso: resterebbe da inserire.
 Private Sub CambiaBatteria(ByVal verso As Long)
-    Dim crono As Long
+    Dim crono As Long, assenze As Long
     On Error GoTo errore
     If verso > 0 Then
         crono = LeggiNumero("SELECT Min(I.SerieCrono)" & SqlTurno() & " AND I.SerieCrono > " & mCrono)
@@ -239,9 +268,12 @@ Private Sub CambiaBatteria(ByVal verso As Long)
     End If
     If crono = 0 Then
         Beep
+        If verso > 0 Then assenze = LasciaBatteria()
+        If assenze > 0 Then RicaricaBatteria
         Me!Avviso = IIf(verso > 0, "Questa e' l'ultima batteria del turno.", "Questa e' la prima batteria del turno.")
+        AvvisaAssenze mCrono, assenze
     Else
-        MostraBatteria crono
+        PassaABatteria crono
     End If
     Exit Sub
 errore:
@@ -399,6 +431,7 @@ Private Sub RiempiRigaMaschera(ByVal n As Long)
         Me("Punti" & n) = IIf(.Risultato.PuntiGara > 0, .Risultato.PuntiGara, Null)
 
         If Me("Nota" & n).tag = "G" Then Nota = .DescrizioneGara
+        If .Risultato.Esito = RG_SQUALIFICATO And Len(.NotaSqualifica) > 0 Then Nota = Accoda(Nota, .NotaSqualifica)
         If .EAustraliana Then Nota = Accoda(Nota, "tempi dalla scheda")
         If .AssenteMeeting Then Nota = Accoda(Nota, "assente dal meeting")
         If .Rettificato Then Nota = Accoda(Nota, "crono " & TestoTempoGara(.SecondiCrono))
@@ -412,19 +445,17 @@ Private Sub RiempiRigaMaschera(ByVal n As Long)
     ColoraRiga n
 End Sub
 
-Private Function Accoda(ByVal testo As String, ByVal aggiunta As String) As String
-    Accoda = testo & IIf(Len(testo) > 0, "; ", "") & aggiunta
+Private Function Accoda(ByVal Testo As String, ByVal aggiunta As String) As String
+    Accoda = Testo & IIf(Len(Testo) > 0, "; ", "") & aggiunta
 End Function
 
-' Codice dell'elenco Esito: I da inserire, V valida, A assente, R ritirato,
-' S1..S6 squalifica.
+' Codice dell'elenco Esito: I da inserire, V valida, A assente,
+' S + codice della squalifica (S9 = ritirato).
 Private Function CodiceEsito(ByRef r As RisultatoGara) As String
     If DaInserire(r) Then
         CodiceEsito = "I"
     ElseIf r.Esito = RG_SQUALIFICATO Then
         CodiceEsito = "S" & IIf(r.CodSqualifica > 0, r.CodSqualifica, 1)
-    ElseIf r.Esito = RG_RITIRATO Then
-        CodiceEsito = "R"
     ElseIf r.Esito = RG_ASSENTE And r.secondi = 0 Then
         CodiceEsito = "A"
     Else
@@ -434,18 +465,18 @@ End Function
 
 ' Colori della riga: in uso, assente, tempo rettificato o da verificare.
 Private Sub ColoraRiga(ByVal n As Long)
-    Dim Nome As Variant, fondo As Long, testo As Long, i As Long, doppia As Boolean
+    Dim Nome As Variant, fondo As Long, Testo As Long, i As Long, doppia As Boolean
     fondo = IIf(n = mRiga, COL_ATTIVA, COL_CELLA)
-    testo = COL_TESTO
+    Testo = COL_TESTO
     If mPiena(n) Then
-        If mRighe(n).AssenteMeeting Or CodiceEsito(mRighe(n).Risultato) = "A" Then testo = COL_SPENTO
+        If mRighe(n).AssenteMeeting Or CodiceEsito(mRighe(n).Risultato) = "A" Then Testo = COL_SPENTO
         For i = 1 To RG_MAX_RIGHE
             If i <> n And mPiena(i) And mRighe(i).Corsia = mRighe(n).Corsia Then doppia = True
         Next i
     End If
     For Each Nome In Array("Corsia", "Atleta", "Anno", "Soc", "Iscr", "Esito", "Pos", "Pass", "Punti", "Nota")
         Me(Nome & n).BackColor = fondo
-        Me(Nome & n).ForeColor = testo
+        Me(Nome & n).ForeColor = Testo
     Next Nome
     If doppia Then Me("Corsia" & n).BackColor = COL_DOPPIA
     If Not mPiena(n) Then Exit Sub
@@ -691,7 +722,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
             ApplicaEsito mRiga, "A"
         Case vbKeyR
             KeyCode = 0
-            ApplicaEsito mRiga, "R"
+            ApplicaEsito mRiga, "S" & SQ_RITIRATO
         Case vbKeyV
             KeyCode = 0
             ApplicaEsito mRiga, IIf(mRighe(mRiga).Risultato.secondi > 0, "V", "I")
@@ -713,6 +744,9 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         Case vbKeyP
             KeyCode = 0
             ApriPassaggiRiga
+        Case vbKeyN
+            KeyCode = 0
+            PrecisaSqualifica
     End Select
 End Sub
 
@@ -812,7 +846,6 @@ Private Sub ApplicaEsito(ByVal n As Long, ByVal Codice As String)
     Select Case Left$(Codice, 1)
         Case "I": AnnullaRisultato r
         Case "A": ImpostaEsito r, RG_ASSENTE
-        Case "R": ImpostaEsito r, RG_RITIRATO
         Case "S": ImpostaEsito r, RG_SQUALIFICATO, Val(mID$(Codice, 2))
         Case "V"
             If prima = 0 Then
@@ -831,6 +864,39 @@ uscita:
     Exit Sub
 errore:
     GestisciErrore "RisultatiPerBatteria.ApplicaEsito"
+    Resume uscita
+End Sub
+
+
+' -----------------------------------------------------------------------------
+' PrecisaSqualifica (tasto N, 02/01/2027)
+'   Testo facoltativo accanto alla descrizione della squalifica dell'atleta in
+'   uso. Si salva subito, come tutto il resto, e si vede nella colonna Nota.
+' -----------------------------------------------------------------------------
+Private Sub PrecisaSqualifica()
+    Dim Testo As String
+    On Error GoTo errore
+    If Not AtletaScelto() Then Exit Sub
+    If Not ConfermaScritto() Then Exit Sub        ' prima si salva il tempo appena scritto
+    If Not DatiAggiornati(mRiga) Then GoTo uscita
+    If mRighe(mRiga).Risultato.Esito <> RG_SQUALIFICATO Then
+        Beep
+        Me!Avviso = "La precisazione si scrive solo per un atleta squalificato: indicare prima la squalifica (S)."
+        GoTo uscita
+    End If
+    With mRighe(mRiga)
+        Testo = .NotaSqualifica
+        If ChiediNotaSqualifica(.Nome, .DescrizioneGara, .Risultato.CodSqualifica, .Risultato.CodGara, Testo) Then
+            If ScriviNotaSqualifica(.Risultato.idGaraLoc, .Risultato.codAtleta, Testo) Then .NotaSqualifica = Testo
+            Me!Avviso = ""
+        End If
+    End With
+uscita:
+    RiempiRigaMaschera mRiga
+    VaiAlTempo mRiga
+    Exit Sub
+errore:
+    GestisciErrore "RisultatiPerBatteria.PrecisaSqualifica"
     Resume uscita
 End Sub
 
@@ -865,8 +931,7 @@ Private Function DescrizioneEsito(ByVal Codice As String) As String
         Case "I": DescrizioneEsito = "da inserire"
         Case "V": DescrizioneEsito = "valida"
         Case "A": DescrizioneEsito = "assente"
-        Case "R": DescrizioneEsito = "ritirato"
-        Case "S": DescrizioneEsito = "squalificato"
+        Case "S": DescrizioneEsito = IIf(Val(mID$(Codice, 2)) = SQ_RITIRATO, "ritirato", "squalificato")
     End Select
 End Function
 

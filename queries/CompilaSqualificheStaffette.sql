@@ -8,6 +8,9 @@ WHERE
     (
       (MeetingStaffette.EsitoGara) = 3
     )
+    AND (
+      (MeetingStaffette.CodiceSqualifica) <> 9
+    )
   )
 GROUP BY
   MeetingStaffette.IdGara;

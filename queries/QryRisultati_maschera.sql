@@ -72,6 +72,7 @@
   MeetingIscrizioni.EsitoGara,
   GareLocalità.TipoCrono,
   MeetingIscrizioni.CodiceSqualifica,
+  MeetingIscrizioni.NotaSqualifica,
   MeetingIscrizioni.SqualificaDalNumPassaggio,
   MeetingIscrizioni.OraGara,
   MeetingIscrizioni.PuntiJolly

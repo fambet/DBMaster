@@ -74,5 +74,6 @@
   [TempoOrigine] SINGLE,
   [NumeroCartellino] VARCHAR (50),
   [AssenzaOnLine] BIT,
+  [NotaSqualifica] VARCHAR (60),
    CONSTRAINT [PrimaryKey] PRIMARY KEY ([IdGaraLocalità], [CodiceAtleta])
 )

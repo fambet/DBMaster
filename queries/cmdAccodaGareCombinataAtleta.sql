@@ -16,7 +16,11 @@ SELECT
   MeetingIscrizioni.SecG,
   MeetingIscrizioni.CentG,
   MeetingIscrizioni.TempoGara,
-  MeetingIscrizioni.EsitoGara
+  IIf(
+    [MeetingIscrizioni]![EsitoGara] = 3
+    And [MeetingIscrizioni]![CodiceSqualifica] = 9,
+    4, [MeetingIscrizioni]![EsitoGara]
+  ) AS EsitoCombinata
 FROM
   GareLocalità
   INNER JOIN (

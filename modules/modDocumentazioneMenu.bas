@@ -183,17 +183,17 @@ Private Function SiNoMenu(ByVal valore As Boolean) As String
 End Function
 
 
-Private Function NormalizzaCaptionMenu(ByVal testo As String) As String
+Private Function NormalizzaCaptionMenu(ByVal Testo As String) As String
 
-    testo = Replace(testo, "&", "")
-    testo = Replace(testo, "...", "")
-    testo = Trim$(testo)
+    Testo = Replace(Testo, "&", "")
+    Testo = Replace(Testo, "...", "")
+    Testo = Trim$(Testo)
 
-    If Len(testo) = 0 Then
-        testo = "(senza caption)"
+    If Len(Testo) = 0 Then
+        Testo = "(senza caption)"
     End If
 
-    NormalizzaCaptionMenu = testo
+    NormalizzaCaptionMenu = Testo
 
 End Function
 

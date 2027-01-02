@@ -2396,8 +2396,8 @@ Begin Form
                     ForeColor =16777215
                     Name ="Tasti"
                     Caption ="Tempo: solo cifre, ultime due = centesimi.   Invio o frecce: corsia   Pag su/giù"
-                        ": batteria   A assente   S squalifica   R ritirato   V annulla esito   C cambia "
-                        "corsia   P passaggi   F2 o doppio clic: scheda   F5 rilegge"
+                        ": batteria   A assente   S squalifica   N nota squalifica   R ritirato   V annul"
+                        "la esito   C cambia corsia   P passaggi   F2 o doppio clic: scheda   F5 rilegge"
                 End
             End
         End

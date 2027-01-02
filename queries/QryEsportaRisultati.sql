@@ -89,11 +89,7 @@ SELECT
     Mid([Società], 1, 25),
     ">"
   ) AS NomeSocietà,
-  IIf(
-    [TempoStaffetta] > 0,
-    Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
-    ""
-  ) AS TempoGaraTxt,
+  MeetingStaffette.TempoGaraTxt,
   MeetingStaffette.TempoStaffetta AS TempoGara,
   "" AS GaraAustraliana,
   MeetingStaffette.Punteggio,

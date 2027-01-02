@@ -10,6 +10,8 @@ Private Sub IntestazioneGruppo3_Format(Cancel As Integer, FormatCount As Integer
 End Sub
 
 Private Sub Detail1_Format(Cancel As Integer, FormatCount As Integer)
+    ' descrizione della squalifica al posto del tempo (vedi modTracciatoFin)
+    AdattaColonnaTempo Me.TempoGaraTxt, Me.Punteggio1, Me.Punteggio2
     Dim Messaggio As String
     If (Me.PiazzamentoTxt = "nc" Or Me.PiazzamentoTxt = "fc") And Messaggio = "" Then
         Messaggio = "nc = Non Classificato - Atleta che non rientra nella classifica individuale e di società del meeting." & _

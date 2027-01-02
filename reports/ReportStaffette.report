@@ -193,6 +193,7 @@ Begin Report
             KeepTogether = NotDefault
             CanGrow = NotDefault
             Height =963
+            OnFormat ="[Event Procedure]"
             Name ="Detail1"
             Begin
                 Begin TextBox

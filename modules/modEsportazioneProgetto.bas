@@ -197,14 +197,14 @@ errore:
     Print #logFile, "ERRORE;Configurazione;TabMenuLegacyConfig;" & msg
 End Sub
 
-Private Function CampoCsv(ByVal testo As String) As String
-    CampoCsv = """" & Replace(testo, """", """""") & """"
+Private Function CampoCsv(ByVal Testo As String) As String
+    CampoCsv = """" & Replace(Testo, """", """""") & """"
 End Function
 
-Private Function NomeFileSicuro(ByVal testo As String) As String
+Private Function NomeFileSicuro(ByVal Testo As String) As String
     Dim c As Variant
     For Each c In Array("\", "/", ":", "*", "?", """", "<", ">", "|")
-        testo = Replace(testo, CStr(c), "_")
+        Testo = Replace(Testo, CStr(c), "_")
     Next c
-    NomeFileSicuro = testo
+    NomeFileSicuro = Testo
 End Function

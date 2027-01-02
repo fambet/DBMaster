@@ -112,7 +112,7 @@ Private Sub Form_Current()
     'SceltaGaraTxt = SceltaGara
     Call SceltaGareTutte
     Me.SceltaGara.Enabled = False
-    Me.Stampa.SetFocus
+    Me.stampa.SetFocus
 End Sub
 Private Sub OrdinamentoStandard_Click()
     Me.OrdinamentoTempi = 1

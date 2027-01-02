@@ -70,13 +70,13 @@ Private Const ERR_dbFailOnError As Long = 128
 '   come prima istruzione del ramo di errore.
 ' -----------------------------------------------------------------------------
 Public Sub GestisciErrore(ByVal procedura As String, Optional ByVal Nota As String = "")
-    Dim Numero As Long, Descrizione As String, testo As String
+    Dim Numero As Long, Descrizione As String, Testo As String
     Numero = Err.Number
     Descrizione = Err.Description
     RipristinaAmbiente
-    testo = "Errore " & Numero & ": " & Descrizione
-    If Len(Nota) > 0 Then testo = testo & " | " & Nota
-    RegistraEvento procedura, testo
+    Testo = "Errore " & Numero & ": " & Descrizione
+    If Len(Nota) > 0 Then Testo = Testo & " | " & Nota
+    RegistraEvento procedura, Testo
     If MOSTRA_ERRORI Then
         MsgBox "Si e' verificato un errore in " & procedura & "." & vbCrLf & vbCrLf & _
                Descrizione & " (" & Numero & ")", vbExclamation, "Errore"

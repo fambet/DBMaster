@@ -54,12 +54,16 @@
   ) AS CentG1,
   MeetingIscrizioni.TempoGara,
   IIf(
-    [TempoGara] > 0,
+    [MeetingIscrizioni]![EsitoGara] = 3,
+    DescrizioneSqualifica([MeetingIscrizioni]![CodiceSqualifica], "", [MeetingIscrizioni]![NotaSqualifica]),
     IIf(
-      [TempoGara] >= 3600, [OreG1] & " " & [MinG1] & " " & [SecG1] & " " & [CentG1],
-      [MinG1] & " " & [SecG1] & " " & [CentG1]
-    ),
-    [DescrizioneValidità]![Descrizione]
+      [TempoGara] > 0,
+      IIf(
+        [TempoGara] >= 3600, [OreG1] & " " & [MinG1] & " " & [SecG1] & " " & [CentG1],
+        [MinG1] & " " & [SecG1] & " " & [CentG1]
+      ),
+      [DescrizioneValidità]![Descrizione]
+    )
   ) AS TempoGaraTxt,
   MeetingAtleti.AnnoNascita,
   IIf(

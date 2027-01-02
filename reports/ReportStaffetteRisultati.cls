@@ -7,6 +7,8 @@ Option Explicit   ' obbligo di dichiarare le variabili (revisione fase 2, 16/12/
 Dim AggNComunicato
 
 Private Sub Detail1_Format(Cancel As Integer, FormatCount As Integer)
+    ' descrizione della squalifica al posto del tempo (vedi modTracciatoFin)
+    AdattaColonnaTempo Me.TempoGaraTxt, Me.Punteggio
     If Reports!ReportStaffetteRisultati.DescStaffettone <> "" Then
         Reports!ReportStaffetteRisultati.DescStaffettone.Visible = True
         Me.AnnoNascita1.Visible = False

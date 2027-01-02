@@ -10,7 +10,13 @@ SELECT
   QryEsportaRisultati.AtletaTxt,
   QryEsportaRisultati.AnnoNascita,
   QryEsportaRisultati.Gara,
-  QryEsportaRisultati.TempoGaraTxt,
+  Left(
+    Nz(
+      [QryEsportaRisultati]![TempoGaraTxt],
+      ""
+    ),
+    10
+  ) AS TempoGaraTxt,
   QryEsportaRisultati.CodSocietà,
   QryEsportaRisultati.NomeSocietà,
   QryEsportaRisultati.Staffetta,

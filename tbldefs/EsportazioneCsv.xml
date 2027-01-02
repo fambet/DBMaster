@@ -159,7 +159,7 @@
           </xsd:annotation>
           <xsd:simpleType>
             <xsd:restriction base="xsd:string">
-              <xsd:maxLength value="1"/>
+              <xsd:maxLength value="2"/>
             </xsd:restriction>
           </xsd:simpleType>
         </xsd:element>

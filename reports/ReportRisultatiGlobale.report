@@ -493,8 +493,10 @@ Begin Report
         Begin BreakHeader
             KeepTogether = NotDefault
             Visible = NotDefault
+            CanGrow = NotDefault
             Height =285
             BreakLevel =8
+            OnFormat ="[Event Procedure]"
             Name ="GruppaAtleta"
             Begin
                 Begin TextBox
@@ -509,6 +511,7 @@ Begin Report
 
                 End
                 Begin TextBox
+                    CanGrow = NotDefault
                     TextAlign =2
                     Left =8107
                     Width =1054
@@ -610,6 +613,7 @@ Begin Report
         Begin Section
             CanGrow = NotDefault
             Height =285
+            OnFormat ="[Event Procedure]"
             Name ="Detail1"
             Begin
                 Begin TextBox
@@ -647,6 +651,7 @@ Begin Report
 
                 End
                 Begin TextBox
+                    CanGrow = NotDefault
                     TextAlign =2
                     Left =7537
                     Width =1054

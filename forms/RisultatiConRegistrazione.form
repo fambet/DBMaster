@@ -414,7 +414,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =247
                             Left =412
-                            Top =1938
+                            Top =1960
                             OptionValue =1
                             Name ="Opzione135"
 
@@ -422,12 +422,12 @@ Begin Form
                                 Begin Label
                                     SpecialEffect =0
                                     BackStyle =0
-                                    OverlapFlags =127
+                                    OverlapFlags =247
                                     TextAlign =1
-                                    Left =680
-                                    Top =1927
+                                    Left =642
+                                    Top =1932
                                     Width =1125
-                                    Height =315
+                                    Height =285
                                     FontWeight =400
                                     ForeColor =16777215
                                     Name ="Etichetta136"
@@ -437,9 +437,9 @@ Begin Form
                         End
                         Begin OptionButton
                             SpecialEffect =2
-                            OverlapFlags =247
+                            OverlapFlags =119
                             Left =412
-                            Top =2268
+                            Top =2400
                             OptionValue =3
                             Name ="Opzione137"
 
@@ -450,9 +450,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =642
-                                    Top =2240
+                                    Top =2372
                                     Width =1125
-                                    Height =315
+                                    Height =285
                                     FontWeight =400
                                     ForeColor =16777215
                                     Name ="Etichetta138"
@@ -464,32 +464,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =119
                             Left =412
-                            Top =2598
-                            OptionValue =4
-                            Name ="Opzione139"
-
-                            Begin
-                                Begin Label
-                                    SpecialEffect =0
-                                    BackStyle =0
-                                    OverlapFlags =247
-                                    TextAlign =1
-                                    Left =642
-                                    Top =2570
-                                    Width =1125
-                                    Height =315
-                                    FontWeight =400
-                                    ForeColor =16777215
-                                    Name ="Etichetta140"
-                                    Caption ="Ritirato"
-                                End
-                            End
-                        End
-                        Begin OptionButton
-                            SpecialEffect =2
-                            OverlapFlags =119
-                            Left =412
-                            Top =2928
+                            Top =2840
                             OptionValue =2
                             Name ="Opzione141"
 
@@ -500,9 +475,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =642
-                                    Top =2900
+                                    Top =2812
                                     Width =1125
-                                    Height =315
+                                    Height =285
                                     FontWeight =400
                                     ForeColor =16777215
                                     Name ="Etichetta142"
@@ -1090,6 +1065,7 @@ Begin Form
                     TabIndex =28
                     Name ="Squalifica"
                     ControlSource ="CodiceSqualifica"
+                    AfterUpdate ="[Event Procedure]"
                     DefaultValue ="0"
 
                     Begin
@@ -1097,7 +1073,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =227
-                            Top =3775
+                            Top =3588
                             OptionValue =1
                             Name ="Opzione239"
 
@@ -1108,9 +1084,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =457
-                                    Top =3747
+                                    Top =3560
                                     Width =720
-                                    Height =315
+                                    Height =285
                                     ForeColor =16777215
                                     Name ="Etichetta240"
                                     Caption ="Falsa p"
@@ -1121,7 +1097,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =1247
-                            Top =3775
+                            Top =3588
                             OptionValue =2
                             Name ="Opzione241"
 
@@ -1132,9 +1108,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =1477
-                                    Top =3747
+                                    Top =3560
                                     Width =795
-                                    Height =315
+                                    Height =285
                                     ForeColor =16777215
                                     Name ="Etichetta242"
                                     Caption ="Virat irr"
@@ -1145,7 +1121,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =2381
-                            Top =3775
+                            Top =3588
                             OptionValue =4
                             Name ="Opzione245"
 
@@ -1156,9 +1132,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =2611
-                                    Top =3747
+                                    Top =3560
                                     Width =780
-                                    Height =315
+                                    Height =285
                                     ForeColor =16777215
                                     Name ="Etichetta246"
                                     Caption ="Nuot irr"
@@ -1169,7 +1145,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =3515
-                            Top =3775
+                            Top =3588
                             OptionValue =5
                             Name ="Opzione247"
 
@@ -1180,9 +1156,9 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =3745
-                                    Top =3747
+                                    Top =3560
                                     Width =885
-                                    Height =315
+                                    Height =285
                                     ForeColor =16777215
                                     Name ="Etichetta248"
                                     Caption ="Arrivo irr"
@@ -1193,7 +1169,7 @@ Begin Form
                             SpecialEffect =2
                             OverlapFlags =87
                             Left =4762
-                            Top =3775
+                            Top =3588
                             OptionValue =6
                             Name ="Opzione249"
 
@@ -1204,12 +1180,84 @@ Begin Form
                                     OverlapFlags =247
                                     TextAlign =1
                                     Left =4992
-                                    Top =3747
+                                    Top =3560
                                     Width =1230
-                                    Height =315
+                                    Height =285
                                     ForeColor =16777215
                                     Name ="Etichetta250"
                                     Caption ="Nuot e Arr irr"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =1247
+                            Top =3893
+                            OptionValue =8
+                            Name ="SqPlurima"
+
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =1477
+                                    Top =3865
+                                    Width =1400
+                                    Height =285
+                                    ForeColor =16777215
+                                    Name ="EtichettaSqPlurima"
+                                    Caption ="Infraz. plurima"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =3515
+                            Top =3893
+                            OptionValue =9
+                            Name ="SqRitirato"
+
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =3745
+                                    Top =3865
+                                    Width =885
+                                    Height =285
+                                    ForeColor =16777215
+                                    Name ="EtichettaSqRitirato"
+                                    Caption ="Ritirato"
+                                End
+                            End
+                        End
+                        Begin OptionButton
+                            SpecialEffect =2
+                            OverlapFlags =87
+                            Left =4762
+                            Top =3893
+                            OptionValue =7
+                            Name ="Indisciplina"
+
+                            Begin
+                                Begin Label
+                                    SpecialEffect =0
+                                    BackStyle =0
+                                    OverlapFlags =247
+                                    TextAlign =1
+                                    Left =4992
+                                    Top =3865
+                                    Width =1230
+                                    Height =285
+                                    ForeColor =16777215
+                                    Name ="EtichettaIndisciplina"
+                                    Caption ="Indisciplina"
                                 End
                             End
                         End
@@ -1221,9 +1269,9 @@ Begin Form
                     OverlapFlags =215
                     TextAlign =2
                     TextFontFamily =18
-                    Left =6463
+                    Left =6930
                     Top =3862
-                    Width =930
+                    Width =740
                     Height =300
                     FontSize =9
                     FontWeight =700
@@ -1239,9 +1287,9 @@ Begin Form
                         Begin Label
                             FontItalic = NotDefault
                             OverlapFlags =223
-                            Left =6463
+                            Left =6930
                             Top =3632
-                            Width =930
+                            Width =740
                             Height =225
                             FontSize =8
                             BackColor =8421440
@@ -1250,6 +1298,22 @@ Begin Form
                             Caption ="Passaggio"
                         End
                     End
+                End
+                Begin CommandButton
+                    TabStop = NotDefault
+                    OverlapFlags =215
+                    Left =6245
+                    Top =3600
+                    Width =660
+                    Height =540
+                    FontSize =8
+                    TabIndex =32
+                    Name ="NotaSq"
+                    Caption ="Nota squal."
+                    OnClick ="[Event Procedure]"
+                    ControlTipText ="Precisazione della squalifica per stampe e risultati online"
+
+                    Overlaps =1
                 End
                 Begin CheckBox
                     TabStop = NotDefault
@@ -1345,6 +1409,7 @@ Begin Form
                     Name ="Passaggi"
                     Caption ="&Passaggi"
                     OnClick ="[Event Procedure]"
+                    UnicodeAccessKey =80
 
                 End
                 Begin Label

@@ -41,3 +41,13 @@ Private Sub Report_Open(Cancel As Integer)
     End If
 
 End Sub
+
+Private Sub Detail1_Format(Cancel As Integer, FormatCount As Integer)
+    ' descrizione della squalifica al posto del tempo (vedi modTracciatoFin)
+    AdattaColonnaTempo Me.TempoGaraTxt, Me.PunteggioTxt2
+End Sub
+
+Private Sub GruppaAtleta_Format(Cancel As Integer, FormatCount As Integer)
+    ' descrizione della squalifica al posto del tempo (vedi modTracciatoFin)
+    AdattaColonnaTempo Me.Testo203, Me.Testo204
+End Sub

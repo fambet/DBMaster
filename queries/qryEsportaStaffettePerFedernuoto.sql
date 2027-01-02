@@ -27,10 +27,24 @@
   Null AS Corsia,
   Format([MinG], "00")& Format([SecG], "00")& Format([CentG], "00") AS TempoRisultato,
   GareLocalità.TipoCrono AS Cronometraggio,
-  DescrizioneValidità.SiglaFin AS Status,
   IIf(
-    [Staffette]![CodiceSqualifica] > 0,
-    [Squalifica], ""
+    [Forms]![Inizio]![Comitato] <> "FIN"
+    And [Staffette]![EsitoGara] = 3
+    And [Staffette]![CodiceSqualifica] = 9,
+    "R", [DescrizioneValidità]![SiglaFin]
+  ) AS Status,
+  IIf(
+    [Staffette]![EsitoGara] <> 3
+    Or [Staffette]![CodiceSqualifica] = 0,
+    "",
+    IIf(
+      [Forms]![Inizio]![Comitato] = "FIN",
+      [Squalifiche]![Sigla],
+      IIf(
+        [Staffette]![CodiceSqualifica] = 9,
+        "", [Squalifiche]![Squalifica]
+      )
+    )
   ) AS Motivazione_squalifica,
   "R" AS TipoRisultato,
   Null AS Passaggio,

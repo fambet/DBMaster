@@ -289,18 +289,18 @@ End Function
 ' manifestazione che non esiste. La risposta 404 vuol dire che la chiave e'
 ' stata accettata; il servizio non modifica nulla.
 Public Function TakeTimeProvaCollegamento(Optional ByVal silenzioso As Boolean = False) As Boolean
-    Dim Corpo As String, risposta As String, Codice As Long, testo As String
+    Dim Corpo As String, risposta As String, Codice As Long, Testo As String
     On Error GoTo errore
     Corpo = "{""name"":""PROVA COLLEGAMENTO"",""location"":""NESSUNA"",""date"":""1900-01-01""," & _
             """session_name"":""PROVA"",""race_time"":""1900-01-01T00:00:00+01:00"",""style"":""50 Stile Libero""," & _
             """gender"":""M"",""results"":[{""athlete_name"":""PROVA PROVA"",""athlete_year"":1900,""team_name"":""PROVA""}]}"
     Codice = ChiamaServizio("DELETE", "/insert/event_results", Corpo, risposta)
     Select Case Codice
-        Case 404, 200: testo = "Collegamento riuscito: indirizzo e chiave sono corretti.": TakeTimeProvaCollegamento = True
-        Case Else: testo = "Collegamento NON riuscito. " & descrizioneErrore(Codice, risposta)
+        Case 404, 200: Testo = "Collegamento riuscito: indirizzo e chiave sono corretti.": TakeTimeProvaCollegamento = True
+        Case Else: Testo = "Collegamento NON riuscito. " & descrizioneErrore(Codice, risposta)
     End Select
-    RegistraEvento "modTakeTime.TakeTimeProvaCollegamento", testo
-    If Not silenzioso Then MsgBox testo, IIf(TakeTimeProvaCollegamento, vbInformation, vbExclamation), "Take Time"
+    RegistraEvento "modTakeTime.TakeTimeProvaCollegamento", Testo
+    If Not silenzioso Then MsgBox Testo, IIf(TakeTimeProvaCollegamento, vbInformation, vbExclamation), "Take Time"
     Exit Function
 errore:
     Segnala "TakeTimeProvaCollegamento", Err.Description, Not silenzioso
@@ -493,13 +493,13 @@ End Function
 ' va bene, indicandone la posizione: quello si toglie (con avviso) e si riprova,
 ' cosi' un atleta sbagliato non blocca la gara intera.
 Private Function InviaLotto(ByVal ev As Object, ByVal lotto As Collection, ByRef motivo As String) As Integer
-    Dim testo As String, ris As Variant, Esito As Integer, Posizione As Long
+    Dim Testo As String, ris As Variant, Esito As Integer, Posizione As Long
     Do
-        testo = ""
+        Testo = ""
         For Each ris In lotto
-            testo = testo & IIf(Len(testo) > 0, ",", "") & ris("json")
+            Testo = Testo & IIf(Len(Testo) > 0, ",", "") & ris("json")
         Next ris
-        Esito = InviaRisultati("POST", ev, ev("intestazione"), "[" & testo & "]", motivo, Posizione)
+        Esito = InviaRisultati("POST", ev, ev("intestazione"), "[" & Testo & "]", motivo, Posizione)
         If Esito <> TT_ERR_DATI Or Posizione < 0 Or Posizione >= lotto.Count Then Exit Do
         Avviso DescrizioneGara(ev) & ", " & lotto(Posizione + 1)("nome") & ": risultato rifiutato dal servizio (" & motivo & ")"
         lotto.Remove Posizione + 1
@@ -897,17 +897,17 @@ End Function
 ' Elenco JSON dei passaggi, sempre crescenti e chiusi dal tempo finale; i valori
 ' fuori ordine (piastra non toccata) si saltano. [] se non ce ne sono.
 Private Function PassaggiServizio(ByVal Passaggi As Object, ByVal chiave As String, ByVal finale As Long) As String
-    Dim voce As Variant, Precedente As Long, testo As String
+    Dim voce As Variant, Precedente As Long, Testo As String
     If Passaggi.Exists(chiave) Then
         For Each voce In Split(Passaggi(chiave), ",")
             If CLng(voce) > Precedente And CLng(voce) < finale Then
-                testo = testo & TestoTT(TempoServizio(CLng(voce))) & ","
+                Testo = Testo & TestoTT(TempoServizio(CLng(voce))) & ","
                 Precedente = CLng(voce)
             End If
         Next voce
-        If Len(testo) > 0 Then testo = testo & TestoTT(TempoServizio(finale))
+        If Len(Testo) > 0 Then Testo = Testo & TestoTT(TempoServizio(finale))
     End If
-    PassaggiServizio = "[" & testo & "]"
+    PassaggiServizio = "[" & Testo & "]"
 End Function
 
 
@@ -1282,9 +1282,9 @@ Private Sub ScriviUltimoInvio(ByVal chiave As String, ByVal Intestazione As Stri
     Close #canale
 End Sub
 
-Private Sub Avviso(ByVal testo As String)
+Private Sub Avviso(ByVal Testo As String)
     If mAvvisi Is Nothing Then Set mAvvisi = New Collection
-    mAvvisi.Add testo
+    mAvvisi.Add Testo
 End Sub
 
 Private Sub ScriviAvvisi()

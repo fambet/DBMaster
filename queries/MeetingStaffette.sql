@@ -134,7 +134,9 @@
       ),
       Format([Punteggio], "Fixed")
     ),
-    [DescrizioneValidità]![Sigla]
+    IIf(
+      [Staffette]![EsitoGara] = 3, "", [DescrizioneValidità]![Sigla]
+    )
   ) AS PunteggioTxt,
   Staffette.Punteggio2,
   IIf(
@@ -212,9 +214,13 @@
   MeetingAtleti_2.TipoAtleta AS TipoAtleta3,
   MeetingAtleti_3.TipoAtleta AS TipoAtleta4,
   IIf(
-    [TempoStaffetta] > 0,
-    Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
-    ""
+    [Staffette]![EsitoGara] = 3,
+    DescrizioneSqualifica([Staffette]![CodiceSqualifica], ""),
+    IIf(
+      [TempoStaffetta] > 0,
+      Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
+      ""
+    )
   ) AS TempoGaraTxt,
   DescCategorie.TipoAtleta,
   Staffette.OnLine,

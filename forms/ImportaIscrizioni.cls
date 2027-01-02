@@ -412,7 +412,7 @@ Function VerificaErrori()
         Print #1, "Atleta                         Sesso Anno Gara              Tempo "
         Print #1, "------------------------------------------------------------------"
         Do Until rcsScarti.EOF
-            Dim AtletatXT As String
+            Dim AtletaTxt As String
             Dim lunghezza As Integer
             Dim Differenza As Integer
             Dim recordScarti As String
@@ -421,14 +421,14 @@ Function VerificaErrori()
             Dim TempoGara As String
 
             If IsNull(rcsScarti!AtletiStaffetta) Then
-                AtletatXT = StrConv(Left(rcsScarti!Atleta, 30), vbProperCase)
-                lunghezza = Len(AtletatXT)
+                AtletaTxt = StrConv(Left(rcsScarti!Atleta, 30), vbProperCase)
+                lunghezza = Len(AtletaTxt)
                 If lunghezza > 30 Then
                     Differenza = 0
                 Else
                     Differenza = 30 - lunghezza
                 End If
-                recordScarti = recordScarti & AtletatXT & String(Differenza, " ") & " "
+                recordScarti = recordScarti & AtletaTxt & String(Differenza, " ") & " "
                 If Not IsNull(rcsScarti!Sesso) Then
                     recordScarti = recordScarti & rcsScarti!Sesso & "     "
                 Else

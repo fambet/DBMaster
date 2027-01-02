@@ -2231,12 +2231,12 @@ On Error GoTo Err_Risultatitxt
                 lunghezza = Len(rcsRisultati!Piazzamento)
                 Differenza = 2 - lunghezza
                 RecordGara = RecordGara & rcsRisultati!Piazzamento & String(Differenza, " ") & " "
-                lunghezza = Len(rcsRisultati!AtletatXT)
+                lunghezza = Len(rcsRisultati!AtletaTxt)
                 Differenza = 25 - lunghezza
                 If Differenza < 0 Then
                     Differenza = 0
                 End If
-                RecordGara = RecordGara & rcsRisultati!AtletatXT & String(Differenza, " ") & " "
+                RecordGara = RecordGara & rcsRisultati!AtletaTxt & String(Differenza, " ") & " "
                 RecordGara = RecordGara & rcsRisultati!AnnoNascita & " "
                 'RecordGara = RecordGara & RcsRisultati!SessoTxt & "  "
                 lunghezza = Len(rcsRisultati!NomeSocietà)
@@ -2305,12 +2305,12 @@ On Error GoTo Err_Risultatitxt
                         Differenza = 3 - lunghezza
                         If Differenza < 0 Then Differenza = 0
                         RecordGara = RecordGara & rcsRisultati!PiazzamentoTxt & String(Differenza, " ") & " "
-                        lunghezza = Len(rcsRisultati!AtletatXT)
+                        lunghezza = Len(rcsRisultati!AtletaTxt)
                         Differenza = 25 - lunghezza
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & rcsRisultati!AtletatXT & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & rcsRisultati!AtletaTxt & String(Differenza, " ") & " "
                         RecordGara = RecordGara & rcsRisultati!DescCategoria & " "
                         RecordGara = RecordGara & rcsRisultati!AnnoNascita & "  "
                         'RecordGara = RecordGara & RcsRisultati!SessoTxt & "  "
@@ -2332,7 +2332,7 @@ On Error GoTo Err_Risultatitxt
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & Left(rcsRisultati!TempoGaraTxt, 8) & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & TestoColonnaTempo(rcsRisultati!TempoGaraTxt, 8) & String(Differenza, " ") & " "
                         If rcsRisultati!PunteggioTxt2 <> "" Then
                             lunghezza = Len(rcsRisultati!PunteggioTxt2)
                             Differenza = 9 - lunghezza
@@ -2417,7 +2417,7 @@ On Error GoTo Err_Risultatitxt
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & Left(rcsRisultati!TempoGaraTxt, 8) & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & TestoColonnaTempo(rcsRisultati!TempoGaraTxt, 8) & String(Differenza, " ") & " "
                         If rcsRisultati!PunteggioTxt2 <> "" Then
                             lunghezza = Len(rcsRisultati!PunteggioTxt2)
                             Differenza = 9 - lunghezza
@@ -4391,6 +4391,7 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
         If StrComp(PercorsoTabellaDati(tbl), piano(Nome), vbTextCompare) <> 0 Or _
            StrComp(tbl.Name, "MeetingAtleti", vbTextCompare) = 0 Or _
            StrComp(tbl.Name, "MeetingIscritti", vbTextCompare) = 0 Or _
+           StrComp(tbl.Name, "MeetingIscrizioni", vbTextCompare) = 0 Or _
            StrComp(tbl.Name, "Staffette", vbTextCompare) = 0 Or _
            StrComp(tbl.Name, "LocalitàTurni", vbTextCompare) = 0 Or _
            StrComp(tbl.Name, "ClassificaSocietà", vbTextCompare) = 0 Then
@@ -4411,6 +4412,9 @@ Public Function CollegaTabelle(Optional ByVal NewPath As String, Optional ByVal 
     ' quelli delle manifestazioni concluse; non blocca mai l'avvio.
     CollegaTabellaMancante db, TABELLA_CARICHI, percorsoDati
     CarichiAvvio UCase$(cmd)
+    ' 02/01/2027: codici delle squalifiche del tracciato FIN (tabella locale del
+    ' programma, modTracciatoFin). Anche questa non blocca mai l'avvio.
+    AllineaTracciatoFin
     CollegaTabelle = True
     Exit Function
 
@@ -6980,13 +6984,13 @@ On Error GoTo err_EsportaFedernuoto
                     lunghezza = Len(rcsScarti!CodiceAtleta)
                     Differenza = Forms!Parametri!LunghezzaCodice - lunghezza
                     recordScarti = rcsScarti!CodiceAtleta & String(Differenza, " ") & " "
-                    lunghezza = Len(rcsScarti!AtletatXT)
+                    lunghezza = Len(rcsScarti!AtletaTxt)
                     If lunghezza > 30 Then
                         Differenza = 0
                     Else
                         Differenza = 30 - lunghezza
                     End If
-                    recordScarti = recordScarti & rcsScarti!AtletatXT & String(Differenza, " ") & " "
+                    recordScarti = recordScarti & rcsScarti!AtletaTxt & String(Differenza, " ") & " "
                     If Not rcsScarti!Staffetta Then
                         Differenza = 4 - Len(rcsScarti!AnnoNascita)
                         recordScarti = recordScarti & String(Differenza, " ") & rcsScarti!AnnoNascita & " "
@@ -7140,11 +7144,11 @@ End Sub
 ' dati, solo a capire se dall'ultima volta e' cambiato qualcosa. In caso di errore
 ' resta vuota (si annota nel registro).
 Private Function FirmaElencoGare() As String
-    Dim db As Object, rs As Object, condizione As String, sql(1 To 3) As String, i As Integer, j As Integer, testo As String
+    Dim db As Object, rs As Object, condizione As String, sql(1 To 3) As String, i As Integer, j As Integer, Testo As String
     On Error GoTo errore
     Set db = CurrentDb
     condizione = " WHERE G.[IdLocalità] = " & Forms![LocalitàDati]![IdLocalità]
-    testo = Forms![LocalitàDati]![IdLocalità]
+    Testo = Forms![LocalitàDati]![IdLocalità]
     sql(1) = "SELECT Count(*) AS N, Sum(G.Turno) AS A, Sum(G.Turno * G.GaraNum) AS B, Sum(Asc(G.Livello & ' ')) AS C " & _
              "FROM [GareLocalità] AS G" & condizione
     sql(2) = "SELECT Count(*) AS N, Sum(M.[IdGaraLocalità]) AS A, Sum(M.Registrazione) AS B " & _
@@ -7155,11 +7159,11 @@ Private Function FirmaElencoGare() As String
     For i = 1 To 3
         Set rs = db.OpenRecordset(sql(i), 4)
         For j = 0 To rs.Fields.Count - 1
-            testo = testo & "|" & Nz(rs.Fields(j).Value, 0)
+            Testo = Testo & "|" & Nz(rs.Fields(j).Value, 0)
         Next j
         rs.Close
     Next i
-    FirmaElencoGare = testo
+    FirmaElencoGare = Testo
     Exit Function
 errore:
     RegistraEvento "Nuoto.FirmaElencoGare", "Controllo dei cambiamenti non riuscito: " & Err.Description
@@ -7504,9 +7508,9 @@ Function risultatiWeb(Percorso As String, Optional ByVal StampaPassaggi As Integ
                     lunghezza = Len(Piazzamento)
                     Differenza = 3 - lunghezza
                     RecordGara = RecordGara & " " & Piazzamento & String(Differenza, " ") & " "
-                    lunghezza = Len(Left(rcsRisultati!AtletatXT, 22))
+                    lunghezza = Len(Left(rcsRisultati!AtletaTxt, 22))
                     Differenza = 22 - lunghezza
-                    RecordGara = RecordGara & Left(rcsRisultati!AtletatXT, 22) & String(Differenza, " ") & " "
+                    RecordGara = RecordGara & Left(rcsRisultati!AtletaTxt, 22) & String(Differenza, " ") & " "
                     RecordGara = RecordGara & Replace(rcsRisultati!DescCategoria, " ", "") & " " 'Right(RcsRisultati!AnnoNascita, 2) & " "
                     RecordGara = RecordGara & rcsRisultati!AnnoNascita & "  "
                     'RecordGara = RecordGara & rcsRisultati!SessoTxt & "  "
@@ -7777,12 +7781,12 @@ On Error GoTo Err_Risultatitxt
                 lunghezza = Len(rcsRisultati!Piazzamento)
                 Differenza = 2 - lunghezza
                 RecordGara = RecordGara & rcsRisultati!Piazzamento & String(Differenza, " ") & " "
-                lunghezza = Len(rcsRisultati!AtletatXT)
+                lunghezza = Len(rcsRisultati!AtletaTxt)
                 Differenza = 25 - lunghezza
                 If Differenza < 0 Then
                     Differenza = 0
                 End If
-                RecordGara = RecordGara & rcsRisultati!AtletatXT & String(Differenza, " ") & " "
+                RecordGara = RecordGara & rcsRisultati!AtletaTxt & String(Differenza, " ") & " "
                 RecordGara = RecordGara & rcsRisultati!AnnoNascita & " "
                 'RecordGara = RecordGara & RcsRisultati!SessoTxt & "  "
                 lunghezza = Len(rcsRisultati!NomeSocietà)
@@ -7851,12 +7855,12 @@ On Error GoTo Err_Risultatitxt
                         Differenza = 3 - lunghezza
                         If Differenza < 0 Then Differenza = 0
                         RecordGara = RecordGara & rcsRisultati!PiazzamentoTxt & String(Differenza, " ") & " "
-                        lunghezza = Len(rcsRisultati!AtletatXT)
+                        lunghezza = Len(rcsRisultati!AtletaTxt)
                         Differenza = 25 - lunghezza
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & rcsRisultati!AtletatXT & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & rcsRisultati!AtletaTxt & String(Differenza, " ") & " "
                         RecordGara = RecordGara & rcsRisultati!DescCategoria & " "
                         RecordGara = RecordGara & rcsRisultati!AnnoNascita & "  "
                         'RecordGara = RecordGara & RcsRisultati!SessoTxt & "  "
@@ -7878,7 +7882,7 @@ On Error GoTo Err_Risultatitxt
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & Left(rcsRisultati!TempoGaraTxt, 10) & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & TestoColonnaTempo(rcsRisultati!TempoGaraTxt, 10) & String(Differenza, " ") & " "
                         If rcsRisultati!PunteggioTxt <> "" Then
                             lunghezza = Len(rcsRisultati!PunteggioTxt)
                             Differenza = 9 - lunghezza
@@ -7963,7 +7967,7 @@ On Error GoTo Err_Risultatitxt
                         If Differenza < 0 Then
                             Differenza = 0
                         End If
-                        RecordGara = RecordGara & Left(rcsRisultati!TempoGaraTxt, 10) & String(Differenza, " ") & " "
+                        RecordGara = RecordGara & TestoColonnaTempo(rcsRisultati!TempoGaraTxt, 10) & String(Differenza, " ") & " "
                         If rcsRisultati!PunteggioTxt <> "" Then
                             lunghezza = Len(rcsRisultati!PunteggioTxt)
                             Differenza = 9 - lunghezza

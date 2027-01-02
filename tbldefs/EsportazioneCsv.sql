@@ -4,7 +4,7 @@
   [Sesso_gara] VARCHAR (1),
   [Dall_Anno_nascita] LONG,
   [All_Anno_nascita] LONG,
-  [Livello_gara] VARCHAR (1),
+  [Livello_gara] VARCHAR (2),
   [Codice_atleta] VARCHAR (16),
   [Cognome] VARCHAR (30),
   [Nome] VARCHAR (30),

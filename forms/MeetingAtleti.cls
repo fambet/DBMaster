@@ -130,7 +130,7 @@ Err_Cancella_Click:
 End Sub
 Private Sub Form_Activate()
 On Error Resume Next
-    If SysCmd(acSysCmdGetObjectState, acForm, "MeetingIscrizioni") > 0 And Forms!MeetingIscrizioni!AtletatXT <> "" Then
+    If SysCmd(acSysCmdGetObjectState, acForm, "MeetingIscrizioni") > 0 And Forms!MeetingIscrizioni!AtletaTxt <> "" Then
         DoCmd.Echo False
         If Me.IdAtleta <> Forms!MeetingIscrizioni!IdAtleta Then
             Me.RecordsetClone.FindFirst "[IdAtleta] = " & Forms!MeetingIscrizioni!IdAtleta
@@ -160,7 +160,7 @@ Private Sub Form_AfterUpdate()
     'DoCmd.OpenQuery ("QCmdAggiornaIdGaraLocalità")
     'DoCmd.SetWarnings True
     If Me.OpenArgs = "MeetingIscrizioni" Then
-        If Forms!MeetingIscrizioni!AtletatXT = "" Then
+        If Forms!MeetingIscrizioni!AtletaTxt = "" Then
             Dim RcsIscritti As Object
             Set RcsIscritti = CreateObject("ADODB.Recordset")   ' late binding (era: As New ADODB.Recordset)
             RcsIscritti.Open "MeetingIscritti", CurrentProject.Connection, adOpenKeyset, adLockOptimistic
@@ -171,7 +171,7 @@ Private Sub Form_AfterUpdate()
             RcsIscritti.Close
             Set RcsIscritti = Nothing
             Forms!MeetingIscrizioni!CodiceAtletaTxt.Requery
-            Forms!MeetingIscrizioni!AtletatXT.Requery
+            Forms!MeetingIscrizioni!AtletaTxt.Requery
             Forms!MeetingIscrizioni.Requery
             Forms!MeetingIscrizioni.RecordsetClone.FindFirst "[CodiceAtleta] = '" & Me![CodiceAtleta] & "'"
             Forms!MeetingIscrizioni.Bookmark = Forms!MeetingIscrizioni.RecordsetClone.Bookmark

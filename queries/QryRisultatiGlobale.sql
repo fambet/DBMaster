@@ -11,7 +11,7 @@ FROM
 WHERE
   (
     (
-      (QryRisultati.EsitoGara) <> 4
+      (QryRisultati.EsitoGara) <> 2
     )
     AND (
       (QryRisultati.Piazzamento) <> 0

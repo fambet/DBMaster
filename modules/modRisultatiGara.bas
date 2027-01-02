@@ -14,10 +14,11 @@ Option Explicit
 '
 ' COSA CONTIENE
 '   1) InterpretaTempo / TestoTempoGara   tempo scritto dall'operatore <-> testo
-'   2) ImpostaEsito                       assente, squalificato, ritirato, valida
+'   2) ImpostaEsito                       assente, squalificato (anche ritirato), valida
 '   3) CalcolaRisultato                   punti, primato, ora, esito dal tempo
 '   4) CaricaBatteria / RileggiRiga       lettura dei dati (maschera per batteria)
 '   5) SalvaRisultato                     scrittura di UN atleta
+'      ConfermaBatteria                   assenze e ora quando si lascia la batteria
 '   6) ScriviCorsia / ScambiaCorsie / SpostaInBatteria
 '
 ' COME SI USA
@@ -39,19 +40,24 @@ Option Explicit
 '
 ' NOTA SULL'ASSENZA
 '   "Da inserire" e "assente" hanno lo stesso EsitoGara (2). Si distinguono
-'   dall'ora della gara: se OraGara e' compilata l'assenza e' stata confermata
-'   dall'operatore, se e' vuota o 0000 il risultato e' ancora da inserire.
+'   dall'ora della gara: se OraGara e' compilata l'assenza e' stata confermata,
+'   se e' vuota o 0000 il risultato e' ancora da inserire.
+'   La conferma avviene in tre modi (rev. 02/01/2027):
+'     - l'operatore sceglie "assente" (ImpostaEsito);
+'     - si passa ad un'altra batteria e in quella lasciata c'e' almeno un tempo
+'       (ConfermaBatteria);
+'     - DBCrono trasferisce i tempi della batteria.
 '
 ' Solo late binding: recordset e comandi sono dichiarati As Object.
 ' =============================================================================
 
 ' ---- PARTE SPECIFICA DEL PROGRAMMA (valori di DBMaster) ---------------------
-' Codici di MeetingIscrizioni.EsitoGara. ATTENZIONE: in DBMeeting assente e' 4
-' e ritirato e' 5.
+' Codici di MeetingIscrizioni.EsitoGara. ATTENZIONE: in DBMeeting assente e' 4.
 Public Const RG_VALIDA As Long = 1
 Public Const RG_SQUALIFICATO As Long = 3
 Public Const RG_ASSENTE As Long = 2
-Public Const RG_RITIRATO As Long = 4
+' rev. 02/01/2027 (tracciato FIN Rev. 6): il ritirato non e' piu' un esito ma una
+' squalifica, RG_SQUALIFICATO con codice SQ_RITIRATO (modTracciatoFin).
 ' Codici di MeetingIscrizioni.Primato (tabella TipoPrimati).
 Public Const RG_PRIMATO_ITALIANO As Long = 1
 Public Const RG_PRIMATO_EUROPEO As Long = 2
@@ -137,6 +143,7 @@ Public Type RigaBatteria
     EAustraliana As Boolean       ' tempi gestiti solo dalla scheda
     CorsieVasca As Long           ' GareLocalità.Corsie
     Registrazione As Variant      ' MeetingIscrizioni.Registrazione (serve ai passaggi)
+    NotaSqualifica As String      ' precisazione della squalifica (modNotaSqualifica)
 End Type
 
 
@@ -268,16 +275,17 @@ End Function
 
 ' -----------------------------------------------------------------------------
 ' ImpostaEsito
-'   Scelta dell'operatore: valida, squalificato, assente, ritirato. Dopo va
+'   Scelta dell'operatore: valida, squalificato, assente. Dopo va
 '   SEMPRE chiamata CalcolaRisultato.
-'   - assente e ritirato tolgono il tempo; la squalifica lo conserva;
+'   - l'assente perde il tempo; la squalifica lo conserva, tranne il ritirato
+'     (codSq = SQ_RITIRATO), che non ha terminato la gara;
 '   - codSq = tipo di squalifica (1 falsa partenza ... 6 nuotata e arrivo); se
 '     manca si mette 1, come nella scheda.
 ' -----------------------------------------------------------------------------
 Public Sub ImpostaEsito(ByRef r As RisultatoGara, ByVal nuovoEsito As Long, Optional ByVal codSq As Long = 0)
     r.Esito = nuovoEsito
     If nuovoEsito <> RG_VALIDA Then
-        If nuovoEsito <> RG_SQUALIFICATO Then
+        If nuovoEsito <> RG_SQUALIFICATO Or codSq = SQ_RITIRATO Then
             r.TOre = 0: r.TMin = 0: r.TSec = 0: r.TCent = 0: r.secondi = 0
         End If
         AzzeraPiazzamenti r
@@ -349,6 +357,12 @@ Public Sub CalcolaRisultato(ByRef r As RisultatoGara)
             r.OraDellaGara = "0000"
         End If
         Exit Sub
+    End If
+
+    ' rev. 02/01/2027: un ritirato a cui si scrive un tempo ha terminato la gara.
+    If r.Esito = RG_SQUALIFICATO And r.CodSqualifica = SQ_RITIRATO Then
+        r.Esito = RG_VALIDA
+        r.CodSqualifica = 0
     End If
 
     If OraMancante(r.OraDellaGara) Then r.OraDellaGara = Format$(Now, "hhnn")
@@ -490,7 +504,7 @@ End Function
 ' Istruzione SELECT comune: un atleta per riga, con i soli dati che servono.
 Private Function SqlRighe(ByVal condizione As String) As String
     SqlRighe = "SELECT I.[IdGaraLocalità] AS GaraLoc, I.CodiceAtleta, I.[Min], I.[Sec], I.[Cent], " & _
-        "I.OreG, I.MinG, I.SecG, I.CentG, I.TempoGara, I.EsitoGara, I.CodiceSqualifica, I.OraGara, " & _
+        "I.OreG, I.MinG, I.SecG, I.CentG, I.TempoGara, I.EsitoGara, I.CodiceSqualifica, I.NotaSqualifica, I.OraGara, " & _
         "I.Punteggio, I.Punteggio2, I.PuntiTab, I.Piazzamento, I.PiazzamentoRegione, I.PiazzamentoVeterani, " & _
         "I.PiazzAss, I.PiazzManuale, I.FlagPunti, I.GaraValida, I.Primato, I.PrimatoCat, I.PrimatoPrec, " & _
         "I.Corsia, I.SerieCrono, I.Registrazione, I.flagTempoRettificato, I.TempoOrigine, " & _
@@ -563,6 +577,7 @@ Private Sub RiempiRiga(ByVal rs As Object, ByRef riga As RigaBatteria)
     riga.EAustraliana = (riga.Risultato.CodGara Like "aus*")
     riga.CorsieVasca = Nz(rs.Fields("Corsie").Value, 0)
     riga.Registrazione = rs.Fields("Registrazione").Value
+    riga.NotaSqualifica = Nz(rs.Fields("NotaSqualifica").Value, "")
 End Sub
 
 ' -----------------------------------------------------------------------------
@@ -616,6 +631,7 @@ End Function
 '   - se un tempo gia' presente e' stato cambiato lo segna come rettificato e
 '     riallinea l'ultimo passaggio (modRettificheTempi), tranne Australiana;
 '   - se l'atleta e' assente toglie i suoi passaggi;
+'   - se la squalifica e' tolta o cambia tipo cancella la sua precisazione;
 '   - la gara torna "non stampata" (Premiazioni la rielabora).
 '   secondiPrima = TempoGara com'era prima della modifica.
 '   True se ha scritto. Gli errori sono segnalati qui (GestisciErrore).
@@ -632,6 +648,11 @@ Public Function SalvaRisultato(ByRef r As RisultatoGara, ByVal secondiPrima As D
         Exit Function
     End If
     rs.Edit
+    ' 02/01/2027: la precisazione vale per la squalifica per cui e' stata scritta.
+    ' Il confronto va fatto qui, prima di scrivere il nuovo esito.
+    If Nz(rs.Fields("EsitoGara").Value, 0) <> r.Esito Or Nz(rs.Fields("CodiceSqualifica").Value, 0) <> r.CodSqualifica Then
+        rs.Fields("NotaSqualifica").Value = Null
+    End If
     rs.Fields("OreG").Value = r.TOre
     rs.Fields("MinG").Value = r.TMin
     rs.Fields("SecG").Value = r.TSec
@@ -668,6 +689,80 @@ uscita:
 errore:
     GestisciErrore "modRisultatiGara.SalvaRisultato", "Gara " & r.idGaraLoc & ", atleta " & r.codAtleta
     Resume uscita
+End Function
+
+' -----------------------------------------------------------------------------
+' ScriviNotaSqualifica (02/01/2027)
+'   Scrive la precisazione della squalifica ("" = la toglie). Solo se l'atleta
+'   in archivio e' ancora squalificato. True se ha scritto.
+' -----------------------------------------------------------------------------
+Public Function ScriviNotaSqualifica(ByVal idGaraLoc As Long, ByVal codAtleta As String, ByVal Testo As String) As Boolean
+    Dim db As Object, valore As String
+    On Error GoTo errore
+    valore = IIf(Len(Testo) > 0, "'" & Replace(Testo, "'", "''") & "'", "Null")
+    Set db = CurrentDb
+    db.Execute "UPDATE MeetingIscrizioni SET NotaSqualifica = " & valore & " WHERE " & _
+               CondizioneAtleta("", idGaraLoc, codAtleta) & " AND EsitoGara = " & RG_SQUALIFICATO, RG_dbFailOnError
+    If db.RecordsAffected = 0 Then
+        MsgBox "L'atleta non risulta piu' squalificato: precisazione non salvata.", vbExclamation, "Precisazione squalifica"
+        Exit Function
+    End If
+    SegnaDaRistampare idGaraLoc
+    ScriviNotaSqualifica = True
+    Exit Function
+errore:
+    GestisciErrore "modRisultatiGara.ScriviNotaSqualifica", "Gara " & idGaraLoc & ", atleta " & codAtleta
+End Function
+
+' -----------------------------------------------------------------------------
+' ConfermaBatteria (02/01/2027, richiesta di Fabio)
+'   Da chiamare quando si LASCIA una batteria. Se la batteria ha almeno un tempo
+'   si considera svolta e si scrive l'ora della gara (OraGara) a tutti i suoi
+'   atleti che non ce l'hanno:
+'   - chi era "da inserire" diventa cosi' ASSENTE (vedi NOTA SULL'ASSENZA);
+'   - chi ha gia' un risultato senza ora la riceve (serve al tracciato FIN).
+'   L'ora e' l'ultima gia' presente nella batteria; se non ce n'e' nessuna e'
+'   quella attuale. Le ore gia' scritte non si toccano.
+'   Se non c'e' nessun tempo non fa niente: la batteria resta da inserire.
+'   Le gare Australiana sono escluse: i loro tempi si gestiscono dalla scheda.
+'   La gara NON torna da ristampare: nelle stampe "da inserire" e "assente"
+'   sono uguali. I passaggi non si cancellano.
+'   DBCrono fa la stessa cosa dopo il trasferimento dei tempi
+'   (CaricaTempiInDBMeting.ConfermaBatterie): se cambia la regola, cambiarla
+'   anche li'.
+'   Restituisce quanti atleti sono passati da "da inserire" ad assente.
+' -----------------------------------------------------------------------------
+Public Function ConfermaBatteria(ByVal idLoc As Long, ByVal numTurno As Long, ByVal numCrono As Long) As Long
+    Dim rs As Object, Batteria As String, senzaOra As String
+    Dim conTempo As Long, mancanti As Long, assenti As Long, ultimaOra As Long, ora As String
+    On Error GoTo errore
+
+    ' Atleti della batteria (solo gare individuali del turno).
+    Batteria = " WHERE SerieCrono = " & numCrono & " AND [IdGaraLocalità] IN (" & _
+               "SELECT G.[IdgaraLocalità] FROM [GareLocalità] AS G INNER JOIN Distanze AS D ON G.IdGara = D.IdGara" & _
+               " WHERE G.[IdLocalità] = " & idLoc & " AND G.Turno = " & numTurno & _
+               " AND D.Staffetta = False AND Left(G.IdGara, 3) <> 'aus')"
+    senzaOra = "Val(Nz(OraGara, '0')) = 0"        ' stessa regola di OraMancante
+
+    Set rs = CurrentDb.OpenRecordset("SELECT Sum(IIf(Nz(TempoGara, 0) > 0, 1, 0)) AS ConTempo," & _
+        " Sum(IIf(" & senzaOra & ", 1, 0)) AS Mancanti," & _
+        " Sum(IIf(" & senzaOra & " AND EsitoGara = " & RG_ASSENTE & " AND Nz(TempoGara, 0) = 0, 1, 0)) AS Assenti," & _
+        " Max(Val(Nz(OraGara, '0'))) AS UltimaOra FROM MeetingIscrizioni" & Batteria, RG_dbOpenSnapshot)
+    conTempo = Nz(rs.Fields("ConTempo").Value, 0)
+    mancanti = Nz(rs.Fields("Mancanti").Value, 0)
+    assenti = Nz(rs.Fields("Assenti").Value, 0)
+    ultimaOra = Nz(rs.Fields("UltimaOra").Value, 0)
+    rs.Close
+    Set rs = Nothing
+    If conTempo = 0 Or mancanti = 0 Then Exit Function
+
+    If ultimaOra > 0 Then ora = Format$(ultimaOra, "0000") Else ora = Format$(Now, "hhnn")
+    CurrentDb.Execute "UPDATE MeetingIscrizioni SET OraGara = '" & ora & "'" & Batteria & _
+                      " AND " & senzaOra, RG_dbFailOnError
+    ConfermaBatteria = assenti
+    Exit Function
+errore:
+    GestisciErrore "modRisultatiGara.ConfermaBatteria", "Batteria " & numCrono
 End Function
 
 ' Toglie i passaggi di un atleta assente (solo i suoi: la query

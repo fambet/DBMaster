@@ -91,9 +91,13 @@
   Staffette.Punteggio,
   Staffette.Punteggio2,
   IIf(
-    [TempoStaffetta] > 0,
-    Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
-    "Squal."
+    [Staffette]![EsitoGara] = 3,
+    DescrizioneSqualifica([Staffette]![CodiceSqualifica], ""),
+    IIf(
+      [TempoStaffetta] > 0,
+      Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
+      [DescrizioneValidità]![Sigla]
+    )
   ) AS TempoGaraTxt,
   IIf(
     [Passaggio1] > 0,
@@ -136,7 +140,9 @@
     CStr(
       Format([Punteggio], "#")
     ),
-    [DescrizioneValidità]![Sigla]
+    IIf(
+      [Staffette]![EsitoGara] = 3, "", [DescrizioneValidità]![Sigla]
+    )
   ) AS PunteggioTxt,
   Società.Regione,
   Staffette.DescStaffettone,

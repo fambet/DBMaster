@@ -16,12 +16,12 @@ Private Sub Assente_AfterUpdate()
 End Sub
 
 Private Sub AtletatXT_AfterUpdate()
-    If AtletatXT <> "" Then
-        CodiceAtletaTxt = AtletatXT.Column(1)   'DLookup("CodiceAtleta", "MeetingAtleti", "Atleta = """ & AtletatXT & """")
+    If AtletaTxt <> "" Then
+        CodiceAtletaTxt = AtletaTxt.Column(1)   'DLookup("CodiceAtleta", "MeetingAtleti", "Atleta = """ & AtletatXT & """")
         Me.RecordsetClone.FindFirst "[CodiceAtleta] = '" & Me![CodiceAtletaTxt] & "'"
         If Not RecordsetClone.NoMatch Then
             Me.Bookmark = RecordsetClone.Bookmark
-            If DCount("CodiceAtleta", "QryMeetingIscrizioni", "Atleta = """ & AtletatXT & """") > 1 Then
+            If DCount("CodiceAtleta", "QryMeetingIscrizioni", "Atleta = """ & AtletaTxt & """") > 1 Then
                 AtletaDoppio = True
                 Beep
                 MsgBox "Attenzione!!!" & vbCr & vbLf & "Esistono più atleti in archivio con lo stesso nome verificare di aver effettuato la giusta selezione." & vbCr & vbLf & "Premere 'OK? per proseguire", vbInformation + vbOKOnly, "Avviso scelta Atleta"
@@ -44,10 +44,10 @@ Private Sub AtletatXT_AfterUpdate()
             Me!CodiceAtletaTxt = CodiceAtletaTemp
             Me!IdLocalità = Forms!ImpostaLocalitàMeeting!CercaLocalità
             Me!CodiceAtleta = CodiceAtletaTemp
-            AtletatXT = Atleta
+            AtletaTxt = Atleta
             SocietàTxt = CodSocietà
             DoCmd.DoMenuItem acFormBar, acRecordsMenu, acSaveRecord, , acMenuVer70
-            If DCount("CodiceAtleta", "MeetingAtleti", "Atleta = """ & AtletatXT & """") > 1 Then
+            If DCount("CodiceAtleta", "MeetingAtleti", "Atleta = """ & AtletaTxt & """") > 1 Then
                 AtletaDoppio = True
                 Beep
                 MsgBox "Attenzione!!!" & vbCr & vbLf & "Esistono più atleti in archivio con lo stesso nome verificare di aver effettuato la giusta selezione." & vbCr & vbLf & "Premere 'OK? per proseguire", vbInformation + vbOKOnly, "Avviso scelta Atleta"
@@ -78,7 +78,7 @@ Private Sub AtletatXT_NotInList(NewData As String, Response As Integer)
 
     DoCmd.SetWarnings False
     Response = acDataErrContinue
-    AtletatXT = ""
+    AtletaTxt = ""
     Atleta = Trim(NewData)
     ContaSeparazioni = 0
     UltimaPosizione = -1
@@ -123,7 +123,7 @@ Private Sub CercaFuorigara_AfterUpdate()
     Else
         Me.FilterOn = False
     End If
-    AtletatXT.SetFocus
+    AtletaTxt.SetFocus
 
 End Sub
 Private Sub CodiceAtletaTxt_AfterUpdate()
@@ -148,13 +148,13 @@ On Error GoTo Err_CodiceAtletaTxt_AfterUpdate
                 Me!CodiceAtletaTxt = CodiceAtletaTemp
                 Me!IdLocalità = Forms!ImpostaLocalitàMeeting!CercaLocalità
                 Me!CodiceAtleta = CodiceAtletaTemp
-                AtletatXT = Atleta
+                AtletaTxt = Atleta
                 SocietàTxt = CodSocietà
            End If
-           AtletatXT.SetFocus
+           AtletaTxt.SetFocus
         Else
             CodiceAtletaTxt = ""
-            AtletatXT.SetFocus
+            AtletaTxt.SetFocus
         End If
     Else
         DoCmd.CancelEvent
@@ -225,7 +225,7 @@ Private Sub Form_Activate()
     If Not Me.NewRecord And Not IsNull(CodSocietà) Then
         SocietàTxt.Requery
         SocietàTxt = CodSocietà
-        AtletatXT = Atleta
+        AtletaTxt = Atleta
         CodiceAtletaTxt = CodiceAtleta
         'ImpostaSocietà = MeetingAtletiCodSocietà
         If CodSocietà = DLookup("CodiceFittizio", "DimCodici") Then
@@ -247,15 +247,15 @@ Private Sub Form_Close()
 End Sub
 Private Sub Form_Current()
     SocietàTxt.TabStop = False
-    AtletatXT.SetFocus
+    AtletaTxt.SetFocus
     If Not Me.NewRecord And Not IsNull(CodSocietà) Then
         SocietàTxt = CodSocietà
-        AtletatXT = Atleta
+        AtletaTxt = Atleta
         CodiceAtletaTxt = CodiceAtleta
         'ImpostaSocietà = MeetingAtletiCodSocietà
     Else
         SocietàTxt = ""
-        AtletatXT = ""
+        AtletaTxt = ""
         CodiceAtletaTxt = ""
     End If
 End Sub
@@ -275,7 +275,7 @@ Private Sub GareLocalità_Enter()
         DoCmd.OpenForm stDocName, , , stLinkCriteria
     Else
         AtletaDoppio = False
-        AtletatXT.SetFocus
+        AtletaTxt.SetFocus
     End If
 End Sub
 Private Sub ImpostaSocietà_AfterUpdate()
@@ -289,15 +289,15 @@ Private Sub ImpostaSocietà_AfterUpdate()
     If NomeDatabase Like "*Fin*" Then
         CodiceAtletaTxt.SetFocus
     Else
-        AtletatXT.SetFocus
+        AtletaTxt.SetFocus
     End If
-    AtletatXT.Requery
+    AtletaTxt.Requery
 End Sub
 
 Private Sub ImpostaSocietà_KeyDown(KeyCode As Integer, Shift As Integer)
 On Error GoTo Err_ImpostaSocietà_KeyDown
     If KeyCode = vbKeyReturn Then
-        AtletatXT.SetFocus
+        AtletaTxt.SetFocus
     End If
 Exit_ImpostaSocietà_KeyDown:
     Exit Sub
@@ -323,7 +323,7 @@ err_ImpostaSocietà_NotInList:
 End Sub
 
 Private Sub ImpostaTurno_AfterUpdate()
-    Me.AtletatXT.SetFocus
+    Me.AtletaTxt.SetFocus
 End Sub
 
 Private Sub IscrizioniExcel_Click()

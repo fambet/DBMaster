@@ -17,29 +17,33 @@
   Staffette.Punteggio,
   Staffette.TempoStaffetta,
   IIf(
-    [TempoStaffetta] > 0,
-    Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
-    "Squal."
+    [Staffette]![EsitoGara] = 3,
+    DescrizioneSqualifica([Staffette]![CodiceSqualifica], ""),
+    IIf(
+      [TempoStaffetta] > 0,
+      Format([MinG], "00\.")& Format([SecG], "00\.")& Format([CentG], "00"),
+      [DescrizioneValidità]![Sigla]
+    )
   ) AS TempoGaraTxt,
   IIf(
     [TempoStaffetta] > 0,
     Format([MinG1], "00\.")& Format([SecG1], "00\.")& Format([CentG1], "00"),
-    "Squal."
+    ""
   ) AS TempoGaraTxt1,
   IIf(
     [TempoStaffetta] > 0,
     Format([MinG2], "00\.")& Format([SecG2], "00\.")& Format([CentG2], "00"),
-    "Squal."
+    ""
   ) AS TempoGaraTxt2,
   IIf(
     [TempoStaffetta] > 0,
     Format([MinG3], "00\.")& Format([SecG3], "00\.")& Format([CentG3], "00"),
-    "Squal."
+    ""
   ) AS TempoGaraTxt3,
   IIf(
     [TempoStaffetta] > 0,
     Format([MinG4], "00\.")& Format([SecG4], "00\.")& Format([CentG4], "00"),
-    "Squal."
+    ""
   ) AS TempoGaraTxt4,
   IIf(
     [Piazzamento] <> 99,
@@ -60,7 +64,9 @@
     CStr(
       Format([Punteggio], "Standard")
     ),
-    [DescrizioneValidità]![Sigla]
+    IIf(
+      [Staffette]![EsitoGara] = 3, "", [DescrizioneValidità]![Sigla]
+    )
   ) AS PunteggioTxt,
   DescCategorie.DescCategoria2,
   Società.Regione,

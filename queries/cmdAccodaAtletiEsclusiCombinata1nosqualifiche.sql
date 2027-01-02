@@ -15,10 +15,22 @@ HAVING
   (
     (
       (
-        Min(MeetingIscrizioni.EsitoGara)
+        Min(
+          IIf(
+            [MeetingIscrizioni]![EsitoGara] = 3
+            And [MeetingIscrizioni]![CodiceSqualifica] = 9,
+            4, [MeetingIscrizioni]![EsitoGara]
+          )
+        )
       ) <> 1
       And (
-        Min(MeetingIscrizioni.EsitoGara)
+        Min(
+          IIf(
+            [MeetingIscrizioni]![EsitoGara] = 3
+            And [MeetingIscrizioni]![CodiceSqualifica] = 9,
+            4, [MeetingIscrizioni]![EsitoGara]
+          )
+        )
       ) <> 3
     )
   );

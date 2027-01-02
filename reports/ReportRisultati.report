@@ -739,6 +739,7 @@ Begin Report
 
                 End
                 Begin TextBox
+                    CanGrow = NotDefault
                     IMESentenceMode =3
                     Left =8504
                     Width =2211

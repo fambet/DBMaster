@@ -122,8 +122,8 @@ Private Const CARTELLA_RISORSE As String = "asset_risultati_v2"
 ' Modello della pagina guscio (dentro la cartella delle risorse locali).
 Private Const FILE_MODELLO_GUSCIO As String = "guscio.htm"
 ' Codici di EsitoGara usati dalle batterie provvisorie. ATTENZIONE: in DBMaster
-' assente = 2 (1 valida, 2 assente, 3 squalificato, 4 ritirato, tabella
-' DescrizioneValidità); in DBMeeting assente = 4. Non copiare il valore
+' assente = 2 (1 valida, 2 assente, 3 squalificato, tabella
+' DescrizioneValidità; il ritirato e' una squalifica, codice 9); in DBMeeting assente = 4. Non copiare il valore
 ' da un programma all'altro.
 Private Const ESITO_ASSENTE As Integer = 2
 Private Const ESITO_SQUALIFICATO As Integer = 3
@@ -471,7 +471,7 @@ End Function
 ' Restituisce False solo se il sito non si riesce a leggere e l'operatore
 ' sceglie di non pubblicare.
 Private Function RecuperaDalSito() As Boolean
-    Dim cartella As String, temporanea As String, motivo As String, testo As String
+    Dim cartella As String, temporanea As String, motivo As String, Testo As String
     Dim indice As Object, scaricati As Object, nomi As Collection
     Dim elenco() As String, voce As Variant, i As Long
 
@@ -489,9 +489,9 @@ Private Function RecuperaDalSito() As Boolean
     If Not ScaricaFTPElenco(CartellaDatiRemota(), Array("meeting.js"), temporanea, indice, motivo) Then GoTo nonLetto
 
     If indice.Count > 0 Then               ' 0 = sul sito non c'e' ancora: prima pubblicazione
-        testo = LeggiFileTesto(temporanea & "meeting.js")
-        If InStr(testo, "RIS.meeting(") = 0 Then motivo = "L'indice sul sito non e' leggibile.": GoTo nonLetto
-        Set nomi = NomiPubblicati(testo)
+        Testo = LeggiFileTesto(temporanea & "meeting.js")
+        If InStr(Testo, "RIS.meeting(") = 0 Then motivo = "L'indice sul sito non e' leggibile.": GoTo nonLetto
+        Set nomi = NomiPubblicati(Testo)
         Set scaricati = CreateObject("Scripting.Dictionary")
         If nomi.Count > 0 Then
             ReDim elenco(0 To nomi.Count - 1)
@@ -545,10 +545,10 @@ End Function
 ' Nomi dei file da riprendere, letti dal meeting.js del sito: le gare con stato
 ' diverso da "attesa" (una per riga, come le scrive ScriviMeetingJs) e le
 ' classifiche (tutte nella riga "classifiche").
-Private Function NomiPubblicati(ByVal testo As String) As Collection
+Private Function NomiPubblicati(ByVal Testo As String) As Collection
     Dim nomi As New Collection, riga As Variant, parti() As String, i As Long
     Set NomiPubblicati = nomi
-    For Each riga In Split(Replace(testo, vbCr, ""), vbLf)
+    For Each riga In Split(Replace(Testo, vbCr, ""), vbLf)
         If InStr(riga, """classifiche"":[") > 0 Then
             parti = Split(riga, """id"":""")
             For i = 1 To UBound(parti)
@@ -1005,7 +1005,7 @@ Public Function PubblicaGareV2(Optional ByVal Passaggi As Integer = 0) As Boolea
             riga = riga & "," & CoppiaJson("atleta", Nz(rs!Atleta, ""))
             riga = riga & "," & CoppiaJson("soc", Nz(rs!Atleta, ""))
         Else
-            riga = riga & "," & CoppiaJson("atleta", Nz(rs!AtletatXT, ""))
+            riga = riga & "," & CoppiaJson("atleta", Nz(rs!AtletaTxt, ""))
             riga = riga & "," & CoppiaJson("anno", Nz(rs!AnnoNascita, ""))
             riga = riga & "," & CoppiaJson("soc", Nz(rs!Società, ""))
         End If
@@ -1125,7 +1125,7 @@ End Function
 '     della stessa societa' nella stessa gara avrebbero i passaggi mescolati.
 Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta As String, _
                               Optional ByVal registrazioneSquadra As Long = 0) As String
-    Dim db As Object, qdf As Object, rs As Object, testo As String
+    Dim db As Object, qdf As Object, rs As Object, Testo As String
     On Error GoTo Fine
     Set db = CurrentDb                     ' tenuto in una variabile (errore DAO 3420)
     If registrazioneSquadra <> 0 Then
@@ -1140,11 +1140,11 @@ Private Function PassaggiJson(ByVal IdGaraLocalita As Long, ByVal CodiceAtleta A
         Set rs = qdf.OpenRecordset(dbOpenSnapshot)
     End If
     Do Until rs.EOF
-        testo = testo & IIf(Len(testo) > 0, ",", "") & "[" & TestoJson(Nz(rs!Distanza, "")) & "," & _
+        Testo = Testo & IIf(Len(Testo) > 0, ",", "") & "[" & TestoJson(Nz(rs!Distanza, "")) & "," & _
                 TestoJson(Nz(rs!Tempo, "")) & "," & TestoJson(Nz(rs!Parziale, "")) & "]"
         rs.MoveNext
     Loop
-    If Len(testo) > 0 Then PassaggiJson = ",""pass"":[" & testo & "]"
+    If Len(Testo) > 0 Then PassaggiJson = ",""pass"":[" & Testo & "]"
 Fine:
     If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.PassaggiJson", "Gara " & IdGaraLocalita & " atleta " & CodiceAtleta & " registrazione " & registrazioneSquadra & ": " & Err.Description
     On Error Resume Next
@@ -1194,7 +1194,7 @@ End Function
 Private Function ScriviMeetingJs() As Boolean
     Dim rs As Object
     Dim cartella As String
-    Dim testo As String, turni As String, Gare As String
+    Dim Testo As String, turni As String, Gare As String
     Dim TurnoCorrente As Long
     Dim Id As String, Intestazione As String, Titolo As String
     Dim primo As Boolean
@@ -1257,7 +1257,7 @@ Private Function ScriviMeetingJs() As Boolean
     ' righe (la classica la divide allo stesso modo): prima riga = titolo,
     ' le altre = sottotitolo.
     DescrizioneManifestazione titoloMan, luogoMan
-    testo = "RIS.meeting({" & CoppiaJson("codice", CartellaGara()) & "," & vbCrLf & _
+    Testo = "RIS.meeting({" & CoppiaJson("codice", CartellaGara()) & "," & vbCrLf & _
             CoppiaJson("titolo", titoloMan) & "," & vbCrLf & _
             CoppiaJson("luogo", luogoMan) & "," & vbCrLf & _
             CoppiaJson("date", "") & "," & vbCrLf & _
@@ -1268,7 +1268,7 @@ Private Function ScriviMeetingJs() As Boolean
 
     canale = FreeFile
     Open cartella & "meeting.js" For Output As #canale
-    Print #canale, testo
+    Print #canale, Testo
     Close #canale
     ScriviMeetingJs = True
     Exit Function
@@ -1305,14 +1305,14 @@ End Sub
 ' FinePrevista della previsione tempi (tabella PTSequenza), se e' stata
 ' calcolata. Ogni dato mancante viene semplicemente omesso.
 Private Function OrariTurnoJson(ByVal Turno As Long) As String
-    Dim idLoc As Long, criterio As String, testo As String
+    Dim idLoc As Long, criterio As String, Testo As String
     On Error Resume Next
     idLoc = Forms!LocalitàDati!IdLocalità
     criterio = "IdLocalità=" & idLoc & " AND Turno=" & Turno
-    testo = testo & OrarioJson("apertura", DLookup("AperturaVasca", "LocalitàTurni", criterio))
-    testo = testo & OrarioJson("inizio", DLookup("InizioGare", "LocalitàTurni", criterio))
-    testo = testo & OrarioJson("fine", DMax("FinePrevista", "PTSequenza", "IdManifestazione=" & idLoc & " AND Turno=" & Turno))
-    OrariTurnoJson = testo
+    Testo = Testo & OrarioJson("apertura", DLookup("AperturaVasca", "LocalitàTurni", criterio))
+    Testo = Testo & OrarioJson("inizio", DLookup("InizioGare", "LocalitàTurni", criterio))
+    Testo = Testo & OrarioJson("fine", DMax("FinePrevista", "PTSequenza", "IdManifestazione=" & idLoc & " AND Turno=" & Turno))
+    OrariTurnoJson = Testo
 End Function
 
 ' ,"chiave":"hh:nn"  se il valore e' un orario, altrimenti niente
@@ -1352,7 +1352,7 @@ End Function
 
 ' Link aggiuntivi della manifestazione (startlist, pdf...) come nella classica.
 Private Function DocumentiJson() As String
-    Dim qdf As Object, rs As Object, testo As String, Percorso As String, Tipo As String
+    Dim qdf As Object, rs As Object, Testo As String, Percorso As String, Tipo As String
     On Error GoTo Fine
     Set qdf = CurrentDb.QueryDefs("qryLinkWebAggiuntivi")
     qdf.Parameters("[forms]![LocalitàDati]![IdLocalità]").Value = Forms!LocalitàDati!IdLocalità
@@ -1366,7 +1366,7 @@ Private Function DocumentiJson() As String
             ' I link della classica sono relativi alla radice del sito; la pagina
             ' v2 sta due livelli sotto (/dbmaster/<cartella gara>/): "../../".
             If InStr(Percorso, "://") = 0 And Left$(Percorso, 1) <> "/" Then Percorso = "../../" & Percorso
-            testo = testo & IIf(Len(testo) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("titolo", Nz(rs!LinkDesc, Percorso)) & _
+            Testo = Testo & IIf(Len(Testo) > 0, ",", "") & vbCrLf & "{" & CoppiaJson("titolo", Nz(rs!LinkDesc, Percorso)) & _
                     "," & CoppiaJson("href", Percorso) & "," & CoppiaJson("tipo", LCase$(Tipo)) & "}"
         End If
         rs.MoveNext
@@ -1375,17 +1375,17 @@ Fine:
     If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.DocumentiJson", Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
-    DocumentiJson = testo
+    DocumentiJson = Testo
 End Function
 
 Private Function ClassificheJson(ByVal cartella As String) As String
-    Dim rs As Object, testo As String, NomeFile As String, Codice As Variant
+    Dim rs As Object, Testo As String, NomeFile As String, Codice As Variant
     On Error GoTo Fine
     ' classifiche societa' gia' pubblicate: master, agonisti, performance
     For Each Codice In Array("01", "02", "03")
         NomeFile = IdClassificaSocieta(Codice)
         If Dir(cartella & "cl_" & NomeFile & ".js") <> "" Then
-            testo = testo & IIf(Len(testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", TitoloClassificaSocieta(Codice)) & "}"
+            Testo = Testo & IIf(Len(Testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", TitoloClassificaSocieta(Codice)) & "}"
         End If
     Next Codice
     ' 26/12/2026: classifiche combinate a punti pubblicate, se il loro file e'
@@ -1395,7 +1395,7 @@ Private Function ClassificheJson(ByVal cartella As String) As String
     Do Until rs.EOF
         NomeFile = "combinata" & rs!Numero
         If Dir(cartella & "cl_" & NomeFile & ".js") <> "" Then
-            testo = testo & IIf(Len(testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", Nz(rs!Descrizione, "")) & "}"
+            Testo = Testo & IIf(Len(Testo) > 0, ",", "") & "{" & CoppiaJson("id", NomeFile) & "," & CoppiaJson("titolo", Nz(rs!Descrizione, "")) & "}"
         End If
         rs.MoveNext
     Loop
@@ -1403,7 +1403,7 @@ Fine:
     If Err.Number <> 0 Then RegistraEvento "modPubblicazioneWeb.ClassificheJson", Err.Description
     On Error Resume Next
     If Not rs Is Nothing Then rs.Close
-    ClassificheJson = testo
+    ClassificheJson = Testo
 End Function
 
 
@@ -1849,7 +1849,7 @@ Private Function RigheBatterieProvvisorie(ByVal db As Object, ByVal idGL As Long
     Dim qdf As Object, prm As Object, rs As Object
     Dim disputate As Object                ' Scripting.Dictionary SerieCrono -> True
     Dim numSerie As Long, Corsia As Long, tempoRiga As String
-    Dim riga As String, testo As String, sql As String, fraz As String
+    Dim riga As String, Testo As String, sql As String, fraz As String
     Dim campoTempo As String               ' TempoGara (individuali) o TempoStaffetta (staffette)
 
     Titolo = "": nAtleti = 0: nBatterie = 0
@@ -1870,7 +1870,7 @@ Private Function RigheBatterieProvvisorie(ByVal db As Object, ByVal idGL As Long
               "FROM MeetingStaffette WHERE IdGaraLocalità = " & idGL
     Else
         campoTempo = "TempoGara"
-        sql = "SELECT SerieCrono, Corsia, EsitoGara, CodiceSqualifica, TempoGara, TempoGaraTxt, " & _
+        sql = "SELECT SerieCrono, Corsia, EsitoGara, CodiceSqualifica, NotaSqualifica, TempoGara, TempoGaraTxt, " & _
               "DescGara, DescSesso, Atleta, AnnoNascita, Società, DescCategoria, CodiceAtleta " & _
               "FROM QryRisultati WHERE IdGaraLocalità = " & idGL
     End If
@@ -1901,12 +1901,16 @@ Private Function RigheBatterieProvvisorie(ByVal db As Object, ByVal idGL As Long
             Corsia = Nz(rs!Corsia, 0)
             If Corsia >= 98 Then Corsia = 0                 ' 98/99 = corsia non assegnata
             ' QryRisultati scrive il tempo con gli spazi ("00 27 92"): sul web
-            ' si usano i punti. Se il tempo non c'e' resta la descrizione
-            ' dell'esito ("Ritirato"), che non va toccata.
+            ' si usano i punti. Per gli squalificati, ritirati compresi,
+            ' si mostra sempre la descrizione della squalifica.
             tempoRiga = Trim$(Nz(rs!TempoGaraTxt, ""))
             If Nz(rs.Fields(campoTempo).Value, 0) > 0 Then tempoRiga = Replace(tempoRiga, " ", ".")
             If Nz(rs!EsitoGara, 0) = ESITO_SQUALIFICATO Then
-                tempoRiga = DescrizioneSqualifica(Nz(rs!CodiceSqualifica, 0), tempoRiga)
+                If Staffetta Then
+                    tempoRiga = DescrizioneSqualifica(Nz(rs!CodiceSqualifica, 0), tempoRiga)
+                Else                                        ' con la precisazione dell'operatore, se c'e'
+                    tempoRiga = DescrizioneSqualifica(Nz(rs!CodiceSqualifica, 0), tempoRiga, rs!NotaSqualifica)
+                End If
             End If
             If Staffetta Then
                 If Len(Titolo) = 0 Then Titolo = TitoloSenzaCategoria(Nz(rs!GaraTxtRisultati, ""))
@@ -1933,7 +1937,7 @@ Private Function RigheBatterieProvvisorie(ByVal db As Object, ByVal idGL As Long
                        ",""batt"":" & numSerie & ",""corsia"":" & Corsia & _
                        PassaggiJson(idGL, Nz(rs!CodiceAtleta, "")) & "}"
             End If
-            testo = testo & IIf(nAtleti > 0, "," & vbCrLf, "") & riga
+            Testo = Testo & IIf(nAtleti > 0, "," & vbCrLf, "") & riga
             nAtleti = nAtleti + 1
         End If
         rs.MoveNext
@@ -1943,7 +1947,7 @@ chiudi:
     rs.Close
     Set rs = Nothing
     Set qdf = Nothing
-    RigheBatterieProvvisorie = testo
+    RigheBatterieProvvisorie = Testo
 End Function
 
 ' Titolo di una staffetta senza la categoria:
@@ -1960,7 +1964,7 @@ End Function
 ' qui si costruisce dai dati della riga, cosi' e' giusto anche prima della
 ' stampa e non si scrive nulla nel backend.
 Private Function FrazionistiProvvisori(ByVal rs As Object) As String
-    Dim i As Integer, testo As String
+    Dim i As Integer, Testo As String
     Dim inizio As Double, arrivo As Double  ' tempo progressivo a inizio e fine frazione
 
     ' componenti non ancora indicati: la descrizione libera, se c'e'
@@ -1974,12 +1978,12 @@ Private Function FrazionistiProvvisori(ByVal rs As Object) As String
         Else
             arrivo = Nz(rs.Fields("Passaggio" & i).Value, 0)
         End If
-        testo = testo & IIf(i > 1, "-", "") & Trim$(Nz(rs.Fields("Atleta" & i & "Txt").Value, ""))
+        Testo = Testo & IIf(i > 1, "-", "") & Trim$(Nz(rs.Fields("Atleta" & i & "Txt").Value, ""))
         ' il parziale si scrive solo se ci sono tutti e due i tempi progressivi
-        If arrivo > inizio And (i = 1 Or inizio > 0) Then testo = testo & "(" & ParzialeTxt(arrivo - inizio) & ")"
+        If arrivo > inizio And (i = 1 Or inizio > 0) Then Testo = Testo & "(" & ParzialeTxt(arrivo - inizio) & ")"
         inizio = arrivo
     Next i
-    FrazionistiProvvisori = testo
+    FrazionistiProvvisori = Testo
 End Function
 
 ' Secondi -> "mm ss cc" (es. 32.1 -> "00 32 10")
@@ -1989,20 +1993,8 @@ Private Function ParzialeTxt(ByVal secondi As Double) As String
     ParzialeTxt = Format$(c \ 6000, "00") & " " & Format$((c \ 100) Mod 60, "00") & " " & Format$(c Mod 100, "00")
 End Function
 
-' Motivo della squalifica (tabella Squalifiche) da mostrare al posto del
-' tempo, come fa la stampa; se manca, il testo del tempo.
-Private Function DescrizioneSqualifica(ByVal codSq As Long, ByVal altrimenti As String) As String
-    Dim d As Variant
-    On Error Resume Next
-    d = DLookup("Squalifica", "Squalifiche", "CodiceSqualifica=" & codSq)
-    If Len(Trim$(Nz(d, ""))) > 0 Then
-        DescrizioneSqualifica = Trim$(d)
-    ElseIf Len(Trim$(altrimenti)) > 0 Then
-        DescrizioneSqualifica = Trim$(altrimenti)
-    Else
-        DescrizioneSqualifica = "Squalificato"
-    End If
-End Function
+' Motivo della squalifica da mostrare al posto del tempo: funzione comune
+' DescrizioneSqualifica, in modTracciatoFin.
 
 ' True se il file della gara e' gia' un provvisorio con le stesse righe:
 ' in quel caso non serve riscriverlo ne' rimandarlo. Un file "ufficiale"

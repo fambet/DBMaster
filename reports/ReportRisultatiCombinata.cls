@@ -31,7 +31,7 @@ Private Sub Report_Open(Cancel As Integer)
         End If
         Me.LabelSocieta.ControlSource = "='Società'"
         Me.LabelTempo.ControlSource = "='Tempo'"
-        Me.LabelPSoc.ControlSource = "='P.Soc'"
+        Me.LabelPsoc.ControlSource = "='P.Soc'"
     'End If
     If Forms!inizio!ClCombinata = 2 Then
         Me.GroupLevel(5).ControlSource = "= 0 + 0"

@@ -12,6 +12,9 @@ Dim mFiltroBatteria As Boolean
 ' rev. 27/12/2026: True se il salvataggio in corso cambia davvero la staffetta
 ' (calcolato in Form_BeforeUpdate, usato in Form_AfterUpdate).
 Private mStaffettaModificata As Boolean
+' rev. 02/01/2027: True se la casella Sq. del primo atleta e' stata spuntata dal
+' programma (proposta per la falsa partenza) e quindi si puo' togliere da sola.
+Private mPrimoAutomatico As Boolean
 
 Sub LeggiRecordFin()
     On Error Resume Next
@@ -123,9 +126,13 @@ Private Sub CentGTxt_Exit(Cancel As Integer)
         If EsitoGara = 1 Then
             EsitoGara = 2
         End If
-        Passaggio1 = 0
-        Passaggio2 = 0
-        Passaggio3 = 0
+        ' rev. 02/01/2027: una staffetta squalificata o ritirata conserva i
+        ' passaggi, perche' le frazioni nuotate prima possono essere valide.
+        If EsitoGara <> 3 Then
+            Passaggio1 = 0
+            Passaggio2 = 0
+            Passaggio3 = 0
+        End If
         Me.Punteggio = 0
         Me.Piazzamento = 99
         Me!Primato = 0
@@ -133,7 +140,11 @@ Private Sub CentGTxt_Exit(Cancel As Integer)
         Me!PrimatoPrec = ""
         Me.DescPrimatoTxt.Visible = False
     Else
-        EsitoGara = 1
+        ' rev. 02/01/2027 (come DBMeeting): il tempo di una staffetta squalificata
+        ' resta ma non la rende valida. Prima bastava passare da questa casella e
+        ' la squalifica si perdeva.
+        StaffettaConTempo Me, mPrimoAutomatico
+        If EsitoGara = 3 Then Exit Sub             ' niente punti ne' primati
         If Forms!inizio!Comitato = "FIN" And Me.Valida Then
             Call LeggiRecordFin ' personalizzazione fin
         End If
@@ -356,13 +367,14 @@ Private Sub EsitoGara_AfterUpdate()
         Me!Primato = 0
         Me!PrimatoCat = 0
         Me!PrimatoPrec = ""
-        If EsitoGara <> 3 Then
+        ' il ritirato (squalifica 9) perde il tempo come l'assente, ma i passaggi restano
+        If EsitoGara <> 3 Or Nz(Me.Squalifica, 0) = SQ_RITIRATO Then
             TempoStaffetta = 0
             MinG = 0
             SecG = 0
             CentG = 0
             CentGTxt = 0
-            If EsitoGara = 4 Then
+            If EsitoGara = 2 Then                  ' assente (era 4, il vecchio ritirato)
                 MinP1 = 0
                 MinP2 = 0
                 MinP3 = 0
@@ -372,20 +384,46 @@ Private Sub EsitoGara_AfterUpdate()
                 CentP1 = 0
                 CentP2 = 0
                 CentP3 = 0
+                Passaggio1 = 0
+                Passaggio2 = 0
+                Passaggio3 = 0
             End If
         End If
     End If
     If EsitoGara = 3 Then
-        Me.Squalifica = 1
-        Me.SqualificaAtleta1 = True
+        If Nz(Me.Squalifica, 0) = 0 Then Me.Squalifica = SQ_FALSA_PARTENZA   ' proposta
+        AllineaStaffettisti Me, mPrimoAutomatico
         Me.Squalifica.SetFocus
     Else
         Me.Squalifica = 0
-        Me.SqualificaAtleta1 = False
-        Me.SqualificaAtleta2 = False
-        Me.SqualificaAtleta3 = False
-        Me.SqualificaAtleta4 = False
+        AllineaStaffettisti Me, mPrimoAutomatico
     End If
+End Sub
+
+' ---- Squalifica (rev. 02/01/2027, tracciato FIN Rev. 6) ----
+' Il ritirato e' un tipo di squalifica. Le caselle Sq. accanto ai nomi decidono
+' lo Status delle singole frazioni nel file FIN: il primo atleta resta valido se
+' l'infrazione e' di un altro. Le regole sono in modTracciatoFin.
+Private Sub Squalifica_AfterUpdate()
+    If Not SqualificaStaffettaScelta(Me) Then Exit Sub
+    Me!EsitoGara = 3
+    EsitoGara_AfterUpdate
+End Sub
+
+Private Sub SqualificaAtleta1_AfterUpdate()
+    StaffettistaScelto Me, 1, mPrimoAutomatico
+End Sub
+
+Private Sub SqualificaAtleta2_AfterUpdate()
+    StaffettistaScelto Me, 2, mPrimoAutomatico
+End Sub
+
+Private Sub SqualificaAtleta3_AfterUpdate()
+    StaffettistaScelto Me, 3, mPrimoAutomatico
+End Sub
+
+Private Sub SqualificaAtleta4_AfterUpdate()
+    StaffettistaScelto Me, 4, mPrimoAutomatico
 End Sub
 
 Private Sub FiltraDuplicati_Click()
@@ -474,6 +512,7 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
     Dim risposta As Integer
 
     mStaffettaModificata = StaffettaModificata()   ' rev. 27/12/2026, vedi Form_AfterUpdate
+    AvvisaStaffettistaMancante Me                  ' rev. 02/01/2027
     If Valida Then
         If Me.CodSocietà = "" Or IsNull(Me.CodSocietà) Then
             Cancel = True
@@ -546,6 +585,7 @@ Private Sub Form_Current()
     End If
     CercaRegistrazione = Me.Registrazione
     CentGTxt = Format(CentG, "00")
+    mPrimoAutomatico = SoloPrimoSqualificato(Me)   ' rev. 02/01/2027
     CodiceAtleta1.TabStop = True
     CodiceAtleta2.TabStop = True
     CodiceAtleta3.TabStop = True

@@ -17,6 +17,11 @@ WHERE
       (MeetingIscrizioni.EsitoGara) = 3
     )
     AND (
+      (
+        MeetingIscrizioni.CodiceSqualifica
+      ) <> 9
+    )
+    AND (
       (Passaggi.NumPassaggio) >= [MeetingIscrizioni]![SqualificaDalNumPassaggio]
     )
     AND (

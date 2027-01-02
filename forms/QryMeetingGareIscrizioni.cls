@@ -41,7 +41,7 @@ err_Form_BeforeUpdate:
     Resume exit_Form_BeforeUpdate
 End Sub
 Private Sub Form_Close()
-    Forms!MeetingIscrizioni!AtletatXT.SetFocus
+    Forms!MeetingIscrizioni!AtletaTxt.SetFocus
 End Sub
 Private Sub Min_KeyPress(KeyAscii As Integer)
     If KeyAscii = vbKeyTab Or KeyAscii = vbKeyReturn Then

@@ -273,13 +273,13 @@ Private Function EstraiArgomentiDaOnAction(ByVal onAction As String) As String
 End Function
 
 
-Private Function NormalizzaCaptionMenu(ByVal testo As String) As String
+Private Function NormalizzaCaptionMenu(ByVal Testo As String) As String
 
-    testo = Replace(testo, "&", "")
-    testo = Replace(testo, "...", "")
-    testo = Trim$(testo)
+    Testo = Replace(Testo, "&", "")
+    Testo = Replace(Testo, "...", "")
+    Testo = Trim$(Testo)
 
-    NormalizzaCaptionMenu = testo
+    NormalizzaCaptionMenu = Testo
 
 End Function
 
@@ -333,11 +333,11 @@ Private Function SiNoCSV(ByVal valore As Boolean) As String
 
 End Function
 
-Private Function PulisciNomeFile(ByVal testo As String) As String
+Private Function PulisciNomeFile(ByVal Testo As String) As String
 
     Dim s As String
 
-    s = testo
+    s = Testo
     s = Replace(s, "\", "_")
     s = Replace(s, "/", "_")
     s = Replace(s, ":", "_")

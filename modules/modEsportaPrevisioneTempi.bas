@@ -691,11 +691,11 @@ Private Sub ScriviTestataTurnoPDF(ByVal foglio As Object, ByVal riga As Long, _
     End With
 End Sub
 
-Private Sub RigaEstesa(ByVal foglio As Object, ByVal riga As Long, ByVal testo As String, _
+Private Sub RigaEstesa(ByVal foglio As Object, ByVal riga As Long, ByVal Testo As String, _
         Optional ByVal altezza As Double = 19, Optional ByVal aCapo As Boolean = False)
     With foglio.Range("A" & riga & ":G" & riga)
         .Merge
-        .Cells(1, 1).Value2 = testo
+        .Cells(1, 1).Value2 = Testo
         .WrapText = aCapo
         .RowHeight = altezza
     End With

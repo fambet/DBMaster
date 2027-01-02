@@ -31,6 +31,6 @@ WHERE
     )
     And (
       ([Staffette].[EsitoGara]) = 2
-      Or ([Staffette].[EsitoGara]) = 4
+      Or (([Staffette].[EsitoGara]) = 3 And ([Staffette].[CodiceSqualifica]) = 9)
     )
   );

@@ -561,12 +561,12 @@ End Sub
 
 ' Testo tagliato o completato con spazi a "larghezza" caratteri, sicuro in HTML
 ' (la lunghezza si calcola prima di proteggere i caratteri speciali).
-Private Function Colonna(ByVal testo As String, ByVal larghezza As Integer) As String
-    Colonna = TestoHtml(Left$(testo & Space$(larghezza), larghezza))
+Private Function Colonna(ByVal Testo As String, ByVal larghezza As Integer) As String
+    Colonna = TestoHtml(Left$(Testo & Space$(larghezza), larghezza))
 End Function
 
-Private Function TestoHtml(ByVal testo As String) As String
-    TestoHtml = Replace(Replace(Replace(testo, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")
+Private Function TestoHtml(ByVal Testo As String) As String
+    TestoHtml = Replace(Replace(Replace(Testo, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")
 End Function
 
 

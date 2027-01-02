@@ -305,7 +305,7 @@ End Sub
 
 Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object, ByVal Percorso As String, _
                                       ByVal Comitato As String, ByVal modello As Boolean)
-    Const versioneFront As String = "DBMEETING_01_01_2027_R1"
+    Const versioneFront As String = "DBMEETING_01_02_2027_R2"     ' MM_GG_AAAA_Rn
     Const errStruttura As Long = vbObjectError + 1850
     Dim db As Object
     Dim versione As Date
@@ -359,6 +359,32 @@ Private Sub AggiornaArchivioSuDisco(ByVal area As Object, ByVal front As Object,
         ' 01/01/2027: tabella dei carichi CSV delle iscrizioni (modCarichiIscrizioni).
         ' Anche questa solo negli archivi di gara: i carichi non si esportano.
         If Not modello Then CarichiCreaStruttura db
+        area.CommitTrans
+        transazione = False
+
+        ' Seconda parte (02/01/2027, errore 3211 "impossibile bloccare la tabella
+        ' MeetingIscrizioni"): le righe qui sopra toccano gia' MeetingIscrizioni
+        ' dentro la transazione, e finche' questa e' aperta il motore non lascia
+        ' aggiungere altri campi alla stessa tabella. Si conclude quindi la prima
+        ' parte, si chiude e si riapre l'archivio e solo allora si aggiunge il
+        ' campo, fuori da ogni transazione.
+        ' La versione si scrive per ultima: se qualcosa non riesce l'archivio
+        ' resta alla versione vecchia e al prossimo avvio si riprova. Ogni passo
+        ' controlla che cosa manca, quindi ripeterlo non fa danni.
+        ' REGOLA: i campi nuovi delle prossime revisioni vanno aggiunti QUI.
+        db.Close
+        Set db = Nothing
+        Set db = area.OpenDatabase(Percorso, True, False)
+        ' 02/01/2027 (R2): precisazione della squalifica, campo NotaSqualifica di
+        ' MeetingIscrizioni, nel modello e negli archivi (modNotaSqualifica).
+        If CreaCampoNotaSqualifica(db) Then RegistraEvento "Utility.AggiornaArchivioSuDisco", "Campo aggiunto: MeetingIscrizioni.NotaSqualifica - " & Percorso
+
+        area.BeginTrans
+        transazione = True
+        ' 02/01/2027 (tracciato FIN Rev. 6): i ritirati non sono piu' un esito a
+        ' parte (EsitoGara 4) ma una squalifica, EsitoGara 3 con codice 9.
+        RegistraEvento "Utility.AggiornaArchivioSuDisco", "Ritirati convertiti in squalifiche: " & _
+            ConvertiRitirati(db, 4) & " - " & Percorso
         ScriviVersioneArchivio db, versioneFront
     End If
     area.CommitTrans

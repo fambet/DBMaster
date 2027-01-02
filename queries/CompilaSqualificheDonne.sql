@@ -11,6 +11,9 @@ WHERE
     AND (
       (QryRisultati.EsitoGara) = 3
     )
+    AND (
+      (QryRisultati.CodiceSqualifica) <> 9
+    )
   )
 GROUP BY
   QryRisultati.IdGara;

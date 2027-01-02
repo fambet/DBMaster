@@ -419,16 +419,16 @@ errore:
 End Function
 
 Private Function LeggiUtf8(ByVal Percorso As String) As String
-    Dim stream As Object, testo As String
+    Dim stream As Object, Testo As String
     Set stream = CreateObject("ADODB.Stream")
     stream.Type = 2
     stream.Charset = "utf-8"
     stream.Open
     stream.LoadFromFile Percorso
-    testo = stream.ReadText
+    Testo = stream.ReadText
     stream.Close
-    If Left$(testo, 1) = ChrW(&HFEFF) Then testo = mID$(testo, 2)
-    LeggiUtf8 = testo
+    If Left$(Testo, 1) = ChrW(&HFEFF) Then Testo = mID$(Testo, 2)
+    LeggiUtf8 = Testo
 End Function
 
 Private Function LeggiRecord(ByVal csv As String, ByRef pos As Long) As Collection
@@ -493,8 +493,8 @@ Private Function Dizionario() As Object
     Set Dizionario = d
 End Function
 
-Private Function TestoSql(ByVal testo As String) As String
-    TestoSql = "'" & Replace(testo, "'", "''") & "'"
+Private Function TestoSql(ByVal Testo As String) As String
+    TestoSql = "'" & Replace(Testo, "'", "''") & "'"
 End Function
 
 Private Sub Scarta(ByVal motivo As String)
@@ -894,40 +894,40 @@ Private Function CodiceConCaratteriAmmessi(ByVal Codice As String, ByVal lunghez
     CodiceConCaratteriAmmessi = True
 End Function
 
-Private Function SessoAtleta(ByVal testo As String) As String
-    Select Case UCase$(testo)
+Private Function SessoAtleta(ByVal Testo As String) As String
+    Select Case UCase$(Testo)
         Case "F", "FEMMINA": SessoAtleta = "F"
         Case "M", "MASCHIO": SessoAtleta = "M"
         Case Else: Scarta "Sesso atleta mancante o non valido."
     End Select
 End Function
 
-Private Function DataNascitaCsv(ByVal testo As String) As Date
+Private Function DataNascitaCsv(ByVal Testo As String) As Date
     Dim d As Date
-    If Not testo Like "##/##/####" Then Scarta "Data di nascita attesa in formato gg/mm/aaaa."
-    If Val(Right$(testo, 4)) < 1900 Then Scarta "Anno di nascita non valido."
-    d = DateSerial(CInt(Right$(testo, 4)), CInt(mID$(testo, 4, 2)), CInt(Left$(testo, 2)))
-    If Day(d) <> Val(Left$(testo, 2)) Or Month(d) <> Val(mID$(testo, 4, 2)) _
-        Or Year(d) <> Val(Right$(testo, 4)) Then Scarta "Data di nascita non valida."
+    If Not Testo Like "##/##/####" Then Scarta "Data di nascita attesa in formato gg/mm/aaaa."
+    If Val(Right$(Testo, 4)) < 1900 Then Scarta "Anno di nascita non valido."
+    d = DateSerial(CInt(Right$(Testo, 4)), CInt(mID$(Testo, 4, 2)), CInt(Left$(Testo, 2)))
+    If Day(d) <> Val(Left$(Testo, 2)) Or Month(d) <> Val(mID$(Testo, 4, 2)) _
+        Or Year(d) <> Val(Right$(Testo, 4)) Then Scarta "Data di nascita non valida."
     DataNascitaCsv = d
 End Function
 
-Private Function LeggiTempo(ByVal testo As String) As Variant
+Private Function LeggiTempo(ByVal Testo As String) As Variant
     Dim m As Long, s As Long, c As Long, p As Long, parte As String
-    If Len(testo) = 0 Then
+    If Len(Testo) = 0 Then
         LeggiTempo = Array(0, 0, 0)
         Exit Function
     End If
-    p = InStr(testo, ":")
+    p = InStr(Testo, ":")
     If p > 0 Then
-        parte = Left$(testo, p - 1)
+        parte = Left$(Testo, p - 1)
         If Not (parte Like "#" Or parte Like "##") Then Scarta "Minuti del tempo non validi."
         m = CLng(parte)
-        testo = mID$(testo, p + 1)
+        Testo = mID$(Testo, p + 1)
     End If
-    If Not testo Like "[0-5]#.##" Then Scarta "Tempo non valido. Formati ammessi ss.cc o m:ss.cc."
-    s = CLng(Left$(testo, 2))
-    c = CLng(Right$(testo, 2))
+    If Not Testo Like "[0-5]#.##" Then Scarta "Tempo non valido. Formati ammessi ss.cc o m:ss.cc."
+    s = CLng(Left$(Testo, 2))
+    c = CLng(Right$(Testo, 2))
     LeggiTempo = Array(m, s, c)
 End Function
 
@@ -976,8 +976,8 @@ Private Function RigaStaffettaUisp(ByVal r As Object) As Boolean
         Or Len(Trim$(Nz(r!ComponentiCsv, ""))) > 0 Or Len(Trim$(Nz(r!DatiComponentiCsv, ""))) > 0
 End Function
 
-Private Function LeggiAssenzaUisp(ByVal testo As String) As Boolean
-    Select Case UCase$(Trim$(testo))
+Private Function LeggiAssenzaUisp(ByVal Testo As String) As Boolean
+    Select Case UCase$(Trim$(Testo))
         Case "", "0", "NO", "FALSE", "FALSO", "N"
         Case "1", "-1", "SI", "SÌ", "TRUE", "VERO", "S", "X", "ASSENTE"
             LeggiAssenzaUisp = True
@@ -2222,12 +2222,12 @@ Private Function TempoFin(ByVal Tempo As String) As Variant
     TempoFin = Array(CLng(Left$(Tempo, 2)), CLng(mID$(Tempo, 3, 2)), CLng(Right$(Tempo, 2)))
 End Function
 
-Private Function LeggiAssenzaFin(ByVal testo As String) As Variant
-    Select Case UCase$(Trim$(testo))
+Private Function LeggiAssenzaFin(ByVal Testo As String) As Variant
+    Select Case UCase$(Trim$(Testo))
         Case "": Exit Function
         Case "N": LeggiAssenzaFin = False
         Case "S": LeggiAssenzaFin = True
-        Case Else: Scarta "Valore non riconosciuto in AssenzaGara_Atleta: " & testo
+        Case Else: Scarta "Valore non riconosciuto in AssenzaGara_Atleta: " & Testo
     End Select
 End Function
 

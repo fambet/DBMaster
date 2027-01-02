@@ -46,7 +46,7 @@ On Error GoTo err_Società_NotInList
     Me.Società = Forms!SceltaSocietà!CodSocietà
     DoCmd.Close acForm, "sceltaSocietà"
     If Not IsNull(Me.Società) Then
-        Me.Stampa.SetFocus
+        Me.stampa.SetFocus
     End If
 exit_Società_NotInList:
     Exit Sub
@@ -167,6 +167,6 @@ Private Sub TipoStampa_AfterUpdate()
         Me.Società.SetFocus
     End If
     If Me.TipoStampa = 1 Then
-        Me.Stampa.SetFocus
+        Me.stampa.SetFocus
     End If
 End Sub
